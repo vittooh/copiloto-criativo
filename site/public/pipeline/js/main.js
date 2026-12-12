@@ -49,7 +49,8 @@ async function iniciar() {
     if (v !== "quadro" && v !== "lista") location.hash = "#/" + (filtros.visao || "quadro");
     else render({ foco: false });
   });
-  window.addEventListener("hashchange", () => render());
+  // Não tira o foco de quem está digitando na busca (a busca pode trocar a tela para o quadro).
+  window.addEventListener("hashchange", () => render({ foco: document.activeElement?.id !== "pl-q" }));
   await atualizarResumo();
   await render({ foco: false });
 }
