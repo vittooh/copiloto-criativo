@@ -1,1 +1,95 @@
-export async function renderNegocio(el, id) { el.innerHTML = "<h1>Negócio " + id + "</h1>"; }
+// Página do negócio: etapa, edição, situação (perdido exige motivo), histórico, anotações e o catálogo "o que dá para oferecer".
+import { api } from "../api.js";
+import { meta, nomeEtapa, nomeTipo, nomeSituacao } from "../estado.js";
+import { esc, moeda, quandoBR } from "../formato.js";
+import { barraEtapas } from "../barra.js";
+import { atualizarResumo, avisar } from "../shell.js";
+import { camposNegocio, lerNegocio, mostrarErro } from "./formularios.js";
+
+export function fraseHistorico(h) {
+  if (h.tipo === "criado") return `Negócio criado em ${esc(nomeEtapa(h.para))}.`;
+  if (h.tipo === "etapa") return `Etapa: ${esc(nomeEtapa(h.de))} → ${esc(nomeEtapa(h.para))}`;
+  if (h.tipo === "situacao") return `Situação: ${esc(nomeSituacao(h.de))} → ${esc(nomeSituacao(h.para))}${h.texto ? ` (${esc(h.texto)})` : ""}`;
+  return esc(h.texto);
+}
+
+export async function renderNegocio(el, id) {
+  const { negocio: n, cliente, historico, oportunidades } = await api(`negocios/${id}`);
+  const situacoes = meta.situacoes.map((s) => `<option value="${s.chave}"${s.chave === n.situacao ? " selected" : ""}>${esc(s.nome)}</option>`).join("");
+  el.innerHTML = `
+    <div class="pl-cab"><div>
+      <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a> · ${esc(nomeTipo(n.tipo))}</p>
+      <h1>${esc(n.titulo)}</h1>
+      <p class="num">${moeda(n.valor_centavos)} · ${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? ` (${esc(n.motivo_perda)})` : ""}</p>
+    </div></div>
+    <div class="pl-detalhe">
+      <div>
+        <section class="pl-secao" aria-labelledby="s-etapa"><h2 id="s-etapa">Etapa</h2>${barraEtapas(meta.etapas, n.etapa, { grande: true })}</section>
+        <section class="pl-secao" aria-labelledby="s-dados"><h2 id="s-dados">Dados do negócio</h2>
+          <form class="pl-form" id="f-negocio" novalidate>
+            ${camposNegocio(n)}
+            <div class="pl-campo"><label for="n-situacao">Situação</label><select id="n-situacao" name="situacao">${situacoes}</select></div>
+            <div class="pl-campo" id="campo-motivo"${n.situacao === "perdido" ? "" : " hidden"}><label for="n-motivo">Motivo da perda</label>
+              <input id="n-motivo" name="motivo_perda" maxlength="300" value="${esc(n.motivo_perda ?? "")}" placeholder="Ex.: preço, prazo, sem resposta"></div>
+            <p class="pl-erro" role="alert"></p>
+            <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar alterações</button></div>
+          </form>
+        </section>
+        <section class="pl-secao" aria-labelledby="s-hist"><h2 id="s-hist">Histórico</h2>
+          <form class="pl-form" id="f-nota" novalidate>
+            <div class="pl-campo pl-campo--largo"><label for="nota">Adicionar anotação</label><textarea id="nota" name="texto" maxlength="4000" placeholder="O que foi conversado, o que ficou combinado"></textarea></div>
+            <p class="pl-erro" role="alert"></p>
+            <div class="pl-form__acoes"><button class="pl-acao" type="submit">Adicionar anotação</button></div>
+          </form>
+          <ol class="pl-tempo">${historico.map((h) => `<li><time datetime="${esc(h.quando)}" class="num">${quandoBR(h.quando)}</time><p>${fraseHistorico(h)}</p></li>`).join("")}</ol>
+        </section>
+      </div>
+      <aside class="pl-lateral" aria-label="Apoio">
+        <section class="pl-painel" aria-labelledby="s-ofertas"><h2 id="s-ofertas">O que dá para oferecer nesta etapa</h2>
+          ${oportunidades.length ? `<ul>${oportunidades.map((o) => `<li>${esc(o.texto)}</li>`).join("")}</ul>` : "<p>Nada no catálogo para esta etapa.</p>"}
+          <p class="pl-sub">${esc(nomeTipo(n.tipo))} · ${esc(nomeEtapa(n.etapa))}</p>
+        </section>
+        <section class="pl-painel" aria-labelledby="s-cli"><h2 id="s-cli">Cliente</h2>
+          <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a></p>
+          <p><a href="#/novo-negocio?cliente=${cliente.id}">Novo negócio para este cliente</a></p>
+        </section>
+        <button type="button" class="pl-acao pl-acao--perigo" id="b-excluir">Excluir negócio</button>
+      </aside>
+    </div>`;
+
+  const form = el.querySelector("#f-negocio"), sel = el.querySelector("#n-situacao"), motivo = el.querySelector("#campo-motivo");
+  sel.addEventListener("change", () => { motivo.hidden = sel.value !== "perdido"; if (!motivo.hidden) el.querySelector("#n-motivo").focus(); });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const corpo = lerNegocio(form);
+      corpo.situacao = sel.value;
+      corpo.motivo_perda = sel.value === "perdido" ? el.querySelector("#n-motivo").value : "";
+      await api(`negocios/${id}`, { method: "PATCH", body: corpo });
+      await atualizarResumo();
+      avisar("Alterações salvas.");
+      await renderNegocio(el, id);
+    } catch (err) { mostrarErro(form, err); }
+  });
+
+  const fNota = el.querySelector("#f-nota");
+  fNota.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await api(`negocios/${id}/notas`, { method: "POST", body: { texto: fNota.texto.value } });
+      avisar("Anotação adicionada.");
+      await renderNegocio(el, id);
+      el.querySelector("#nota").focus();
+    } catch (err) { mostrarErro(fNota, err); }
+  });
+
+  el.querySelector("#b-excluir").addEventListener("click", async () => {
+    if (!confirm(`Excluir o negócio "${n.titulo}"? O histórico dele também será apagado.`)) return;
+    try {
+      await api(`negocios/${id}`, { method: "DELETE" });
+      await atualizarResumo();
+      avisar("Negócio excluído.");
+      location.hash = `#/cliente/${cliente.id}`;
+    } catch (err) { avisar(err.message); }
+  });
+}

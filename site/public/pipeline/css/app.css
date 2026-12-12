@@ -23,7 +23,7 @@ html, body { background: var(--pl-ground); color: var(--pl-text); }
 body { margin: 0; min-height: 100vh; font-family: var(--cc-font-family-body); font-size: 16px; line-height: 1.5; }
 [hidden] { display: none !important; }
 .num { font-variant-numeric: tabular-nums; }
-a { color: var(--pl-text); }
+a { color: var(--pl-text); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--pl-text); outline-offset: 2px; }
 .pl-pular:focus { position: fixed; z-index: 100; left: 16px; top: 16px; width: auto; height: auto; clip: auto; clip-path: none; margin: 0; padding: 12px 16px; background: var(--pl-accent); color: var(--pl-on-accent); }
 
@@ -160,14 +160,15 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-kv dd { margin: 0; }
 
 .pl-tempo { list-style: none; margin: 0; padding: 0; }
-.pl-tempo li { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--pl-border); }
+.pl-tempo > li { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--pl-border); }
 .pl-tempo time { color: var(--pl-faint); font-size: 14px; }
 .pl-tempo p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .pl-negocios-cliente { list-style: none; margin: 0; padding: 0; }
-.pl-negocios-cliente li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--pl-border); }
-.pl-contatos { list-style: none; margin: 0 0 16px; padding: 0; }
-.pl-contatos li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--pl-border); }
+.pl-negocios-cliente > li { display: grid; grid-template-columns: minmax(0, 1fr) 250px 130px; align-items: center; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--pl-border); }
+.pl-negocios-cliente > li > .num { text-align: right; }
+.pl-painel ul.pl-contatos { list-style: none; margin: 0 0 16px; padding: 0; color: var(--pl-text); }
+.pl-contatos > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--pl-border); }
 
 .pl-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 18px; border: 1px solid var(--pl-control); border-radius: 8px; background: var(--pl-raised); color: var(--pl-text); font-size: 15px; }
 .pl-aviso:empty { display: none; }
@@ -185,6 +186,11 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
   .pl-quadro { grid-auto-columns: 84%; }
   .pl-form { grid-template-columns: minmax(0, 1fr); }
   .pl-detalhe { grid-template-columns: minmax(0, 1fr); }
-  .pl-tempo li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pl-tempo > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pl-negocios-cliente > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .pl-negocios-cliente > li > .pl-barra { grid-column: 1 / -1; grid-row: 2; }
   h1 { font-size: 24px; }
 }
+.pl-stack { display: flex; flex-direction: column; gap: 12px; }
+.pl-painel h3 { font-size: 15px; font-family: var(--cc-font-family-body); font-weight: 600; margin-top: 8px; }
+.pl-painel .pl-sub { margin-top: 12px; }
