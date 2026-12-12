@@ -5,12 +5,13 @@ import { chamar } from "./chamar.mjs";
 
 const novoEnv = () => ({ PIPELINE: criarD1() });
 
-test("meta devolve 8 etapas na ordem, 4 tipos e 4 situacoes", async () => {
+test("meta devolve 9 etapas na ordem, com Entregue depois de Execucao", async () => {
   const { status, dados } = await chamar(novoEnv(), "GET", "meta");
   assert.equal(status, 200);
-  assert.equal(dados.etapas.length, 8);
+  assert.equal(dados.etapas.length, 9);
   assert.equal(dados.etapas[0].chave, "contato");
-  assert.equal(dados.etapas[7].chave, "expansao");
+  assert.deepEqual(dados.etapas.slice(5).map((e) => e.chave), ["execucao", "entregue", "retorno", "expansao"]);
+  assert.equal(dados.etapas[6].nome, "Entregue");
   assert.equal(dados.etapas[4].nome, "Contrato assinado");
   assert.deepEqual(dados.tipos.map((t) => t.chave), ["treinamento", "mentoria", "startup", "inovacao"]);
   assert.equal(dados.tipos[3].nome, "Inovação, tecnologia e produtos");

@@ -22,10 +22,10 @@ test("CHECK recusa etapa invalida", () => {
     db.raw.prepare("INSERT INTO negocios (cliente_id, tipo, titulo, etapa, situacao, criado_em, atualizado_em) VALUES (1,'mentoria','T','fim','andamento','x','x')").run());
 });
 
-test("catalogo cobre 4 tipos x 8 etapas", () => {
+test("catalogo cobre 4 tipos x 9 etapas", () => {
   const db = criarD1();
   const r = db.raw.prepare("SELECT COUNT(DISTINCT tipo || ':' || etapa) AS n FROM oportunidades").get();
-  assert.equal(r.n, 32);
+  assert.equal(r.n, 36);
 });
 
 test("excluir cliente com negocio falha por FK", () => {
@@ -41,4 +41,40 @@ test("shim D1: bind/first/all/run", async () => {
   assert.equal(r.meta.last_row_id, 1);
   assert.equal((await db.prepare("SELECT nome FROM clientes WHERE id = ?1").bind(1).first()).nome, "B");
   assert.equal((await db.prepare("SELECT * FROM clientes").all()).results.length, 1);
+});
+
+test("etapa entregue e aceita em negocios", () => {
+  const db = criarD1();
+  db.raw.prepare("INSERT INTO clientes (nome, criado_em, atualizado_em) VALUES ('A','x','x')").run();
+  db.raw.prepare("INSERT INTO negocios (cliente_id, tipo, titulo, etapa, criado_em, atualizado_em) VALUES (1,'mentoria','T','entregue','x','x')").run();
+  assert.equal(db.raw.prepare("SELECT etapa FROM negocios").get().etapa, "entregue");
+});
+
+test("migracao 0005 preserva negocios, historico, materiais e responsaveis", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const { join } = await import("node:path");
+  const dir = fileURLToPath(new URL("../../migrations/pipeline/", import.meta.url));
+  const arqs = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+  const db = new DatabaseSync(":memory:");
+  db.exec("PRAGMA foreign_keys = ON;");
+  for (const f of arqs.filter((f) => f < "0005")) db.exec(readFileSync(join(dir, f), "utf8"));
+  db.exec(`INSERT INTO clientes (nome, criado_em, atualizado_em) VALUES ('Aroeira','x','x');
+    INSERT INTO negocios (cliente_id, tipo, titulo, etapa, valor_centavos, modulos, criado_em, atualizado_em) VALUES (1,'treinamento','Trilha','execucao',6000000,'["IMIA"]','c','a');
+    INSERT INTO historico (negocio_id, quando, tipo, para) VALUES (1,'q','criado','contato'), (1,'q2','etapa','execucao');
+    INSERT INTO materiais (negocio_id, categoria, nome, url, criado_em) VALUES (1,'contrato','Contrato','https://drive.google.com/x','c');
+    INSERT INTO materiais (cliente_id, categoria, nome, url, criado_em) VALUES (1,'material','Pasta','https://drive.google.com/y','c');
+    INSERT INTO pessoas (nome, email, criado_em) VALUES ('Gustavo','g@a.com','c');
+    INSERT INTO negocio_responsaveis (negocio_id, pessoa_id) VALUES (1,1);`);
+  for (const f of arqs.filter((f) => f >= "0005")) db.exec(readFileSync(join(dir, f), "utf8"));
+  const n = { ...db.prepare("SELECT * FROM negocios WHERE id = 1").get() };
+  assert.deepEqual([n.titulo, n.etapa, n.valor_centavos, n.modulos, n.criado_em], ["Trilha", "execucao", 6000000, '["IMIA"]', "c"]);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM historico").get().n, 2);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM materiais").get().n, 2);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM negocio_responsaveis").get().n, 1);
+  db.exec("UPDATE negocios SET etapa = 'entregue' WHERE id = 1");
+  db.exec("DELETE FROM negocio_responsaveis; DELETE FROM materiais WHERE negocio_id = 1; DELETE FROM negocios WHERE id = 1");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM historico").get().n, 0, "cascade do historico continua valendo");
+  assert.equal(db.prepare("PRAGMA foreign_key_check").all().length, 0);
 });

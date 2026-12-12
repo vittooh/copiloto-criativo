@@ -56,7 +56,7 @@ export async function renderQuadro(el) {
   el.innerHTML = `
     <div class="pl-cab"><div><h1>${esc(titulo)}</h1><p>Negócios em andamento e pausados, por etapa. Arraste o cartão ou use Voltar e Avançar.</p></div></div>
     ${aviso}
-    <p class="pl-dica">São 8 etapas: deslize para o lado para ver todas.</p>
+    <p class="pl-dica">São ${meta.etapas.length} etapas: deslize para o lado para ver todas.</p>
     <div class="pl-quadro">${colunas}</div>`;
   ligar(el);
 }

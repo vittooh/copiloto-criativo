@@ -15,6 +15,7 @@ export const ETAPAS = [
   { chave: "negociacao", nome: "Negociação" },
   { chave: "contrato", nome: "Contrato assinado" },
   { chave: "execucao", nome: "Execução" },
+  { chave: "entregue", nome: "Entregue" },
   { chave: "retorno", nome: "Retorno" },
   { chave: "expansao", nome: "Expansão" },
 ];
