@@ -6,7 +6,7 @@ export const filtros = { tipo: "", q: "", visao: "quadro" };
 try { Object.assign(filtros, JSON.parse(localStorage.getItem(CHAVE) || "{}")); } catch { /* ignora valor corrompido */ }
 export const salvarFiltros = () => { try { localStorage.setItem(CHAVE, JSON.stringify(filtros)); } catch { /* sem storage */ } };
 
-export const meta = { tipos: [], etapas: [], situacoes: [], fluxo: {} };
+export const meta = { tipos: [], etapas: [], situacoes: [], fluxo: {}, ideiaEtapas: [] };
 
 // Formulário com alterações ainda não salvas (o roteador pergunta antes de sair da tela).
 export const pendente = { ativo: false };

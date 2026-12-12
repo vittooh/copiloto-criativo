@@ -8,6 +8,7 @@ import { renderNegocio } from "./views/negocio.js";
 import { renderCliente } from "./views/cliente.js";
 import { renderClientes } from "./views/clientes.js";
 import { renderConfiguracoes } from "./views/configuracoes.js";
+import { renderIdeias, renderIdeia, renderNovaIdeia } from "./views/ideias.js";
 import { renderNovoCliente, renderNovoNegocio } from "./views/formularios.js";
 
 const main = document.getElementById("conteudo");
@@ -27,6 +28,9 @@ async function render({ foco = true } = {}) {
   try {
     if (visao === "lista") await renderLista(main);
     else if (visao === "clientes") await renderClientes(main);
+    else if (visao === "ideias") await renderIdeias(main);
+    else if (visao === "ideia" && /^\d+$/.test(p[1] || "")) { marcarVisao("ideias"); await renderIdeia(main, Number(p[1])); }
+    else if (visao === "nova-ideia") { marcarVisao("ideias"); await renderNovaIdeia(main); }
     else if (visao === "configuracoes" || visao === "equipe") { marcarVisao("configuracoes"); await renderConfiguracoes(main); }
     else if (visao === "negocio" && /^\d+$/.test(p[1] || "")) await renderNegocio(main, Number(p[1]));
     else if (visao === "cliente" && /^\d+$/.test(p[1] || "")) await renderCliente(main, Number(p[1]));
@@ -51,7 +55,7 @@ async function iniciar() {
   // Busca vale para quadro, lista e clientes; o filtro de tipo só para quadro e lista.
   quandoFiltroMudar((tipo) => {
     const v = rota().p[0] || "quadro";
-    const aceita = v === "quadro" || v === "lista" || (v === "clientes" && tipo === "q");
+    const aceita = v === "quadro" || v === "lista" || ((v === "clientes" || v === "ideias") && tipo === "q");
     if (aceita) return render({ foco: false });
     const destino = tipo === "q" && filtros.visao === "clientes" ? "clientes" : filtros.visao === "lista" ? "lista" : "quadro";
     location.hash = "#/" + destino;

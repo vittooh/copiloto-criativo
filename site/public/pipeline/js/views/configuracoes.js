@@ -32,6 +32,7 @@ export async function renderConfiguracoes(el, foco) {
       <li><a href="#c-ofertas" data-ir="c-ofertas">O que oferecemos</a></li>
       <li><a href="#c-etapas" data-ir="c-etapas">Etapas e fluxo</a></li>
       <li><a href="#c-cat" data-ir="c-cat">Catálogo por etapa</a></li>
+      <li><a href="#c-ideias" data-ir="c-ideias">Etapas das ideias</a></li>
       <li><a href="#c-equipe" data-ir="c-equipe">Equipe</a></li>
     </ul></nav>
 
@@ -104,6 +105,21 @@ export async function renderConfiguracoes(el, foco) {
         <label class="cc-visually-hidden" for="o-novo">Novo item do catálogo</label>
         <input id="o-novo" name="texto" maxlength="200" placeholder="Novo item, ex.: Relatório de resultados">
         <button class="pl-acao" type="submit">Adicionar</button><p class="pl-erro" role="alert"></p></form>
+    </section>
+
+    <section class="pl-secao pl-config" aria-labelledby="c-ideias"><h2 id="c-ideias">Etapas das ideias</h2>
+      <p class="pl-sub">As colunas do quadro de Ideias e produtos. Renomear salva sozinho.</p>
+      <p class="pl-erro" id="ideias-erro" role="alert"></p>
+      <ul class="pl-config__lista" data-secao="ideia-etapas">${c.ideiaEtapas.map((e, i) => `<li><form class="pl-config__linha" data-chave="${esc(e.chave)}" novalidate>
+        <label class="cc-visually-hidden" for="ie-${esc(e.chave)}">Nome da etapa</label>
+        <input id="ie-${esc(e.chave)}" class="pl-ideia-etapa" maxlength="60" value="${esc(e.nome)}" data-nome-original="${esc(e.nome)}">
+        ${setas(i, c.ideiaEtapas.length, e.nome)}
+        <button type="button" class="pl-link" data-apagar>Apagar<span class="cc-visually-hidden"> ${esc(e.nome)}</span></button>
+        <p class="pl-erro" role="alert"></p></form></li>`).join("")}</ul>
+      <form class="pl-config__linha pl-config__novo" data-novo="ideia-etapa" novalidate>
+        <label class="cc-visually-hidden" for="ie-novo">Nova etapa das ideias</label>
+        <input id="ie-novo" name="nome" maxlength="60" placeholder="Nova etapa, ex.: Em pausa">
+        <button class="pl-acao" type="submit">Adicionar etapa</button><p class="pl-erro" role="alert"></p></form>
     </section>
 
     <section class="pl-secao pl-config" aria-labelledby="c-equipe"><h2 id="c-equipe">Equipe (responsáveis no Copiloto)</h2>
@@ -209,6 +225,26 @@ export async function renderConfiguracoes(el, foco) {
     f.querySelector("[data-apagar]").addEventListener("click", tenta(f, async () => { await api(`oportunidades/${f.dataset.id}`, { method: "DELETE" }); await refazer("Item apagado."); }));
   });
 
+  // etapas das ideias
+  const secIe = el.querySelector('[data-secao="ideia-etapas"]');
+  const erroIe = el.querySelector("#ideias-erro");
+  secIe.querySelectorAll(".pl-ideia-etapa").forEach((inp) => {
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+    inp.addEventListener("change", async () => {
+      try {
+        await api(`ideia-etapas/${inp.closest("form").dataset.chave}`, { method: "PATCH", body: { nome: inp.value } });
+        inp.dataset.nomeOriginal = inp.value; erroIe.textContent = ""; await carregarMeta(); avisar("Etapa renomeada.");
+      } catch (e) { erroIe.textContent = e.message; inp.value = inp.dataset.nomeOriginal; }
+    });
+  });
+  secIe.querySelectorAll("[data-apagar]").forEach((b) => b.addEventListener("click", async () => {
+    const f = b.closest("form");
+    if (!confirm(`Apagar a etapa "${f.querySelector("input").value}" do quadro de ideias?`)) return;
+    try { await api(`ideia-etapas/${f.dataset.chave}`, { method: "DELETE" }); await refazer("Etapa apagada."); }
+    catch (e) { erroIe.textContent = e.message; }
+  }));
+  ligarSetas(secIe, c.ideiaEtapas.map((e) => e.chave), async (nova) => { await api("ideia-etapas/ordem", { method: "POST", body: { chaves: nova } }); await refazer("Ordem salva."); });
+
   // equipe
   el.querySelectorAll('[data-secao="equipe"] form').forEach((f) => {
     f.addEventListener("submit", tenta(f, async () => { await api(`pessoas/${f.dataset.id}`, { method: "PATCH", body: { nome: f.nome.value, email: f.email.value } }); await refazer("Pessoa salva."); }));
@@ -225,6 +261,7 @@ export async function renderConfiguracoes(el, foco) {
     catalogo: (f) => api("oportunidades", { method: "POST", body: { tipo: escolha.tipoCat, etapa: escolha.etapa, texto: f.texto.value } }),
     pessoa: (f) => api("pessoas", { method: "POST", body: { nome: f.nome.value, email: f.email.value } }),
     etapa: (f) => api("etapas", { method: "POST", body: { nome: f.nome.value } }),
+    "ideia-etapa": (f) => api("ideia-etapas", { method: "POST", body: { nome: f.nome.value } }),
   };
   el.querySelectorAll("form[data-novo]").forEach((f) => f.addEventListener("submit", tenta(f, async () => {
     await novos[f.dataset.novo](f);
