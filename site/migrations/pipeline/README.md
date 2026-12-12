@@ -17,6 +17,8 @@ Abra http://localhost:8790/pipeline/.
 
 ## Nuvem (quando for publicar, e só depois de existir login)
 
+Enquanto não há login, `functions/pipeline/_middleware.js` só deixa `/pipeline/` responder em `localhost`; em qualquer outro domínio dá 404. A variável `PIPELINE_ABERTO=1` desliga essa trava, mas não use antes de existir login.
+
 1. `npx wrangler d1 create copiloto-pipeline`
 2. Copie o `database_id` que ele imprimir para o bloco `PIPELINE` do `wrangler.toml` (hoje está com zeros).
 3. `npx wrangler d1 migrations apply copiloto-pipeline --remote`
