@@ -1,9 +1,16 @@
 // API do pipeline de vendas do Copiloto crIAtivo. Uma rota so: /pipeline/api/<qualquer coisa>.
 // Banco D1 proprio (binding PIPELINE). Uso interno; sem login por enquanto (vira um _middleware.js em /pipeline depois).
-import { TIPOS, ETAPAS, SITUACOES, CATEGORIAS, Erro, json, lerCorpo, txt, agora, validarNegocio, validarModulos, validarMaterial, validarPessoa, validarResponsaveis } from "../../lib/pipeline.js";
+import { SITUACOES, CATEGORIAS, Erro, json, lerCorpo, txt, agora, validarNegocio, validarModulos, validarMaterial, validarPessoa, validarResponsaveis, slug, validarOrdem } from "../../lib/pipeline.js";
 
 const id = (s) => (/^\d{1,9}$/.test(s) ? Number(s) : null);
 const opcional = (v, max) => { const t = txt(v, max); return t === "" ? null : t; };
+
+// ---------- listas configuráveis (tipos e etapas) ----------
+async function listas(db) {
+  const tipos = (await db.prepare("SELECT chave, nome, ordem, ativo FROM tipos ORDER BY ordem, nome").all()).results;
+  const etapas = (await db.prepare("SELECT chave, nome, ordem FROM etapas ORDER BY ordem").all()).results;
+  return { tipos, etapas, chaves: { tipos: tipos.map((t) => t.chave), etapas: etapas.map((e) => e.chave) } };
+}
 
 // ---------- clientes ----------
 const CAMPOS_CLIENTE = { nome: 120, segmento: 80, cidade: 80, site: 200, observacoes: 4000 };
@@ -137,10 +144,40 @@ async function responsaveisDe(db, ids) {
   return mapa;
 }
 
-async function comResponsaveis(db, negocios) {
-  const mapa = await responsaveisDe(db, negocios.map((n) => n.id));
-  return negocios.map((n) => ({ ...n, responsaveis: mapa[n.id] }));
+// Responsáveis no cliente (contatos) de vários negócios: { negocio_id: [{id, nome, email, cargo}] }.
+async function contatosDe(db, ids) {
+  const mapa = Object.fromEntries(ids.map((i) => [i, []]));
+  if (!ids.length) return mapa;
+  const { results } = await db.prepare(
+    `SELECT nc.negocio_id, c.id, c.nome, c.email, c.cargo FROM negocio_contatos nc JOIN contatos c ON c.id = nc.contato_id
+      WHERE nc.negocio_id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")}) ORDER BY c.nome COLLATE NOCASE, c.id`
+  ).bind(...ids).all();
+  for (const r of results) mapa[r.negocio_id].push({ id: r.id, nome: r.nome, email: r.email, cargo: r.cargo });
+  return mapa;
 }
+
+async function comResponsaveis(db, negocios) {
+  const ids = negocios.map((n) => n.id);
+  const [resp, cont] = await Promise.all([responsaveisDe(db, ids), contatosDe(db, ids)]);
+  return negocios.map((n) => ({ ...n, responsaveis: resp[n.id], contatos: cont[n.id] }));
+}
+
+// Contatos do negócio: todos precisam ser do mesmo cliente do negócio.
+async function conferirContatos(db, cid, valor) {
+  if (!Array.isArray(valor) || valor.some((x) => !Number.isInteger(x) || x < 1)) throw new Erro(400, "Contatos inválidos.");
+  const ids = [...new Set(valor)];
+  if (ids.length > 20) throw new Erro(400, "No máximo 20 responsáveis no cliente.");
+  if (ids.length) {
+    const r = await db.prepare(`SELECT COUNT(*) AS n FROM contatos WHERE cliente_id = ?1 AND id IN (${ids.map((_, i) => "?" + (i + 2)).join(",")})`).bind(cid, ...ids).first();
+    if (r.n !== ids.length) throw new Erro(400, "Responsável no cliente precisa ser um contato desta empresa.");
+  }
+  return ids;
+}
+
+const stmtsContatos = (db, nid, ids) => [
+  db.prepare("DELETE FROM negocio_contatos WHERE negocio_id = ?1").bind(nid),
+  ...ids.map((k) => db.prepare("INSERT INTO negocio_contatos (negocio_id, contato_id) VALUES (?1, ?2)").bind(nid, k)),
+];
 
 // Troca os responsáveis do negócio pela lista de ids (todos precisam existir).
 async function definirResponsaveis(db, nid, valor) {
@@ -174,14 +211,14 @@ async function registrarModulos(db, tipo, nomes) {
   for (const nome of nomes) {
     const ja = await db.prepare("SELECT nome FROM modulos WHERE tipo = ?1 AND nome = ?2 COLLATE NOCASE").bind(tipo, nome).first();
     if (ja) { if (!out.includes(ja.nome)) out.push(ja.nome); continue; }
-    await db.prepare("INSERT INTO modulos (tipo, nome, fixo, ordem, criado_em) VALUES (?1, ?2, 0, 0, ?3)").bind(tipo, nome, agora()).run();
+    await db.prepare("INSERT INTO modulos (tipo, nome, fixo, ordem, criado_em) VALUES (?1, ?2, 0, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM modulos WHERE tipo = ?1), ?3)").bind(tipo, nome, agora()).run();
     out.push(nome);
   }
   return out;
 }
 
+// Derivações (ofertas) escolhidas no negócio; valem para qualquer tipo. Nomes novos entram na lista do tipo.
 async function modulosDoNegocio(db, tipo, valor) {
-  if (tipo !== "treinamento") return "[]";
   return JSON.stringify(await registrarModulos(db, tipo, validarModulos(valor)));
 }
 
@@ -194,7 +231,8 @@ function filtroDe(v, lista, nome) {
 async function listarNegocios(db, sp) {
   const where = [], args = [];
   const add = (cond, v) => { args.push(v); where.push(cond.replaceAll("?", "?" + args.length)); };
-  const tipo = filtroDe(sp.get("tipo"), TIPOS, "tipo"), etapa = filtroDe(sp.get("etapa"), ETAPAS, "etapa");
+  const L = await listas(db);
+  const tipo = filtroDe(sp.get("tipo"), L.tipos, "tipo"), etapa = filtroDe(sp.get("etapa"), L.etapas, "etapa");
   if (tipo) add("n.tipo = ?", tipo);
   if (etapa) add("n.etapa = ?", etapa);
   const sit = sp.get("situacao") || "";
@@ -211,10 +249,13 @@ async function listarNegocios(db, sp) {
 }
 
 async function criarNegocio(db, b) {
-  const d = validarNegocio(b, false);
+  const L = await listas(db);
+  const d = validarNegocio(b, false, L.chaves);
+  if (!L.tipos.find((t) => t.chave === d.tipo).ativo) throw new Erro(400, "Esse tipo de negócio está desativado.");
   const cid = Number.isInteger(b.cliente_id) ? b.cliente_id : id(String(b.cliente_id ?? ""));
   if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Cliente inválido.");
   if ("responsaveis" in b) validarResponsaveis(b.responsaveis);
+  const contatos = "contatos" in b ? await conferirContatos(db, cid, b.contatos) : null;
   d.modulos = await modulosDoNegocio(db, d.tipo, b.modulos);
   const t = agora();
   const cols = ["cliente_id", ...Object.keys(d), "criado_em", "atualizado_em"];
@@ -226,6 +267,7 @@ async function criarNegocio(db, b) {
     try { await definirResponsaveis(db, nid, b.responsaveis); }
     catch (e) { await db.batch([db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(nid), db.prepare("DELETE FROM negocios WHERE id = ?1").bind(nid)]); throw e; }
   }
+  if (contatos) await db.batch(stmtsContatos(db, nid, contatos));
   return { negocio: await negocio(db, nid) };
 }
 
@@ -239,10 +281,14 @@ async function verNegocio(db, nid) {
 
 async function alterarNegocio(db, nid, b) {
   const atual = await negocio(db, nid);
-  const d = validarNegocio(b, true);
+  const L = await listas(db);
+  const d = validarNegocio(b, true, L.chaves);
+  if (d.tipo && d.tipo !== atual.tipo && !L.tipos.find((t) => t.chave === d.tipo).ativo) throw new Erro(400, "Esse tipo de negócio está desativado.");
   if (d.situacao === undefined && "motivo_perda" in d && atual.situacao !== "perdido") delete d.motivo_perda;
   const tipoFinal = d.tipo || atual.tipo;
-  if ("modulos" in b || (d.tipo && d.tipo !== atual.tipo)) d.modulos = await modulosDoNegocio(db, tipoFinal, "modulos" in b ? b.modulos : atual.modulos);
+  if ("modulos" in b) d.modulos = await modulosDoNegocio(db, tipoFinal, b.modulos);
+  else if (d.tipo && d.tipo !== atual.tipo) d.modulos = "[]";
+  const contatos = "contatos" in b ? await conferirContatos(db, atual.cliente_id, b.contatos) : null;
   const t = agora();
   const stmts = [];
   const up = stmtAtualizar(db, "negocios", nid, d);
@@ -250,13 +296,15 @@ async function alterarNegocio(db, nid, b) {
   if (d.etapa && d.etapa !== atual.etapa) stmts.push(hist(db, nid, "etapa", atual.etapa, d.etapa, null, t));
   if (d.situacao && d.situacao !== atual.situacao) stmts.push(hist(db, nid, "situacao", atual.situacao, d.situacao, d.motivo_perda ?? null, t));
   if ("responsaveis" in b) await definirResponsaveis(db, nid, b.responsaveis);
+  if (contatos) stmts.push(...stmtsContatos(db, nid, contatos));
   if (stmts.length) await db.batch(stmts);
   return { negocio: await negocio(db, nid) };
 }
 
 async function resumo(db) {
-  const porTipo = Object.fromEntries(TIPOS.map((x) => [x.chave, { n: 0, valor: 0 }]));
-  const porEtapa = Object.fromEntries(ETAPAS.map((x) => [x.chave, { n: 0, valor: 0 }]));
+  const L = await listas(db);
+  const porTipo = Object.fromEntries(L.tipos.map((x) => [x.chave, { n: 0, valor: 0 }]));
+  const porEtapa = Object.fromEntries(L.etapas.map((x) => [x.chave, { n: 0, valor: 0 }]));
   const { results } = await db.prepare(
     "SELECT tipo, etapa, COUNT(*) AS n, COALESCE(SUM(valor_centavos), 0) AS valor FROM negocios WHERE situacao IN ('andamento','pausado') GROUP BY tipo, etapa"
   ).all();
@@ -269,7 +317,8 @@ async function resumo(db) {
 
 async function oportunidades(db, sp) {
   const where = [], args = [];
-  const tipo = filtroDe(sp.get("tipo"), TIPOS, "tipo"), etapa = filtroDe(sp.get("etapa"), ETAPAS, "etapa");
+  const L = await listas(db);
+  const tipo = filtroDe(sp.get("tipo"), L.tipos, "tipo"), etapa = filtroDe(sp.get("etapa"), L.etapas, "etapa");
   if (tipo) { args.push(tipo); where.push("tipo = ?" + args.length); }
   if (etapa) { args.push(etapa); where.push("etapa = ?" + args.length); }
   const { results } = await db.prepare(`SELECT * FROM oportunidades ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY tipo, etapa, ordem, id`).bind(...args).all();
@@ -294,16 +343,147 @@ async function criarMaterial(db, coluna, dono, b) {
   return { material: await material(db, r.meta.last_row_id) };
 }
 
+// ---------- configuração ----------
+const ORDEM_MODULOS = "ORDER BY CASE WHEN ordem = 0 THEN 1 ELSE 0 END, ordem, nome COLLATE NOCASE";
+
+async function tipo(db, chave) {
+  const t = await db.prepare("SELECT chave, nome, ordem, ativo FROM tipos WHERE chave = ?1").bind(chave).first();
+  if (!t) throw new Erro(404, "Tipo de negócio não encontrado.");
+  return t;
+}
+
+async function criarTipo(db, b) {
+  const nome = txt(b.nome, 80);
+  if (!nome) throw new Erro(400, "Informe o nome do tipo de negócio.");
+  const base = slug(nome) || "tipo";
+  let chave = base;
+  for (let i = 2; await db.prepare("SELECT 1 AS ok FROM tipos WHERE chave = ?1").bind(chave).first(); i++) chave = `${base}-${i}`;
+  await db.prepare("INSERT INTO tipos (chave, nome, ordem, ativo) VALUES (?1, ?2, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM tipos), 1)").bind(chave, nome).run();
+  return { tipo: await tipo(db, chave) };
+}
+
+async function alterarTipo(db, chave, b) {
+  await tipo(db, chave);
+  const d = {};
+  if ("nome" in b) { d.nome = txt(b.nome, 80); if (!d.nome) throw new Erro(400, "Informe o nome do tipo de negócio."); }
+  if ("ativo" in b) d.ativo = b.ativo ? 1 : 0;
+  const ks = Object.keys(d);
+  if (ks.length) await db.prepare(`UPDATE tipos SET ${ks.map((k, i) => `${k} = ?${i + 1}`).join(", ")} WHERE chave = ?${ks.length + 1}`).bind(...ks.map((k) => d[k]), chave).run();
+  return { tipo: await tipo(db, chave) };
+}
+
+async function reordenar(db, tabela, coluna, nova, atual, extra = "", extraArgs = []) {
+  validarOrdem(nova, atual);
+  await db.batch(nova.map((v, i) => db.prepare(`UPDATE ${tabela} SET ordem = ?1 WHERE ${coluna} = ?2 ${extra}`).bind(i + 1, v, ...extraArgs)));
+}
+
+async function modulo(db, mid) {
+  const m = await db.prepare("SELECT id, tipo, nome, fixo, ordem FROM modulos WHERE id = ?1").bind(mid).first();
+  if (!m) throw new Erro(404, "Oferta não encontrada.");
+  return m;
+}
+
+async function nomeModuloLivre(db, tipoChave, nome, mid = 0) {
+  if (!nome) throw new Erro(400, "Informe o nome da oferta.");
+  const ja = await db.prepare("SELECT id FROM modulos WHERE tipo = ?1 AND nome = ?2 COLLATE NOCASE AND id <> ?3").bind(tipoChave, nome, mid).first();
+  if (ja) throw new Erro(409, "Essa oferta já existe nesse tipo.");
+}
+
+async function oportunidade(db, oid) {
+  const o = await db.prepare("SELECT * FROM oportunidades WHERE id = ?1").bind(oid).first();
+  if (!o) throw new Erro(404, "Item do catálogo não encontrado.");
+  return o;
+}
+
+async function config(db) {
+  const L = await listas(db);
+  const modulos = (await db.prepare(`SELECT id, tipo, nome, fixo, ordem FROM modulos ${ORDEM_MODULOS}`).all()).results;
+  const ops = (await db.prepare("SELECT * FROM oportunidades ORDER BY tipo, etapa, ordem, id").all()).results;
+  const pessoas = (await db.prepare("SELECT id, nome, email FROM pessoas ORDER BY nome COLLATE NOCASE, id").all()).results;
+  return { tipos: L.tipos, etapas: L.etapas, modulos, oportunidades: ops, pessoas };
+}
+
 // ---------- roteador ----------
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
-  ["GET", "meta", () => ({ tipos: TIPOS, etapas: ETAPAS, situacoes: SITUACOES, categorias: CATEGORIAS })],
+  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, situacoes: SITUACOES, categorias: CATEGORIAS }; }],
+  ["GET", "config", (db) => config(db)],
+  ["POST", "tipos", async (db, p, req) => [201, await criarTipo(db, await lerCorpo(req))]],
+  ["POST", "tipos/ordem", async (db, p, req) => { const L = await listas(db); await reordenar(db, "tipos", "chave", (await lerCorpo(req)).chaves, L.chaves.tipos); return { ok: true }; }],
+  ["PATCH", "tipos/:chave", async (db, p, req) => alterarTipo(db, p.chave, await lerCorpo(req))],
+  ["DELETE", "tipos/:chave", async (db, p) => {
+    await tipo(db, p.chave);
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE tipo = ?1").bind(p.chave).first();
+    if (n.n) throw new Erro(409, "Há negócios com esse tipo. Desative em vez de apagar.");
+    await db.batch([
+      db.prepare("DELETE FROM oportunidades WHERE tipo = ?1").bind(p.chave),
+      db.prepare("DELETE FROM modulos WHERE tipo = ?1").bind(p.chave),
+      db.prepare("DELETE FROM tipos WHERE chave = ?1").bind(p.chave),
+    ]);
+    return [204, null];
+  }],
+  ["POST", "etapas/ordem", async (db, p, req) => { const L = await listas(db); await reordenar(db, "etapas", "chave", (await lerCorpo(req)).chaves, L.chaves.etapas); return { ok: true }; }],
+  ["PATCH", "etapas/:chave", async (db, p, req) => {
+    const e = await db.prepare("SELECT chave FROM etapas WHERE chave = ?1").bind(p.chave).first();
+    if (!e) throw new Erro(404, "Etapa não encontrada.");
+    const nome = txt((await lerCorpo(req)).nome, 60);
+    if (!nome) throw new Erro(400, "Informe o nome da etapa.");
+    await db.prepare("UPDATE etapas SET nome = ?1 WHERE chave = ?2").bind(nome, p.chave).run();
+    return { etapa: await db.prepare("SELECT chave, nome, ordem FROM etapas WHERE chave = ?1").bind(p.chave).first() };
+  }],
+  ["POST", "modulos", async (db, p, req) => {
+    const b = await lerCorpo(req);
+    const L = await listas(db);
+    if (!L.chaves.tipos.includes(b.tipo)) throw new Erro(400, "Tipo de negócio inválido.");
+    const nome = txt(b.nome, 80);
+    await nomeModuloLivre(db, b.tipo, nome);
+    const r = await db.prepare("INSERT INTO modulos (tipo, nome, fixo, ordem, criado_em) VALUES (?1, ?2, 1, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM modulos WHERE tipo = ?1), ?3)").bind(b.tipo, nome, agora()).run();
+    return [201, { modulo: await modulo(db, r.meta.last_row_id) }];
+  }],
+  ["POST", "modulos/ordem", async (db, p, req) => {
+    const b = await lerCorpo(req);
+    const atuais = (await db.prepare("SELECT id FROM modulos WHERE tipo = ?1").bind(String(b.tipo || "")).all()).results.map((m) => m.id);
+    await reordenar(db, "modulos", "id", b.ids, atuais);
+    return { ok: true };
+  }],
+  ["PATCH", "modulos/:id", async (db, p, req) => {
+    const m = await modulo(db, p.id);
+    const nome = txt((await lerCorpo(req)).nome, 80);
+    await nomeModuloLivre(db, m.tipo, nome, m.id);
+    await db.prepare("UPDATE modulos SET nome = ?1 WHERE id = ?2").bind(nome, m.id).run();
+    return { modulo: await modulo(db, m.id) };
+  }],
+  ["DELETE", "modulos/:id", async (db, p) => { await modulo(db, p.id); await db.prepare("DELETE FROM modulos WHERE id = ?1").bind(p.id).run(); return [204, null]; }],
+  ["POST", "oportunidades", async (db, p, req) => {
+    const b = await lerCorpo(req);
+    const L = await listas(db);
+    if (!L.chaves.tipos.includes(b.tipo) || !L.chaves.etapas.includes(b.etapa)) throw new Erro(400, "Tipo ou etapa inválidos.");
+    const texto = txt(b.texto, 200);
+    if (!texto) throw new Erro(400, "Escreva o item do catálogo.");
+    const r = await db.prepare("INSERT INTO oportunidades (tipo, etapa, texto, ordem) VALUES (?1, ?2, ?3, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM oportunidades WHERE tipo = ?1 AND etapa = ?2))").bind(b.tipo, b.etapa, texto).run();
+    return [201, { oportunidade: await oportunidade(db, r.meta.last_row_id) }];
+  }],
+  ["PATCH", "oportunidades/:id", async (db, p, req) => {
+    await oportunidade(db, p.id);
+    const texto = txt((await lerCorpo(req)).texto, 200);
+    if (!texto) throw new Erro(400, "Escreva o item do catálogo.");
+    await db.prepare("UPDATE oportunidades SET texto = ?1 WHERE id = ?2").bind(texto, p.id).run();
+    return { oportunidade: await oportunidade(db, p.id) };
+  }],
+  ["DELETE", "oportunidades/:id", async (db, p) => { await oportunidade(db, p.id); await db.prepare("DELETE FROM oportunidades WHERE id = ?1").bind(p.id).run(); return [204, null]; }],
+  ["DELETE", "pessoas/:id", async (db, p) => {
+    await pessoa(db, p.id);
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM negocio_responsaveis WHERE pessoa_id = ?1").bind(p.id).first();
+    if (n.n) throw new Erro(409, "Essa pessoa é responsável por negócios. Tire-a dos negócios antes.");
+    await db.prepare("DELETE FROM pessoas WHERE id = ?1").bind(p.id).run();
+    return [204, null];
+  }],
   ["GET", "pessoas", async (db) => ({ pessoas: (await db.prepare("SELECT id, nome, email FROM pessoas ORDER BY nome COLLATE NOCASE, id").all()).results })],
   ["POST", "pessoas", async (db, p, req) => [201, await salvarPessoa(db, null, await lerCorpo(req))]],
   ["PATCH", "pessoas/:id", async (db, p, req) => salvarPessoa(db, p.id, await lerCorpo(req))],
   ["GET", "modulos", async (db, p, req, url) => {
     const tipo = url.searchParams.get("tipo") || "treinamento";
-    const { results } = await db.prepare("SELECT id, nome, fixo FROM modulos WHERE tipo = ?1 ORDER BY fixo DESC, CASE WHEN fixo = 1 THEN ordem END, nome COLLATE NOCASE").bind(tipo).all();
+    const { results } = await db.prepare(`SELECT id, nome, fixo FROM modulos WHERE tipo = ?1 ${ORDEM_MODULOS}`).bind(tipo).all();
     return { modulos: results };
   }],
   ["POST", "negocios/:id/materiais", async (db, p, req) => { await negocio(db, p.id); return [201, await criarMaterial(db, "negocio_id", p.id, await lerCorpo(req))]; }],
@@ -335,7 +515,10 @@ const ROTAS = [
   }],
   ["DELETE", "contatos/:id", async (db, p) => {
     await contato(db, p.id);
-    await db.prepare("DELETE FROM contatos WHERE id = ?1").bind(p.id).run();
+    await db.batch([
+      db.prepare("DELETE FROM negocio_contatos WHERE contato_id = ?1").bind(p.id),
+      db.prepare("DELETE FROM contatos WHERE id = ?1").bind(p.id),
+    ]);
     return [204, null];
   }],
   ["GET", "resumo", (db) => resumo(db)],
@@ -350,6 +533,7 @@ const ROTAS = [
       db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM materiais WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocio_responsaveis WHERE negocio_id = ?1").bind(p.id),
+      db.prepare("DELETE FROM negocio_contatos WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocios WHERE id = ?1").bind(p.id),
     ]);
     return [204, null];
@@ -369,6 +553,7 @@ function casar(padrao, partes) {
   const params = {};
   for (let i = 0; i < ps.length; i++) {
     if (ps[i] === ":id") { const n = id(partes[i]); if (n === null) return null; params.id = n; }
+    else if (ps[i] === ":chave") { if (!/^[a-z0-9-]{1,60}$/.test(partes[i])) return null; params.chave = partes[i]; }
     else if (ps[i] !== partes[i]) return null;
   }
   return params;

@@ -53,15 +53,16 @@ const DATA = /^\d{4}-\d{2}-\d{2}$/;
 const TEXTOS_NEGOCIO = { titulo: 160, oferta: 400, motivo_perda: 300, responsavel: 80, origem: 120, proximo_passo: 300 };
 
 // Valida e limpa os campos de um negocio. parcial=true (PATCH): so os campos presentes. Devolve so campos conhecidos.
-export function validarNegocio(dados, parcial = false) {
+// listas = { tipos: [chaves], etapas: [chaves] } vindas do banco (configuráveis).
+export function validarNegocio(dados, parcial = false, listas = { tipos: CHAVES(TIPOS), etapas: CHAVES(ETAPAS) }) {
   const tem = (k) => !parcial || k in dados;
   const out = {};
   for (const [k, max] of Object.entries(TEXTOS_NEGOCIO)) if (tem(k)) { const t = txt(dados[k], max); out[k] = t === "" ? null : t; }
   if (tem("titulo") && !out.titulo) throw new Erro(400, "Informe o título do negócio.");
-  for (const [k, lista, padrao] of [["tipo", TIPOS], ["etapa", ETAPAS, "contato"], ["situacao", SITUACOES, "andamento"]]) {
+  for (const [k, lista, padrao] of [["tipo", listas.tipos], ["etapa", listas.etapas, listas.etapas[0]], ["situacao", CHAVES(SITUACOES), "andamento"]]) {
     if (!tem(k)) continue;
     const v = dados[k] == null || dados[k] === "" ? padrao : dados[k];
-    if (!CHAVES(lista).includes(v)) throw new Erro(400, `Valor inválido para ${k}.`);
+    if (!lista.includes(v)) throw new Erro(400, `Valor inválido para ${k}.`);
     out[k] = v;
   }
   if (tem("valor_centavos")) {
@@ -146,4 +147,14 @@ export function validarResponsaveis(v) {
   const ids = [...new Set(v)];
   if (ids.length > 10) throw new Erro(400, "No máximo 10 responsáveis por negócio.");
   return ids;
+}
+
+// "Consultoria Estratégica" -> "consultoria-estrategica"
+export const slug = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50);
+
+// Nova ordem completa: precisa ser uma permutação exata da lista atual.
+export function validarOrdem(nova, atual) {
+  if (!Array.isArray(nova) || nova.length !== atual.length || new Set(nova).size !== nova.length || nova.some((x) => !atual.includes(x)))
+    throw new Erro(400, "A nova ordem precisa ter todos os itens, uma vez cada.");
+  return nova;
 }

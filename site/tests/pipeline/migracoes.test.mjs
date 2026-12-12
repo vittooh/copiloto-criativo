@@ -67,7 +67,7 @@ test("migracao 0005 preserva negocios, historico, materiais e responsaveis", asy
     INSERT INTO materiais (cliente_id, categoria, nome, url, criado_em) VALUES (1,'material','Pasta','https://drive.google.com/y','c');
     INSERT INTO pessoas (nome, email, criado_em) VALUES ('Gustavo','g@a.com','c');
     INSERT INTO negocio_responsaveis (negocio_id, pessoa_id) VALUES (1,1);`);
-  for (const f of arqs.filter((f) => f >= "0005")) db.exec(readFileSync(join(dir, f), "utf8"));
+  for (const f of arqs.filter((f) => f.startsWith("0005"))) db.exec(readFileSync(join(dir, f), "utf8"));
   const n = { ...db.prepare("SELECT * FROM negocios WHERE id = 1").get() };
   assert.deepEqual([n.titulo, n.etapa, n.valor_centavos, n.modulos, n.criado_em], ["Trilha", "execucao", 6000000, '["IMIA"]', "c"]);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM historico").get().n, 2);

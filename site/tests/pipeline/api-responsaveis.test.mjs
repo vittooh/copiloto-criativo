@@ -95,7 +95,7 @@ test("migracao 0004 transforma o responsavel antigo em pessoa vinculada", () => 
   for (const f of arqs.filter((f) => f < "0004")) db.exec(readFileSync(join(dir, f), "utf8"));
   db.exec("INSERT INTO clientes (nome, criado_em, atualizado_em) VALUES ('A','x','x')");
   db.exec("INSERT INTO negocios (cliente_id, tipo, titulo, responsavel, criado_em, atualizado_em) VALUES (1,'mentoria','N1','Gustavo','x','x'), (1,'mentoria','N2',' Gustavo ','x','x'), (1,'mentoria','N3','','x','x')");
-  for (const f of arqs.filter((f) => f >= "0004")) db.exec(readFileSync(join(dir, f), "utf8"));
+  for (const f of arqs.filter((f) => f.startsWith("0004"))) db.exec(readFileSync(join(dir, f), "utf8"));
   assert.deepEqual(db.prepare("SELECT nome, email FROM pessoas").all().map((r) => ({ ...r })), [{ nome: "Gustavo", email: null }]);
   assert.deepEqual(db.prepare("SELECT negocio_id FROM negocio_responsaveis ORDER BY negocio_id").all().map((r) => r.negocio_id), [1, 2]);
 });
