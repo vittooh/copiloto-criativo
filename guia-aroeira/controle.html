@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controle Pitch Battle Aroeira</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23DCFF00'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23000'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--card:#0D0D0D;--s2:#1A1A1A;--line:#2A2A2A;--fg:#fff;--fg2:#B3B3B3;--lime:#DCFF00;--det:#E5483D;--neu:#8A8A8A}
+html,body{margin:0;background:#000;color:#fff}
+[hidden]{display:none!important}
+#c,#dados,#entregas,.abas{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+#c{padding-block:24px}
+/* abas Controle / Dados */
+.abas{display:flex;gap:8px;padding-top:16px}
+.abas button{font:900 13px/1 'Exo 2',system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:none;color:var(--fg2);border:2px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:42px}
+.abas button[aria-selected="true"]{background:var(--fg);color:#000;border-color:var(--fg)}
+/* Dados */
+#dados{padding-block:24px 64px;font-family:Inter,system-ui,sans-serif}
+#dados *{box-sizing:border-box}
+.d-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.d-top h1{font:900 28px/1.05 'Exo 2',system-ui,sans-serif;margin:0}
+.mono{font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fg2)}
+.btn{font:900 13px/1 'Exo 2',system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;border:0;border-radius:10px;background:var(--lime);color:#000;padding:12px 16px;cursor:pointer;min-height:42px}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.dcard h2{font:900 22px/1.1 'Exo 2',system-ui,sans-serif;margin:4px 0 2px}
+.dcard .sub{color:var(--fg2);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kpi{background:#000;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:900 32px/1 'Exo 2',system-ui,sans-serif}
+.kpi span{font-size:13px;color:var(--fg2)}
+/* barra empilhada: detratores | neutros | promotores, 2px de espaço entre partes */
+.stack{display:flex;gap:2px;height:22px;margin-top:16px;border-radius:4px;overflow:hidden;background:var(--s2)}
+.stack i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--fg2)}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.z-det{background:var(--det)}.z-neu{background:var(--neu)}.z-pro{background:var(--lime)}
+/* distribuição 0 a 10 */
+.hist{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;align-items:end;height:160px;margin-top:22px;border-bottom:1px solid var(--line)}
+.hist div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hist i{display:block;width:70%;max-width:44px;border-radius:4px 4px 0 0;min-height:0}
+.hist em{font-style:normal;font-size:12px;color:var(--fg);margin-bottom:4px}
+.hx{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;font-size:12px;color:var(--fg2);text-align:center;margin-top:6px}
+/* médias por grupo */
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.brow{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.brow .trk{height:14px;background:var(--s2);border-radius:4px;overflow:hidden}
+.brow .trk i{display:block;height:100%;background:var(--fg2);border-radius:0 4px 4px 0}
+.brow.top .trk i{background:var(--lime)}
+.brow b{font-family:'Exo 2',system-ui,sans-serif}
+.brow span:last-child{text-align:right;color:var(--fg2);font-size:13px}
+.brow span:last-child b{color:var(--fg);font-size:16px}
+/* respostas */
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.filtros button{font:600 13px/1 Inter,system-ui,sans-serif;background:none;color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--fg);color:#000;border-color:var(--fg)}
+.tbl{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+th{font-family:'Courier New',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--fg2);font-weight:400;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg);overflow-wrap:anywhere}
+td.n{white-space:nowrap}
+.nota{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;border-radius:8px;font:900 15px/1 'Exo 2',system-ui,sans-serif;color:#000}
+.nota.z-neu{color:#000}
+.vazio{color:var(--fg2);font-size:14px;margin:12px 0 0}
+.err{color:var(--det);margin-top:12px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* Entregas */
+#entregas{padding-block:24px 64px;font-family:Inter,system-ui,sans-serif}
+#entregas *{box-sizing:border-box}
+.e-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.e-top p{color:var(--fg2);font-size:14px;margin:0}
+.e-ok{color:var(--lime)}
+.e-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--fg2);max-height:460px;overflow:auto}
+.e-vers{margin-top:10px;font-size:14px;color:var(--fg2)}
+.e-vers button{background:none;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;font:inherit;padding:2px 0}
+.btn[disabled]{opacity:.35;cursor:default}
+@media (max-width:600px){.brow{grid-template-columns:70px minmax(0,1fr) 92px;gap:8px}.hist{height:120px}}
+</style>
+</head>
+<body>
+<nav class="abas" role="tablist" aria-label="Seções">
+  <button type="button" role="tab" id="ab-c" aria-selected="true" aria-controls="c">Controle</button>
+  <button type="button" role="tab" id="ab-d" aria-selected="false" aria-controls="dados">Dados</button>
+  <button type="button" role="tab" id="ab-e" aria-selected="false" aria-controls="entregas">Entregas</button>
+</nav>
+<main id="c" role="tabpanel" aria-labelledby="ab-c"></main>
+<section id="dados" role="tabpanel" aria-labelledby="ab-d" hidden>
+  <div class="d-top"><div><span class="mono">// pitch battle · hands-on aroeira</span><h1>Os dados do dia.</h1></div>
+    <button class="btn" type="button" id="d-atual">Atualizar</button></div>
+  <p class="mono" id="d-hora" style="margin-top:10px"></p>
+  <p class="err" id="d-err" hidden></p>
+  <div id="d-corpo"></div>
+</section>
+<section id="entregas" role="tabpanel" aria-labelledby="ab-e" hidden>
+  <div class="d-top"><div><span class="mono">// tabela entregas · botão exportar do guia</span><h1>O trabalho dos grupos.</h1></div>
+    <div class="acoes" style="margin-top:0"><button class="btn" type="button" id="e-atual">Atualizar</button><button class="btn ghost" type="button" id="e-todos" disabled>Baixar todos (.md)</button></div></div>
+  <p class="mono" id="e-hora" style="margin-top:10px"></p>
+  <p class="err" id="e-err" hidden></p>
+  <div id="e-corpo"></div>
+</section>
+<script src="/guia-aroeira/pitch.js?v=2"></script>
+<script>VOTO.mountControle(document.getElementById('c'), VOTO.httpApi('/api/guia-aroeira/votacao'));</script>
+<script>
+/* Aba Dados: lê com a mesma chave do controle (guardada na sessão pelo login do controle).
+   Fontes: /api/guia-aroeira/votacao/controle (votos e avaliação do dia) e /api/guia-aroeira/votacao/nps (NPS do certificado). Só leitura. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var num = function (n, d) { return n == null ? '-' : Number(n).toFixed(d == null ? 1 : d).replace('.', ','); };
+  var DADOS = null, filtro = { fb: 'todos', nps: 'todos' };
+  function chave() { try { return sessionStorage.getItem('aroeira-ctrl') || ''; } catch (e) { return ''; } }
+  function zona(n) { return n >= 9 ? 'pro' : n >= 7 ? 'neu' : 'det'; }
+  var ZN = { det: 'Detratores (0 a 6)', neu: 'Neutros (7 e 8)', pro: 'Promotores (9 e 10)' };
+
+  function abrir(qual) {
+    [['ab-c', 'c', 'controle'], ['ab-d', 'dados', 'dados'], ['ab-e', 'entregas', 'entregas']].forEach(function (a) {
+      $(a[0]).setAttribute('aria-selected', String(a[2] === qual)); $(a[1]).hidden = a[2] !== qual; });
+    if (qual === 'dados') carregar();
+    if (qual === 'entregas') carregarEntregas();
+  }
+  $('ab-c').onclick = function () { abrir('controle'); };
+  $('ab-d').onclick = function () { abrir('dados'); };
+  $('ab-e').onclick = function () { abrir('entregas'); };
+  $('d-atual').onclick = function () { carregar(); };
+
+  function carregar() {
+    var k = chave(); $('d-err').hidden = true;
+    if (!k) { $('d-corpo').innerHTML = '<p class="vazio">Entre no Controle com a chave primeiro. Depois volte aqui.</p>'; return; }
+    $('d-hora').textContent = 'carregando...';
+    var q = '?chave=' + encodeURIComponent(k);
+    var j = function (r) { if (r.status === 401) throw new Error('Chave inválida. Entre de novo no Controle.'); if (!r.ok) throw new Error('Erro ' + r.status); return r.json(); };
+    Promise.all([
+      fetch('/api/guia-aroeira/votacao/controle' + q, { cache: 'no-store' }).then(j),
+      fetch('/api/guia-aroeira/votacao/nps' + q, { cache: 'no-store' }).then(j)
+    ]).then(function (r) { DADOS = { painel: r[0], nps: r[1] }; desenhar(); $('d-hora').textContent = 'atualizado ' + new Date().toLocaleTimeString('pt-BR'); })
+      .catch(function (e) { $('d-hora').textContent = ''; $('d-err').textContent = e.message; $('d-err').hidden = false; });
+  }
+
+  /* resumo NPS a partir das notas */
+  function resumo(itens) {
+    var t = itens.length, p = 0, n = 0, d = 0, soma = 0, dist = []; for (var i = 0; i <= 10; i++) dist.push(0);
+    itens.forEach(function (x) { var v = +x.nota; soma += v; dist[v]++; if (v >= 9) p++; else if (v >= 7) n++; else d++; });
+    return { total: t, pro: p, neu: n, det: d, media: t ? soma / t : null, nps: t ? Math.round((p - d) / t * 100) : null, dist: dist };
+  }
+  function blocoNps(id, titulo, sub, itens, cols) {
+    var r = resumo(itens);
+    var h = '<div class="dcard"><span class="mono">' + esc(id === 'fb' ? 'tabela feedback' : 'tabela nps') + '</span><h2>' + esc(titulo) + '</h2><p class="sub">' + esc(sub) + '</p>';
+    h += '<div class="kpis"><div class="kpi"><b style="color:var(--lime)">' + (r.nps == null ? '-' : r.nps) + '</b><span>NPS (promotores menos detratores)</span></div>' +
+      '<div class="kpi"><b>' + r.total + '</b><span>respostas</span></div><div class="kpi"><b>' + num(r.media, 1) + '</b><span>nota média</span></div></div>';
+    if (!r.total) return h + '<p class="vazio">Nenhuma resposta ainda.</p></div>';
+    var pc = function (x) { return Math.round(x / r.total * 100); };
+    h += '<div class="stack" role="img" aria-label="' + r.det + ' detratores, ' + r.neu + ' neutros, ' + r.pro + ' promotores">' +
+      ['det', 'neu', 'pro'].map(function (z) { return r[z] ? '<i class="z-' + z + '" style="width:' + (r[z] / r.total * 100) + '%" title="' + ZN[z] + ': ' + r[z] + ' (' + pc(r[z]) + '%)"></i>' : ''; }).join('') + '</div>';
+    h += '<div class="leg">' + ['det', 'neu', 'pro'].map(function (z) { return '<span><i class="z-' + z + '"></i>' + ZN[z] + ' · <b style="color:var(--fg)">' + r[z] + '</b> (' + pc(r[z]) + '%)</span>'; }).join('') + '</div>';
+    var max = Math.max.apply(null, r.dist) || 1;
+    h += '<div class="hist" role="img" aria-label="Distribuição das notas de 0 a 10">' + r.dist.map(function (c, i) {
+      return '<div title="Nota ' + i + ': ' + c + ' resposta(s)">' + (c ? '<em>' + c + '</em>' : '') + '<i class="z-' + zona(i) + '" style="height:' + (c / max * 82) + '%"></i></div>'; }).join('') + '</div>';
+    h += '<div class="hx">' + r.dist.map(function (c, i) { return '<span>' + i + '</span>'; }).join('') + '</div>';
+    h += '<div class="filtros" data-f="' + id + '">' + [['todos', 'Todas'], ['pro', 'Promotores'], ['neu', 'Neutros'], ['det', 'Detratores']].map(function (b) { return '<button type="button" data-z="' + b[0] + '" aria-pressed="' + (filtro[id] === b[0]) + '">' + b[1] + '</button>'; }).join('') + '</div>';
+    var lista = itens.filter(function (x) { return filtro[id] === 'todos' || zona(+x.nota) === filtro[id]; }).slice().sort(function (a, b) { return a.nota - b.nota; });
+    h += '<div class="tbl"><table><thead><tr><th>Nota</th>' + cols.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      lista.map(function (x) { return '<tr><td class="n"><span class="nota z-' + zona(+x.nota) + '">' + x.nota + '</span></td>' + cols.map(function (c) { return '<td' + (c[2] ? ' class="n"' : '') + '>' + esc(c[3] ? c[3](x[c[0]]) : x[c[0]]) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
+    h += '<div class="acoes"><button class="btn ghost" type="button" data-csv="' + id + '">Baixar CSV</button></div></div>';
+    return h;
+  }
+  function hora(s) { var d = new Date(String(s).replace(' ', 'T') + 'Z'); return isNaN(d) ? s : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+
+  function blocoVotos(p) {
+    var gs = (p.grupos || []).filter(function (g) { return g.votos; }).sort(function (a, b) { return (b.media || 0) - (a.media || 0); });
+    var h = '<div class="dcard"><span class="mono">tabela votos</span><h2>Votos do Pitch Battle</h2><p class="sub">Nota média de 1 a 10 por grupo, ' + (p.pessoas || 0) + ' pessoas votaram.</p>';
+    if (!gs.length) return h + '<p class="vazio">Nenhum voto ainda.</p></div>';
+    h += '<div class="bars" role="img" aria-label="Média por grupo">' + gs.map(function (g, i) {
+      return '<div class="brow' + (i === 0 ? ' top' : '') + '" title="Grupo ' + g.grupo + ': média ' + num(g.media, 2) + ', ' + g.votos + ' votos"><b>Grupo ' + g.grupo + '</b><div class="trk"><i style="width:' + ((g.media || 0) / 10 * 100) + '%"></i></div><span><b>' + num(g.media, 2) + '</b> · ' + g.votos + ' votos</span></div>'; }).join('') + '</div>';
+    var com = []; gs.forEach(function (g) { (g.comentarios || []).forEach(function (c) { com.push([g.grupo, c]); }); });
+    h += '<h2 style="font-size:17px;margin-top:22px">Comentários dos votos (' + com.length + ')</h2>';
+    h += com.length ? '<div class="tbl"><table><thead><tr><th>Grupo</th><th>Comentário</th></tr></thead><tbody>' + com.map(function (c) { return '<tr><td class="n">Grupo ' + c[0] + '</td><td>' + esc(c[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="vazio">Sem comentários.</p>';
+    h += '<div class="acoes"><button class="btn ghost" type="button" data-csv="votos">Baixar CSV</button></div></div>';
+    return h;
+  }
+
+  function desenhar() {
+    var p = DADOS.painel, fb = (p.feedback && p.feedback.itens) || [], np = DADOS.nps.itens || [];
+    $('d-corpo').innerHTML =
+      blocoNps('fb', 'Avaliação do dia', 'Respondida no celular depois da última apresentação.', fb, [['bom', 'O que foi bom'], ['melhorar', 'O que pode melhorar']]) +
+      blocoNps('nps', 'NPS do certificado', 'Respondido antes de baixar o certificado. Inclui respostas de outras turmas da trilha.', np, [['gostou', 'O que gostou'], ['melhorar', 'O que pode melhorar'], ['criado_em', 'Quando', true, hora]]) +
+      blocoVotos(p);
+  }
+
+  /* ---------- Entregas: /api/guia-aroeira/entregas (cada clique do grupo grava uma versão) ---------- */
+  var GRUPOS = 6, ENT = [];
+  function baixarMd(nome, txt) {
+    var url = URL.createObjectURL(new Blob([txt], { type: 'text/markdown;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function nomeEnt(it) { return 'aroeira-' + (it.grupo ? 'grupo-' + it.grupo : 'sem-grupo-' + String(it.aparelho).slice(0, 6)) + '-v' + it.id + '.md'; }
+  function blocosEnt() {
+    var por = {}, ordem = [];
+    for (var g = 1; g <= GRUPOS; g++) { por['g' + g] = { titulo: 'Grupo ' + g, v: [] }; ordem.push('g' + g); }
+    ENT.forEach(function (it) {
+      var k = it.grupo ? 'g' + it.grupo : 'a' + it.aparelho;
+      if (!por[k]) { por[k] = { titulo: it.grupo ? 'Grupo ' + it.grupo : 'Sem grupo · aparelho ' + String(it.aparelho).slice(0, 6), v: [] }; ordem.push(k); }
+      por[k].v.push(it);
+    });
+    return ordem.map(function (k) { return por[k]; });
+  }
+  function carregarEntregas() {
+    var k = chave(); $('e-err').hidden = true;
+    if (!k) { $('e-corpo').innerHTML = '<p class="vazio">Entre no Controle com a chave primeiro. Depois volte aqui.</p>'; return; }
+    $('e-hora').textContent = 'carregando...';
+    fetch('/api/guia-aroeira/entregas?chave=' + encodeURIComponent(k), { cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) throw new Error('Chave inválida. Entre de novo no Controle.'); if (!r.ok) throw new Error('Erro ' + r.status); return r.json();
+    }).then(function (d) { ENT = d.itens || []; desenharEntregas(); })
+      .catch(function (e) { $('e-hora').textContent = ''; $('e-err').textContent = e.message; $('e-err').hidden = false; });
+  }
+  function desenharEntregas() {
+    var bs = blocosEnt(), com = bs.filter(function (b) { return b.v.length && /^Grupo/.test(b.titulo); }).length;
+    $('e-corpo').innerHTML = bs.map(function (b, i) {
+      var u = b.v[0];
+      if (!u) return '<div class="dcard"><div class="e-top"><h2>' + esc(b.titulo) + '</h2><p>ainda não exportou</p></div></div>';
+      return '<div class="dcard"><div class="e-top"><h2>' + esc(b.titulo) + '</h2><p><span class="e-ok">recebido</span> · ' + esc(hora(u.criado_em)) + (u.lider ? ' · líder ' + esc(u.lider) : '') + '</p></div>' +
+        '<div class="acoes"><button class="btn" type="button" data-ebaixar="' + u.id + '">Baixar .md</button><button class="btn ghost" type="button" data-ever="' + i + '">Ver</button></div>' +
+        '<pre class="e-pre" id="epv-' + i + '" hidden>' + esc(u.md) + '</pre>' +
+        (b.v.length > 1 ? '<p class="e-vers">Versões anteriores: ' + b.v.slice(1).map(function (x) { return '<button type="button" data-ebaixar="' + x.id + '">' + esc(hora(x.criado_em)) + '</button>'; }).join(' · ') + '</p>' : '') +
+        '</div>';
+    }).join('');
+    $('e-todos').disabled = !ENT.length;
+    $('e-hora').textContent = com + ' de ' + GRUPOS + ' grupos exportaram · ' + ENT.length + ' envio(s) · atualizado ' + new Date().toLocaleTimeString('pt-BR');
+  }
+  $('e-atual').onclick = function () { carregarEntregas(); };
+  $('e-todos').onclick = function () {
+    var ult = blocosEnt().filter(function (b) { return b.v.length; }).map(function (b) { return b.v[0].md; });
+    var d = new Date();
+    baixarMd('aroeira-entregas-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.md', ult.join('\n\n---\n\n'));
+  };
+  $('e-corpo').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ebaixar]');
+    if (b) { var it = ENT.filter(function (x) { return String(x.id) === b.dataset.ebaixar; })[0]; if (it) baixarMd(nomeEnt(it), it.md); return; }
+    var v = e.target.closest('[data-ever]');
+    if (v) { var pv = $('epv-' + v.dataset.ever); pv.hidden = !pv.hidden; v.textContent = pv.hidden ? 'Ver' : 'Esconder'; }
+  });
+
+  function csv(nome, cab, linhas) {
+    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var txt = '﻿' + [cab.join(';')].concat(linhas.map(function (l) { return l.map(q).join(';'); })).join('\r\n');
+    var url = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  $('d-corpo').addEventListener('click', function (e) {
+    var f = e.target.closest('.filtros button');
+    if (f) { filtro[f.parentNode.dataset.f] = f.dataset.z; desenhar(); return; }
+    var c = e.target.closest('[data-csv]'); if (!c || !DADOS) return;
+    var p = DADOS.painel;
+    if (c.dataset.csv === 'fb') csv('aroeira-avaliacao-do-dia.csv', ['nota', 'o_que_foi_bom', 'o_que_pode_melhorar'], ((p.feedback && p.feedback.itens) || []).map(function (x) { return [x.nota, x.bom, x.melhorar]; }));
+    if (c.dataset.csv === 'nps') csv('aroeira-nps-certificado.csv', ['nota', 'gostou', 'melhorar', 'criado_em_utc'], (DADOS.nps.itens || []).map(function (x) { return [x.nota, x.gostou, x.melhorar, x.criado_em]; }));
+    if (c.dataset.csv === 'votos') { var l = []; (p.grupos || []).forEach(function (g) { l.push([g.grupo, g.votos, g.media, '']); (g.comentarios || []).forEach(function (t) { l.push([g.grupo, '', '', t]); }); }); csv('aroeira-votos.csv', ['grupo', 'votos', 'media', 'comentario'], l); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Atividades práticas do workshop IA na Gestão Pública no CIDES: preencha os campos e copie o prompt pronto.">
+<meta property="og:title" content="IA no CIDES · Atividades práticas">
+<meta property="og:description" content="Matriz, semáforo dos dados, cidadão, causa, ideias e PACTO.">
+<title>IA no CIDES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Inter:wght@400;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<style>
+/* Layout: guia digital da apresentação, uma aba por momento da tarde, barra de abas fixa no topo, leitura em uma coluna no celular */
+:root{
+  --bg:#000;--bg-1:#0D0D0D;--bg-2:#1A1A1A;--border:#262626;
+  --fg:#FFF;--fg-2:#B3B3B3;--fg-3:#8C8C8C;--accent:#DCFF00;--on-accent:#000;--machine:#11BBD4;
+  --red:#FF5A5A;--yellow:#FFD23F;--green:#00D873;
+  --display:'Exo 2',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Courier New',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:720px;margin:0 auto}
+/* header */
+.top{padding-block:20px 12px}
+.top .inner{display:flex;flex-direction:column;gap:8px}
+.lockup{font-family:var(--display);font-weight:900;font-size:20px;margin:0;line-height:1.3}
+.balloon{display:inline-block;background:var(--accent);color:#000;padding:.12em .1em .1em;line-height:1;margin:0 .03em;font-weight:900}
+.dot{color:var(--accent);font-style:normal}
+.meta{font-family:var(--mono);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg-3);margin:0}
+/* tab bar */
+.tabbar{position:-webkit-sticky;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-block:10px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;scroll-snap-align:start;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--fg);
+  font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tab[aria-selected="true"]{background:var(--accent);color:#000;border-color:var(--accent)}
+.tab .n{opacity:.6;margin-right:4px}
+.progress{height:3px;background:var(--bg-2)}
+.progress i{display:block;height:3px;background:var(--accent);width:0;transition:width 220ms ease-out}
+/* panels */
+main{padding-block:28px 64px}
+.panel{display:flex;flex-direction:column;gap:20px}
+.panel[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(30px,8.5vw,46px);line-height:1.05;letter-spacing:-.01em}
+h2{font-weight:900;font-size:24px;line-height:1.2}
+h3{font-weight:700;font-size:18px;line-height:1.3}
+p{margin:0}
+.lead{color:var(--fg-2);font-size:17px}
+.tip{color:var(--fg-2);font-size:15px}
+.hl{background:var(--accent);color:#000;padding:0 .18em;border-radius:4px}
+.when{font-family:var(--mono);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.card{background:var(--bg-1);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.grid.two{grid-template-columns:1fr 1fr}}
+.stack{display:flex;flex-direction:column;gap:12px}
+.group{display:flex;flex-direction:column;gap:12px}
+.group h3 .pct{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--accent);font-weight:400;display:block;margin-bottom:2px}
+.case{display:flex;flex-direction:column;gap:4px}
+.case b{font-family:var(--display);font-weight:900;font-size:26px;line-height:1.1;color:var(--accent)}
+.case strong{font-family:var(--display);font-weight:700;font-size:16px}
+.case p{color:var(--fg-2);font-size:15px}
+.src{font-family:var(--mono);font-size:12px;color:var(--fg-3);letter-spacing:.5px;word-break:break-word}
+.note{border-left:3px solid var(--machine);padding-left:14px;color:#E6E6E6;font-size:15px}
+.note .meta{color:var(--machine);margin-bottom:4px}
+.flag{background:var(--accent);color:#000;border-radius:8px;padding:12px 14px;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.4}
+ol.plain,ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--fg-2);font-size:15px}
+ol.plain li::marker{color:var(--accent);font-weight:700}
+/* agenda */
+.agenda{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+.agenda a{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);color:var(--fg);text-decoration:none}
+.agenda a span:first-child{font-family:var(--mono);font-size:14px;color:var(--accent);padding-top:2px}
+.agenda a:active{background:var(--bg-1)}
+/* prompts */
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font-family:var(--body);font-size:15px;line-height:1.6;color:#E6E6E6;background:var(--bg-2);border-radius:8px;padding:14px;-webkit-user-select:text;user-select:text}
+pre mark{background:none;color:var(--accent);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 20px;border:0;border-radius:8px;background:var(--accent);color:#000;
+  font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;align-self:flex-start;-webkit-appearance:none;appearance:none}
+.btn.done{background:var(--green)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.copymsg{font-size:14px;color:var(--yellow)}
+.copymsg:empty{display:none}
+/* semáforo */
+.light{display:grid;grid-template-columns:18px 1fr;gap:14px;align-items:start;background:var(--bg-1);border:1px solid var(--border);border-radius:16px;padding:16px}
+.light i{width:18px;height:18px;border-radius:50%;margin-top:4px}
+.light div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.light p{color:var(--fg-2);font-size:15px}
+.r i{background:var(--red)}.y i{background:var(--yellow)}.g i{background:var(--green)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.r .tag{color:var(--red)}.y .tag{color:var(--yellow)}.g .tag{color:var(--green)}
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:10px}
+.q{background:var(--bg-1);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--fg);font-family:var(--body);font-size:15px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.q button.right{background:var(--green);color:#000;border-color:var(--green)}
+.q button.wrong{background:var(--bg-2);color:var(--fg-3);text-decoration:line-through}
+.q .fb{font-size:14px;color:var(--fg-2)}
+.q .fb:empty{display:none}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--border);margin-left:6px}
+.tl div{position:relative;padding:0 0 16px 18px}
+.tl div::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl b{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:1px;display:block}
+.tl strong{font-family:var(--display)}
+.tl p{color:var(--fg-2);font-size:15px}
+/* pacto */
+.pacto{display:grid;grid-template-columns:44px 1fr;gap:12px 14px;margin:0;padding:0;list-style:none}
+.pacto li{display:contents}
+.pacto b{font-family:var(--display);font-weight:900;font-size:24px;color:#000;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;height:44px}
+.pacto li.c b{background:#fff}
+.pacto div{min-width:0}
+.pacto strong{font-family:var(--display);font-weight:700}
+.pacto span{display:block;color:var(--fg-2);font-size:15px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--fg);font-family:var(--display);font-weight:700;font-size:14px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.seg button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+/* curva j */
+.jcurve{width:100%;max-width:100%;height:auto;display:block}
+/* matriz */
+.mx{display:grid;grid-template-columns:36px 1fr;gap:10px 12px}
+.mx b{font-family:var(--display);font-weight:900;width:36px;height:36px;border-radius:8px;background:var(--bg-2);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.mx div{min-width:0}
+.mx p{color:var(--fg-2);font-size:15px}
+.mx em{font-style:normal;color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+/* formulários */
+.form{gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field .lbl{font-family:var(--display);font-weight:700;font-size:16px;color:var(--fg);display:flex;align-items:center;gap:8px}
+.hint{font-size:14px;color:var(--fg-3);line-height:1.45}
+.hint em{font-style:normal;color:var(--accent)}
+.field input[type=text],.field textarea{width:100%;font-family:var(--body);font-size:16px;line-height:1.45;color:var(--fg);background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:12px;-webkit-appearance:none;appearance:none;resize:vertical}
+.field input[type=text]{min-height:48px}
+.field input::placeholder,.field textarea::placeholder{color:#6f6f6f}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(220,255,0,.25)}
+.row2{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:480px){.row2{grid-template-columns:1fr 1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);font-family:var(--display);font-weight:700;font-size:16px;cursor:pointer}
+.chips input:checked+span{background:var(--accent);color:#000;border-color:var(--accent)}
+.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.btn.small{min-height:44px;padding:10px 16px;font-size:13px}
+.out{display:flex;flex-direction:column;gap:10px;border:1px solid var(--accent);border-radius:16px;padding:16px;background:var(--bg-1)}
+.out .meta{color:var(--accent)}
+pre mark.empty{color:#7d7d7d;font-weight:400}
+.L{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:var(--accent);color:#000;font-family:var(--display);font-weight:900;font-size:17px}
+.L.c{background:#fff}
+/* oferta */
+.teaser{margin:28px 0 20px;display:flex;flex-direction:column;gap:8px;border:1px dashed #3a3a3a;border-radius:16px;padding:16px;background:transparent}
+.teaser .meta{color:var(--fg-3)}
+.teaser p.t{color:var(--fg-2);font-size:15px;line-height:1.5}
+.teaser p.t strong{color:var(--fg);font-weight:600}
+.teaser a{align-self:flex-start;color:var(--accent);font-family:var(--display);font-weight:700;font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent);padding-block:6px}
+.offer{background:var(--accent);color:#000;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.offer .meta{color:#000;opacity:.7}
+.offer .meta .plus{color:#000;opacity:1;font-weight:700}
+.offer h3{font-size:24px;line-height:1.15;color:#000}
+.offer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.offer li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;line-height:1.45}
+.offer li b{font-family:var(--display);font-weight:900;font-size:15px;width:28px;height:28px;border-radius:6px;background:#000;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.offer .proof{font-size:14px;opacity:.75}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 22px;border-radius:8px;background:#000;color:var(--accent);font-family:var(--display);font-weight:900;font-size:16px;letter-spacing:.5px;text-decoration:none;align-self:flex-start}
+.wa svg{width:22px;height:22px;flex:0 0 auto}
+.offer .num{font-size:14px}
+/* nav */
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border)}
+.nav .btn{align-self:auto}
+footer{border-top:1px solid var(--border);padding-top:20px;display:flex;flex-direction:column;gap:6px;color:var(--fg-2);font-size:15px}
+footer .plus{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* capa de chegada */
+.capa{gap:22px}
+.lockup.big{font-size:clamp(30px,9.5vw,52px);line-height:1.15}
+.capa h1{font-size:clamp(40px,12vw,68px)}
+.capa .hl{white-space:nowrap}
+.how{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--bg-1);border:1px solid var(--border);border-radius:16px;padding:16px;align-items:start}
+.how b{font-family:var(--display);font-weight:900;width:34px;height:34px;border-radius:8px;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center}
+.how span{color:var(--fg-2);font-size:15px;line-height:1.45;min-width:0}
+.how strong{display:block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--fg);margin-bottom:2px}
+.btn.big{min-height:56px;padding:16px 26px;font-size:17px;text-decoration:none}
+.agenda a strong{font-family:var(--display);font-weight:700}
+.agenda a span:last-child{color:var(--fg-2);font-size:15px}
+.agenda a span:last-child strong{color:var(--fg)}
+/* alegria */
+.pump{background:var(--accent);color:#000;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.pump .meta{color:#000;opacity:.65}
+.pump-t{font-family:var(--display);font-weight:900;font-size:clamp(26px,7.4vw,40px);line-height:1.12;letter-spacing:-.005em;text-wrap:balance;min-height:3.4em;margin:0}
+.pump-t.pop{animation:pop 320ms cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.94);opacity:.2}100%{transform:scale(1);opacity:1}}
+.pump .btn{background:#000;color:var(--accent);min-height:56px;font-size:17px}
+.pump-list{display:flex;flex-direction:column;gap:8px}
+.pump-list button{text-align:left;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg-1);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.4;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pump-list button[aria-current="true"]{border-color:var(--accent);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top gutter">
+  <div class="inner">
+    <p class="lockup">copiloto cr<b class="balloon">IA</b>tivo<i class="dot">.</i></p>
+    <p class="meta">// IA no CIDES · atividades práticas · 4/11/2026</p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Momentos da apresentação">
+  <div class="gutter"><div class="tabs" role="tablist" id="tablist">
+    <button class="tab" role="tab" id="t-capa" aria-controls="capa">Início</button>
+    <button class="tab" role="tab" id="t-trabalho" aria-controls="trabalho">Matriz</button>
+    <button class="tab" role="tab" id="t-semaforo" aria-controls="semaforo">Semáforo</button>
+    <button class="tab" role="tab" id="t-cidadao" aria-controls="cidadao"><span class="n">1</span>Cidadão</button>
+    <button class="tab" role="tab" id="t-causa" aria-controls="causa"><span class="n">2</span>Causa</button>
+    <button class="tab" role="tab" id="t-ideias" aria-controls="ideias"><span class="n">3</span>Ideias</button>
+    <button class="tab" role="tab" id="t-pacto" aria-controls="pacto"><span class="n">4</span>PACTO</button>
+    <button class="tab" role="tab" id="t-alegria" aria-controls="alegria">Alegria</button>
+    <button class="tab" role="tab" id="t-encerramento" aria-controls="encerramento">Encerramento</button>
+  </div></div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</nav>
+
+<main class="gutter"><div class="inner">
+
+
+
+
+
+<!-- CAPA -->
+<section class="panel capa" id="capa" role="tabpanel" aria-labelledby="t-capa">
+  <span class="when">// workshop · IA na Gestão Pública · CIDES</span>
+  <p class="lockup big" aria-label="copiloto crIAtivo">copiloto cr<b class="balloon">IA</b>tivo<i class="dot">.</i></p>
+  <h1>Seja <span class="hl">bem-vindo</span>.</h1>
+  <p class="lead">Hoje você sai daqui com a IA trabalhando em um problema real da sua prefeitura. Este guia vai com você na tarde inteira: preencha, copie e cole.</p>
+  <div class="how">
+    <div><b>1</b><span><strong>Preencha</strong>Campos curtos, uma ideia por linha. Se travar, use o exemplo.</span></div>
+    <div><b>2</b><span><strong>Copie</strong>O seu prompt se monta sozinho, enquanto você escreve.</span></div>
+    <div><b>3</b><span><strong>Cole na IA</strong>Na ferramenta que a sua prefeitura usa. Antes, passe pelo Semáforo.</span></div>
+  </div>
+  <a class="btn big" href="#trabalho" data-go="trabalho">Começar pela Matriz →</a>
+  <div class="note"><p class="meta">// privacidade</p><p>O que você escreve aqui fica só neste celular. Nada é enviado para servidor. Use sempre nome fictício, nunca dado de pessoa real. <a href="/privacidade/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Política de privacidade</a>.</p></div>
+  <h3>O roteiro da tarde</h3>
+  <div class="agenda">
+    <a href="#trabalho"><span>01</span><span><strong>Matriz</strong> · as três tarefas e o problema da tarde</span></a>
+    <a href="#semaforo"><span>02</span><span><strong>Semáforo</strong> · o que pode ou não ir para a IA</span></a>
+    <a href="#cidadao"><span>03</span><span><strong>Cidadão</strong> · a IA no papel de quem recebe o seu trabalho</span></a>
+    <a href="#causa"><span>04</span><span><strong>Causa</strong> · do sintoma ao que está por trás</span></a>
+    <a href="#ideias"><span>05</span><span><strong>Ideias</strong> · o toró de parpites, em dupla</span></a>
+    <a href="#pacto"><span>06</span><span><strong>PACTO</strong> · o prompt certo para o seu protótipo</span></a>
+    <a href="#alegria"><span>07</span><span><strong>Alegria</strong> · uma pausa para soltar a energia</span></a>
+    <a href="#encerramento"><span>08</span><span><strong>Encerramento</strong> · como levar isso para a prefeitura inteira</span></a>
+  </div>
+  <p class="meta">// com Fred Parreira e Marcello Nasser · em parceria com o CIDES</p>
+</section>
+
+<!-- TRABALHO -->
+<section class="panel" id="trabalho" role="tabpanel" aria-labelledby="t-trabalho">
+  <span class="when">// atividade · 3 min · individual</span>
+  <h2>Matriz das três tarefas</h2>
+  <p class="lead">Uma linha por tarefa real do seu mês. Escreva curto: quem escreve um parágrafo está descrevendo, não decidindo.</p>
+  <div class="card form">
+    <div class="field"><label for="f-m1">01 · Repetitiva e chata</label><p class="hint">Se sumisse amanhã, você não sentiria falta. <em>A IA resolve.</em></p><textarea id="f-m1" data-k="m1" rows="2" placeholder="Ex.: copiar os pedidos do protocolo para a planilha"></textarea></div>
+    <div class="field"><label for="f-m2">02 · Difícil, feita sem tempo</label><p class="hint">Você sabe fazer, mas entrega incompleta porque o dia não cabe. <em>A IA te aumenta.</em></p><textarea id="f-m2" data-k="m2" rows="2" placeholder="Ex.: responder pedido de informação com base na lei municipal"></textarea></div>
+    <div class="field"><label for="f-m3">03 · Só você consegue fazer</label><p class="hint">Depende de julgamento, relação ou responsabilidade sua. <em>O seu lugar.</em></p><textarea id="f-m3" data-k="m3" rows="2" placeholder="Ex.: decidir com o secretário o que entra primeiro na fila"></textarea></div>
+    <div class="field"><span class="lbl">Qual vai ser o seu problema da tarde?</span><p class="hint">De preferência a 02. Ela segue sozinha para as próximas etapas.</p>
+      <div class="chips" role="radiogroup" aria-label="Tarefa escolhida">
+        <label><input type="radio" name="foco" value="m1" data-k="foco"><span>01</span></label>
+        <label><input type="radio" name="foco" value="m2" data-k="foco"><span>02</span></label>
+        <label><input type="radio" name="foco" value="m3" data-k="foco"><span>03</span></label>
+      </div></div>
+    <button class="btn ghost small" type="button" data-fill="matriz">Usar o exemplo da prefeitura</button>
+  </div>
+  <div class="out"><p class="meta">// o seu prompt, montado</p><pre id="p0" data-tpl="t0"></pre><button class="btn" type="button" data-copy="p0">Copiar minha matriz</button><p class="copymsg" aria-live="polite"></p></div>
+</section>
+
+
+
+<!-- SEMÁFORO -->
+<section class="panel" id="semaforo" role="tabpanel" aria-labelledby="t-semaforo" hidden>
+  <span class="when">// atividade · antes de colar qualquer coisa</span>
+  <h2>Três perguntas antes de colar qualquer coisa</h2>
+  <div class="stack">
+    <div class="light r"><i aria-hidden="true"></i><div><span class="tag">vermelho · não vai</span><h3>Identifica alguém?</h3><p>Nome, CPF, endereço, prontuário, processo, print de conversa. Não vai em nenhuma IA, nem trocando o nome por XXX.</p></div></div>
+    <div class="light y"><i aria-hidden="true"></i><div><span class="tag">amarelo · com cuidado</span><h3>É interno?</h3><p>Minuta não publicada, ata interna sem nomes. Só em ferramenta contratada pela prefeitura, com conta institucional.</p></div></div>
+    <div class="light g"><i aria-hidden="true"></i><div><span class="tag">verde · pode ir</span><h3>Já é público?</h3><p>Lei publicada, edital, post, ata aprovada. Pode ir em qualquer IA.</p></div></div>
+  </div>
+  <p class="flag">Na dúvida: se vazasse hoje, quem seria prejudicado? Uma pessoa, vermelho. A prefeitura, amarelo. Ninguém, verde.</p>
+  <h3>Teste rápido: qual a cor?</h3>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- 1 CIDADÃO -->
+<section class="panel" id="cidadao" role="tabpanel" aria-labelledby="t-cidadao" hidden>
+  <span class="when">// etapa 1 · empatia · 10 min</span>
+  <h2>A IA no papel do cidadão</h2>
+  <p class="tip">Quem recebe o seu trabalho? Cidadão, produtor rural, vereador ou servidor. Sempre com nome fictício.</p>
+  <div class="card form">
+    <div class="row2"><div class="field"><label for="f-nome">Nome fictício</label><input id="f-nome" data-k="nome" type="text" placeholder="Ex.: Dona Cida" autocomplete="off"></div><div class="field"><label for="f-idade">Idade</label><input id="f-idade" data-k="idade" type="text" placeholder="Ex.: 67 anos" autocomplete="off"></div></div>
+    <div class="field"><label for="f-quem">Quem é</label><input id="f-quem" data-k="quem" type="text" placeholder="Ex.: aposentada, mora no bairro há 30 anos" autocomplete="off"></div>
+    <div class="field"><label for="f-pediu">O que pediu à prefeitura</label><input id="f-pediu" data-k="pediu" type="text" placeholder="Ex.: a poda de uma árvore na calçada" autocomplete="off"></div>
+    <div class="field"><label for="f-espera">Há quanto tempo espera</label><input id="f-espera" data-k="espera" type="text" placeholder="Ex.: 3 meses, sem resposta" autocomplete="off"></div>
+    <button class="btn ghost small" type="button" data-fill="cidadao">Usar o exemplo da Dona Cida</button>
+  </div>
+  <div class="out"><p class="meta">// o seu prompt, montado</p><pre id="p1" data-tpl="t1"></pre><button class="btn" type="button" data-copy="p1">Copiar prompt</button><p class="copymsg" aria-live="polite"></p></div>
+  <p class="tip">Depois de colar, faça as 5 perguntas uma de cada vez. A IA simula, ela não viveu: trate como pista.</p>
+</section>
+
+<!-- 2 CAUSA -->
+<section class="panel" id="causa" role="tabpanel" aria-labelledby="t-causa" hidden>
+  <span class="when">// etapa 2 · definição · do sintoma à causa</span>
+  <h2>O iceberg do seu problema</h2>
+  <div class="card form">
+    <div class="field"><label for="f-problema">O problema</label><textarea id="f-problema" data-k="problema" rows="2" placeholder="Vem da sua matriz. Pode ajustar."></textarea></div>
+    <div class="field"><label for="f-ve">01 · O que se vê</label><p class="hint">O sintoma, do jeito que todo mundo percebe.</p><textarea id="f-ve" data-k="ve" rows="2" placeholder="Ex.: pedidos de poda ficam semanas sem resposta"></textarea></div>
+    <div class="field"><label for="f-pede">02 · O que chega pedido</label><p class="hint">Quase sempre é a solução do sintoma.</p><textarea id="f-pede" data-k="pede" rows="2" placeholder="Ex.: "responde esses ofícios mais rápido""></textarea></div>
+    <div class="field"><label for="f-tras">03 · O que está por trás</label><p class="hint">Processo, critério, dado ou decisão. Nunca o nome de alguém.</p><textarea id="f-tras" data-k="tras" rows="2" placeholder="Ex.: cada setor responde do seu jeito, sem modelo"></textarea></div>
+    <button class="btn ghost small" type="button" data-fill="causa">Usar o exemplo da prefeitura</button>
+  </div>
+  <p class="flag">Teste da causa: se resolver o 03, o 01 some? Se não some, desça mais um degrau.</p>
+  <div class="out"><p class="meta">// o seu prompt, montado</p><pre id="p2" data-tpl="t2"></pre><button class="btn" type="button" data-copy="p2">Copiar prompt</button><p class="copymsg" aria-live="polite"></p></div>
+  <p class="tip">Leia com desconfiança. Depois pergunte: "quais são os 3 motivos pelos quais esta análise pode estar errada?"</p>
+</section>
+
+<!-- 3 IDEIAS -->
+<section class="panel" id="ideias" role="tabpanel" aria-labelledby="t-ideias" hidden>
+  <span class="when">// etapa 3 · ideação · em dupla · 15 min</span>
+  <h2>Toró de Parpites, com a IA disfarçada</h2>
+  <ol class="plain">
+    <li>Em silêncio, cada um escreve 3 ideias à mão, começando com verbo.</li>
+    <li>Um da dupla roda o prompt e copia só 3 das 5 ideias, à mão, igual às outras.</li>
+    <li>Misturem, cada um vota em 2. Só depois revelem: gente ou máquina?</li>
+  </ol>
+  <div class="card form">
+    <div class="field"><label for="f-tras2">A causa (do seu iceberg)</label><textarea id="f-tras2" data-k="tras" rows="2" placeholder="Vem da etapa 2. Pode ajustar."></textarea></div>
+    <div class="row2"><div class="field"><label for="f-municipio">Município</label><input id="f-municipio" data-k="municipio" type="text" placeholder="Ex.: Tupaciguara" autocomplete="off"></div><div class="field"><label for="f-area">Sua área</label><input id="f-area" data-k="area" type="text" placeholder="Ex.: Meio Ambiente" autocomplete="off"></div></div>
+    <div class="field"><label for="f-tentado">O que já foi tentado</label><textarea id="f-tentado" data-k="tentado" rows="2" placeholder="Ex.: mutirão de respostas em março"></textarea></div>
+  </div>
+  <div class="out"><p class="meta">// o seu prompt, montado</p><pre id="p3" data-tpl="t3"></pre><button class="btn" type="button" data-copy="p3">Copiar prompt</button><p class="copymsg" aria-live="polite"></p></div>
+  <div class="card form"><div class="field"><label for="f-vencedora">A ideia que venceu o voto</label><p class="hint">Ela segue para o seu PACTO.</p><textarea id="f-vencedora" data-k="vencedora" rows="2" placeholder="Ex.: criar um modelo único de resposta para pedidos de poda"></textarea></div></div>
+</section>
+
+<!-- 4 PACTO -->
+<section class="panel" id="pacto" role="tabpanel" aria-labelledby="t-pacto" hidden>
+  <span class="when">// etapa 4 · protótipo · o prompt certo</span>
+  <h2>O seu PACTO</h2>
+  <p class="tip">Sem o C, o PACTO vira PATO: anda, nada e voa, e não faz nada direito.</p>
+  <div class="seg" role="group" aria-label="Exemplos de PACTO">
+    <button type="button" data-fill="oficio">Exemplo: ofício</button>
+    <button type="button" data-fill="post">Exemplo: post</button>
+  </div>
+  <div class="card form pform">
+    <div class="field"><label for="f-persona"><b class="L">P</b>Persona</label><p class="hint">Quem a IA deve ser? Quem resolveria isso bem.</p><textarea id="f-persona" data-k="persona" rows="2" placeholder="Ex.: assessor de prefeitura com experiência em redação oficial"></textarea></div>
+    <div class="field"><label for="f-acao"><b class="L">A</b>Ação</label><p class="hint">Comece com um verbo. Vem da ideia que venceu.</p><textarea id="f-acao" data-k="acao" rows="2" placeholder="Ex.: crie um modelo de ofício de resposta para pedidos de poda"></textarea></div>
+    <div class="field"><label for="f-contexto"><b class="L c">C</b>Contexto</label><p class="hint">Os três níveis do seu iceberg. Se ficar vazio, usamos o que você escreveu na etapa 2.</p><textarea id="f-contexto" data-k="contexto" rows="3" placeholder="Ex.: cada setor responde do seu jeito e muitos pedidos ficam sem resposta"></textarea></div>
+    <div class="field"><label for="f-travas"><b class="L">T</b>Travas</label><p class="hint">O que ela não pode fazer.</p><textarea id="f-travas" data-k="travas" rows="2" placeholder="Não cite lei: use [LEI]. Não invente prazo: use [PRAZO]. Sem dado pessoal: use [NOME]."></textarea></div>
+    <div class="field"><label for="f-output"><b class="L">O</b>Output</label><p class="hint">Formato, tamanho e tom da entrega.</p><textarea id="f-output" data-k="output" rows="2" placeholder="Ex.: ofício de 1 página, linguagem simples, campos entre [colchetes]"></textarea></div>
+  </div>
+  <div class="out"><p class="meta">// o seu prompt, montado</p><pre id="p4" data-tpl="t4"></pre><button class="btn" type="button" data-copy="p4">Copiar prompt</button><p class="copymsg" aria-live="polite"></p></div>
+  <p class="tip">Rodou? Pergunte à IA: "o que faltou no meu pedido?" Depois troque de celular com o vizinho: ele lê só a resposta e diz se usaria.</p>
+</section>
+
+
+
+<!-- ALEGRIA -->
+<section class="panel" id="alegria" role="tabpanel" aria-labelledby="t-alegria" hidden>
+  <span class="when">// pausa · energia lá em cima</span>
+  <h2>Alegria</h2>
+  <p class="lead">Bateu o cansaço? Toque no botão, leia a frase em voz alta e passe a energia para o grupo.</p>
+  <div class="pump">
+    <p class="meta" id="pump-n">// frase</p>
+    <p class="pump-t" id="pump-t" aria-live="polite"></p>
+    <button class="btn" type="button" id="pump-btn">Outra!</button>
+  </div>
+  <h3>Todas as frases</h3>
+  <div class="pump-list" id="pump-list"></div>
+</section>
+
+<!-- ENCERRAMENTO -->
+<section class="panel" id="encerramento" role="tabpanel" aria-labelledby="t-encerramento" hidden>
+  <span class="when">// encerramento</span>
+  <h2>Encerramento</h2>
+  <div class="offer">
+    <p class="meta">// uma trilha de Fred Parreira <span class="plus">+</span> Marcello Nasser</p>
+    <h3>Gostou de hoje? Dá para levar isso para toda a sua prefeitura.</h3>
+    <ul>
+      <li><b>1</b><span><strong>Diagnóstico (IMIA):</strong> em 2 semanas, a gente mede quanto a IA já virou jeito de trabalhar em cada secretaria.</span></li>
+      <li><b>2</b><span><strong>Hands On de 8 horas:</strong> sua equipe pega um problema real e sai com um protótipo testado, como fizemos hoje, só que mais fundo.</span></li>
+      <li><b>3</b><span><strong>Trilha de IA:</strong> workshops, mentoria e modelos prontos para cada área, até a IA virar rotina.</span></li>
+    </ul>
+    <p class="proof">Unimed Uberlândia, 2026: +400 pessoas na trilha e NPS 100 no Hands On.</p>
+    <a class="wa" href="https://wa.me/5534991775536?text=Oi%2C%20Fred%21%20Participei%20do%20workshop%20IA%20no%20CIDES%20e%20quero%20conversar%20sobre%20uma%20trilha%20de%20IA%20para%20a%20minha%20prefeitura." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Chamar o copiloto crIAtivo no WhatsApp</a>
+    <p class="num">Ou anote: Fred (34) 99177-5536 · Nasser (34) 99284-5755</p>
+  </div>
+  <p class="meta">// em parceria com o CIDES · cides.com.br</p>
+</section>
+
+<aside class="teaser" id="teaser" aria-live="polite">
+  <p class="meta">// e se fosse com a sua equipe?</p>
+  <p class="t" id="teaser-t"></p>
+</aside>
+
+<div class="nav" id="nav">
+  <button class="btn ghost" type="button" id="prev">← Anterior</button>
+  <button class="btn" type="button" id="next">Próximo →</button>
+</div>
+
+</div></main>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var ids=tabs.map(function(t){return t.getAttribute('aria-controls')});
+  var bar=document.getElementById('bar'), prev=document.getElementById('prev'), next=document.getElementById('next');
+  var current=ids[0];
+
+  var TEASE={
+    trabalho:'Fazer essa matriz com <strong>cada secretaria</strong> mostra onde a IA dá retorno primeiro. É o que o nosso <strong>diagnóstico de IA</strong> faz com a prefeitura inteira, em 2 semanas.',
+    semaforo:'Um <strong>guia de uso de IA de 1 página</strong>, com o semáforo da sua prefeitura, evita o vazamento antes dele acontecer. Dá para construir junto com a sua equipe.',
+    cidadao:'Ouvir o cidadão antes de mudar um serviço é <strong>Design Thinking</strong>. No <strong>Hands On de 8 horas</strong>, sua equipe faz isso com um problema real da secretaria.',
+    causa:'Achar a causa certa poupa meses de solução errada. É a etapa em que os grupos <strong>mais aprendem</strong> nas nossas imersões.',
+    ideias:'Do toró ao protótipo <strong>no mesmo dia</strong>: na imersão, cada grupo sai com uma solução testada com gente de verdade.',
+    pacto:'Um PACTO salvo vira <strong>modelo da secretaria</strong>. Na trilha de IA, cada área sai com seus modelos prontos e um assistente configurado.'
+  };
+  function tease(id){ var el=document.getElementById('teaser'); if(!el) return; var t=TEASE[id]; el.hidden=!t; if(t) document.getElementById('teaser-t').innerHTML=t; }
+  function show(id,fromHash){
+    if(ids.indexOf(id)<0) id=ids[0];
+    current=id;
+    var i=ids.indexOf(id);
+    tease(id);
+    document.querySelector('.top').hidden=(id==='capa');
+    tabs.forEach(function(t,k){
+      var on=k===i; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1;
+      document.getElementById(ids[k]).hidden=!on;
+    });
+    bar.style.width=((i+1)/ids.length*100)+'%';
+    prev.hidden=i===0;
+    next.hidden=i===ids.length-1;
+    if(i<ids.length-1) next.textContent='Próximo: '+tabs[i+1].textContent.replace(/^\d/,'$& ')+' →';
+    var t=tabs[i], list=document.getElementById('tablist');
+    try{ list.scrollTo({left:t.offsetLeft-16,behavior:'smooth'}); }catch(e){ list.scrollLeft=t.offsetLeft-16; }
+    if(!fromHash && location.hash!=='#'+id){ try{ history.replaceState(null,'','#'+id); }catch(e){ location.hash=id; } }
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){show(ids[k])});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){ e.preventDefault(); var n=(k+d+ids.length)%ids.length; show(ids[n]); tabs[n].focus(); }
+    });
+  });
+  prev.addEventListener('click',function(){show(ids[Math.max(0,ids.indexOf(current)-1)])});
+  next.addEventListener('click',function(){show(ids[Math.min(ids.length-1,ids.indexOf(current)+1)])});
+  document.querySelectorAll('.agenda a').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); show(a.getAttribute('href').slice(1)); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(e){ e.preventDefault(); show(b.getAttribute('data-go')); });
+  });
+  window.addEventListener('hashchange',function(){ show(location.hash.slice(1),true) });
+  show(location.hash.slice(1),true);
+
+
+  /* ===== formulários guiados ===== */
+  var KEY='cides-atividades-v1', st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  function v(k){ return (st[k]||'').trim(); }
+  function esc(x){ return x.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}); }
+  function fill(x,ph){ return x? '<mark>'+esc(x)+'</mark>' : '<mark class="empty">['+ph+']</mark>'; }
+  function foco(){ var f=st.foco||'m2'; return v(f); }
+  function problema(){ return v('problema')||foco(); }
+  function contexto(){
+    if(v('contexto')) return v('contexto');
+    var p=[]; if(v('ve')) p.push(v('ve')); if(v('pede')) p.push('O que me pedem: '+v('pede')); if(v('tras')) p.push('Por trás: '+v('tras'));
+    return p.join('. ');
+  }
+  var T={
+    t0:function(){ return 'Minha matriz das três tarefas\n01 · Repetitiva e chata: '+fill(v('m1'),'tarefa 01')+'\n02 · Difícil, feita sem tempo: '+fill(v('m2'),'tarefa 02')+'\n03 · Só eu consigo fazer: '+fill(v('m3'),'tarefa 03')+'\n\nProblema da tarde: '+fill(foco(),'escolha 01, 02 ou 03'); },
+    t1:function(){
+      var quem=[v('nome'),v('idade'),v('quem')].filter(Boolean).join(', ');
+      return 'Você vai interpretar uma pessoa atendida pela prefeitura.\nQuem é: '+fill(quem,'nome fictício, idade, quem é')+'. Pediu '+fill(v('pediu'),'o que pediu')+' e espera há '+fill(v('espera'),'quanto tempo')+'.\n\nResponda como ela responderia: com as palavras, as emoções e o que ela sabe (e não sabe) da prefeitura. Não seja educada demais.\nVou fazer 5 perguntas, uma de cada vez:\n1. Me conta a última vez que você precisou da prefeitura.\n2. O que foi mais difícil?\n3. Como você se sentiu?\n4. O que você esperava que acontecesse?\n5. Se pudesse mudar uma coisa, o que seria?\n\nNão invente leis, nomes reais ou endereços.'; },
+    t2:function(){ return 'Você é um consultor de gestão pública com experiência em prefeituras de pequeno e médio porte.\nSua tarefa: analisar o problema da minha área abaixo. Quero uma análise, não uma solução.\n\nProblema: '+fill(problema(),'o seu problema')+'\nO que se vê: '+fill(v('ve'),'o sintoma')+'\nO que chega pedido: '+fill(v('pede'),'o que pedem')+'\nO que está por trás: '+fill(v('tras'),'a causa')+'\n\nResponda em quatro tópicos curtos:\n1. Isso é causa ou ainda é sintoma? Por quê?\n2. Que outras causas eu não considerei?\n3. Onde eu tenho mais alavanca para agir?\n4. Que 3 perguntas eu faço na prefeitura para confirmar?\n\nNão proponha solução e não invente números.'; },
+    t3:function(){ return 'Você é especialista em gestão pública municipal e em melhoria de serviços ao cidadão.\nA causa do meu problema é: '+fill(v('tras'),'a causa do iceberg')+'\nContexto: prefeitura de '+fill(v('municipio'),'município')+', área de '+fill(v('area'),'sua área')+'. Já tentamos: '+fill(v('tentado'),'o que já foi tentado')+'.\n\nMe dê 5 ideias diferentes para atacar essa causa.\nCada ideia em uma frase que começa com um verbo.\nPelo menos 2 devem ser baratas e começar na semana que vem.\nPelo menos 1 deve ser ousada.\n\nNão cite leis, nomes de empresas ou sistemas pagos.'; },
+    t4:function(){ return 'Você é '+fill(v('persona'),'Persona: quem resolveria isso bem')+'.\n'+fill(v('acao')||v('vencedora'),'Ação: o que ela deve fazer, com um verbo')+'.\nContexto: '+fill(contexto(),'o que se vê, o que chega pedido e o que está por trás')+'.\n'+fill(v('travas'),'Travas: o que ela não pode fazer')+' Se faltar informação, me pergunte antes de responder.\nEntregue: '+fill(v('output'),'Output: formato, tamanho e tom')+'.'; },
+  };
+  var fields=[].slice.call(document.querySelectorAll('[data-k]'));
+  function syncInputs(){
+    fields.forEach(function(el){
+      var k=el.getAttribute('data-k');
+      if(el.type==='radio'){ el.checked=(st[k]||'m2')===el.value; }
+      else if(document.activeElement!==el){ el.value=st[k]||''; }
+    });
+    var pr=document.getElementById('f-problema'); if(pr && !st.problema) pr.placeholder=foco()?('Da sua matriz: '+foco()):'Vem da sua matriz. Pode ajustar.';
+  }
+  function render(){ document.querySelectorAll('[data-tpl]').forEach(function(pre){ pre.innerHTML=T[pre.getAttribute('data-tpl')](); }); }
+  fields.forEach(function(el){
+    el.addEventListener(el.type==='radio'?'change':'input',function(){ st[el.getAttribute('data-k')]=el.value; save(); render(); syncInputs(); });
+  });
+  var EXS={
+    matriz:{m1:'Copiar os pedidos do protocolo para uma planilha',m2:'Responder pedido de informação com base na legislação municipal',m3:'Decidir com o secretário o que entra primeiro na fila',foco:'m2'},
+    cidadao:{nome:'Dona Cida',idade:'67 anos',quem:'aposentada, mora no bairro há 30 anos',pediu:'a poda de uma árvore na calçada',espera:'3 meses, sem resposta'},
+    causa:{problema:'Pedidos de poda e tapa-buraco ficam semanas sem resposta',ve:'A reclamação chega ao gabinete e o cidadão liga de novo',pede:'"Responde esses ofícios mais rápido"',tras:'Cada setor responde do seu jeito, sem modelo e sem prazo combinado por tipo de pedido'},
+    oficio:{persona:'assessor de uma prefeitura de pequeno porte em Minas Gerais, com experiência em redação oficial',acao:'Crie um modelo de ofício de resposta para pedidos de poda de árvore, que qualquer setor consiga usar',contexto:'Cada setor responde do seu jeito e muitos pedidos ficam sem resposta. O cidadão quer saber se e quando vai ter vistoria',travas:'Não cite lei: use [LEI MUNICIPAL]. Não invente prazo: use [PRAZO]. Sem dado pessoal: use [NOME].',output:'um ofício de no máximo 1 página, em linguagem simples, com os campos entre [colchetes] para preencher'},
+    post:{persona:'redator de comunicação pública de uma prefeitura, especialista em linguagem simples',acao:'Crie um carrossel de 5 cards e a legenda para divulgar a vacinação antirrábica de sábado',contexto:'Muita gente perde a campanha porque não sabe onde ir nem o que levar. O público é de bairro e da zona rural',travas:'Não invente horário nem local: use [HORÁRIO] e [LOCAL]. Nada de promessa. Sem foto de pessoa real.',output:'cards com até 20 palavras cada e uma legenda de até 300 caracteres, com a chamada no início'}
+  };
+  document.querySelectorAll('[data-fill]').forEach(function(b){
+    b.addEventListener('click',function(){ var ex=EXS[b.getAttribute('data-fill')]; for(var k in ex) st[k]=ex[k]; save(); syncInputs(); render(); });
+  });
+  syncInputs(); render();
+
+  /* PACTO examples */
+  var segs=[].slice.call(document.querySelectorAll('[data-ex]'));
+  segs.forEach(function(b){ b.addEventListener('click',function(){
+    segs.forEach(function(x){ var on=x===b; x.setAttribute('aria-pressed',on?'true':'false'); document.getElementById(x.getAttribute('data-ex')).hidden=!on; });
+  })});
+
+  /* copy, with iOS fallbacks */
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0';
+    document.body.appendChild(ta);
+    var ok=false;
+    try{
+      ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+      ok=document.execCommand('copy');
+    }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function selectEl(el){
+    try{ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var label=b.textContent, msg=b.nextElementSibling;
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      var text=(el.innerText||el.textContent).replace(/ /g,' ');
+      function ok(){ b.textContent='Copiado ✓'; b.classList.add('done'); if(msg) msg.textContent=''; setTimeout(function(){ b.textContent=label; b.classList.remove('done'); },2000); }
+      function fail(){ selectEl(el); if(msg) msg.textContent='Texto selecionado: toque e segure para copiar.'; }
+      var done=false;
+      try{
+        if(navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(text).then(ok,function(){ legacyCopy(text)?ok():fail(); });
+          done=true;
+        }
+      }catch(e){ done=false; }
+      if(!done){ legacyCopy(text)?ok():fail(); }
+    });
+  });
+
+  /* alegria: frases de animação */
+  var FRASES=[
+    'Quem pergunta bem, manda bem. Bora pedir direito para essa IA!',
+    'Hoje a IA faz o chato. Você fica com o que importa!',
+    'Prefeitura que testa, aprende. Prefeitura que aprende, entrega!',
+    'Errou o prompt? Beleza! Ajusta e manda de novo!',
+    'Sem medo de apertar o botão. Hoje a gente está aqui para isso!',
+    'Cidadão bem atendido é o melhor resultado do dia!',
+    'Um problema real, uma ideia boa e um PACTO na mão. Bora!',
+    'Quem escreve curto, decide rápido!',
+    'A IA ajuda, mas quem entende a sua prefeitura é você!',
+    'Ninguém nasce sabendo prompt. Hoje a gente aprende junto!',
+    'Do "a gente sempre fez assim" para "olha o que a gente fez hoje"!',
+    'Cada minuto economizado vira atendimento melhor para a população!',
+    'Mão no celular, cabeça na solução e pé na transformação!',
+    'Semáforo verde para criatividade e vermelho para dado de gente!',
+    'Do Triângulo para o mundo: bora fazer a IA trabalhar pela nossa gente!',
+    'Energia lá em cima! Quem está junto, vai longe!'
+  ];
+  var pt=document.getElementById('pump-t'), pn=document.getElementById('pump-n'), pl=document.getElementById('pump-list'), pi=-1;
+  function pump(i){
+    pi=i; pt.textContent=FRASES[i]; pn.textContent='// frase '+(i+1)+' de '+FRASES.length;
+    pt.classList.remove('pop'); void pt.offsetWidth; pt.classList.add('pop');
+    [].forEach.call(pl.children,function(b,k){ if(k===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+  }
+  FRASES.forEach(function(f,i){
+    var b=document.createElement('button'); b.type='button'; b.textContent=f;
+    b.addEventListener('click',function(){ pump(i); window.scrollTo({top:document.getElementById('alegria').offsetTop,behavior:'smooth'}); });
+    pl.appendChild(b);
+  });
+  document.getElementById('pump-btn').addEventListener('click',function(){
+    var n; do{ n=Math.floor(Math.random()*FRASES.length); }while(n===pi && FRASES.length>1);
+    pump(n);
+  });
+  pump(Math.floor(Math.random()*FRASES.length));
+
+  /* semáforo quiz */
+  var items=[['Lista de beneficiários com CPF','r','Identifica pessoas.'],['Minuta de decreto ainda não publicada','y','Interna, sem identificar ninguém.'],['Lei municipal publicada','g','Já é pública.'],['Print de conversa com um munícipe','r','Tem nome, número e conversa de uma pessoa.'],['Ata de reunião interna, sem nomes','y','Interna: só em ferramenta contratada.']];
+  var names={r:'Vermelho',y:'Amarelo',g:'Verde'};
+  var quiz=document.getElementById('quiz');
+  items.forEach(function(it,i){
+    var q=document.createElement('div'); q.className='q';
+    q.innerHTML='<strong></strong><div class="opts"></div><p class="fb" aria-live="polite"></p>';
+    q.querySelector('strong').textContent=(i+1)+'. '+it[0];
+    var opts=q.querySelector('.opts'), fb=q.querySelector('.fb');
+    ['r','y','g'].forEach(function(c){
+      var bt=document.createElement('button'); bt.type='button'; bt.textContent=names[c];
+      bt.addEventListener('click',function(){
+        [].forEach.call(opts.children,function(x){x.classList.remove('right','wrong')});
+        if(c===it[1]){ bt.classList.add('right'); fb.textContent='Certo. '+it[2]; }
+        else{ bt.classList.add('wrong'); fb.textContent='Errado. Tente de novo.'; }
+      });
+      opts.appendChild(bt);
+    });
+    quiz.appendChild(q);
+  });
+})();
+</script>
+</body>
+</html>

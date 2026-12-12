@@ -1,0 +1,96 @@
+{
+  "peca": "palco-card",
+  "nome": "Palco de motion e card da pessoa",
+  "secao": "5.1",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 50,
+  "duracao_s": 1.67,
+  "quadro_png": 46,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "rotulo": "Trilha de IA",
+    "titulo": "Do problema ao *protótipo*.",
+    "fundo": "claro"
+  },
+  "faixas": [
+    {
+      "elemento": "card",
+      "propriedade": "s",
+      "quadro_entrada": 0,
+      "duracao_quadros": 12,
+      "quadro_saida": 12,
+      "easing": "saida",
+      "de": 1.92,
+      "para": 1,
+      "nota": "a pessoa encolhe de tela cheia para o card em 0,4 s"
+    },
+    {
+      "elemento": "card",
+      "propriedade": "y",
+      "quadro_entrada": 0,
+      "duracao_quadros": 12,
+      "quadro_saida": 12,
+      "easing": "saida",
+      "de": -240,
+      "para": 0
+    },
+    {
+      "elemento": "card",
+      "propriedade": "r",
+      "quadro_entrada": 0,
+      "duracao_quadros": 12,
+      "quadro_saida": 12,
+      "easing": "saida",
+      "de": 0,
+      "para": 36
+    },
+    {
+      "elemento": "rot",
+      "propriedade": "o",
+      "quadro_entrada": 12,
+      "duracao_quadros": 1,
+      "quadro_saida": 13,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "rot",
+      "propriedade": "y",
+      "quadro_entrada": 12,
+      "duracao_quadros": 12,
+      "quadro_saida": 24,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "tit",
+      "propriedade": "o",
+      "quadro_entrada": 16,
+      "duracao_quadros": 1,
+      "quadro_saida": 17,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "tit",
+      "propriedade": "y",
+      "quadro_entrada": 16,
+      "duracao_quadros": 12,
+      "quadro_saida": 28,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    }
+  ]
+}

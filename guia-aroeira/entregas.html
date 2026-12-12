@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Entregas dos grupos · Aroeira</title>
+<style>
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/exo2-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}
+:root{--bg:#000;--card:#0D0D0D;--line:#2A2A2A;--fg:#fff;--fg2:#B3B3B3;--lime:#DCFF00;--red:#E5483D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.mono{font-family:'Courier New',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--fg2)}
+h1{font-family:'Exo 2',sans-serif;font-weight:900;font-size:32px;line-height:1.05;margin:8px 0 18px}
+h2{font-family:'Exo 2',sans-serif;font-weight:900;font-size:22px;line-height:1.1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+input{width:100%;background:#000;border:2px solid var(--line);border-radius:10px;color:var(--fg);font-size:16px;padding:12px}
+.btn{font-family:'Exo 2',sans-serif;font-weight:900;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;border:0;border-radius:10px;background:var(--lime);color:#000;padding:12px 16px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.btn[disabled]{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.err{color:var(--red);margin-top:10px;min-height:1em}
+.g-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.g-top p{color:var(--fg2);font-size:14px}
+.ok{color:var(--lime)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--fg2);max-height:420px;overflow:auto}
+.vers{margin-top:10px;font-size:14px;color:var(--fg2)}
+.vers button{background:none;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;font:inherit;padding:2px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="mono">// hands-on ia aroeira · copiloto crIAtivo</span>
+  <h1>Entregas dos grupos.</h1>
+
+  <div class="card" id="login">
+    <p class="mono" style="margin-bottom:10px">chave do controle</p>
+    <input id="chave" type="password" autocomplete="off" placeholder="mesma chave do controle do Pitch Battle">
+    <div class="row"><button class="btn" id="entrar">Ver entregas</button></div>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="painel" class="hide">
+    <div class="row" style="margin-top:0">
+      <button class="btn" id="atualizar">Atualizar</button>
+      <button class="btn ghost" id="todos">Baixar todos (.md)</button>
+      <button class="btn ghost" id="sair">Sair</button>
+    </div>
+    <p class="mono" id="hora" style="margin-top:12px"></p>
+    <div id="lista"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var API = '/api/guia-aroeira/entregas';
+  var GRUPOS = 6;
+  var $ = function (id) { return document.getElementById(id); };
+  var itens = [];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function chave() { try { return sessionStorage.getItem('entregas-chave') || ''; } catch (e) { return ''; } }
+  function guardar(k) { try { k ? sessionStorage.setItem('entregas-chave', k) : sessionStorage.removeItem('entregas-chave'); } catch (e) {} }
+  /* criado_em vem em UTC ("AAAA-MM-DD HH:MM:SS"); mostra no horário do aparelho */
+  function hora(s) { var d = new Date(String(s).replace(' ', 'T') + 'Z'); return isNaN(d) ? s : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+  function baixar(nome, txt) {
+    var url = URL.createObjectURL(new Blob([txt], { type: 'text/markdown;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function nomeDe(it) { return 'aroeira-' + (it.grupo ? 'grupo-' + it.grupo : 'sem-grupo-' + String(it.aparelho).slice(0, 6)) + '-v' + it.id + '.md'; }
+
+  function carregar(k) {
+    $('err').textContent = '';
+    return fetch(API + '?chave=' + encodeURIComponent(k), { cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) throw new Error('Chave inválida');
+      if (!r.ok) throw new Error('Erro ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      guardar(k); itens = d.itens || []; mostrar();
+      $('login').classList.add('hide'); $('painel').classList.remove('hide');
+    }).catch(function (e) {
+      guardar(''); $('painel').classList.add('hide'); $('login').classList.remove('hide');
+      $('err').textContent = e.message;
+    });
+  }
+
+  /* um card por grupo (1 a 6) + um por aparelho sem grupo; a versão mais nova primeiro */
+  function blocos() {
+    var por = {}, ordem = [];
+    for (var g = 1; g <= GRUPOS; g++) { por['g' + g] = { titulo: 'Grupo ' + g, v: [] }; ordem.push('g' + g); }
+    itens.forEach(function (it) {
+      var k = it.grupo ? 'g' + it.grupo : 'a' + it.aparelho;
+      if (!por[k]) { por[k] = { titulo: it.grupo ? 'Grupo ' + it.grupo : 'Sem grupo · aparelho ' + String(it.aparelho).slice(0, 6), v: [] }; ordem.push(k); }
+      por[k].v.push(it);
+    });
+    return ordem.map(function (k) { return por[k]; });
+  }
+
+  function mostrar() {
+    var bs = blocos(), com = bs.filter(function (b) { return b.v.length; }).length;
+    $('lista').innerHTML = bs.map(function (b, i) {
+      var u = b.v[0];
+      if (!u) return '<div class="card"><div class="g-top"><h2>' + esc(b.titulo) + '</h2><p>ainda não exportou</p></div></div>';
+      return '<div class="card"><div class="g-top"><h2>' + esc(b.titulo) + '</h2><p><span class="ok">recebido</span> · ' + esc(hora(u.criado_em)) + (u.lider ? ' · líder ' + esc(u.lider) : '') + '</p></div>' +
+        '<div class="row"><button class="btn" data-baixar="' + u.id + '">Baixar .md</button><button class="btn ghost" data-ver="' + i + '">Ver</button></div>' +
+        '<pre class="hide" id="pv-' + i + '">' + esc(u.md) + '</pre>' +
+        (b.v.length > 1 ? '<p class="vers">Versões anteriores: ' + b.v.slice(1).map(function (x) { return '<button data-baixar="' + x.id + '">' + esc(hora(x.criado_em)) + '</button>'; }).join(' · ') + '</p>' : '') +
+        '</div>';
+    }).join('');
+    $('todos').disabled = !itens.length;
+    $('hora').textContent = com + ' de ' + GRUPOS + ' grupos exportaram · ' + itens.length + ' envio(s) · atualizado ' + new Date().toLocaleTimeString('pt-BR');
+  }
+
+  $('lista').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-baixar]');
+    if (b) { var it = itens.filter(function (x) { return String(x.id) === b.dataset.baixar; })[0]; if (it) baixar(nomeDe(it), it.md); return; }
+    var v = e.target.closest('[data-ver]');
+    if (v) { var pv = $('pv-' + v.dataset.ver); var on = pv.classList.toggle('hide'); v.textContent = on ? 'Ver' : 'Esconder'; }
+  });
+  $('todos').addEventListener('click', function () {
+    var ult = blocos().filter(function (b) { return b.v.length; }).map(function (b) { return b.v[0].md; });
+    var d = new Date();
+    baixar('aroeira-entregas-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.md', ult.join('\n\n---\n\n'));
+  });
+  $('entrar').addEventListener('click', function () { carregar($('chave').value.trim()); });
+  $('chave').addEventListener('keydown', function (e) { if (e.key === 'Enter') carregar($('chave').value.trim()); });
+  $('atualizar').addEventListener('click', function () { carregar(chave()); });
+  $('sair').addEventListener('click', function () { guardar(''); itens = []; $('painel').classList.add('hide'); $('login').classList.remove('hide'); $('chave').value = ''; });
+  if (chave()) carregar(chave());
+})();
+</script>
+</body>
+</html>

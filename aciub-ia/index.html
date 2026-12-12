@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMIA ACIUB · Maturidade em IA dos associados</title>
+<meta name="description" content="Diagnóstico de maturidade em IA dos associados ACIUB. 10 perguntas, 2 minutos, índice de 0 a 100 comparado ao grupo ACIUB.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#036B2E">
+<style>
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/exo2-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}
+:root{--bg:#F5F7F3;--card:#fff;--soft:#EEF3EC;--line:#DCE4DA;--fg:#13241A;--fg2:#4B5C51;--fg3:#7A887E;--g:#036B2E;--g2:#02501F;--gl:#E3F0E6;--y:#FDCC00;--yl:#FFF6CC;--lime:#DCFF00;--wa:#25D366;--err:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:520px;padding:18px 20px 40px;display:flex;flex-direction:column;min-height:100vh}
+.mono{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.06em;color:var(--fg3);text-transform:lowercase}
+.h{font-family:'Exo 2',sans-serif;font-weight:900;letter-spacing:-.01em;line-height:1.08}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}
+.top img{height:32px;width:auto;display:block}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex;animation:in .28s cubic-bezier(0,0,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:16px 22px;border:0;border-radius:8px;background:var(--g);color:#fff;font-family:'Exo 2',sans-serif;font-weight:900;font-size:16px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--g2)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{background:#C9D1CB;color:#7A887E;cursor:default}
+.btn.wa{background:var(--wa);color:#05310F}
+.ghost{background:none;border:0;color:var(--fg2);font-family:Inter,sans-serif;font-size:14px;cursor:pointer;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+/* endosso copiloto crIAtivo */
+.endorse{font-family:'Exo 2',sans-serif;font-weight:700;font-size:13px;color:var(--fg2);white-space:nowrap}
+.endorse b.lk{font-weight:900;color:var(--fg)}
+.balloon{position:relative;display:inline-block;background:var(--lime);color:#000;padding:.16em .1em .14em;line-height:1;margin:0 .03em}
+.balloon::after{content:'';position:absolute;left:.1em;bottom:-.19em;border-left:.16em solid var(--lime);border-bottom:.2em solid transparent}
+/* intro */
+.hero{margin:auto 0 0}
+.hero .h{font-size:38px;margin:14px 0 16px;color:var(--fg)}
+.hero .h em{font-style:normal;background:var(--y);color:var(--fg);padding:0 .12em}
+.hero p{color:var(--fg2);font-size:16px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 10px}
+.fact b{display:block;font-family:'Exo 2',sans-serif;font-weight:900;font-size:24px;color:var(--g)}
+.fact span{font-size:12px;color:var(--fg2)}
+.proof{display:flex;gap:12px;align-items:center;background:var(--gl);border-radius:8px;padding:12px 14px;margin:0 0 20px;font-size:14px;line-height:1.4;color:var(--fg)}
+.proof b{font-family:'Exo 2',sans-serif;font-weight:900;font-size:26px;color:var(--g);flex:none}
+.fine{font-size:12px;color:var(--fg3);line-height:1.5;margin-top:14px;text-align:center}
+/* question */
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;margin-bottom:22px}
+.qtitle{font-size:26px;margin-bottom:8px}
+.qsub{color:var(--fg2);font-size:14px;line-height:1.45;margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--fg);font-family:Inter,sans-serif;font-size:15px;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#B7C7BA}
+.opt .n{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #B7C7BA;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-weight:700;font-size:12px;color:var(--fg2)}
+.opt.sel{border-color:var(--g);background:var(--gl)}
+.opt.sel .n{background:var(--g);border-color:var(--g);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.opt.sc{justify-content:center;font-family:'Exo 2',sans-serif;font-weight:900;font-size:22px;padding:18px 0}
+.opt.ns{background:none;border-style:dashed;color:var(--fg2);font-size:14px;justify-content:center}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+/* gate */
+.gate .h{font-size:32px;margin:6px 0 10px}
+.gate p{color:var(--fg2);line-height:1.5;margin-bottom:22px}
+label{display:block;font-size:13px;color:var(--fg2);margin:14px 0 6px}
+input{width:100%;min-height:52px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--fg);font-family:Inter,sans-serif;font-size:17px;padding:12px 14px;outline:none}
+input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(3,107,46,.12)}
+.err{color:var(--err);font-size:13px;min-height:18px;margin-top:6px}
+.okbox{display:flex;flex-direction:column;gap:6px;background:var(--gl);border:1px solid var(--g);border-radius:8px;padding:14px;margin:14px 0}
+.okbox b{font-family:'Exo 2',sans-serif;font-weight:900;font-size:30px;color:var(--g);letter-spacing:1px}
+.okbox span:last-child{color:var(--fg2);font-size:14px;line-height:1.4}
+.lockwrap{position:relative;margin:10px 0 4px}
+.lockwrap .blur{filter:blur(9px);opacity:.7;pointer-events:none}
+.lockmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px;gap:6px}
+.lockmsg b{font-family:'Exo 2',sans-serif;font-weight:900;font-size:22px}
+.lockmsg span{color:var(--fg2);font-size:14px;line-height:1.4}
+#fakeradar svg{display:block;width:100%;max-width:340px;margin:6px auto 4px}
+/* result */
+.score{display:flex;align-items:flex-end;gap:14px;margin:8px 0 6px}
+.score .num{font-family:'Exo 2',sans-serif;font-weight:900;font-size:84px;line-height:.9;color:var(--g)}
+.score .of{color:var(--fg3);font-size:14px;padding-bottom:10px}
+.lvl{display:inline-block;align-self:flex-start;background:var(--y);color:var(--fg);font-family:'Exo 2',sans-serif;font-weight:900;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+.lvldesc{color:var(--fg2);font-size:15px;line-height:1.5;margin:12px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px}
+/* placar ACIUB */
+.placar .h{font-size:20px;margin:6px 0 4px}
+.placar .sub{color:var(--fg2);font-size:13px;line-height:1.45;margin-bottom:14px}
+.track{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#E4E9E3 0 29%,#D5DED6 29% 49%,#C6D4C8 49% 67%,#B4C8B8 67% 84%,#9FBAA5 84% 100%);margin:34px 0 30px}
+.pin{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.pin.you{background:var(--g)}
+.pin.grp{background:var(--y)}
+.pin span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'Exo 2',sans-serif;font-weight:900;font-size:12px}
+.pin.you span{bottom:18px;color:var(--g)}
+.pin.grp span{top:18px;color:#7A6300}
+.dist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;height:92px;margin-top:6px}
+.dist div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.dist i{display:block;width:100%;background:#C6D4C8;border-radius:3px 3px 0 0;min-height:3px}
+.dist div.me i{background:var(--g)}
+.dist b{font-family:'Exo 2',sans-serif;font-weight:900;font-size:13px;color:var(--fg2)}
+.dist div.me b{color:var(--g)}
+.distlab{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:10px;color:var(--fg3);text-align:center;margin-top:4px}
+.placar .note{font-size:12px;color:var(--fg3);line-height:1.45;margin-top:12px}
+.insight .h{font-size:22px;margin:8px 0}
+.insight p{color:var(--fg2);line-height:1.5;font-size:15px}
+.ns-note{border-left:3px solid var(--y);padding:2px 0 2px 12px;color:var(--fg2);font-size:14px;line-height:1.5;margin:6px 0 16px}
+/* agenda */
+.agenda .h{font-size:20px;margin:6px 0 10px}
+.ev{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev .d{flex:none;width:84px;font-family:'Exo 2',sans-serif;font-weight:900;font-size:13px;color:var(--g);line-height:1.2;text-transform:uppercase}
+.ev p{font-size:14px;line-height:1.45;color:var(--fg2)}
+.ev p b{color:var(--fg)}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.foot img{height:24px;width:auto}
+/* lgpd */
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--fg2);cursor:pointer}
+.chk input{flex:none;width:20px;height:20px;min-height:0;margin-top:1px;padding:0;accent-color:var(--g);box-shadow:none}
+.chk a,.fine a,.foot a,.ck a{color:var(--fg);text-underline-offset:3px}
+.legal{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px}
+.legal a,.legal button{color:var(--fg3);font-size:12px;padding:0;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:Inter,sans-serif}
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;justify-content:center;padding:0 12px 12px}
+.ck.on{display:flex}
+.ck>div{width:100%;max-width:520px;background:#fff;border:1px solid var(--g);border-radius:10px;padding:16px;box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+.ck b{display:block;font-family:'Exo 2',sans-serif;font-weight:900;font-size:16px;margin-bottom:6px}
+.ck p{font-size:13px;line-height:1.5;color:var(--fg2);margin-bottom:12px}
+.ck .row{display:flex;gap:8px}
+.ck .row button{flex:1;min-height:46px;border-radius:8px;font-family:'Exo 2',sans-serif;font-weight:900;font-size:13px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.ck .sim{background:var(--g);color:#fff;border:0}
+.ck .nao{background:none;color:var(--fg);border:1px solid #B7C7BA}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<img src="/aciub-ia/aciub.png" alt="ACIUB" width="150" height="32">
+<span class="mono">// imia aciub</span>
+</div>
+
+<!-- INTRO -->
+<section class="screen on" id="s-intro">
+<div class="hero">
+<span class="mono">// para associados aciub</span>
+<h1 class="h">quanto a IA já virou <em>jeito de trabalhar</em> na sua empresa?</h1>
+<p>O IMIA é o índice de maturidade em inteligência artificial, de 0 a 100. Responda pela sua empresa e veja onde ela está em relação às outras associadas da ACIUB.</p>
+<div class="facts">
+<div class="fact"><b>10</b><span>perguntas</span></div>
+<div class="fact"><b>2</b><span>minutos</span></div>
+<div class="fact"><b>0–100</b><span>seu índice</span></div>
+</div>
+<div class="proof"><b id="introN">29</b><span>empresas associadas já responderam. O grupo ACIUB marcou <b id="introIdx" style="font-size:inherit;color:inherit">52,2</b>, nível Praticante.</span></div>
+<button class="btn" id="go">Começar</button>
+<p class="fine">Responda pela empresa, não por você. O índice aparece na hora, sem cadastro.</p>
+</div>
+</section>
+
+<!-- QUESTION -->
+<section class="screen" id="s-q">
+<div class="prog"><i id="pbar"></i></div>
+<div class="qmeta"><span class="mono" id="qnum"></span><span class="mono" id="qdim"></span></div>
+<h2 class="h qtitle" id="qtitle"></h2>
+<p class="qsub" id="qsub"></p>
+<div class="opts" id="opts"></div>
+<div class="qnav"><button class="ghost" id="back">voltar</button><span class="mono" id="qleft"></span></div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="s-res">
+<span class="mono" id="rhello">// o imia da sua empresa</span>
+<div class="score"><span class="num" id="rnum">0</span><span class="of">de 100</span></div>
+<span class="lvl" id="rlvl"></span>
+<p class="lvldesc" id="rdesc"></p>
+
+<!-- placar do grupo ACIUB -->
+<div class="card placar" id="placar">
+<span class="mono">// placar aciub</span>
+<h3 class="h" id="ptitle"></h3>
+<p class="sub" id="psub"></p>
+<div class="track" id="track"><span class="pin grp" id="pgrp"><span id="pgrpl"></span></span><span class="pin you" id="pyou"><span>sua empresa</span></span></div>
+<div class="dist" id="dist"></div>
+<div class="distlab"><span>Emergente</span><span>Explorador</span><span>Praticante</span><span>Integrador</span><span>Transfor&shy;mador</span></div>
+<p class="note" id="pnote"></p>
+</div>
+
+<!-- radar sempre bloqueado: só abre na devolutiva -->
+<div class="card gate" id="locked">
+<span class="mono">// as cinco dimensões</span>
+<div class="lockwrap"><div class="blur" id="fakeradar"></div><div class="lockmsg"><b>Seu radar está pronto.</b><span>Ele abre na devolutiva individual: 30 minutos com o Fred Parreira, sem custo para associados ACIUB, lendo as cinco dimensões da sua empresa.</span></div></div>
+<form id="f" novalidate>
+<label for="nome">Seu nome</label>
+<input id="nome" autocomplete="name" placeholder="Como você prefere ser chamado">
+<label for="wa">WhatsApp</label>
+<input id="wa" inputmode="tel" autocomplete="tel" placeholder="(34) 99999-9999">
+<label for="emp">Empresa</label>
+<input id="emp" autocomplete="organization" placeholder="Nome da empresa">
+<label class="chk" for="aceite"><input type="checkbox" id="aceite"><span>Concordo em compartilhar meu nome, WhatsApp, empresa e as respostas deste diagnóstico com Fred Parreira e o time do copiloto crIAtivo e com a ACIUB, para receber o resultado, agendar a devolutiva e ser convidado para os encontros do programa de IA da ACIUB, conforme a <a href="/aciub-ia/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+<label class="chk" for="aceitemkt"><input type="checkbox" id="aceitemkt"><span>Quero receber conteúdos e convites sobre IA pelo WhatsApp. Opcional, dá para sair quando quiser.</span></label>
+<div class="err" id="err"></div>
+<button class="btn wa" id="see" type="submit" style="margin-top:8px">Agendar minha devolutiva</button>
+<p class="fine">Ao enviar, o WhatsApp abre com a mensagem pronta para o nosso time. Seus dados ficam com o copiloto crIAtivo (FP Projetos e Treinamentos em Inovação LTDA) e com a ACIUB, não são vendidos nem repassados a terceiros. Você pode pedir a exclusão a qualquer momento.</p>
+</form>
+<div id="done" style="display:none">
+<div class="okbox"><span class="mono">// pedido registrado</span><b id="okcode"></b><span>Guarde este código. É com ele que o Fred abre o seu radar na devolutiva.</span></div>
+<a class="btn wa" id="wabtn" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+<p class="fine">Se o WhatsApp não abriu sozinho, toque no botão. O time responde por lá para marcar o horário.</p>
+</div>
+</div>
+
+<!-- depois do envio: leitura do índice, sem radar -->
+<div id="details" style="display:none">
+<div class="card insight">
+<span class="mono">// o que o seu índice diz</span>
+<h3 class="h" id="ititle"></h3>
+<p id="itext"></p>
+</div>
+<div class="ns-note" id="nsnote" style="display:none"></div>
+<div class="ns-note" id="obsnote" style="display:none"></div>
+</div>
+
+<!-- próximos encontros do programa -->
+<div class="card agenda">
+<span class="mono">// próximos passos na aciub</span>
+<h3 class="h">O resultado do grupo vira programa.</h3>
+<div class="ev"><span class="d">Fim de jan</span><p><b>Devolutiva coletiva, online.</b> O resultado das associadas, os três perfis de empresa e o que cada perfil pede. Aberta a todos os associados.</p></div>
+<div class="ev"><span class="d">23 fev</span><p><b>Workshop presencial de IA.</b> Na ACIUB, com o Fred Parreira e o Flávio, para quem quer levar a IA para o processo da empresa.</p></div>
+<div class="ev"><span class="d">A combinar</span><p><b>Devolutiva individual.</b> 30 minutos para ler o radar da sua empresa. É só enviar o formulário acima.</p></div>
+</div>
+
+<div class="foot">
+<img src="/aciub-ia/aciub.png" alt="ACIUB" width="113" height="24">
+<span class="endorse">IMIA por <b class="lk">copiloto cr<b class="balloon">IA</b>tivo</b></span>
+</div>
+</section>
+<div class="legal" style="margin-top:22px"><a href="/aciub-ia/privacidade.html" target="_blank" rel="noopener">Política de privacidade e cookies</a><button type="button" id="ckpref">Preferências de privacidade</button></div>
+</div>
+
+<script>
+var WA_COMERCIAL = '5511920293126'; // WhatsApp do time comercial, só números, com 55 e DDD
+// Rodada contínua: separa estas respostas da coleta do evento (17/11/2026), que é a linha de base.
+var ORIGEM = (function(){ try{ var o = new URLSearchParams(location.search).get('o'); return o ? o.replace(/[^\w-]/g,'').slice(0,30) : 'direto' }catch(e){ return 'direto' } })();
+var EVENTO = 'ACIUB rodada contínua · desde 12/2026 · origem '+ORIGEM;
+var DIMS = {A:'Alinhamento estratégico',C:'Cultura e fluência',D:'Dados e tecnologia',G:'Governança e riscos',I:'Adoção e integração'};
+// Linha de base: coleta do evento de 17/11/2026, 29 respostas válidas (deck IMIA-Aciub v3).
+var BASE = {n:29, idx:52.2, dims:{A:62.0,C:46.7,D:57.2,G:38.4,I:56.7}, niveis:[4,8,11,6,0], quando:'evento de 17/11/2026'};
+var PLACAR = BASE; // substituído pelo placar vivo se /api/aciub-ia/placar responder
+var S5 = [['0',0],['1',1],['2',2],['3',3],['4',4],['5',5]];
+var Q = [
+{d:'P',perfil:1,k:'P1',f:'porte',t:'Qual é o porte da empresa?',s:'Pelo faturamento anual, na classificação usada pela ACIUB.',o:[
+['MEI',null],['Microempresa',null],['Pequena empresa',null],['Média empresa',null],['Grande empresa',null]]},
+{d:'P',perfil:1,k:'P2',f:'setor',t:'Em qual setor a empresa atua?',s:'Escolha o principal.',o:[
+['Indústria',null],['Comércio',null],['Serviços',null],['Agronegócio',null],['Saúde',null],['Tecnologia',null],['Outro',null]]},
+{d:'A',k:'Q16',f:'visão de IA não comunicada pela liderança',t:'A liderança comunica uma visão clara do papel da IA no futuro da empresa?',s:'0 = nenhuma visão comunicada · 5 = visão clara, dita e repetida.',sc:1,o:S5},
+{d:'A',k:'Q15',f:'liderança não incentiva o uso',t:'Como os líderes da empresa tratam o uso de IA no dia a dia?',s:'Pense em diretores, gerentes e coordenadores.',o:[
+['Desincentivam ou proíbem',0],['Não falam sobre o tema',1.25],['Permitem, mas não incentivam',2.5],['Incentivam ativamente',3.75],['Incentivam, dão o exemplo e abrem espaço na agenda',5]]},
+{d:'C',k:'Q17',f:'ninguém a quem recorrer',t:'Quando alguém trava em algo com IA, tem a quem recorrer?',s:'Uma pessoa de referência, não um tutorial.',o:[
+['Não tem a quem recorrer',0],['Tem, mas fora do próprio time',2.5],['Tem, dentro do próprio time',5]]},
+{d:'C',k:'Q18c',f:'times sem habilidade para usar IA',t:'Os times têm as habilidades necessárias para usar IA bem no dia a dia?',s:'0 = ninguém sabe usar · 5 = a maioria usa bem.',sc:1,o:S5},
+{d:'D',k:'Q18a',f:'dado difícil de acessar',t:'É fácil para as pessoas acessar a informação ou o dado de que precisam para trabalhar?',s:'0 = muito difícil · 5 = muito fácil.',sc:1,o:S5},
+{d:'D',k:'Q18b',f:'processos não documentados',t:'Os processos estão documentados o suficiente para saber onde a IA entraria?',s:'0 = nada documentado · 5 = tudo documentado.',sc:1,o:S5},
+{d:'G',k:'Q11',f:'uso fora do homologado ou sem regra clara',t:'As pessoas usam IA por conta própria, fora das ferramentas homologadas pela empresa?',s:'Conta pessoal de ChatGPT, Gemini, WhatsApp e outras.',o:[
+['Usam com frequência',0],['Usam às vezes',2.5],['Não usam',5],['Não existe regra clara do que é permitido',0]]},
+{d:'G',k:'Q12',f:'entregas com IA saem sem conferência',t:'Antes de uma entrega feita com IA sair, o que normalmente acontece?',s:'Relatório, proposta, e-mail, análise.',o:[
+['Sai como veio da IA',0],['Alguém relê por cima, sem conferir nada',1.7],['Os fatos ou os números são conferidos na fonte',3.3],['Confere-se na fonte e outra pessoa ainda revisa',5],['A IA ainda não entra nas entregas',null]]},
+{d:'I',k:'Q5',f:'IA quase não entra nas entregas',t:'Com que frequência a IA entra nas entregas de trabalho das equipes?',s:'Na média da empresa, não nos casos de exceção.',o:[
+['Nunca',0],['Algumas vezes por mês',1.25],['Toda semana',2.5],['Quase todo dia',3.75],['Várias vezes ao dia',5]]},
+{d:'I',k:'Q20',f:'IA não mudou o processo',t:'Quando a IA entrou no trabalho, o jeito de trabalhar mudou?',s:'Olhe para o processo, não para a pessoa.',o:[
+['A IA não entrou',0],['Cada um usa por fora; o processo continua igual',1.25],['Pequenos ajustes no processo existente',2.5],['Etapas foram redesenhadas',3.75],['Criamos fluxos novos a partir da colaboração entre gente e IA',5]]}
+];
+var NPERFIL = Q.filter(function(q){return q.perfil}).length, NITENS = Q.length - NPERFIL;
+var LV = [
+{n:'Emergente',min:0,d:'Uso isolado. Sem ferramenta oficial e sem quem ensine. A boa notícia: quem começa agora já começa com método.'},
+{n:'Explorador',min:29,d:'Experimentos soltos. Sem política e sem processo com IA. O ganho existe, mas fica com quem gosta do assunto.'},
+{n:'Praticante',min:49,d:'Uso regular e com algum método, mas o processo continua o mesmo. É o ponto em que a maioria das empresas trava.'},
+{n:'Integrador',min:67,d:'Política, ferramenta homologada, processo redesenhado e direção comunicada. Falta escalar e medir.'},
+{n:'Transformador',min:84,d:'A IA faz parte do desenho do trabalho, com ganho medido. O desafio agora é manter a dianteira.'}
+];
+var INS = {
+A:['A IA ainda não tem dono na estratégia.','Sem dono e sem meta, a IA vira hobby de quem gosta do assunto. O primeiro passo é decidir onde ela precisa dar retorno, e quem responde por isso.'],
+C:['O ganho está nas pessoas, e sai pela porta com elas.','Quando cada um aprende sozinho, o que funciona não é replicado. Formação prática e referências internas transformam uso individual em capacidade da empresa.'],
+D:['O dado é o gargalo.','A IA é tão boa quanto o que você entrega a ela. Antes de escolher ferramenta, vale saber quais processos já têm dado e documento prontos para usar.'],
+G:['O uso acontece por fora, e o risco também.','Sem regra escrita e ferramenta oficial, a equipe usa contas pessoais, às vezes com dado sensível. Regra e ferramenta precisam chegar juntas. No grupo ACIUB, este é o ponto mais baixo.'],
+I:['A IA entrou nas pessoas e parou na porta do processo.','É no processo, com dono e medição de antes e depois, que o ganho vira número para a diretoria.']
+};
+var ans = new Array(Q.length).fill(null), cur = 0, result = null, lead = null;
+
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function renderQ(){
+var q = Q[cur];
+$('pbar').style.width = (cur/Q.length*100)+'%';
+$('qnum').textContent = q.perfil ? '// sobre a empresa '+(cur+1)+' de '+NPERFIL : '// pergunta '+(cur-NPERFIL+1)+' de '+NITENS;
+$('qdim').textContent = q.perfil ? 'perfil' : DIMS[q.d].toLowerCase();
+$('qtitle').textContent = q.t;
+$('qsub').textContent = q.s;
+$('qleft').textContent = Q.length-cur-1 > 0 ? 'faltam '+(Q.length-cur-1) : 'última';
+var h = '';
+if(q.sc){ h += '<div class="scale">'; q.o.forEach(function(o,i){h += '<button class="opt sc'+(ans[cur]===i?' sel':'')+'" data-v="'+i+'">'+o[0]+'</button>'}); h += '</div>'; }
+else q.o.forEach(function(o,i){h += '<button class="opt'+(ans[cur]===i?' sel':'')+'" data-v="'+i+'"><span class="n">'+(i+1)+'</span><span>'+esc(o[0])+'</span></button>'});
+if(!q.perfil) h += '<button class="opt ns'+(ans[cur]==='ns'?' sel':'')+'" data-v="ns">Não sei</button>';
+$('opts').innerHTML = h;
+$('back').style.visibility = cur===0 ? 'hidden' : 'visible';
+}
+$('opts').addEventListener('click',function(e){
+var b = e.target.closest('.opt'); if(!b) return;
+var v = b.getAttribute('data-v'); ans[cur] = v==='ns' ? 'ns' : +v;
+document.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel');
+setTimeout(function(){ if(cur < Q.length-1){cur++;renderQ()} else {$('pbar').style.width='100%';compute();lead={nome:'',wa:'',emp:'',codigo:genCode()};registrar();renderScore();show('s-res')} },220);
+});
+$('back').addEventListener('click',function(){ if(cur>0){cur--;renderQ()} });
+$('go').addEventListener('click',function(){cur=0;renderQ();show('s-q')});
+
+function perfilTxt(k){ for(var i=0;i<Q.length;i++){ if(Q[i].k===k){ var a=ans[i]; return (a===null||a==='ns')?'':Q[i].o[a][0] } } return '' }
+function compute(){
+var by = {}; Object.keys(DIMS).forEach(function(k){by[k]=[]});
+var ns = 0;
+Q.forEach(function(q,i){ if(q.perfil) return; if(ans[i]==='ns'){ns++} else if(ans[i]!==null){ var v = q.o[ans[i]][1]; if(v!==null) by[q.d].push(v) } });
+var dims = {}, sum = 0, cnt = 0;
+Object.keys(DIMS).forEach(function(k){
+if(by[k].length){ var m = by[k].reduce(function(a,b){return a+b},0)/by[k].length; dims[k]=m*20; sum+=m; cnt++ } else dims[k]=null;
+});
+var idx = cnt ? Math.round(sum/cnt*20*10)/10 : 0;
+var lvl = 0; LV.forEach(function(l,i){ if(idx >= l.min) lvl = i });
+var low = null; Object.keys(dims).forEach(function(k){ if(dims[k]!==null && (low===null || dims[k] < dims[low])) low = k });
+result = {idx:idx, lvl:lvl, dims:dims, ns:ns, low:low};
+}
+
+function fmt(n){return (Math.round(n*10)/10).toFixed(1).replace('.',',')}
+function digits(s){return String(s).replace(/\D/g,'')}
+$('wa').addEventListener('input',function(){
+var d = digits(this.value).slice(0,11), o = d;
+if(d.length>2) o = '('+d.slice(0,2)+') '+d.slice(2);
+if(d.length>7) o = '('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);
+this.value = o;
+});
+
+function genCode(){ var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789', c=''; for(var i=0;i<5;i++) c+=A[Math.floor(Math.random()*A.length)]; return 'IMIA-'+c }
+function waURL(){
+var r = result;
+var msg = 'Olá! Sou '+lead.nome+(lead.emp?', da '+lead.emp:'')+'. Fiz o IMIA da ACIUB.\n'+
+'Índice: '+fmt(r.idx)+' (Nível '+(r.lvl+1)+', '+LV[r.lvl].n+')\nCódigo: '+lead.codigo+'\nQuero agendar a devolutiva com o Fred.';
+return 'https://wa.me/'+WA_COMERCIAL+'?text='+encodeURIComponent(msg);
+}
+$('f').addEventListener('submit',function(e){
+e.preventDefault();
+var nome = $('nome').value.trim(), wa = digits($('wa').value), emp = $('emp').value.trim();
+if(nome.length < 2){ $('err').textContent = 'Diga o seu nome.'; return }
+if(wa.length < 10){ $('err').textContent = 'Confira o WhatsApp, com DDD.'; return }
+if(emp.length < 2){ $('err').textContent = 'Diga o nome da empresa.'; return }
+if(!$('aceite').checked){ $('err').textContent = 'Para enviar, marque que concorda em compartilhar seus dados.'; return }
+$('err').textContent = '';
+lead.nome = nome; lead.wa = wa; lead.emp = emp; lead.identificado = true; lead.aceite = true; lead.aceiteMkt = $('aceitemkt').checked;
+var url = waURL();
+try{ window.open(url, '_blank') }catch(err){}
+registrar();
+$('wabtn').href = url; $('okcode').textContent = lead.codigo;
+$('f').style.display = 'none'; $('done').style.display = 'block';
+renderDetails(); $('details').style.display = 'block';
+});
+
+function preAnalise(){
+var r = result, ks = Object.keys(DIMS), hi = null;
+ks.forEach(function(k){ if(r.dims[k]!==null && (hi===null || r.dims[k] > r.dims[hi])) hi = k });
+var crit = [], ns = [];
+Q.forEach(function(q,i){ if(q.perfil) return; if(ans[i]==='ns') ns.push(q.f); else if(ans[i]!==null){ var v = q.o[ans[i]][1]; if(v!==null && v<=1.7) crit.push(q.f) } });
+var t = 'Índice '+fmt(r.idx)+' · Nível '+(r.lvl+1)+' '+LV[r.lvl].n+' (grupo ACIUB: '+fmt(PLACAR.idx)+').';
+if(perfilTxt('P1')) t += ' Porte: '+perfilTxt('P1')+'. Setor: '+(perfilTxt('P2')||'não informado')+'.';
+if(hi) t += ' Mais forte: '+DIMS[hi]+' ('+fmt(r.dims[hi])+').';
+if(r.low) t += ' Mais baixo: '+DIMS[r.low]+' ('+fmt(r.dims[r.low])+').';
+t += ' Pontos críticos: '+(crit.length?crit.join('; '):'nenhum')+'.';
+t += ' Não soube responder: '+(ns.length?ns.join('; '):'nada')+'.';
+t += ' Pauta sugerida para a devolutiva: '+INS[r.low||'I'][0];
+return {texto:t, forte:hi?DIMS[hi]:'', crit:crit};
+}
+function payload(){
+var r = result, d = r.dims, pa = preAnalise(), it = {};
+Q.forEach(function(q,i){ var a = ans[i]; it[q.k] = q.perfil ? (a===null?'':q.o[a][0]) : (a==='ns'?'NS':(a===null?'':(q.o[a][1]===null?'NA':q.o[a][1]))) });
+return {codigo:lead.codigo, evento:EVENTO, origem:ORIGEM, porte:perfilTxt('P1'), setor:perfilTxt('P2'),
+nome:lead.nome, whatsapp:lead.wa, empresa:lead.emp, identificado:!!lead.identificado,
+indice:r.idx, nivel:LV[r.lvl].n, alinhamento:d.A, cultura:d.C, dados:d.D, governanca:d.G, adocao:d.I,
+baixo:r.low?DIMS[r.low]:'', forte:pa.forte, naoSei:r.ns, itens:it, pre:pa.texto, ua:navigator.userAgent.slice(0,120)};
+}
+function hasGAS(){ return typeof google !== 'undefined' && google.script && google.script.run }
+function registrar(){ if(!hasGAS()) return; try{ google.script.run.registrar(payload()) }catch(e){} }
+var RL = {A:'Alinhamento',C:'Cultura',D:'Dados',G:'Governança',I:'Adoção'};
+function radarSVG(vals, low){
+var cx=170, cy=160, R=105, ks=Object.keys(RL), h='<svg viewBox="0 0 340 320" role="img" aria-label="Radar das cinco dimensões">';
+function pt(i,r){ var a=(-90+i*72)*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)] }
+[25,50,75,100].forEach(function(g){ h+='<polygon points="'+ks.map(function(k,i){return pt(i,R*g/100).join(',')}).join(' ')+'" fill="none" stroke="#C6D4C8" stroke-width="1"/>' });
+ks.forEach(function(k,i){ var p=pt(i,R); h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#C6D4C8"/>' });
+h+='<polygon points="'+ks.map(function(k,i){return pt(i,R*(vals[k]||0)/100).join(',')}).join(' ')+'" fill="rgba(3,107,46,.22)" stroke="#036B2E" stroke-width="2.5" stroke-linejoin="round"/>';
+ks.forEach(function(k,i){ var p=pt(i,R*(vals[k]||0)/100), l=pt(i,R+26), an=i===0?'middle':(i<3?'start':'end');
+h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#036B2E"/>';
+h+='<text x="'+l[0]+'" y="'+(l[1]-2)+'" text-anchor="'+an+'" font-family="Exo 2,sans-serif" font-weight="700" font-size="12" fill="#13241A">'+RL[k]+'</text>';
+h+='<text x="'+l[0]+'" y="'+(l[1]+13)+'" text-anchor="'+an+'" font-family="Exo 2,sans-serif" font-weight="900" font-size="13" fill="#4B5C51">'+(vals[k]===null?'não sei':fmt(vals[k]))+'</text>' });
+return h+'</svg>';
+}
+
+// ---- placar ACIUB: linha de base do evento + placar vivo quando a API existir ----
+function renderIntro(){ $('introN').textContent = PLACAR.n; $('introIdx').textContent = fmt(PLACAR.idx) }
+function loadPlacar(){
+try{
+fetch('/api/aciub-ia/placar',{cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null }).then(function(p){
+if(p && p.n >= BASE.n && typeof p.idx === 'number' && p.niveis && p.niveis.length===5){ PLACAR = {n:p.n, idx:p.idx, niveis:p.niveis, dims:p.dims||BASE.dims, quando:p.atualizado?('atualizado em '+p.atualizado):'placar vivo', vivo:true}; renderIntro(); if(result) renderPlacar() }
+}).catch(function(){});
+}catch(e){}
+}
+function renderPlacar(){
+var r = result, p = PLACAR, diff = r.idx - p.idx;
+$('ptitle').textContent = Math.abs(diff) < 1 ? 'Sua empresa está na média do grupo ACIUB.' : (diff > 0 ? 'Sua empresa está '+fmt(diff)+' pontos acima do grupo ACIUB.' : 'Sua empresa está '+fmt(-diff)+' pontos abaixo do grupo ACIUB.');
+$('psub').textContent = 'O grupo marcou '+fmt(p.idx)+', com '+p.n+' empresas associadas ('+p.quando+').';
+$('pyou').style.left = Math.max(2,Math.min(98,r.idx))+'%';
+$('pgrp').style.left = Math.max(2,Math.min(98,p.idx))+'%';
+$('pgrpl').textContent = 'ACIUB '+fmt(p.idx);
+var mx = Math.max.apply(null, p.niveis.concat([1])), h = '';
+p.niveis.forEach(function(v,i){ h += '<div'+(i===r.lvl?' class="me"':'')+'><b>'+v+'</b><i style="height:'+Math.round(v/mx*62)+'px"></i></div>' });
+$('dist').innerHTML = h;
+var same = p.niveis[r.lvl];
+$('pnote').textContent = 'Em destaque, o nível da sua empresa: '+same+(same===1?' empresa do grupo está':' empresas do grupo estão')+' no nível '+LV[r.lvl].n+'. O placar é a soma anônima das respostas, sem identificar ninguém.';
+}
+function renderScore(){
+var r = result;
+$('rlvl').textContent = 'Nível '+(r.lvl+1)+' · '+LV[r.lvl].n;
+$('rdesc').textContent = LV[r.lvl].d;
+renderPlacar();
+$('fakeradar').innerHTML = radarSVG({A:62,C:44,D:70,G:38,I:55}, null);
+$('locked').style.display = 'block'; $('details').style.display = 'none'; $('f').style.display = 'block'; $('done').style.display = 'none';
+var n = 0, el = $('rnum'), step = Math.max(r.idx/30, .5);
+(function tick(){ n = Math.min(r.idx, n+step); el.textContent = fmt(n); if(n<r.idx) requestAnimationFrame(tick) })();
+}
+function renderDetails(){
+var r = result, first = lead.nome.split(' ')[0], low = r.low || 'I', pa = preAnalise();
+$('rhello').textContent = '// '+first.toLowerCase()+', '+lead.emp.toLowerCase()+', o imia da sua empresa';
+$('ititle').textContent = INS[low][0]; $('itext').textContent = INS[low][1];
+if(r.ns > 0){
+$('nsnote').style.display = 'block';
+$('nsnote').textContent = 'Você marcou “não sei” em '+r.ns+(r.ns>1?' perguntas':' pergunta')+'. Isso também é um diagnóstico: quem decide ainda não enxerga onde a IA está na empresa. O IMIA completo responde isso ouvindo as pessoas, área por área.';
+} else $('nsnote').style.display = 'none';
+if(pa.crit.length){
+$('obsnote').style.display = 'block';
+$('obsnote').textContent = 'Para levar à devolutiva: '+pa.crit.slice(0,3).join('; ')+'.';
+} else $('obsnote').style.display = 'none';
+}
+$('wabtn').addEventListener('click',function(){
+if(hasGAS() && lead){ try{ google.script.run.marcarClique(lead.codigo) }catch(e){} }
+});
+renderIntro(); loadPlacar();
+</script>
+<div class="ck" id="ck" role="dialog" aria-live="polite" aria-label="Privacidade"><div>
+<b>Sua privacidade.</b>
+<p>Esta página não usa cookies de publicidade. Usamos só o essencial para ela funcionar e, se você aceitar, registramos como o diagnóstico é preenchido (respostas, etapas e o que for digitado no formulário, mesmo antes de enviar) para melhorar a devolutiva e falar com você. <a href="/aciub-ia/privacidade.html" target="_blank" rel="noopener">Saiba mais</a>.</p>
+<div class="row"><button type="button" class="nao" id="cknao">Só o essencial</button><button type="button" class="sim" id="cksim">Aceitar</button></div>
+</div></div>
+<script src="/aciub-ia/rastro.js?v=3"></script>
+</body>
+</html>

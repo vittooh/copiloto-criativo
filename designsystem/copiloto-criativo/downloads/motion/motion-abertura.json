@@ -1,0 +1,248 @@
+{
+  "peca": "abertura",
+  "nome": "Abertura autodemonstrativa",
+  "secao": "6.3",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 96,
+  "duracao_s": 3.2,
+  "quadro_png": 90,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "palavras": [
+      "Problema.",
+      "Protótipo."
+    ],
+    "itens": [
+      "Legenda",
+      "Motion",
+      "Trilha"
+    ],
+    "titulo": "Projeto salvo",
+    "status": "Pronto"
+  },
+  "faixas": [
+    {
+      "elemento": "kw0",
+      "propriedade": "o",
+      "quadro_entrada": 2,
+      "duracao_quadros": 1,
+      "quadro_saida": 3,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "palavra-chave cinética"
+    },
+    {
+      "elemento": "kw0",
+      "propriedade": "x",
+      "quadro_entrada": 2,
+      "duracao_quadros": 4,
+      "quadro_saida": 6,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "kw0",
+      "propriedade": "y",
+      "quadro_entrada": 2,
+      "duracao_quadros": 4,
+      "quadro_saida": 6,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "kw0",
+      "propriedade": "o",
+      "quadro_entrada": 20,
+      "duracao_quadros": 1,
+      "quadro_saida": 21,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "kw1",
+      "propriedade": "o",
+      "quadro_entrada": 20,
+      "duracao_quadros": 1,
+      "quadro_saida": 21,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "kw1",
+      "propriedade": "x",
+      "quadro_entrada": 20,
+      "duracao_quadros": 4,
+      "quadro_saida": 24,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "kw1",
+      "propriedade": "y",
+      "quadro_entrada": 20,
+      "duracao_quadros": 4,
+      "quadro_saida": 24,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "p0",
+      "propriedade": "x",
+      "quadro_entrada": 44,
+      "duracao_quadros": 1,
+      "quadro_saida": 45,
+      "easing": "corte",
+      "de": 455,
+      "para": 455
+    },
+    {
+      "elemento": "p0",
+      "propriedade": "o",
+      "quadro_entrada": 44,
+      "duracao_quadros": 1,
+      "quadro_saida": 45,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "p0",
+      "propriedade": "s",
+      "quadro_entrada": 44,
+      "duracao_quadros": 3,
+      "quadro_saida": 47,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1,
+      "nota": "pop de entrada"
+    },
+    {
+      "elemento": "p0",
+      "propriedade": "x",
+      "quadro_entrada": 54,
+      "duracao_quadros": 6,
+      "quadro_saida": 60,
+      "easing": "saida",
+      "de": null,
+      "para": 369.5,
+      "nota": "empurra as anteriores em 6 quadros"
+    },
+    {
+      "elemento": "p1",
+      "propriedade": "x",
+      "quadro_entrada": 54,
+      "duracao_quadros": 1,
+      "quadro_saida": 55,
+      "easing": "corte",
+      "de": 553.5,
+      "para": 553.5
+    },
+    {
+      "elemento": "p1",
+      "propriedade": "o",
+      "quadro_entrada": 54,
+      "duracao_quadros": 1,
+      "quadro_saida": 55,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "p1",
+      "propriedade": "s",
+      "quadro_entrada": 54,
+      "duracao_quadros": 3,
+      "quadro_saida": 57,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1
+    },
+    {
+      "elemento": "p0",
+      "propriedade": "x",
+      "quadro_entrada": 64,
+      "duracao_quadros": 6,
+      "quadro_saida": 70,
+      "easing": "saida",
+      "de": null,
+      "para": 294,
+      "nota": "empurra as anteriores em 6 quadros"
+    },
+    {
+      "elemento": "p1",
+      "propriedade": "x",
+      "quadro_entrada": 64,
+      "duracao_quadros": 6,
+      "quadro_saida": 70,
+      "easing": "saida",
+      "de": null,
+      "para": 478
+    },
+    {
+      "elemento": "p2",
+      "propriedade": "x",
+      "quadro_entrada": 64,
+      "duracao_quadros": 1,
+      "quadro_saida": 65,
+      "easing": "corte",
+      "de": 649,
+      "para": 649
+    },
+    {
+      "elemento": "p2",
+      "propriedade": "o",
+      "quadro_entrada": 64,
+      "duracao_quadros": 1,
+      "quadro_saida": 65,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "p2",
+      "propriedade": "s",
+      "quadro_entrada": 64,
+      "duracao_quadros": 3,
+      "quadro_saida": 67,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1
+    },
+    {
+      "elemento": "toast",
+      "propriedade": "o",
+      "quadro_entrada": 70,
+      "duracao_quadros": 1,
+      "quadro_saida": 71,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "aviso \"pronto\""
+    },
+    {
+      "elemento": "toast",
+      "propriedade": "y",
+      "quadro_entrada": 70,
+      "duracao_quadros": 10,
+      "quadro_saida": 80,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    }
+  ]
+}

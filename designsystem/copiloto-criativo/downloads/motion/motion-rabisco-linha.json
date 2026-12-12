@@ -1,0 +1,181 @@
+{
+  "peca": "rabisco-linha",
+  "nome": "Rabisco que vira linha de três passos",
+  "secao": "4.1",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 70,
+  "duracao_s": 2.33,
+  "quadro_png": 66,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "passos": [
+      "você fala",
+      "a tela mostra",
+      "entendeu"
+    ]
+  },
+  "faixas": [
+    {
+      "elemento": "rabisco",
+      "propriedade": "draw",
+      "quadro_entrada": 2,
+      "duracao_quadros": 18,
+      "quadro_saida": 20,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "o rabisco se desenha em 0,6 s"
+    },
+    {
+      "elemento": "rabisco",
+      "propriedade": "o",
+      "quadro_entrada": 22,
+      "duracao_quadros": 12,
+      "quadro_saida": 34,
+      "easing": "entrada",
+      "de": 1,
+      "para": 0,
+      "nota": "vira a linha em 0,4 s"
+    },
+    {
+      "elemento": "linha",
+      "propriedade": "draw",
+      "quadro_entrada": 22,
+      "duracao_quadros": 12,
+      "quadro_saida": 34,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "pt0",
+      "propriedade": "o",
+      "quadro_entrada": 34,
+      "duracao_quadros": 1,
+      "quadro_saida": 35,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "os pontos acendem, 4 quadros cada"
+    },
+    {
+      "elemento": "pt0",
+      "propriedade": "s",
+      "quadro_entrada": 34,
+      "duracao_quadros": 4,
+      "quadro_saida": 38,
+      "easing": "passos",
+      "de": 1.3,
+      "para": 1
+    },
+    {
+      "elemento": "lb0",
+      "propriedade": "o",
+      "quadro_entrada": 34,
+      "duracao_quadros": 1,
+      "quadro_saida": 35,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "pt1",
+      "propriedade": "o",
+      "quadro_entrada": 38,
+      "duracao_quadros": 1,
+      "quadro_saida": 39,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "pt1",
+      "propriedade": "s",
+      "quadro_entrada": 38,
+      "duracao_quadros": 4,
+      "quadro_saida": 42,
+      "easing": "passos",
+      "de": 1.3,
+      "para": 1
+    },
+    {
+      "elemento": "lb1",
+      "propriedade": "o",
+      "quadro_entrada": 38,
+      "duracao_quadros": 1,
+      "quadro_saida": 39,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "pt2",
+      "propriedade": "o",
+      "quadro_entrada": 42,
+      "duracao_quadros": 1,
+      "quadro_saida": 43,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "pt2",
+      "propriedade": "s",
+      "quadro_entrada": 42,
+      "duracao_quadros": 4,
+      "quadro_saida": 46,
+      "easing": "passos",
+      "de": 1.3,
+      "para": 1
+    },
+    {
+      "elemento": "lb2",
+      "propriedade": "o",
+      "quadro_entrada": 42,
+      "duracao_quadros": 1,
+      "quadro_saida": 43,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "ok",
+      "propriedade": "o",
+      "quadro_entrada": 48,
+      "duracao_quadros": 1,
+      "quadro_saida": 49,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "check de conclusão"
+    },
+    {
+      "elemento": "ok",
+      "propriedade": "x",
+      "quadro_entrada": 48,
+      "duracao_quadros": 4,
+      "quadro_saida": 52,
+      "easing": "passos",
+      "de": -6,
+      "para": 0
+    },
+    {
+      "elemento": "ok",
+      "propriedade": "y",
+      "quadro_entrada": 48,
+      "duracao_quadros": 4,
+      "quadro_saida": 52,
+      "easing": "passos",
+      "de": -6,
+      "para": 0
+    }
+  ]
+}

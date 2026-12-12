@@ -1,0 +1,55 @@
+{
+  "peca": "etiqueta-camera",
+  "nome": "Etiqueta de câmera",
+  "secao": "2.3",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 90,
+  "duracao_s": 3,
+  "quadro_png": 10,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "camera": "Câmera 2",
+    "nota": "sem gravar"
+  },
+  "faixas": [
+    {
+      "elemento": "rec",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "nota",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "ponto",
+      "propriedade": "blink",
+      "quadro_entrada": 0,
+      "duracao_quadros": 90,
+      "quadro_saida": 90,
+      "easing": "corte",
+      "ligado_quadros": 30,
+      "desligado_quadros": 15,
+      "nota": "pisca: 1 s ligado, 0,5 s desligado"
+    }
+  ]
+}

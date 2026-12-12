@@ -1,0 +1,58 @@
+{
+  "peca": "contador",
+  "nome": "Contador",
+  "secao": "3.3",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 50,
+  "duracao_s": 1.67,
+  "quadro_png": 45,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "numero": 76,
+    "prefixo": "",
+    "sufixo": "%",
+    "rotulo": "Dado de exemplo: troque pelo número real, com fonte"
+  },
+  "faixas": [
+    {
+      "elemento": "num",
+      "propriedade": "num",
+      "quadro_entrada": 0,
+      "duracao_quadros": 27,
+      "quadro_saida": 27,
+      "easing": "cubica",
+      "de": 0,
+      "para": 76,
+      "nota": "conta em 0,9 s com desaceleração cúbica"
+    },
+    {
+      "elemento": "rot",
+      "propriedade": "o",
+      "quadro_entrada": 6,
+      "duracao_quadros": 1,
+      "quadro_saida": 7,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "rótulo entra 6 quadros depois"
+    },
+    {
+      "elemento": "rot",
+      "propriedade": "y",
+      "quadro_entrada": 6,
+      "duracao_quadros": 12,
+      "quadro_saida": 18,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    }
+  ]
+}

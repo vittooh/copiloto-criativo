@@ -1,0 +1,109 @@
+{
+  "peca": "cards-publico",
+  "nome": "Cards de público",
+  "secao": "4.2",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 40,
+  "duracao_s": 1.33,
+  "quadro_png": 34,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "publico": [
+      "medico",
+      "advogado",
+      "professor",
+      "corretor"
+    ]
+  },
+  "faixas": [
+    {
+      "elemento": "c0",
+      "propriedade": "o",
+      "quadro_entrada": 2,
+      "duracao_quadros": 1,
+      "quadro_saida": 3,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "cards retos, um a cada 4 quadros"
+    },
+    {
+      "elemento": "c0",
+      "propriedade": "y",
+      "quadro_entrada": 2,
+      "duracao_quadros": 12,
+      "quadro_saida": 14,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "c1",
+      "propriedade": "o",
+      "quadro_entrada": 6,
+      "duracao_quadros": 1,
+      "quadro_saida": 7,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "c1",
+      "propriedade": "y",
+      "quadro_entrada": 6,
+      "duracao_quadros": 12,
+      "quadro_saida": 18,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "c2",
+      "propriedade": "o",
+      "quadro_entrada": 10,
+      "duracao_quadros": 1,
+      "quadro_saida": 11,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "c2",
+      "propriedade": "y",
+      "quadro_entrada": 10,
+      "duracao_quadros": 12,
+      "quadro_saida": 22,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "c3",
+      "propriedade": "o",
+      "quadro_entrada": 14,
+      "duracao_quadros": 1,
+      "quadro_saida": 15,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "c3",
+      "propriedade": "y",
+      "quadro_entrada": 14,
+      "duracao_quadros": 12,
+      "quadro_saida": 26,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    }
+  ]
+}

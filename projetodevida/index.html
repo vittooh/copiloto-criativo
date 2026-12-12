@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mente Criativa na Era da IA</title>
+<meta name="description" content="As cinco atividades do workshop Mente Criativa na Era da IA, do Programa Carreira do Instituto Projeto de Vida.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Mesma linha do deck v4.2: base off-white, cards brancos de canto reto com contorno preto,
+     lime so como area (nunca como texto), sombra seca so no destaque, rotulos em Courier com //. */
+  --bg:#F7F5EE; --card:#FFFFFF; --surface:#EFECE2; --soft:#D9D5C7;
+  --ink:#000000; --ink-2:#4A4A45; --ink-3:#66665F; --lime:#DCFF00; --lime-dark:#B8D600;
+  --red:#FF4D4D; --yellow:#FFB020; --green:#3DDC84;
+  --display:'Exo 2',system-ui,-apple-system,sans-serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'Courier New',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:700px;margin:0 auto;padding:0 18px}
+.meta{font-family:var(--mono);font-weight:700;font-size:12.5px;color:var(--ink-2)}
+.lockup{color:var(--ink);font-family:var(--display);font-weight:900;font-size:19px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;margin:0}
+.lockup b{position:relative;display:inline-block;background:var(--lime);padding:.14em .1em .12em;line-height:1;margin:0 .03em;font-weight:inherit}
+.lockup b::after{content:'';position:absolute;left:.1em;bottom:-.19em;border-left:.16em solid var(--lime);border-bottom:.2em solid transparent}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 12px;border-bottom:2px solid var(--ink)}
+.top img{height:38px;width:auto;mix-blend-mode:multiply}
+header{padding:22px 0 18px}
+h1{font-family:var(--display);font-weight:900;font-size:32px;line-height:1.1;margin:8px 0 10px;text-wrap:balance}
+.hl{background:var(--lime);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+header p{margin:0;color:var(--ink-2);max-width:52ch}
+.progress{margin-top:16px;font-family:var(--mono);font-weight:700;font-size:12.5px;color:var(--ink-2)}
+.bar{height:12px;background:var(--card);border:2px solid var(--ink);margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--lime);border-right:2px solid var(--ink);transition:width .22s cubic-bezier(0,0,.2,1)}
+.bar i[style*="width: 0"]{border-right:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:12px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:0;padding:8px 12px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab b{font-weight:900;background:var(--lime);border:1.5px solid var(--ink);width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.tab[aria-selected="true"]{background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
+.tab[aria-selected="true"] b{background:var(--ink);color:var(--lime)}
+.tab .ck{display:none;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--lime);font-size:11px;line-height:18px;text-align:center;font-weight:900}
+.tab.done .ck{display:inline-block}
+a{color:var(--ink);text-decoration-color:var(--lime-dark);text-decoration-thickness:3px;text-underline-offset:3px;font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+section{padding:26px 0 8px}
+section[hidden]{display:none}
+h2{font-family:var(--display);font-weight:900;font-size:26px;line-height:1.15;margin:8px 0 6px;text-wrap:balance;padding-left:12px;border-left:10px solid var(--lime);outline:0}
+h3.sub{font-family:var(--display);font-weight:900;font-size:20px;margin:34px 0 4px}
+.lead{color:var(--ink-2);margin:0 0 16px;max-width:58ch}
+ol.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+ol.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--card);border:2px solid var(--ink);padding:12px 14px}
+ol.steps li>b{font-family:var(--display);font-weight:900;font-size:15px;background:var(--lime);border:2px solid var(--ink);width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+ol.steps strong{font-family:var(--display)}
+.fields{display:grid;gap:12px;margin:0 0 18px}
+.field{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.field.plain{grid-template-columns:1fr}
+.letter{font-family:var(--display);font-weight:900;font-size:22px;background:var(--lime);border:2px solid var(--ink);width:44px;height:44px;display:grid;place-items:center;margin-top:24px}
+label,.lab{display:block;font-family:var(--display);font-weight:700;font-size:15px;margin-bottom:4px}
+label small,.lab small{font-family:var(--body);font-weight:400;color:var(--ink-3);font-size:13px;margin-left:6px}
+input[type=text],textarea,select{width:100%;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:0;padding:11px 12px;font-family:var(--body);font-size:16px;line-height:1.45;min-height:48px}
+textarea{min-height:84px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8F8D84}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-family:var(--body);font-weight:400;font-size:15px;background:var(--card);border:2px solid var(--ink);padding:11px 12px;margin:0;cursor:pointer;min-height:48px}
+.checks input{accent-color:#000;width:20px;height:20px;margin-top:1px;flex:0 0 auto}
+.prompt{background:var(--card);border:2px solid var(--ink);margin:0 0 12px}
+.prompt h3{font-family:var(--mono);font-weight:700;font-size:12.5px;background:var(--lime);border-bottom:2px solid var(--ink);margin:0;padding:7px 12px}
+.prompt pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:14px;line-height:1.55}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+.btn{font-family:var(--display);font-weight:900;font-size:15.5px;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:0;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.ghost{background:var(--card);box-shadow:none}
+.btn.ghost:active{transform:none}
+.btn.ghost[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
+.status{font-size:14px;color:var(--ink-2);min-height:20px}
+.tip{background:var(--surface);border:1.5px solid var(--soft);border-left:6px solid var(--ink);padding:12px 14px;margin:14px 0 0;font-size:14.5px;color:var(--ink-2)}
+.tip strong{font-family:var(--display);color:var(--ink)}
+.endrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:28px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.sem{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sem li{background:var(--card);border:2px solid var(--ink);display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px 14px;border-top-width:12px}
+.sem i{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink)}
+.sem strong{font-family:var(--display)}
+footer{margin:44px 0 40px;padding-top:14px;border-top:2px solid var(--ink);color:var(--ink-2);font-size:13px}
+footer .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+footer img{height:38px;width:auto;mix-blend-mode:multiply}
+@media (min-width:560px){h1{font-size:42px}h2{font-size:30px}}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bar i,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p class="lockup" aria-label="copiloto crIAtivo">copiloto cr<b>IA</b>tivo.</p>
+    <img alt="Instituto Projeto de Vida" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABGAgMAAAASiTqkAAAADFBMVEX////8/PzFxcUeHh6a4Rk1AAADIElEQVR42oWUTWhcVRTHf/e+O43Egbl5mURs0bSIC200050bmTs4xcUIHSWFopsurS20Gz8WalqMSOnCitCNYGNpVsV8IGqLse+ZTCVYscRVtdJM6keC0zJvzFgnmTtzXYyE5HXh2Z0f59xz/od7jgfw4iPXiVkqDkhMjsdRl2ttdiVwP00Ti1LBUjxKoOLIrSfvKWn0Vl8Y+gz/Z/7pe1r3l2JENtFx1J3x4okjtxr5GHJ3G8VYIoq1OBL8ESsQuOhyDA0F37S26pEL/NmM63GuFntewG/xijQntzRWxHfl9Obp5UG5tdz5TTFiDBXYHQ2zMWF5qoHItgP7H0qYvmBxBjHkXLvTfoJtHwdnn4B9rt1R1Mf25ZupwoTEsi7ywP5K96O2Zk0kucjJ44NQvHB4YXAsaewe6G2JoRXSHApuvDNbeW9uUeIYjvr1nXNnpo6ktbWpnQL/DrgHer9bO/hUdsC/NnBdArDe3V9qfo929+GelThgLVPzHjySTenS7K5hEG5hqF44aoO5H8v1NApJD6uRIsP5VKpnetBf1xIIM9hIHNCcfenn3wWKv8Eqa06I/pHpw/loJYKCyxds79WJx4scch/N3sjDPkdXy18+aYS6WPdvVUaVKKM9Qft18XZi9PO8s0hwONo7tn15PMcPu13SKO80INj+6t7VZI1enbQSXFSlPv7c9HxKXDqmwpK0U844TFOXA7Hn27FS7k3wGka50Td+rT69upitF4WRHABCruhU1u2sPD/lQklkQ8hJF33mrfd/VSghUS1smIzGxLFq15WJ8CFgYAmRXXqyZ/ld8udcoYYUGoioZS+d2r8yfNt4RkIEsLt0sPaTnrOMIqGKi/QXt18p74qCpNkbSrSCjKde7sOeKEFOS2dCsOqZM5cH5g1z+pOMVJ2PlKy5otO1hL6AhBmYgV9WP/gLUarcDVFOg2dfqEyOq68ffowEiLaG3pa//D68lSAH+G0NfluvXvuUNGkAvwX47fQ/V1t0rooUzkBVMO8+RFsAFVnAA/da2JEGhYYBFRiE2dghC0C+z4UbJ64GiJFNm/Uv5khAO0HnzkkAAAAASUVORK5CYII=">
+  </div>
+  <header>
+    <div class="meta">// Programa Carreira · Instituto Projeto de Vida</div>
+    <h1>Mente Criativa na Era da IA. <span class="hl">Do PACTO ao seu caderno.</span></h1>
+    <p>Cinco atividades, uma aba para cada. Preencha, copie e cole na IA que você já usa.</p>
+    <div class="progress"><span id="progtxt">// 0 de 5 atividades feitas</span><div class="bar"><i id="progbar"></i></div></div>
+  </header>
+</div>
+<nav>
+  <div class="wrap" role="tablist" aria-label="Atividades">
+    <button class="tab" role="tab" id="t-pacto" aria-controls="pacto" aria-selected="true" type="button"><b>1</b>PACTO<span class="ck" aria-hidden="true">✓</span></button>
+    <button class="tab" role="tab" id="t-agente" aria-controls="agente" aria-selected="false" tabindex="-1" type="button"><b>2</b>Agente<span class="ck" aria-hidden="true">✓</span></button>
+    <button class="tab" role="tab" id="t-caderno" aria-controls="caderno" aria-selected="false" tabindex="-1" type="button"><b>3</b>Caderno<span class="ck" aria-hidden="true">✓</span></button>
+    <button class="tab" role="tab" id="t-perguntas" aria-controls="perguntas" aria-selected="false" tabindex="-1" type="button"><b>4</b>Perguntas<span class="ck" aria-hidden="true">✓</span></button>
+    <button class="tab" role="tab" id="t-compromisso" aria-controls="compromisso" aria-selected="false" tabindex="-1" type="button"><b>5</b>Compromisso<span class="ck" aria-hidden="true">✓</span></button>
+    <button class="tab" role="tab" id="t-dados" aria-controls="dados" aria-selected="false" tabindex="-1" type="button"><b>!</b>Dados</button>
+  </div>
+</nav>
+<div class="wrap">
+
+<section id="pacto" role="tabpanel" aria-labelledby="t-pacto">
+  <div class="meta">// Atividade 1 de 5 · 10 minutos</div>
+  <h2>O seu primeiro PACTO</h2>
+  <p class="lead">Preencha as cinco letras. O pedido se monta sozinho aqui embaixo. Sem o C, vira PATO.</p>
+  <div class="fields">
+    <div class="field"><span class="letter" aria-hidden="true">P</span><div><label for="f-p">Persona <small>quem a IA deve ser</small></label><input type="text" id="f-p" data-pacto placeholder="um professor que explica de forma simples, para quem está começando"></div></div>
+    <div class="field"><span class="letter" aria-hidden="true">A</span><div><label for="f-a">Ação <small>o que você quer que ela faça</small></label><input type="text" id="f-a" data-pacto placeholder="explique o tema da aula e crie 3 perguntas para eu testar se entendi"></div></div>
+    <div class="field"><span class="letter" aria-hidden="true">C</span><div><label for="f-c">Contexto <small>o que só você sabe</small></label><textarea id="f-c" data-pacto placeholder="sou aluno do Programa Carreira. A aula foi sobre... e eu anotei..."></textarea></div></div>
+    <div class="field"><span class="letter" aria-hidden="true">T</span><div><label for="f-t">Travas <small>o que ela não pode fazer</small></label><input type="text" id="f-t" data-pacto placeholder="use só o que eu anotei. Não invente. Se faltar algo, pergunte"></div></div>
+    <div class="field"><span class="letter" aria-hidden="true">O</span><div><label for="f-o">Output <small>como você quer a resposta</small></label><input type="text" id="f-o" data-pacto placeholder="explicação em 5 linhas e 3 perguntas, uma de cada vez"></div></div>
+  </div>
+  <div class="prompt"><h3>// O seu pedido, pronto para colar</h3><pre id="out-pacto"></pre></div>
+  <div class="row"><button class="btn" type="button" data-copy="out-pacto" data-status="s1">Copiar o meu PACTO</button><span class="status" id="s1" role="status"></span></div>
+  <div class="tip"><strong>Depois de colar:</strong> pergunte para a IA o que faltou no seu pedido. Campo em branco usa o exemplo.</div>
+  <div class="endrow"><button class="btn ghost" type="button" data-done="pacto" aria-pressed="false">Marcar como feita</button><button class="btn ghost" type="button" data-go="agente">Próxima: Agente →</button></div>
+</section>
+
+<section id="agente" role="tabpanel" aria-labelledby="t-agente" hidden>
+  <div class="meta">// Atividade 2 de 5 · 15 minutos · em degraus</div>
+  <h2>O seu agente de relatórios</h2>
+  <p class="lead">Um PACTO guardado. Sempre que você chamar, ele faz as perguntas, uma de cada vez, e monta o relatório da aula com você.</p>
+  <ol class="steps">
+    <li><b>1</b><span><strong>Defina.</strong> Escolha abaixo como o seu relatório vai ser.</span></li>
+    <li><b>2</b><span><strong>Guarde.</strong> Copie o PACTO e salve nas notas do celular. Quem puder, cria uma skill no Gemini ou um projeto no ChatGPT e cola nas instruções.</span></li>
+    <li><b>3</b><span><strong>Chame.</strong> Escreva "nova aula". Ele pergunta a disciplina, o dia, os tópicos e as suas anotações.</span></li>
+  </ol>
+  <div class="fields">
+    <div class="field plain"><div><label for="g-nome">Nome do agente</label><input type="text" id="g-nome" data-ag value="Relator de Aulas"></div></div>
+    <div class="field plain"><div><label for="g-obj">O seu objetivo com o programa <small>ele liga cada aula a isso</small></label><input type="text" id="g-obj" data-ag placeholder="conseguir o meu primeiro emprego na área administrativa"></div></div>
+    <div class="two">
+      <div><label for="g-na">Quantos aprendizados por aula</label><select id="g-na" data-ag><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div><label for="g-nq">Quantas perguntas de revisão</label><select id="g-nq" data-ag><option>0</option><option>2</option><option selected>3</option><option>5</option></select></div>
+    </div>
+    <div class="field plain"><div><span class="lab">O que o relatório precisa ter</span>
+      <div class="checks">
+        <label><input type="checkbox" data-ag data-part="resumo" checked><span>Resumo da aula em poucas linhas</span></label>
+        <label><input type="checkbox" data-ag data-part="ligacao" checked><span>Ligação com o meu objetivo</span></label>
+        <label><input type="checkbox" data-ag data-part="acao" checked><span>Uma ação para os próximos 7 dias</span></label>
+        <label><input type="checkbox" data-ag data-part="duvidas"><span>Dúvidas que ficaram, para levar ao professor</span></label>
+      </div></div></div>
+  </div>
+  <div class="prompt"><h3>// O PACTO do seu agente</h3><pre id="out-agente"></pre></div>
+  <div class="row"><button class="btn" type="button" data-copy="out-agente" data-status="s2">Copiar o PACTO do agente</button><span class="status" id="s2" role="status"></span></div>
+  <div class="tip"><strong>Leia antes de guardar.</strong> A IA inventa com a mesma confiança com que acerta. Quem assina o caderno é você.</div>
+
+  <h3 class="sub">Bônus: o PACTO que cria o app do caderno</h3>
+  <p class="lead">O mesmo desenho do seu relatório, agora como pedido para o Lovable construir um aplicativo. O Fred mostra no telão. Se for testar, releia a letra T antes.</p>
+  <div class="prompt"><h3>// PACTO do Caderno, para colar no Lovable</h3><pre id="out-lovable"></pre></div>
+  <div class="row"><button class="btn ghost" type="button" data-copy="out-lovable" data-status="s2b">Copiar o PACTO do app</button><span class="status" id="s2b" role="status"></span></div>
+  <div class="tip"><strong>App criado por IA também vaza.</strong> Sem banco de dados, sem login e sem dado pessoal, não há o que vazar. O documento que o app gera vai para o seu caderno, na aba 3.</div>
+  <div class="endrow"><button class="btn ghost" type="button" data-done="agente" aria-pressed="false">Marcar como feita</button><button class="btn ghost" type="button" data-go="caderno">Próxima: Caderno →</button></div>
+</section>
+
+<section id="caderno" role="tabpanel" aria-labelledby="t-caderno" hidden>
+  <div class="meta">// Atividade 3 de 5 · prática · 10 minutos</div>
+  <h2>O seu caderno no NotebookLM</h2>
+  <p class="lead">Um caderno que responde só com o que você guardou. Na tela, ele pode aparecer com o nome Gemini Notebook.</p>
+  <ol class="steps">
+    <li><b>1</b><span><strong>Entre.</strong> Abra <a href="https://notebooklm.google.com">notebooklm.google.com</a> com a sua conta Google.</span></li>
+    <li><b>2</b><span><strong>Crie.</strong> Um notebook novo, com o nome Programa Carreira. É um só para o programa inteiro.</span></li>
+    <li><b>3</b><span><strong>Guarde.</strong> Toque em Fontes, escolha Texto copiado e cole o relatório que o seu agente gerou.</span></li>
+  </ol>
+  <div class="tip"><strong>Sem conta Google?</strong> Guarde os relatórios em uma nota do celular e cole na sua IA quando precisar.</div>
+  <div class="endrow"><button class="btn ghost" type="button" data-done="caderno" aria-pressed="false">Marcar como feita</button><button class="btn ghost" type="button" data-go="perguntas">Próxima: Perguntas →</button></div>
+</section>
+
+<section id="perguntas" role="tabpanel" aria-labelledby="t-perguntas" hidden>
+  <div class="meta">// Atividade 4 de 5 · prática · 10 minutos</div>
+  <h2>Faça o caderno trabalhar</h2>
+  <p class="lead">Três perguntas para fazer ao caderno depois de cada aula.</p>
+  <div class="prompt"><h3>// Revise</h3><pre id="q1">Quais foram os aprendizados da última aula? Mostre de qual fonte saiu cada um.</pre></div>
+  <div class="row"><button class="btn ghost" type="button" data-copy="q1" data-status="sq1">Copiar</button><span class="status" id="sq1" role="status"></span></div>
+  <div class="prompt"><h3>// Conecte</h3><pre id="q2">O que o que eu aprendi até agora tem a ver com o meu objetivo? Responda só com base nas minhas fontes.</pre></div>
+  <div class="row"><button class="btn ghost" type="button" data-copy="q2" data-status="sq2">Copiar</button><span class="status" id="sq2" role="status"></span></div>
+  <div class="prompt"><h3>// Pratique</h3><pre id="q3">Monte um plano de 7 dias para eu praticar o que aprendi nesta aula. Uma ação pequena por dia.</pre></div>
+  <div class="row"><button class="btn ghost" type="button" data-copy="q3" data-status="sq3">Copiar</button><span class="status" id="sq3" role="status"></span></div>
+  <div class="endrow"><button class="btn ghost" type="button" data-done="perguntas" aria-pressed="false">Marcar como feita</button><button class="btn ghost" type="button" data-go="compromisso">Próxima: Compromisso →</button></div>
+</section>
+
+<section id="compromisso" role="tabpanel" aria-labelledby="t-compromisso" hidden>
+  <div class="meta">// Atividade 5 de 5 · 3 minutos</div>
+  <h2>O seu compromisso</h2>
+  <p class="lead">Complete as duas frases e cole nas suas notas, logo abaixo das três linhas do começo.</p>
+  <div class="fields">
+    <div class="field plain"><div><label for="c-1">Depois de cada aula do programa, eu...</label><input type="text" id="c-1" data-comp placeholder="chamo o meu agente e guardo o relatório no caderno"></div></div>
+    <div class="field plain"><div><label for="c-2">E até sexta, eu ensino o PACTO para...</label><input type="text" id="c-2" data-comp placeholder="uma pessoa da minha casa"></div></div>
+  </div>
+  <div class="prompt"><h3>// O meu compromisso</h3><pre id="out-comp"></pre></div>
+  <div class="row"><button class="btn" type="button" data-copy="out-comp" data-status="s5">Copiar o compromisso</button><span class="status" id="s5" role="status"></span></div>
+  <div class="endrow"><button class="btn ghost" type="button" data-done="compromisso" aria-pressed="false">Marcar como feita</button><button class="btn ghost" type="button" data-go="dados">Antes de colar: Dados →</button></div>
+</section>
+
+<section id="dados" role="tabpanel" aria-labelledby="t-dados" hidden>
+  <div class="meta">// Antes de colar ou publicar</div>
+  <h2>O farol dos dados</h2>
+  <ul class="sem">
+    <li style="border-top-color:var(--red)"><i style="background:var(--red)"></i><span><strong>Vermelho. Tem nome?</strong> Nome completo, CPF, endereço, telefone, foto de colega. Não vai, em IA nenhuma.</span></li>
+    <li style="border-top-color:var(--yellow)"><i style="background:var(--yellow)"></i><span><strong>Amarelo. É dos outros?</strong> Conversa do grupo, material do trabalho, o que não é seu. Só com autorização.</span></li>
+    <li style="border-top-color:var(--green)"><i style="background:var(--green)"></i><span><strong>Verde. É só seu?</strong> As suas anotações, o que você aprendeu, a sua ação da semana. Pode ir.</span></li>
+  </ul>
+  <div class="tip"><strong>Na dúvida:</strong> se vazasse hoje, quem seria prejudicado?</div>
+</section>
+
+<footer>
+  <div class="foot">
+    <p class="lockup" aria-label="copiloto crIAtivo">copiloto cr<b>IA</b>tivo.</p>
+    <span class="meta">// Workshop de Fred Parreira · @fredparreira.me</span>
+  </div>
+  <p>O que você escreve aqui não é enviado para lugar nenhum e some ao fechar a página. Só as marcações de "feita" ficam guardadas neste aparelho.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var ACTS=['pacto','agente','caderno','perguntas','compromisso'];
+  var done={};
+
+  /* abas */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(id,focus){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1;
+      $(t.getAttribute('aria-controls')).hidden=!on;
+      if(on){ if(focus)t.focus(); if(t.scrollIntoView)t.scrollIntoView({block:'nearest',inline:'center'}); }
+    });
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d)return;
+      e.preventDefault(); show(tabs[(i+d+tabs.length)%tabs.length].getAttribute('aria-controls'),true);
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go);});});
+
+  /* marcar como feita */
+  function paint(){
+    var n=0;
+    ACTS.forEach(function(a){
+      var on=!!done[a]; if(on)n++;
+      $('t-'+a).classList.toggle('done',on);
+      var b=document.querySelector('[data-done="'+a+'"]');
+      b.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'✓ Feita':'Marcar como feita';
+    });
+    $('progtxt').textContent='// '+n+' de 5 atividades feitas'+(n===5?'. Você tem um caderno de estudos.':'');
+    $('progbar').style.width=(n*20)+'%';
+    $('progbar').style.borderRightWidth=(n===0||n===5)?'0':'2px';
+  }
+  try{var s=JSON.parse(localStorage.getItem('mc-feitas')||'{}');if(s&&typeof s==='object')done=s;}catch(e){}
+  document.querySelectorAll('[data-done]').forEach(function(b){
+    b.addEventListener('click',function(){
+      done[b.dataset.done]=!done[b.dataset.done];
+      try{localStorage.setItem('mc-feitas',JSON.stringify(done));}catch(e){}
+      paint();
+    });
+  });
+
+  /* montagem dos textos */
+  function val(id){var el=$(id);var v=(el.value||'').trim();return v||el.placeholder||'';}
+  function dot(s){return /[.!?…]$/.test(s)?s:s+'.';}
+
+  function buildPacto(){
+    $('out-pacto').textContent=
+      'Você é '+dot(val('f-p'))+'\n\n'+
+      'Sua tarefa: '+dot(val('f-a'))+'\n\n'+
+      'Contexto: '+dot(val('f-c'))+'\n\n'+
+      'Regras: '+dot(val('f-t'))+'\n\n'+
+      'Formato da resposta: '+dot(val('f-o'));
+  }
+
+  function partes(){
+    var p={}; document.querySelectorAll('[data-part]').forEach(function(c){p[c.dataset.part]=c.checked;}); return p;
+  }
+  function itens(){
+    var p=partes(), na=$('g-na').value, nq=+$('g-nq').value, l=['Disciplina, tema e data da aula'];
+    if(p.resumo)l.push('Resumo da aula em até 4 linhas');
+    l.push(na+' aprendizados, uma linha cada');
+    if(p.ligacao)l.push('Uma ligação com o meu objetivo');
+    if(p.acao)l.push('Uma ação para os próximos 7 dias');
+    if(nq)l.push(nq+' perguntas para eu revisar na semana que vem');
+    if(p.duvidas)l.push('Dúvidas que ficaram, para levar ao professor');
+    return l;
+  }
+  function num(l){return l.map(function(x,i){return (i+1)+'. '+x+'.';}).join('\n');}
+
+  function buildAgente(){
+    var nome=val('g-nome')||'Relator de Aulas', obj=val('g-obj'), l=itens();
+    $('out-agente').textContent=
+      'P · PERSONA\nVocê é o meu '+nome+', tutor de estudos do Programa Carreira, do Instituto Projeto de Vida. Fale comigo de forma simples e direta.\n\n'+
+      'A · AÇÃO\nSempre que eu escrever "nova aula", me guie para montar o relatório da aula. Faça uma pergunta de cada vez e espere a minha resposta antes da próxima:\n'+
+      '1. Qual foi a disciplina ou o módulo?\n'+
+      '2. Em que dia foi a aula?\n'+
+      '3. Quais foram os tópicos da aula?\n'+
+      '4. Cole as suas anotações, do jeito que estiverem.\n'+
+      '5. Dos tópicos, qual foi o mais importante para você, e por quê?\n'+
+      'Depois da quinta resposta, monte o relatório.\n\n'+
+      'C · CONTEXTO\nSou aluno do Programa Carreira. Meu objetivo com o programa: '+dot(obj)+' Os relatórios vão para o meu caderno de aprendizados no NotebookLM, um por aula.\n\n'+
+      'T · TRAVAS\nUse só o que eu responder e anotar. Não invente o que não foi dito na aula. Não inclua nome nem dado pessoal de colegas ou professores. Se uma resposta minha estiver confusa, pergunte de novo antes de seguir.\n\n'+
+      'O · OUTPUT\nEntregue o relatório sempre neste formato, pronto para copiar:\n'+num(l)+'\n\n'+
+      'Para começar, responda só: "Pronto. Escreva nova aula quando quiser."';
+    $('out-lovable').textContent=
+      'P · PERSONA\nVocê é um desenvolvedor de aplicativos simples, bonitos e seguros.\n\n'+
+      'A · AÇÃO\nCrie o aplicativo "Caderno PACTO". Ele guia o aluno, uma pergunta por tela: disciplina ou módulo, dia da aula, tópicos da aula, anotações e o tópico mais importante. No fim, monta o relatório da aula e oferece um botão para baixar o documento.\n\n'+
+      'C · CONTEXTO\nÉ para alunos de um programa de formação profissional, que usam o celular. Cada aula vira um documento, e esse documento vai para um caderno de aprendizados no NotebookLM.\n\n'+
+      'T · TRAVAS\nNão use banco de dados. Sem login, sem cadastro, sem CPF, sem telefone, sem e-mail. Nada é enviado para servidor: tudo fica só na tela de quem usa e some ao fechar. Mostre um aviso: "Não escreva nome nem dado pessoal de outras pessoas."\n\n'+
+      'O · OUTPUT\nUma tela por pergunta, em português, com letras grandes, fundo claro e destaque em verde-limão. O documento final sai em texto (.txt) com este formato:\n'+num(l);
+  }
+
+  function buildComp(){
+    $('out-comp').textContent='Depois de cada aula do programa, eu '+dot(val('c-1'))+'\nE até sexta, eu ensino o PACTO para '+dot(val('c-2'));
+  }
+
+  document.querySelectorAll('[data-pacto]').forEach(function(el){el.addEventListener('input',buildPacto);});
+  document.querySelectorAll('[data-ag]').forEach(function(el){el.addEventListener('input',buildAgente);el.addEventListener('change',buildAgente);});
+  document.querySelectorAll('[data-comp]').forEach(function(el){el.addEventListener('input',buildComp);});
+
+  /* copiar */
+  function say(el,msg){el.textContent=msg;setTimeout(function(){if(el.textContent===msg)el.textContent='';},3500);}
+  function copy(text,el){
+    function ok(){say(el,'Copiado. Agora é só colar.');}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var d=false;try{d=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);if(d)ok();else say(el,'Não deu para copiar sozinho. Segure o dedo no texto e escolha Copiar.');}
+    try{navigator.clipboard.writeText(text).then(ok,fallback);}catch(e){fallback();}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){copy($(b.dataset.copy).textContent,$(b.dataset.status));});
+  });
+
+  buildPacto();buildAgente();buildComp();paint();
+})();
+</script>
+</body>
+</html>

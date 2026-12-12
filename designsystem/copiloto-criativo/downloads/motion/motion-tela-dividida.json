@@ -1,0 +1,32 @@
+{
+  "peca": "tela-dividida",
+  "nome": "Tela dividida",
+  "secao": "5.2",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 20,
+  "duracao_s": 0.67,
+  "quadro_png": 16,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {},
+  "faixas": [
+    {
+      "elemento": "filete",
+      "propriedade": "clip",
+      "quadro_entrada": 2,
+      "duracao_quadros": 8,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "filete de 4 px na cor de destaque"
+    }
+  ]
+}

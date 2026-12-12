@@ -1,0 +1,181 @@
+{
+  "peca": "ima",
+  "nome": "Ímã que atrai os cards",
+  "secao": "4.3",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 50,
+  "duracao_s": 1.67,
+  "quadro_png": 46,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "publico": [
+      "medico",
+      "advogado",
+      "professor",
+      "corretor"
+    ]
+  },
+  "faixas": [
+    {
+      "elemento": "ima-0",
+      "propriedade": "draw",
+      "quadro_entrada": 0,
+      "duracao_quadros": 10,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "o ímã se desenha"
+    },
+    {
+      "elemento": "ima-1",
+      "propriedade": "draw",
+      "quadro_entrada": 8,
+      "duracao_quadros": 8,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "linhas de campo"
+    },
+    {
+      "elemento": "ima-2",
+      "propriedade": "draw",
+      "quadro_entrada": 8,
+      "duracao_quadros": 8,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "ima-3",
+      "propriedade": "draw",
+      "quadro_entrada": 8,
+      "duracao_quadros": 8,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "ima-4",
+      "propriedade": "draw",
+      "quadro_entrada": 8,
+      "duracao_quadros": 8,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "ima-5",
+      "propriedade": "draw",
+      "quadro_entrada": 8,
+      "duracao_quadros": 8,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "ima-6",
+      "propriedade": "draw",
+      "quadro_entrada": 8,
+      "duracao_quadros": 8,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "c0",
+      "propriedade": "x",
+      "quadro_entrada": 22,
+      "duracao_quadros": 10,
+      "quadro_saida": 32,
+      "easing": "saida",
+      "de": 0,
+      "para": 173.25,
+      "nota": "os cards deslizam até o ímã em 10 quadros"
+    },
+    {
+      "elemento": "c0",
+      "propriedade": "y",
+      "quadro_entrada": 22,
+      "duracao_quadros": 10,
+      "quadro_saida": 32,
+      "easing": "saida",
+      "de": 0,
+      "para": -420
+    },
+    {
+      "elemento": "c1",
+      "propriedade": "x",
+      "quadro_entrada": 24,
+      "duracao_quadros": 10,
+      "quadro_saida": 34,
+      "easing": "saida",
+      "de": 0,
+      "para": 63.25000000000001
+    },
+    {
+      "elemento": "c1",
+      "propriedade": "y",
+      "quadro_entrada": 24,
+      "duracao_quadros": 10,
+      "quadro_saida": 34,
+      "easing": "saida",
+      "de": 0,
+      "para": -420
+    },
+    {
+      "elemento": "c2",
+      "propriedade": "x",
+      "quadro_entrada": 26,
+      "duracao_quadros": 10,
+      "quadro_saida": 36,
+      "easing": "saida",
+      "de": 0,
+      "para": -46.75000000000001
+    },
+    {
+      "elemento": "c2",
+      "propriedade": "y",
+      "quadro_entrada": 26,
+      "duracao_quadros": 10,
+      "quadro_saida": 36,
+      "easing": "saida",
+      "de": 0,
+      "para": -420
+    },
+    {
+      "elemento": "c3",
+      "propriedade": "x",
+      "quadro_entrada": 28,
+      "duracao_quadros": 10,
+      "quadro_saida": 38,
+      "easing": "saida",
+      "de": 0,
+      "para": -156.75
+    },
+    {
+      "elemento": "c3",
+      "propriedade": "y",
+      "quadro_entrada": 28,
+      "duracao_quadros": 10,
+      "quadro_saida": 38,
+      "easing": "saida",
+      "de": 0,
+      "para": -420
+    }
+  ]
+}
