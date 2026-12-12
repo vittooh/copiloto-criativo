@@ -109,8 +109,9 @@ input::placeholder, textarea::placeholder { color: var(--pl-faint); }
 .pl-cartao.is-arrastando { opacity: .5; }
 .pl-cartao__cliente { margin: 0; color: var(--pl-muted); font-size: 13px; }
 .pl-cartao__titulo { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; }
-.pl-cartao__titulo a { text-decoration: none; }
-.pl-cartao__titulo a:hover { text-decoration: underline; }
+/* Título do cartão = link para os detalhes: lime da marca (contraste ~15:1 sobre #1A1A1A). */
+.pl-cartao__titulo a, .pl-tabela td a.pl-link-negocio { color: var(--pl-accent); text-decoration: none; }
+.pl-cartao__titulo a:hover, .pl-tabela td a.pl-link-negocio:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .pl-cartao__linha { display: flex; justify-content: space-between; gap: 8px; color: var(--pl-muted); font-size: 13px; }
 .pl-cartao__valor { color: var(--pl-text); font-weight: 600; }
 .pl-cartao__passo { margin: 0; font-size: 14px; color: var(--pl-muted); }
@@ -213,7 +214,7 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 
 /* módulos (etiquetas) e materiais */
 .pl-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 8px 0 0; padding: 0; }
-.pl-tags li { padding: 2px 10px; border: 1px solid var(--pl-control); border-radius: 999px; color: var(--pl-text); font-size: 13px; line-height: 1.6; }
+.pl-tags li { padding: 2px 10px; border: 1px solid var(--pl-control); border-radius: 6px; color: var(--pl-text); font-size: 13px; line-height: 1.6; }
 .pl-cartao .pl-tags { margin: 0; }
 .pl-etiquetas .pl-opcoes { margin-bottom: 12px; }
 .pl-etiquetas__novo { display: flex; flex-direction: column; gap: 6px; }
