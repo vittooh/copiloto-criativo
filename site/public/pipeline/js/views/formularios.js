@@ -3,6 +3,8 @@ import { api } from "../api.js";
 import { meta } from "../estado.js";
 import { esc, parseMoeda, moeda } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
+import { ligarMascaras } from "../mascaras.js";
+import { montarEtiquetas } from "../etiquetas.js";
 
 const campo = (id, rotulo, html, { largo = false, ajuda = "" } = {}) =>
   `<div class="pl-campo${largo ? " pl-campo--largo" : ""}"><label for="${id}">${rotulo}</label>${html}${ajuda ? `<small id="${id}-ajuda">${ajuda}</small>` : ""}</div>`;
@@ -16,7 +18,7 @@ export function camposCliente(c = {}) {
     campo("c-nome", "Nome da empresa", texto("c-nome", "nome", c.nome, 'required maxlength="120" autocomplete="organization"'), { largo: true }) +
     campo("c-segmento", "Segmento", texto("c-segmento", "segmento", c.segmento, 'maxlength="80"')) +
     campo("c-cidade", "Cidade", texto("c-cidade", "cidade", c.cidade, 'maxlength="80"')) +
-    campo("c-site", "Site", texto("c-site", "site", c.site, 'maxlength="200" inputmode="url"'), { largo: true }) +
+    campo("c-site", "Site", texto("c-site", "site", c.site, 'maxlength="200" inputmode="url" data-mascara="url" placeholder="Ex.: empresa.com.br"'), { largo: true }) +
     campo("c-obs", "Observações", `<textarea id="c-obs" name="observacoes" maxlength="4000">${esc(c.observacoes ?? "")}</textarea>`, { largo: true })
   );
 }
@@ -35,6 +37,7 @@ export async function renderNovoCliente(el) {
       <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar cliente</button><a class="pl-link" href="#/quadro">Cancelar</a></div>
     </form>`;
   const form = el.querySelector("#f-cliente");
+  ligarMascaras(form);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
@@ -60,8 +63,9 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
     (clientes ? campo("n-cliente", "Cliente", opcoesCliente, { ajuda: 'Não está na lista? <a href="#/novo-cliente">Cadastrar novo cliente</a>' }) : "") +
     `<fieldset class="pl-campo pl-campo--largo"><legend>Tipo de negócio</legend><div class="pl-opcoes">${tipos}</div></fieldset>` +
     campo("n-titulo", "Título", texto("n-titulo", "titulo", n.titulo, 'required maxlength="160" placeholder="Ex.: Trilha de IA para a diretoria"'), { largo: true }) +
-    campo("n-oferta", "O que está sendo oferecido", texto("n-oferta", "oferta", n.oferta, 'maxlength="400"'), { largo: true }) +
-    campo("n-valor", "Valor (R$)", texto("n-valor", "valor", valorEmTexto(n.valor_centavos), 'inputmode="decimal" placeholder="Ex.: 48.000,00" aria-describedby="n-valor-ajuda"'), { ajuda: "Deixe em branco se ainda não tem valor." }) +
+    `<div class="pl-campo--largo" id="n-modulos"${n.tipo === "treinamento" ? "" : " hidden"}></div>` +
+    `<div class="pl-campo pl-campo--largo" id="n-oferta-bloco"${n.tipo === "treinamento" ? " hidden" : ""}><label for="n-oferta">O que está sendo oferecido</label>${texto("n-oferta", "oferta", n.oferta, 'maxlength="400"')}</div>` +
+    campo("n-valor", "Valor (R$)", texto("n-valor", "valor", valorEmTexto(n.valor_centavos), 'inputmode="decimal" data-mascara="moeda" placeholder="Ex.: 48.000,00" aria-describedby="n-valor-ajuda"'), { ajuda: "Deixe em branco se ainda não tem valor." }) +
     (mostrarEtapa ? campo("n-etapa", "Etapa", `<select id="n-etapa" name="etapa">${etapas}</select>`) : "") +
     campo("n-resp", "Responsável", texto("n-resp", "responsavel", n.responsavel, 'maxlength="80"')) +
     campo("n-origem", "Origem do contato", texto("n-origem", "origem", n.origem, 'maxlength="120" placeholder="Ex.: indicação, evento"')) +
@@ -71,8 +75,26 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
   );
 }
 
+// Liga máscaras e a seleção de módulos (só em Treinamentos) a um formulário com camposNegocio.
+// Devolve o controle usado por lerNegocio.
+export async function ligarNegocio(form, n = {}) {
+  ligarMascaras(form);
+  const { modulos } = await api("modulos?tipo=treinamento");
+  const etiquetas = montarEtiquetas(form.querySelector("#n-modulos"), {
+    opcoes: modulos.map((m) => m.nome), marcadas: n.modulos || [], rotulo: "Módulos oferecidos", id: "n-mod",
+  });
+  const alternar = () => {
+    const t = (form.querySelector('input[name="tipo"]:checked') || {}).value;
+    form.querySelector("#n-modulos").hidden = t !== "treinamento";
+    form.querySelector("#n-oferta-bloco").hidden = t === "treinamento";
+  };
+  form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", alternar));
+  alternar();
+  return { modulos: () => etiquetas.valores() };
+}
+
 // Lê o formulário de negócio. Lança Error com mensagem amigável se o valor não for entendido.
-export function lerNegocio(form) {
+export function lerNegocio(form, ctl) {
   const f = new FormData(form);
   const out = {};
   for (const k of ["tipo", "titulo", "oferta", "etapa", "responsavel", "origem", "proximo_passo", "proximo_passo_data", "previsao_fechamento"])
@@ -82,6 +104,7 @@ export function lerNegocio(form) {
   out.valor_centavos = v === "" ? null : parseMoeda(v);
   if (out.valor_centavos === null && v !== "") throw new Error(`Não entendi o valor "${v}". Use, por exemplo, 48.000,00.`);
   if (!out.tipo) throw new Error("Escolha o tipo de negócio.");
+  if (ctl) out.modulos = out.tipo === "treinamento" ? ctl.modulos() : [];
   return out;
 }
 
@@ -105,10 +128,11 @@ export async function renderNovoNegocio(el, clienteId) {
       <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar negócio</button><a class="pl-link" href="#/quadro">Cancelar</a></div>
     </form>`;
   const form = el.querySelector("#f-negocio");
+  const ctl = await ligarNegocio(form, { cliente_id: clienteId });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      const corpo = lerNegocio(form);
+      const corpo = lerNegocio(form, ctl);
       if (!corpo.cliente_id) throw new Error("Escolha o cliente.");
       const { negocio } = await api("negocios", { method: "POST", body: corpo });
       await atualizarResumo();

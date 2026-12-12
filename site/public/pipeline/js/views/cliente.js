@@ -5,6 +5,8 @@ import { esc, moeda } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { camposCliente, lerCliente, mostrarErro } from "./formularios.js";
+import { renderMateriais, ligarMateriais } from "./materiais.js";
+import { ligarMascaras } from "../mascaras.js";
 
 const ABERTOS = ["andamento", "pausado"];
 
@@ -16,7 +18,7 @@ function itemContato(k) {
 }
 
 export async function renderCliente(el, id) {
-  const { cliente: c, contatos, negocios } = await api(`clientes/${id}`);
+  const { cliente: c, contatos, negocios, materiais } = await api(`clientes/${id}`);
   const abertos = negocios.filter((n) => ABERTOS.includes(n.situacao));
   const total = abertos.reduce((a, n) => a + (n.valor_centavos || 0), 0);
   el.innerHTML = `
@@ -47,16 +49,19 @@ export async function renderCliente(el, id) {
             <div class="pl-campo"><label for="k-nome">Nome</label><input id="k-nome" name="nome" maxlength="120"></div>
             <div class="pl-campo"><label for="k-cargo">Cargo</label><input id="k-cargo" name="cargo" maxlength="80"></div>
             <div class="pl-campo"><label for="k-email">E-mail</label><input id="k-email" name="email" type="email" maxlength="254"></div>
-            <div class="pl-campo"><label for="k-whats">WhatsApp</label><input id="k-whats" name="whatsapp" inputmode="tel" maxlength="40"></div>
+            <div class="pl-campo"><label for="k-whats">WhatsApp</label><input id="k-whats" name="whatsapp" inputmode="tel" maxlength="40" data-mascara="telefone" placeholder="(34) 99999-0000"></div>
             <div class="pl-opcoes"><label><input type="checkbox" name="principal"> Contato principal</label></div>
             <p class="pl-erro" role="alert"></p>
             <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar contato</button><button type="button" class="pl-link" id="k-cancelar" hidden>Cancelar edição</button></div>
           </form>
         </section>
+        ${renderMateriais(materiais, { ajuda: "Pasta geral do cliente no Drive e outros links." })}
         <button type="button" class="pl-acao pl-acao--perigo" id="b-excluir">Excluir cliente</button>
       </aside>
     </div>`;
 
+  ligarMascaras(el);
+  ligarMateriais(el, { tipo: "clientes", id }, () => renderCliente(el, id));
   const fc = el.querySelector("#f-cliente");
   fc.addEventListener("submit", async (e) => {
     e.preventDefault();

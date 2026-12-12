@@ -28,7 +28,7 @@ export async function renderLista(el) {
   const total = negocios.reduce((a, n) => a + (n.valor_centavos || 0), 0);
   const linhas = negocios.map((n) => `<tr>
       <td data-rotulo="Cliente"><a href="#/cliente/${n.cliente_id}">${esc(n.cliente_nome)}</a></td>
-      <td data-rotulo="Negócio"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a>${n.oferta ? `<span class="pl-sub">${esc(n.oferta)}</span>` : ""}</td>
+      <td data-rotulo="Negócio"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a>${n.modulos.length ? `<span class="pl-sub">${n.modulos.map(esc).join(" · ")}</span>` : n.oferta ? `<span class="pl-sub">${esc(n.oferta)}</span>` : ""}</td>
       <td data-rotulo="Tipo">${esc(nomeTipo(n.tipo))}</td>
       <td data-rotulo="Etapa">${barraEtapas(meta.etapas, n.etapa)}</td>
       <td data-rotulo="Valor" class="num">${moeda(n.valor_centavos)}</td>

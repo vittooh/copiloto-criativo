@@ -4,7 +4,8 @@ import { meta, nomeEtapa, nomeTipo, nomeSituacao } from "../estado.js";
 import { esc, moeda, quandoBR } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
-import { camposNegocio, lerNegocio, mostrarErro } from "./formularios.js";
+import { camposNegocio, lerNegocio, ligarNegocio, mostrarErro } from "./formularios.js";
+import { renderMateriais, ligarMateriais } from "./materiais.js";
 
 export function fraseHistorico(h) {
   if (h.tipo === "criado") return `Negócio criado em ${esc(nomeEtapa(h.para))}.`;
@@ -14,13 +15,14 @@ export function fraseHistorico(h) {
 }
 
 export async function renderNegocio(el, id) {
-  const { negocio: n, cliente, historico, oportunidades } = await api(`negocios/${id}`);
+  const { negocio: n, cliente, historico, oportunidades, materiais } = await api(`negocios/${id}`);
   const situacoes = meta.situacoes.map((s) => `<option value="${s.chave}"${s.chave === n.situacao ? " selected" : ""}>${esc(s.nome)}</option>`).join("");
   el.innerHTML = `
     <div class="pl-cab"><div>
       <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a> · ${esc(nomeTipo(n.tipo))}</p>
       <h1>${esc(n.titulo)}</h1>
       <p class="num">${moeda(n.valor_centavos)} · ${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? ` (${esc(n.motivo_perda)})` : ""}</p>
+      ${n.modulos.length ? `<ul class="pl-tags" aria-label="Módulos">${n.modulos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
     </div></div>
     <div class="pl-detalhe">
       <div>
@@ -49,6 +51,7 @@ export async function renderNegocio(el, id) {
           ${oportunidades.length ? `<ul>${oportunidades.map((o) => `<li>${esc(o.texto)}</li>`).join("")}</ul>` : "<p>Nada no catálogo para esta etapa.</p>"}
           <p class="pl-sub">${esc(nomeTipo(n.tipo))} · ${esc(nomeEtapa(n.etapa))}</p>
         </section>
+        ${renderMateriais(materiais, { ajuda: "Contrato, pauta e materiais deste negócio." })}
         <section class="pl-painel" aria-labelledby="s-cli"><h2 id="s-cli">Cliente</h2>
           <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a></p>
           <p><a href="#/novo-negocio?cliente=${cliente.id}">Novo negócio para este cliente</a></p>
@@ -58,11 +61,13 @@ export async function renderNegocio(el, id) {
     </div>`;
 
   const form = el.querySelector("#f-negocio"), sel = el.querySelector("#n-situacao"), motivo = el.querySelector("#campo-motivo");
+  const ctl = await ligarNegocio(form, n);
+  ligarMateriais(el, { tipo: "negocios", id }, () => renderNegocio(el, id));
   sel.addEventListener("change", () => { motivo.hidden = sel.value !== "perdido"; if (!motivo.hidden) el.querySelector("#n-motivo").focus(); });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      const corpo = lerNegocio(form);
+      const corpo = lerNegocio(form, ctl);
       corpo.situacao = sel.value;
       corpo.motivo_perda = sel.value === "perdido" ? el.querySelector("#n-motivo").value : "";
       await api(`negocios/${id}`, { method: "PATCH", body: corpo });
