@@ -307,3 +307,12 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-folha__acoes { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 12px; }
 @keyframes pl-folha-sobe { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .pl-folha[open] { animation: none; } }
+
+/* ---------------------------------------------------------------- leads */
+.pl-abas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pl-abas .pl-acao { gap: 8px; }
+.pl-abas .pl-acao .num { color: var(--pl-faint); }
+.pl-abas .pl-acao[aria-pressed="true"] { background: var(--pl-raised); border-color: var(--pl-text); }
+.pl-lista-simples { margin: 0; padding-left: 18px; }
+.pl-lista-simples li { min-height: 32px; }
+.pl-lead-dados { margin-top: 24px; }
