@@ -14,8 +14,10 @@ export function fraseHistorico(h) {
   return esc(h.texto);
 }
 
-const pessoasLinha = (rotulo, lista) => lista && lista.length
-  ? `<p>${rotulo}: ${lista.map((p) => esc(p.nome) + (p.email ? ` (<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>)` : "")).join(", ")}</p>` : "";
+// Linha do topo com os responsáveis. Sem ninguém, mostra "ninguém ainda" e um link que leva ao campo no formulário.
+const pessoasLinha = (rotulo, lista, alvo) => lista && lista.length
+  ? `<p>${rotulo}: ${lista.map((p) => esc(p.nome) + (p.email ? ` (<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>)` : "")).join(", ")} · <a href="#${alvo}" data-ir="${alvo}">Alterar</a></p>`
+  : `<p>${rotulo}: <span class="pl-vazio-inline">ninguém ainda</span> · <a href="#${alvo}" data-ir="${alvo}">Definir</a></p>`;
 
 export async function renderNegocio(el, id) {
   const { negocio: n, cliente, historico, oportunidades, materiais } = await api(`negocios/${id}`);
@@ -27,8 +29,8 @@ export async function renderNegocio(el, id) {
       <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a> · ${esc(nomeTipo(n.tipo))}</p>
       <h1>${esc(n.titulo)}</h1>
       <p class="num">${moeda(n.valor_centavos)} · ${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? ` (${esc(n.motivo_perda)})` : ""}</p>
-      ${pessoasLinha("Responsáveis no cliente", n.contatos)}
-      ${pessoasLinha("Responsáveis no Copiloto", n.responsaveis)}
+      ${pessoasLinha("Responsáveis no cliente", n.contatos, "n-contatos")}
+      ${pessoasLinha("Responsáveis no Copiloto", n.responsaveis, "n-resp")}
       ${n.modulos.length ? `<ul class="pl-tags" aria-label="Módulos">${n.modulos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
     </div></div>
     <div class="pl-detalhe">
@@ -89,6 +91,14 @@ export async function renderNegocio(el, id) {
       await renderNegocio(el, id);
     } catch (err) { mostrarErro(form, err); }
   });
+
+  // Links "Definir"/"Alterar" do topo: rolam até o campo e põem o foco nele, sem trocar de tela.
+  el.querySelectorAll("[data-ir]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const bloco = el.querySelector(`#${a.dataset.ir}`);
+    bloco.scrollIntoView({ block: "center" });
+    (bloco.querySelector('input[id$="-nome"]') || bloco.querySelector("input"))?.focus({ preventScroll: true });
+  }));
 
   // Avançar/voltar etapa: muda a etapa do formulário e salva tudo junto (não perde o que estava sendo editado).
   el.querySelectorAll("[data-etapa-mover]").forEach((b) => b.addEventListener("click", () => {

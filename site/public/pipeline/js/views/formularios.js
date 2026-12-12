@@ -119,7 +119,8 @@ export async function ligarNegocio(form, n = {}) {
 
   const equipe = montarPessoas(caixaNova(form.querySelector("#n-resp")), {
     titulo: "Responsáveis no Copiloto", prefixo: "re", pessoas, marcados: (n.responsaveis || []).map((p) => p.id),
-    vazio: "Cadastre a equipe em Configurações.",
+    vazio: "Ninguém da equipe ainda. Adicione abaixo ou em Configurações.", tituloNovo: "Adicionar pessoa da equipe do Copiloto",
+    adicionar: async (b) => (await api("pessoas", { method: "POST", body: b })).pessoa,
   });
 
   await Promise.all([carregarOfertas(n.modulos || []), carregarContatos((n.contatos || []).map((c) => c.id))]);
