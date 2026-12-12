@@ -1,7 +1,7 @@
 // Painel de leads: todo lead que chega, antes de virar negócio. Lista com filtro por situação e origem,
 // cadastro (empresa obrigatória, com "+ Adicionar empresa" num bottom sheet) e página do lead com "Criar negócio".
 import { api } from "../api.js";
-import { meta, filtros } from "../estado.js";
+import { meta, filtros, pendente } from "../estado.js";
 import { esc, dataBR, hojeISO } from "../formato.js";
 import { avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
@@ -231,12 +231,17 @@ export async function renderLead(el, lid) {
     } catch (err) { mostrarErro(form, err); }
   });
 
+  // Descartar e Reabrir redesenham a tela: com alterações não salvas no formulário, pergunta antes.
+  const podeSair = () => !pendente.ativo || confirm("Há alterações não salvas no lead. Continuar sem salvar?");
   el.querySelector("[data-reabrir]")?.addEventListener("click", async () => {
-    await api(`leads/${lid}`, { method: "PATCH", body: { situacao: "aberto" } });
-    avisar("Lead reaberto.");
-    await renderLead(el, lid);
+    if (!podeSair()) return;
+    try {
+      await api(`leads/${lid}`, { method: "PATCH", body: { situacao: "aberto" } });
+      avisar("Lead reaberto.");
+      await renderLead(el, lid);
+    } catch (err) { mostrarErro(form, err); }
   });
-  el.querySelector("[data-descartar]")?.addEventListener("click", () => abrirFolha({
+  el.querySelector("[data-descartar]")?.addEventListener("click", () => podeSair() && abrirFolha({
     titulo: "Descartar lead",
     html: `<form class="pl-form" novalidate>
       ${campo("ld-motivo", "Motivo (opcional)", '<input id="ld-motivo" name="motivo" maxlength="500" placeholder="Ex.: sem verba este ano">', { largo: true })}

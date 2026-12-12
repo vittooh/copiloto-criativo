@@ -184,7 +184,7 @@ export function mostrarErro(form, err) {
 }
 
 export async function renderNovoNegocio(el, clienteId, leadId = null) {
-  const [{ clientes }, lead] = await Promise.all([api("clientes"), leadId ? api(`leads/${leadId}`).then((r) => r.lead).catch(() => null) : null]);
+  const [{ clientes }, lead] = await Promise.all([api("clientes"), leadId ? api(`leads/${leadId}`).then((r) => r.lead) : null]);
   if (lead) clienteId = lead.cliente_id;
   if (!clientes.length) {
     el.innerHTML = `${linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1></div></div>
@@ -199,7 +199,7 @@ export async function renderNovoNegocio(el, clienteId, leadId = null) {
   }
   el.innerHTML = `
     ${lead ? `<a class="pl-voltar" href="#/lead/${lead.id}">← Voltar para o lead</a>` : linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1>
-      <p>${lead ? `A partir do lead de <span class="num">${dataBR(lead.data_contato)}</span> (${esc(lead.origem_nome)}).` : "Um cliente pode ter vários negócios, de tipos diferentes."}</p></div></div>
+      <p id="n-de-lead">${lead ? `A partir do lead de <span class="num">${dataBR(lead.data_contato)}</span> (${esc(lead.origem_nome)}).` : "Um cliente pode ter vários negócios, de tipos diferentes."}</p></div></div>
     <form class="pl-form" id="f-negocio" novalidate>
       ${camposNegocio(inicial, { clientes })}
       <p class="pl-erro" id="f-erro" role="alert"></p>
@@ -208,6 +208,13 @@ export async function renderNovoNegocio(el, clienteId, leadId = null) {
   const form = el.querySelector("#f-negocio");
   const ctl = await ligarNegocio(form, inicial);
   const limpar = ligarBarraSalvar(form, { inicial: "Preencha e salve" });
+  // Trocar a empresa desfaz a ligação com o lead (o lead é de uma empresa só): avisa no topo.
+  if (lead) form.querySelector("#n-cliente")?.addEventListener("change", (e) => {
+    const p = el.querySelector("#n-de-lead");
+    p.innerHTML = Number(e.target.value) === lead.cliente_id
+      ? `A partir do lead de <span class="num">${dataBR(lead.data_contato)}</span> (${esc(lead.origem_nome)}).`
+      : `Com outra empresa, este negócio não fica ligado ao lead de ${esc(lead.cliente_nome)}.`;
+  });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {

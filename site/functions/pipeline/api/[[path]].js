@@ -86,6 +86,8 @@ async function excluirCliente(db, cid) {
   await cliente(db, cid);
   const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE cliente_id = ?1").bind(cid).first();
   if (n.n > 0) throw new Erro(409, "Cliente tem negócios. Marque-os como perdidos ou encerrados.");
+  if ((await db.prepare("SELECT COUNT(*) AS n FROM leads WHERE cliente_id = ?1").bind(cid).first()).n)
+    throw new Erro(409, "Essa empresa tem leads. Apague ou descarte os leads antes.");
   await db.batch([
     db.prepare("DELETE FROM materiais WHERE cliente_id = ?1").bind(cid),
     db.prepare("DELETE FROM contatos WHERE cliente_id = ?1").bind(cid),
@@ -894,13 +896,15 @@ const ROTAS = [
   ["GET", "negocios/:id", (db, p) => verNegocio(db, p.id)],
   ["PATCH", "negocios/:id", async (db, p, req) => alterarNegocio(db, p.id, await lerCorpo(req))],
   ["DELETE", "negocios/:id", async (db, p) => {
-    await negocio(db, p.id);
+    const n = await negocio(db, p.id);
     await db.batch([
       db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM materiais WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocio_responsaveis WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocio_contatos WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocios WHERE id = ?1").bind(p.id),
+      // Lead convertido que fica sem nenhum negócio volta a ficar em aberto.
+      db.prepare("UPDATE leads SET situacao = 'aberto', atualizado_em = ?2 WHERE id = ?1 AND situacao = 'convertido' AND NOT EXISTS (SELECT 1 FROM negocios WHERE lead_id = ?1)").bind(n.lead_id ?? 0, agora()),
     ]);
     return [204, null];
   }],

@@ -236,3 +236,24 @@ test("negocio recusado por responsavel invalido deixa o lead em aberto", async (
   assert.equal(r.status >= 400, true);
   assert.equal((await chamar(env, "GET", "leads/1")).dados.lead.situacao, "aberto");
 });
+
+// ---------- revisao final ----------
+test("apagar cliente com leads da 409 com mensagem clara", async () => {
+  const env = await base();
+  await novoLead(env, { cliente_id: 2 });
+  const r = await chamar(env, "DELETE", "clientes/2");
+  assert.equal(r.status, 409);
+  assert.equal(r.dados.erro, "Essa empresa tem leads. Apague ou descarte os leads antes.");
+});
+
+test("apagar o unico negocio de um lead convertido reabre o lead", async () => {
+  const env = await base();
+  await novoLead(env);
+  await negDoLead(env);
+  await negDoLead(env, { titulo: "M" });
+  await chamar(env, "DELETE", "negocios/1");
+  assert.equal((await chamar(env, "GET", "leads/1")).dados.lead.situacao, "convertido");
+  await chamar(env, "DELETE", "negocios/2");
+  const l = (await chamar(env, "GET", "leads/1")).dados.lead;
+  assert.deepEqual([l.situacao, l.negocios], ["aberto", []]);
+});
