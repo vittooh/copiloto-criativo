@@ -7,6 +7,9 @@ try { Object.assign(filtros, JSON.parse(localStorage.getItem(CHAVE) || "{}")); }
 export const salvarFiltros = () => { try { localStorage.setItem(CHAVE, JSON.stringify(filtros)); } catch { /* sem storage */ } };
 
 export const meta = { tipos: [], etapas: [], situacoes: [] };
+
+// Formulário com alterações ainda não salvas (o roteador pergunta antes de sair da tela).
+export const pendente = { ativo: false };
 export async function carregarMeta() { Object.assign(meta, await api("meta")); }
 
 const nome = (lista, chave) => (lista.find((x) => x.chave === chave) || {}).nome || chave || "";

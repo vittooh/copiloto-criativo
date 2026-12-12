@@ -1,6 +1,6 @@
 // Cadastro de cliente e de negócio. camposNegocio/lerNegocio também servem à edição na página do negócio.
 import { api } from "../api.js";
-import { meta } from "../estado.js";
+import { meta, pendente } from "../estado.js";
 import { esc, parseMoeda, moeda } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
@@ -108,6 +108,25 @@ export function lerNegocio(form, ctl) {
   return out;
 }
 
+// Barra de salvar fixa no rodapé da tela enquanto o formulário estiver visível.
+export const barraSalvar = (rotulo, extra = "") =>
+  `<div class="pl-salvar"><p class="pl-salvar__estado" aria-live="polite">Sem alterações</p><div class="pl-salvar__acoes">${extra}<button class="pl-acao pl-acao--primaria" type="submit">${rotulo}</button></div></div>`;
+
+// Marca o formulário como alterado a cada mudança. Devolve limpar(), para chamar depois de salvar.
+export function ligarBarraSalvar(form, { inicial = "Sem alterações" } = {}) {
+  const estado = form.querySelector(".pl-salvar__estado");
+  estado.textContent = inicial;
+  pendente.ativo = false;
+  const sujar = () => {
+    pendente.ativo = true;
+    form.querySelector(".pl-salvar").classList.add("is-pendente");
+    estado.textContent = "Alterações não salvas";
+  };
+  form.addEventListener("input", sujar);
+  form.addEventListener("change", sujar);
+  return () => { pendente.ativo = false; };
+}
+
 export function mostrarErro(form, err) {
   const p = form.querySelector(".pl-erro");
   p.textContent = err.message;
@@ -125,16 +144,18 @@ export async function renderNovoNegocio(el, clienteId) {
     <form class="pl-form" id="f-negocio" novalidate>
       ${camposNegocio({ cliente_id: clienteId }, { clientes })}
       <p class="pl-erro" id="f-erro" role="alert"></p>
-      <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar negócio</button><a class="pl-link" href="#/quadro">Cancelar</a></div>
+      ${barraSalvar("Salvar negócio", '<a class="pl-link" href="#/quadro">Cancelar</a>')}
     </form>`;
   const form = el.querySelector("#f-negocio");
   const ctl = await ligarNegocio(form, { cliente_id: clienteId });
+  const limpar = ligarBarraSalvar(form, { inicial: "Preencha e salve" });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
       const corpo = lerNegocio(form, ctl);
       if (!corpo.cliente_id) throw new Error("Escolha o cliente.");
       const { negocio } = await api("negocios", { method: "POST", body: corpo });
+      limpar();
       await atualizarResumo();
       avisar("Negócio criado.");
       location.hash = `#/negocio/${negocio.id}`;

@@ -1,5 +1,5 @@
 // Roteador por hash: #/quadro, #/lista, #/cliente/:id, #/negocio/:id, #/novo-negocio?cliente=:id, #/novo-cliente.
-import { carregarMeta, filtros, salvarFiltros } from "./estado.js";
+import { carregarMeta, filtros, salvarFiltros, pendente } from "./estado.js";
 import { montarShell, atualizarResumo, marcarVisao, quandoFiltroMudar } from "./shell.js";
 import { esc } from "./formato.js";
 import { renderQuadro } from "./views/quadro.js";
@@ -49,8 +49,21 @@ async function iniciar() {
     if (v !== "quadro" && v !== "lista") location.hash = "#/" + (filtros.visao || "quadro");
     else render({ foco: false });
   });
-  // Não tira o foco de quem está digitando na busca (a busca pode trocar a tela para o quadro).
-  window.addEventListener("hashchange", () => render({ foco: document.activeElement?.id !== "pl-q" }));
+  // Antes de sair de um formulário com alterações não salvas, pergunta. Recusando, volta para a tela de antes.
+  let hashAtual = location.hash, voltando = false;
+  window.addEventListener("hashchange", () => {
+    if (voltando) { voltando = false; return; }
+    if (pendente.ativo && !confirm("Há alterações não salvas. Sair sem salvar?")) {
+      voltando = true;
+      location.hash = hashAtual;
+      return;
+    }
+    pendente.ativo = false;
+    hashAtual = location.hash;
+    // Não tira o foco de quem está digitando na busca (a busca pode trocar a tela para o quadro).
+    render({ foco: document.activeElement?.id !== "pl-q" });
+  });
+  window.addEventListener("beforeunload", (e) => { if (pendente.ativo) { e.preventDefault(); e.returnValue = ""; } });
   await atualizarResumo();
   await render({ foco: false });
 }

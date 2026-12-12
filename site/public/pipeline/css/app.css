@@ -172,7 +172,7 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-painel ul.pl-contatos { list-style: none; margin: 0 0 16px; padding: 0; color: var(--pl-text); }
 .pl-contatos > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--pl-border); }
 
-.pl-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 18px; border: 1px solid var(--pl-control); border-radius: 8px; background: var(--pl-raised); color: var(--pl-text); font-size: 15px; }
+.pl-aviso { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 18px; border: 1px solid var(--pl-control); border-radius: 8px; background: var(--pl-raised); color: var(--pl-text); font-size: 15px; }
 .pl-aviso:empty { display: none; }
 
 /* ---------------------------------------------------------------- celular */
@@ -224,3 +224,11 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-materiais > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--pl-border); overflow-wrap: anywhere; }
 .pl-materiais > li > a { flex: 1 1 auto; }
 .pl-materiais .pl-sub { margin: 0; }
+
+/* barra de salvar: presa ao rodapé da tela enquanto o formulário está visível */
+.pl-salvar { grid-column: 1 / -1; position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: 8px -16px 0; padding: 12px 16px; border-top: 1px solid var(--pl-control); border-radius: 8px 8px 0 0; background: var(--pl-raised); }
+.pl-salvar__estado { margin: 0; color: var(--pl-muted); font-size: 15px; }
+.pl-salvar.is-pendente .pl-salvar__estado { color: var(--pl-text); font-weight: 600; }
+.pl-salvar__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.pl-acao--primaria { background: var(--pl-text); border-color: var(--pl-text); color: var(--pl-ground); }
+.pl-acao--primaria:hover:not([disabled]) { background: var(--pl-muted); border-color: var(--pl-muted); }

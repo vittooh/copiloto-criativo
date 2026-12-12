@@ -39,6 +39,7 @@ export function montarEtiquetas(el, { opcoes = [], marcadas = [], rotulo = "Mód
     const nome = todas.find((x) => x.toLowerCase() === v.toLowerCase());
     marcadasAgora = adicionarEtiqueta(marcadasAgora, nome);
     desenhar(true);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
   };
 
   el.addEventListener("change", (e) => {
@@ -53,6 +54,7 @@ export function montarEtiquetas(el, { opcoes = [], marcadas = [], rotulo = "Mód
     else if (e.key === "Backspace" && !e.target.value && marcadasAgora.length) {
       marcadasAgora = marcadasAgora.slice(0, -1);
       desenhar(true);
+      el.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
 

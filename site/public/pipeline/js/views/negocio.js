@@ -4,7 +4,7 @@ import { meta, nomeEtapa, nomeTipo, nomeSituacao } from "../estado.js";
 import { esc, moeda, quandoBR } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
-import { camposNegocio, lerNegocio, ligarNegocio, mostrarErro } from "./formularios.js";
+import { camposNegocio, lerNegocio, ligarNegocio, mostrarErro, barraSalvar, ligarBarraSalvar } from "./formularios.js";
 import { renderMateriais, ligarMateriais } from "./materiais.js";
 
 export function fraseHistorico(h) {
@@ -34,7 +34,7 @@ export async function renderNegocio(el, id) {
             <div class="pl-campo" id="campo-motivo"${n.situacao === "perdido" ? "" : " hidden"}><label for="n-motivo">Motivo da perda</label>
               <input id="n-motivo" name="motivo_perda" maxlength="300" value="${esc(n.motivo_perda ?? "")}" placeholder="Ex.: preço, prazo, sem resposta"></div>
             <p class="pl-erro" role="alert"></p>
-            <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar alterações</button></div>
+            ${barraSalvar("Salvar alterações")}
           </form>
         </section>
         <section class="pl-secao" aria-labelledby="s-hist"><h2 id="s-hist">Histórico</h2>
@@ -62,6 +62,7 @@ export async function renderNegocio(el, id) {
 
   const form = el.querySelector("#f-negocio"), sel = el.querySelector("#n-situacao"), motivo = el.querySelector("#campo-motivo");
   const ctl = await ligarNegocio(form, n);
+  const limpar = ligarBarraSalvar(form);
   ligarMateriais(el, { tipo: "negocios", id }, () => renderNegocio(el, id));
   sel.addEventListener("change", () => { motivo.hidden = sel.value !== "perdido"; if (!motivo.hidden) el.querySelector("#n-motivo").focus(); });
   form.addEventListener("submit", async (e) => {
@@ -71,6 +72,7 @@ export async function renderNegocio(el, id) {
       corpo.situacao = sel.value;
       corpo.motivo_perda = sel.value === "perdido" ? el.querySelector("#n-motivo").value : "";
       await api(`negocios/${id}`, { method: "PATCH", body: corpo });
+      limpar();
       await atualizarResumo();
       avisar("Alterações salvas.");
       await renderNegocio(el, id);
