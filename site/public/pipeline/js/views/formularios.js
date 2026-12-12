@@ -1,6 +1,6 @@
 // Cadastro de cliente e de negócio. camposNegocio/lerNegocio também servem à edição na página do negócio.
 import { api } from "../api.js";
-import { meta, pendente } from "../estado.js";
+import { meta, pendente, linkVoltar } from "../estado.js";
 import { esc, parseMoeda, moeda } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
@@ -30,7 +30,7 @@ export const lerCliente = (form) => {
 
 export async function renderNovoCliente(el) {
   el.innerHTML = `
-    <div class="pl-cab"><div><h1>Novo cliente</h1><p>Depois de salvar, você pode adicionar contatos e negócios.</p></div></div>
+    ${linkVoltar()}<div class="pl-cab"><div><h1>Novo cliente</h1><p>Depois de salvar, você pode adicionar contatos e negócios.</p></div></div>
     <form class="pl-form" id="f-cliente" novalidate>
       ${camposCliente()}
       <p class="pl-erro" id="f-erro" role="alert"></p>
@@ -135,12 +135,12 @@ export function mostrarErro(form, err) {
 export async function renderNovoNegocio(el, clienteId) {
   const { clientes } = await api("clientes");
   if (!clientes.length) {
-    el.innerHTML = `<div class="pl-cab"><div><h1>Novo negócio</h1></div></div>
+    el.innerHTML = `${linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1></div></div>
       <div class="pl-vazio"><p>Cadastre um cliente antes de criar o primeiro negócio.</p><a class="pl-acao" href="#/novo-cliente">Cadastrar cliente</a></div>`;
     return;
   }
   el.innerHTML = `
-    <div class="pl-cab"><div><h1>Novo negócio</h1><p>Um cliente pode ter vários negócios, de tipos diferentes.</p></div></div>
+    ${linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1><p>Um cliente pode ter vários negócios, de tipos diferentes.</p></div></div>
     <form class="pl-form" id="f-negocio" novalidate>
       ${camposNegocio({ cliente_id: clienteId }, { clientes })}
       <p class="pl-erro" id="f-erro" role="alert"></p>

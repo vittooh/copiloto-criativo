@@ -1,6 +1,6 @@
 // Página do negócio: etapa, edição, situação (perdido exige motivo), histórico, anotações e o catálogo "o que dá para oferecer".
 import { api } from "../api.js";
-import { meta, nomeEtapa, nomeTipo, nomeSituacao } from "../estado.js";
+import { meta, nomeEtapa, nomeTipo, nomeSituacao, linkVoltar } from "../estado.js";
 import { esc, moeda, quandoBR } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
@@ -18,7 +18,7 @@ export async function renderNegocio(el, id) {
   const { negocio: n, cliente, historico, oportunidades, materiais } = await api(`negocios/${id}`);
   const situacoes = meta.situacoes.map((s) => `<option value="${s.chave}"${s.chave === n.situacao ? " selected" : ""}>${esc(s.nome)}</option>`).join("");
   el.innerHTML = `
-    <div class="pl-cab"><div>
+    ${linkVoltar()}<div class="pl-cab"><div>
       <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a> · ${esc(nomeTipo(n.tipo))}</p>
       <h1>${esc(n.titulo)}</h1>
       <p class="num">${moeda(n.valor_centavos)} · ${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? ` (${esc(n.motivo_perda)})` : ""}</p>

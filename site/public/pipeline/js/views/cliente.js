@@ -1,6 +1,6 @@
 // Página do cliente: dados editáveis, contatos (adicionar, editar, excluir) e todos os negócios do cliente.
 import { api } from "../api.js";
-import { meta, nomeTipo, nomeSituacao } from "../estado.js";
+import { meta, nomeTipo, nomeSituacao, linkVoltar } from "../estado.js";
 import { esc, moeda } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
@@ -22,7 +22,7 @@ export async function renderCliente(el, id) {
   const abertos = negocios.filter((n) => ABERTOS.includes(n.situacao));
   const total = abertos.reduce((a, n) => a + (n.valor_centavos || 0), 0);
   el.innerHTML = `
-    <div class="pl-cab"><div><h1>${esc(c.nome)}</h1>
+    ${linkVoltar()}<div class="pl-cab"><div><h1>${esc(c.nome)}</h1>
       <p class="num">${negocios.length} ${negocios.length === 1 ? "negócio" : "negócios"} · ${moeda(total)} em andamento</p></div>
       <a class="pl-acao" href="#/novo-negocio?cliente=${c.id}">Novo negócio para este cliente</a></div>
     <div class="pl-detalhe">

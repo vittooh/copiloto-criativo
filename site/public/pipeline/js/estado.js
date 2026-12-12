@@ -18,6 +18,12 @@ export const nomeTipo = (c) => nome(meta.tipos, c);
 export const nomeSituacao = (c) => nome(meta.situacoes, c);
 export const indiceEtapa = (c) => meta.etapas.findIndex((e) => e.chave === c);
 
+// Link "Voltar" para a última listagem usada (quadro ou lista).
+export function linkVoltar() {
+  const v = filtros.visao === "lista" ? "lista" : "quadro";
+  return `<a class="pl-voltar" href="#/${v}">← Voltar para ${v === "lista" ? "a lista" : "o quadro"}</a>`;
+}
+
 // Monta a query de /negocios a partir dos filtros (situação opcional).
 export function queryNegocios(extra = {}) {
   const p = new URLSearchParams();

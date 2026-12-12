@@ -234,3 +234,7 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-acao--primaria { min-height: 48px; padding: 0 22px; background: var(--pl-accent); border-color: var(--pl-accent); color: var(--pl-on-accent); font-weight: 700; }
 .pl-acao--primaria:hover:not([disabled]) { background: var(--cc-color-brand-lime-light); border-color: var(--cc-color-brand-lime-light); color: var(--pl-on-accent); }
 .pl-acao--primaria:focus-visible { outline: 2px solid var(--pl-text); outline-offset: 3px; }
+
+/* voltar para a listagem */
+.pl-voltar { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; color: var(--pl-muted); font-size: 15px; font-weight: 500; text-decoration: none; }
+.pl-voltar:hover { color: var(--pl-text); text-decoration: underline; }
