@@ -124,7 +124,7 @@ input::placeholder, textarea::placeholder { color: var(--pl-faint); }
 .pl-tabela-wrap { overflow-x: auto; }
 .pl-tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
 .pl-tabela th, .pl-tabela td { padding: 12px; border-bottom: 1px solid var(--pl-border); text-align: left; vertical-align: top; }
-.pl-tabela th { color: var(--pl-muted); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.pl-tabela th { color: var(--pl-muted); font-weight: 500; font-size: 14px; white-space: nowrap; vertical-align: middle; }
 .pl-tabela th button { background: none; border: 0; padding: 0; min-height: 44px; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; }
 .pl-tabela td.num, .pl-tabela th.num { text-align: right; }
 .pl-tabela tbody tr:hover { background: var(--pl-surface); }

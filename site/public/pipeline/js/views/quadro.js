@@ -1,1 +1,104 @@
-export async function renderQuadro(el) { el.innerHTML = "<h1>Quadro</h1>"; }
+// Quadro: 8 colunas por etapa. Cartões se movem arrastando ou pelos botões Voltar/Avançar (teclado e celular).
+import { api } from "../api.js";
+import { meta, filtros, queryNegocios, nomeTipo, nomeEtapa, indiceEtapa } from "../estado.js";
+import { esc, moeda, dataBR, atrasado } from "../formato.js";
+import { atualizarResumo, avisar } from "../shell.js";
+
+export function linhaPasso(n) {
+  if (!n.proximo_passo && !n.proximo_passo_data) return "";
+  const data = n.proximo_passo_data
+    ? ` · <span class="num">${dataBR(n.proximo_passo_data)}</span>${atrasado(n.proximo_passo_data) ? ' <span class="pl-atrasado">Atrasado</span>' : ""}`
+    : "";
+  return `<p class="pl-cartao__passo">${esc(n.proximo_passo || "Próximo passo")}${data}</p>`;
+}
+
+function cartao(n) {
+  const i = indiceEtapa(n.etapa), ult = meta.etapas.length - 1;
+  const ant = i > 0 ? meta.etapas[i - 1] : null, prox = i < ult ? meta.etapas[i + 1] : null;
+  return `<article class="pl-cartao" draggable="true" data-id="${n.id}" data-etapa="${n.etapa}" aria-labelledby="ct-${n.id}">
+    <p class="pl-cartao__cliente">${esc(n.cliente_nome)}</p>
+    <h3 class="pl-cartao__titulo" id="ct-${n.id}"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a></h3>
+    <div class="pl-cartao__linha"><span>${esc(nomeTipo(n.tipo))}</span><span class="pl-cartao__valor num">${moeda(n.valor_centavos)}</span></div>
+    ${n.situacao === "pausado" ? '<p class="pl-cartao__passo pl-pausado">Pausado</p>' : ""}
+    ${linhaPasso(n)}
+    <div class="pl-cartao__mover">
+      <button type="button" class="pl-acao" data-mover="${ant ? ant.chave : ""}" ${ant ? "" : "disabled"} aria-label="${ant ? `Voltar ${esc(n.titulo)} para ${esc(ant.nome)}` : "Já está na primeira etapa"}">Voltar</button>
+      <button type="button" class="pl-acao" data-mover="${prox ? prox.chave : ""}" ${prox ? "" : "disabled"} aria-label="${prox ? `Avançar ${esc(n.titulo)} para ${esc(prox.nome)}` : "Já está na última etapa"}">Avançar</button>
+    </div>
+  </article>`;
+}
+
+export async function mover(id, etapa) {
+  await api(`negocios/${id}`, { method: "PATCH", body: { etapa } });
+  await atualizarResumo();
+  avisar(`Movido para ${nomeEtapa(etapa)}.`);
+}
+
+export async function renderQuadro(el) {
+  const { negocios } = await api(queryNegocios());
+  const filtrado = filtros.tipo || filtros.q;
+  const colunas = meta.etapas.map((e) => {
+    const ns = negocios.filter((n) => n.etapa === e.chave);
+    const soma = ns.reduce((a, n) => a + (n.valor_centavos || 0), 0);
+    return `<section class="pl-coluna" data-etapa="${e.chave}" aria-labelledby="col-${e.chave}">
+      <header class="pl-coluna__cab"><h2 id="col-${e.chave}">${esc(e.nome)}</h2>
+        <span class="pl-coluna__meta num">${ns.length} ${ns.length === 1 ? "negócio" : "negócios"}${ns.length ? " · " + moeda(soma) : ""}</span></header>
+      ${ns.map(cartao).join("")}
+    </section>`;
+  }).join("");
+  const titulo = filtros.tipo ? nomeTipo(filtros.tipo) : "Todos os negócios";
+  const aviso = negocios.length ? "" : filtrado
+    ? '<div class="pl-vazio"><p>Nenhum negócio aberto com esse filtro.</p></div>'
+    : '<div class="pl-vazio"><p>Nenhum negócio aberto ainda.</p><a class="pl-acao" href="#/novo-negocio">Cadastrar o primeiro negócio</a></div>';
+  el.innerHTML = `
+    <div class="pl-cab"><div><h1>${esc(titulo)}</h1><p>Negócios em andamento e pausados, por etapa. Arraste o cartão ou use Voltar e Avançar.</p></div></div>
+    ${aviso}
+    <div class="pl-quadro">${colunas}</div>`;
+  ligar(el);
+}
+
+function ligar(el) {
+  const quadro = el.querySelector(".pl-quadro");
+  const refazer = async (id, etapa, foco) => {
+    try { await mover(id, etapa); } catch (e) { avisar(e.message); }
+    await renderQuadro(el);
+    const b = foco && el.querySelector(`.pl-cartao[data-id="${id}"] [data-mover]:not([disabled])`);
+    if (b) b.focus();
+  };
+
+  quadro.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-mover]");
+    if (!b || b.disabled) return;
+    refazer(b.closest(".pl-cartao").dataset.id, b.dataset.mover, true);
+  });
+
+  let arrastado = null;
+  quadro.addEventListener("dragstart", (e) => {
+    const c = e.target.closest(".pl-cartao");
+    if (!c) return;
+    arrastado = c;
+    c.classList.add("is-arrastando");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", c.dataset.id);
+  });
+  quadro.addEventListener("dragend", () => {
+    if (arrastado) arrastado.classList.remove("is-arrastando");
+    arrastado = null;
+    quadro.querySelectorAll(".is-alvo").forEach((c) => c.classList.remove("is-alvo"));
+  });
+  quadro.addEventListener("dragover", (e) => {
+    const col = e.target.closest(".pl-coluna");
+    if (!col || !arrastado) return;
+    e.preventDefault();
+    quadro.querySelectorAll(".is-alvo").forEach((c) => c !== col && c.classList.remove("is-alvo"));
+    col.classList.add("is-alvo");
+  });
+  quadro.addEventListener("drop", (e) => {
+    const col = e.target.closest(".pl-coluna");
+    if (!col || !arrastado) return;
+    e.preventDefault();
+    const { id, etapa } = arrastado.dataset;
+    if (col.dataset.etapa === etapa) return;
+    refazer(id, col.dataset.etapa, false);
+  });
+}
