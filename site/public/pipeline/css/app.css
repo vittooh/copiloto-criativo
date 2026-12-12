@@ -230,5 +230,7 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-salvar__estado { margin: 0; color: var(--pl-muted); font-size: 15px; }
 .pl-salvar.is-pendente .pl-salvar__estado { color: var(--pl-text); font-weight: 600; }
 .pl-salvar__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.pl-acao--primaria { background: var(--pl-text); border-color: var(--pl-text); color: var(--pl-ground); }
-.pl-acao--primaria:hover:not([disabled]) { background: var(--pl-muted); border-color: var(--pl-muted); }
+/* Salvar é a ação principal do formulário: lime da marca, texto preto (branco no lime não tem contraste). */
+.pl-acao--primaria { min-height: 48px; padding: 0 22px; background: var(--pl-accent); border-color: var(--pl-accent); color: var(--pl-on-accent); font-weight: 700; }
+.pl-acao--primaria:hover:not([disabled]) { background: var(--cc-color-brand-lime-light); border-color: var(--cc-color-brand-lime-light); color: var(--pl-on-accent); }
+.pl-acao--primaria:focus-visible { outline: 2px solid var(--pl-text); outline-offset: 3px; }
