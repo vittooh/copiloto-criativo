@@ -1,0 +1,151 @@
+// API do pipeline de vendas do Copiloto crIAtivo. Uma rota so: /pipeline/api/<qualquer coisa>.
+// Banco D1 proprio (binding PIPELINE). Uso interno; sem login por enquanto (vira um _middleware.js em /pipeline depois).
+import { TIPOS, ETAPAS, SITUACOES, Erro, json, lerCorpo, txt, agora } from "../../lib/pipeline.js";
+
+const id = (s) => (/^\d{1,9}$/.test(s) ? Number(s) : null);
+const opcional = (v, max) => { const t = txt(v, max); return t === "" ? null : t; };
+
+// ---------- clientes ----------
+const CAMPOS_CLIENTE = { nome: 120, segmento: 80, cidade: 80, site: 200, observacoes: 4000 };
+
+function dadosCliente(b, parcial) {
+  const out = {};
+  for (const [k, max] of Object.entries(CAMPOS_CLIENTE)) if (!parcial || k in b) out[k] = opcional(b[k], max);
+  if ((!parcial || "nome" in b) && !out.nome) throw new Erro(400, "Informe o nome do cliente.");
+  return out;
+}
+
+async function cliente(db, cid) {
+  const c = await db.prepare("SELECT * FROM clientes WHERE id = ?1").bind(cid).first();
+  if (!c) throw new Erro(404, "Cliente não encontrado.");
+  return c;
+}
+
+async function listarClientes(db) {
+  const { results } = await db.prepare(
+    `SELECT c.id, c.nome, c.segmento, c.cidade,
+            COUNT(n.id) AS n_negocios,
+            COALESCE(SUM(CASE WHEN n.situacao IN ('andamento','pausado') THEN n.valor_centavos END), 0) AS valor_aberto
+       FROM clientes c LEFT JOIN negocios n ON n.cliente_id = c.id
+      GROUP BY c.id ORDER BY c.nome COLLATE NOCASE`
+  ).all();
+  return { clientes: results };
+}
+
+async function criarCliente(db, b) {
+  const d = dadosCliente(b, false), t = agora();
+  const r = await db.prepare(
+    "INSERT INTO clientes (nome, segmento, cidade, site, observacoes, criado_em, atualizado_em) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)"
+  ).bind(d.nome, d.segmento, d.cidade, d.site, d.observacoes, t).run();
+  return { cliente: await cliente(db, r.meta.last_row_id) };
+}
+
+async function verCliente(db, cid) {
+  const c = await cliente(db, cid);
+  const contatos = (await db.prepare("SELECT * FROM contatos WHERE cliente_id = ?1 ORDER BY principal DESC, nome").bind(cid).all()).results;
+  const negocios = (await db.prepare("SELECT * FROM negocios WHERE cliente_id = ?1 ORDER BY atualizado_em DESC").bind(cid).all()).results;
+  return { cliente: c, contatos, negocios };
+}
+
+async function atualizar(db, tabela, rid, d, comData = true) {
+  const ks = Object.keys(d);
+  if (comData) { d.atualizado_em = agora(); ks.push("atualizado_em"); }
+  if (!ks.length) return;
+  const sets = ks.map((k, i) => `${k} = ?${i + 1}`).join(", ");
+  await db.prepare(`UPDATE ${tabela} SET ${sets} WHERE id = ?${ks.length + 1}`).bind(...ks.map((k) => d[k]), rid).run();
+}
+
+async function excluirCliente(db, cid) {
+  await cliente(db, cid);
+  const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE cliente_id = ?1").bind(cid).first();
+  if (n.n > 0) throw new Erro(409, "Cliente tem negócios. Marque-os como perdidos ou encerrados.");
+  await db.batch([
+    db.prepare("DELETE FROM contatos WHERE cliente_id = ?1").bind(cid),
+    db.prepare("DELETE FROM clientes WHERE id = ?1").bind(cid),
+  ]);
+}
+
+// ---------- contatos ----------
+const CAMPOS_CONTATO = { nome: 120, cargo: 80, email: 254, whatsapp: 40 };
+
+function dadosContato(b, parcial) {
+  const out = {};
+  for (const [k, max] of Object.entries(CAMPOS_CONTATO)) if (!parcial || k in b) out[k] = opcional(b[k], max);
+  if (!parcial || "principal" in b) out.principal = b.principal ? 1 : 0;
+  if ((!parcial || "nome" in b) && !out.nome) throw new Erro(400, "Informe o nome do contato.");
+  return out;
+}
+
+async function contato(db, kid) {
+  const k = await db.prepare("SELECT * FROM contatos WHERE id = ?1").bind(kid).first();
+  if (!k) throw new Erro(404, "Contato não encontrado.");
+  return k;
+}
+
+async function criarContato(db, cid, b) {
+  await cliente(db, cid);
+  const d = dadosContato(b, false);
+  const r = await db.prepare("INSERT INTO contatos (cliente_id, nome, cargo, email, whatsapp, principal) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+    .bind(cid, d.nome, d.cargo, d.email, d.whatsapp, d.principal).run();
+  return { contato: await contato(db, r.meta.last_row_id) };
+}
+
+// ---------- roteador ----------
+// Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
+const ROTAS = [
+  ["GET", "meta", () => ({ tipos: TIPOS, etapas: ETAPAS, situacoes: SITUACOES })],
+  ["GET", "clientes", (db) => listarClientes(db)],
+  ["POST", "clientes", async (db, p, req) => [201, await criarCliente(db, await lerCorpo(req))]],
+  ["GET", "clientes/:id", (db, p) => verCliente(db, p.id)],
+  ["PATCH", "clientes/:id", async (db, p, req) => {
+    await cliente(db, p.id);
+    await atualizar(db, "clientes", p.id, dadosCliente(await lerCorpo(req), true));
+    return { cliente: await cliente(db, p.id) };
+  }],
+  ["DELETE", "clientes/:id", async (db, p) => { await excluirCliente(db, p.id); return [204, null]; }],
+  ["POST", "clientes/:id/contatos", async (db, p, req) => [201, await criarContato(db, p.id, await lerCorpo(req))]],
+  ["PATCH", "contatos/:id", async (db, p, req) => {
+    await contato(db, p.id);
+    await atualizar(db, "contatos", p.id, dadosContato(await lerCorpo(req), true), false);
+    return { contato: await contato(db, p.id) };
+  }],
+  ["DELETE", "contatos/:id", async (db, p) => {
+    await contato(db, p.id);
+    await db.prepare("DELETE FROM contatos WHERE id = ?1").bind(p.id).run();
+    return [204, null];
+  }],
+];
+
+function casar(padrao, partes) {
+  const ps = padrao.split("/");
+  if (ps.length !== partes.length) return null;
+  const params = {};
+  for (let i = 0; i < ps.length; i++) {
+    if (ps[i] === ":id") { const n = id(partes[i]); if (n === null) return null; params.id = n; }
+    else if (ps[i] !== partes[i]) return null;
+  }
+  return params;
+}
+
+
+export async function onRequest({ request, env }) {
+  try {
+    const url = new URL(request.url);
+    const caminho = url.pathname.replace(/^\/pipeline\/api\/?/, "").replace(/\/+$/, "");
+    const partes = caminho.split("/");
+    let algumCaminho = false;
+    for (const [metodo, padrao, h] of ROTAS) {
+      const params = casar(padrao, partes);
+      if (!params) continue;
+      algumCaminho = true;
+      if (metodo !== request.method) continue;
+      const out = await h(env.PIPELINE, params, request, url);
+      return Array.isArray(out) ? json(out[1], out[0]) : json(out);
+    }
+    throw new Erro(algumCaminho ? 405 : 404, algumCaminho ? "Método não permitido." : "Rota não encontrada.");
+  } catch (e) {
+    if (e instanceof Erro) return json({ erro: e.message }, e.status);
+    console.error(e);
+    return json({ erro: "Erro interno" }, 500);
+  }
+}
