@@ -7,7 +7,7 @@ const CERT = {
   programa: 'Trilha IA Aroeira',
   periodo: '3 a 10 de novembro de 2026', // reserva: o período real vem da agenda das aulas (periodoEncontros)
   horas: '', // carga horária total: em branco some do certificado. Preencher com o número confirmado (ex.: '6 horas')
-  assinatura: { nome: 'Fred Parreira + Marcello Nasser', cargo: 'copiloto crIAtivo' },
+  assinatura: { nome: 'Fred Parreira', cargo: 'copiloto crIAtivo' },
   linkedin: { organizacao: 'Copiloto crIAtivo', nomeCert: 'Trilha IA Aroeira · Copiloto crIAtivo' },
 };
 const FORMATO = { W: 1400, H: 990, exp: 2.5057, px: [3508, 2480] }; // A4 paisagem a 300 dpi
@@ -213,7 +213,7 @@ async function certExportar(tipo) {
   certBaixar(await certGerar(tipo), certNomeArquivo(tipo)); toast('Certificado baixado');
 }
 function certTextoLinkedin() {
-  return `Concluí a ${CERT.programa}, do Copiloto crIAtivo, com Fred Parreira e Marcello Nasser.\n\nSaí com uma tarefa real descida até a causa, um prompt no formato PACTO testado no Copilot e o caminho para virar agente.\n\n#CopilotoCriativo #InteligenciaArtificial`;
+  return `Concluí a ${CERT.programa}, do Copiloto crIAtivo, com Fred Parreira.\n\nSaí com uma tarefa real descida até a causa, um prompt no formato PACTO testado no Copilot e o caminho para virar agente.\n\n#CopilotoCriativo #InteligenciaArtificial`;
 }
 // Compartilhar no LinkedIn: no celular abre o menu de compartilhar com a imagem; no computador baixa a imagem e abre o post já com o texto.
 async function certLinkedin() {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guia de Prompts Aroeira</title>
-<meta name="description" content="Guia do Piloto de IA do Hands-On Aroeira: prompts prontos, dicas de IA e ideias para cada momento do dia. Copiloto CrIAtivo, por Fred Parreira e Marcello Nasser.">
+<meta name="description" content="Guia do Piloto de IA do Hands-On Aroeira: prompts prontos, dicas de IA e ideias para cada momento do dia. Copiloto CrIAtivo, por Fred Parreira.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Guia de Prompts Aroeira">
@@ -216,7 +216,7 @@ body.so-votacao .head,body.so-votacao .rules,body.so-votacao .grp,body.so-votaca
 
   <footer class="foot">
     <div class="lock">copiloto cr<b>IA</b>tivo.</div>
-    <div class="mono">// uma trilha de Fred Parreira + Marcello Nasser · <a href="/privacidade/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">política de privacidade</a></div>
+    <div class="mono">// uma trilha de Fred Parreira · <a href="/privacidade/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">política de privacidade</a></div>
     <button class="btn ghost" type="button" id="clear">Limpar campos</button>
   </footer>
 </div>
@@ -425,7 +425,7 @@ body.so-votacao .head,body.so-votacao .rules,body.so-votacao .grp,body.so-votaca
     {t:'Inverta o papel',d:'Ela pergunta, vocês respondem. Bom para quando o grupo ainda não sabe o que pedir.',p:'Me entreviste com 5 perguntas, uma de cada vez, para escrever o PACTO do nosso produto. No fim, monte as 5 letras.'},
     {t:'Segunda opinião',d:'Peça para ela atacar a própria resposta antes de vocês confiarem.',p:'Quais são os 3 motivos pelos quais essa resposta pode estar errada? Seja dura.'}
   ];
-  var STUCK=['Mude uma coisa por vez e rode de novo.','Faltou dado? Gere a base fictícia (dica Dados fictícios, na aba Truques).','Ficou genérico? É o C: anexe mais contexto.','Perdeu o rumo? Volte para a ideia em uma frase, na Folha 2.','Travou de vez? Chame o Fred ou o Nasser.'];
+  var STUCK=['Mude uma coisa por vez e rode de novo.','Faltou dado? Gere a base fictícia (dica Dados fictícios, na aba Truques).','Ficou genérico? É o C: anexe mais contexto.','Perdeu o rumo? Volte para a ideia em uma frase, na Folha 2.','Travou de vez? Chame o Fred.'];
   function tipCard(id,x){return '<div class="tip"><span class="tag">dica de IA</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p>'+(x.p?'<div class="prev"><pre id="pv-'+id+'">'+esc(x.p)+'</pre></div><button class="btn" type="button" data-copy="'+id+'">Copiar</button>':'')+'</div>';}
   function tipsHtml(arr,pre){return '<div class="tips">'+arr.map(function(x,i){return tipCard(pre+i,x);}).join('')+'</div>';}
   var SOS=[
@@ -486,7 +486,7 @@ body.so-votacao .head,body.so-votacao .rules,body.so-votacao .grp,body.so-votaca
     if(s.id==='truques'){html+=tipsHtml(TRICKS,'trk');}
     if(s.id==='socorro'){SOS.forEach(function(r,i){html+='<article class="card"><h3>'+esc(r[0])+'</h3><div class="prev"><pre id="pv-sos'+i+'">'+esc(r[1])+'</pre></div><div class="row"><span></span><button class="btn" type="button" data-copy="sos'+i+'">Copiar prompt</button></div></article>';});}
     if(s.id==='materiais'){html+='<article class="card"><h3>Pasta no Google Drive</h3><p class="when">Toquem no botão ou apontem a câmera do celular para o QR code.</p><div class="qr">'+DRIVE_QR+'</div><div class="row"><a class="btn" href="'+DRIVE+'" target="_blank" rel="noopener">Abrir a pasta</a></div><p class="url">'+esc(DRIVE)+'</p></article>';}
-    if(s.id==='pitch'){html+='<article class="card exp" id="exportar"><h3>Exportar o trabalho do grupo</h3><p class="when">No fim do dia, com tudo preenchido. Sai um arquivo .md com o que vocês escreveram, organizado pelas folhas, e uma cópia chega para o Fred e o Nasser. <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</p><div class="row"><button class="btn" type="button" id="exp-md">Baixar o arquivo .md</button><button class="btn ghost" type="button" id="exp-copy">Copiar o texto</button></div><p class="note" id="exp-st" role="status"></p></article>';}
+    if(s.id==='pitch'){html+='<article class="card exp" id="exportar"><h3>Exportar o trabalho do grupo</h3><p class="when">No fim do dia, com tudo preenchido. Sai um arquivo .md com o que vocês escreveram, organizado pelas folhas, e uma cópia chega para o Fred. <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</p><div class="row"><button class="btn" type="button" id="exp-md">Baixar o arquivo .md</button><button class="btn ghost" type="button" id="exp-copy">Copiar o texto</button></div><p class="note" id="exp-st" role="status"></p></article>';}
     if(s.id==='votacao'){html+=voteHtml();}
     if(s.id==='timer'){html+='<div class="tm" id="tm"><div class="tm-logos"><img class="cc" src="/guia-aroeira/img/copiloto-criativo.png" alt="Copiloto CrIAtivo"><img class="ar" src="/guia-aroeira/img/aroeira.png" alt="Bioenergética Aroeira"></div>'+
       '<div class="tm-dig" id="tm-dig" role="timer" aria-live="off">05:00</div><div class="tm-bar" aria-hidden="true"><i id="tm-bar"></i></div><p class="tm-msg" id="tm-msg" role="status"></p>'+
