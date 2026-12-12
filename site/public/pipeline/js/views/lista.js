@@ -1,6 +1,6 @@
 // Lista: uma linha por negócio, com a barra de etapas. Ordena por valor, data do próximo passo ou etapa.
 import { api } from "../api.js";
-import { meta, filtros, queryNegocios, nomeTipo, nomeSituacao, indiceEtapa } from "../estado.js";
+import { meta, filtros, queryNegocios, nomeTipo, nomeSituacao, indiceEtapa, etapasDoTipo } from "../estado.js";
 import { esc, moeda, dataBR, atrasado } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { nomesResponsaveis } from "./responsaveis.js";
@@ -31,7 +31,7 @@ export async function renderLista(el) {
       <td data-rotulo="Cliente"><a href="#/cliente/${n.cliente_id}">${esc(n.cliente_nome)}</a></td>
       <td data-rotulo="Negócio"><a class="pl-link-negocio" href="#/negocio/${n.id}">${esc(n.titulo)}</a>${n.modulos.length ? `<span class="pl-sub">${n.modulos.map(esc).join(" · ")}</span>` : n.oferta ? `<span class="pl-sub">${esc(n.oferta)}</span>` : ""}</td>
       <td data-rotulo="Tipo">${esc(nomeTipo(n.tipo))}${n.contatos.length ? `<span class="pl-sub">Cliente: ${esc(nomesResponsaveis(n.contatos))}</span>` : ""}${n.responsaveis.length ? `<span class="pl-sub">Copiloto: ${esc(nomesResponsaveis(n.responsaveis))}</span>` : ""}</td>
-      <td data-rotulo="Etapa">${barraEtapas(meta.etapas, n.etapa)}</td>
+      <td data-rotulo="Etapa">${barraEtapas(etapasDoTipo(n.tipo), n.etapa)}</td>
       <td data-rotulo="Valor" class="num">${moeda(n.valor_centavos)}</td>
       <td data-rotulo="Próximo passo">${esc(n.proximo_passo || "—")}${n.proximo_passo_data ? `<span class="pl-sub num">${dataBR(n.proximo_passo_data)}${atrasado(n.proximo_passo_data) && ["andamento", "pausado"].includes(n.situacao) ? ' <span class="pl-atrasado">Atrasado</span>' : ""}</span>` : ""}</td>
       <td data-rotulo="Situação">${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? `<span class="pl-sub">${esc(n.motivo_perda)}</span>` : ""}</td>

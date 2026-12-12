@@ -1,6 +1,6 @@
 // Página do negócio: etapa, edição, situação (perdido exige motivo), histórico, anotações e o catálogo "o que dá para oferecer".
 import { api } from "../api.js";
-import { meta, nomeEtapa, nomeTipo, nomeSituacao, linkVoltar, indiceEtapa } from "../estado.js";
+import { meta, nomeEtapa, nomeTipo, nomeSituacao, linkVoltar, etapasDoTipo, vizinhas } from "../estado.js";
 import { esc, moeda, quandoBR } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
@@ -21,8 +21,7 @@ const pessoasLinha = (rotulo, lista, alvo) => lista && lista.length
 
 export async function renderNegocio(el, id) {
   const { negocio: n, cliente, historico, oportunidades, materiais } = await api(`negocios/${id}`);
-  const ie = indiceEtapa(n.etapa);
-  const ant = ie > 0 ? meta.etapas[ie - 1] : null, prox = ie < meta.etapas.length - 1 ? meta.etapas[ie + 1] : null;
+  const { ant, prox, pular } = vizinhas(n.tipo, n.etapa);
   const situacoes = meta.situacoes.map((s) => `<option value="${s.chave}"${s.chave === n.situacao ? " selected" : ""}>${esc(s.nome)}</option>`).join("");
   el.innerHTML = `
     ${linkVoltar()}<div class="pl-cab"><div>
@@ -35,10 +34,11 @@ export async function renderNegocio(el, id) {
     </div></div>
     <div class="pl-detalhe">
       <div>
-        <section class="pl-secao" aria-labelledby="s-etapa"><h2 id="s-etapa">Etapa</h2>${barraEtapas(meta.etapas, n.etapa, { grande: true })}
+        <section class="pl-secao" aria-labelledby="s-etapa"><h2 id="s-etapa">Etapa</h2>${barraEtapas(etapasDoTipo(n.tipo), n.etapa, { grande: true })}
           <div class="pl-etapa-mover">
             ${ant ? `<button type="button" class="pl-acao" data-etapa-mover="voltar" data-para="${ant.chave}">Voltar etapa</button>` : ""}
             ${prox ? `<button type="button" class="pl-acao" data-etapa-mover="avancar" data-para="${prox.chave}">Avançar para ${esc(prox.nome)}</button>` : ""}
+            ${pular ? `<button type="button" class="pl-acao" data-etapa-mover="pular" data-para="${pular.chave}">Pular para ${esc(pular.nome)}</button>` : ""}
           </div></section>
         <section class="pl-secao" aria-labelledby="s-dados"><h2 id="s-dados">Dados do negócio</h2>
           <form class="pl-form" id="f-negocio" novalidate>

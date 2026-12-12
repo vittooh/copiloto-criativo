@@ -1,6 +1,6 @@
 // Cadastro de cliente e de negócio. camposNegocio/lerNegocio também servem à edição na página do negócio.
 import { api } from "../api.js";
-import { meta, pendente, linkVoltar } from "../estado.js";
+import { meta, pendente, linkVoltar, etapasDoTipo } from "../estado.js";
 import { esc, parseMoeda, moeda } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
@@ -52,6 +52,13 @@ export async function renderNovoCliente(el) {
 }
 
 // ---------- negócio ----------
+// Etapas que o tipo aceita (as bloqueadas ficam de fora). Sem tipo escolhido, todas.
+function opcoesEtapa(tipo, atual) {
+  const lista = etapasDoTipo(tipo);
+  const sel = lista.some((e) => e.chave === atual) ? atual : lista[0]?.chave;
+  return lista.map((e) => `<option value="${e.chave}"${e.chave === sel ? " selected" : ""}>${esc(e.nome)}</option>`).join("");
+}
+
 export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } = {}) {
   const opcoesCliente = clientes
     ? `<select id="n-cliente" name="cliente_id" required><option value="">Escolha um cliente</option>${clientes
@@ -62,7 +69,7 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
     .filter((t) => t.ativo || t.chave === n.tipo)
     .map((t) => `<label><input type="radio" name="tipo" value="${t.chave}"${t.chave === n.tipo ? " checked" : ""} required>${esc(t.nome)}</label>`)
     .join("");
-  const etapas = meta.etapas.map((e) => `<option value="${e.chave}"${e.chave === (n.etapa || "contato") ? " selected" : ""}>${esc(e.nome)}</option>`).join("");
+  const etapas = opcoesEtapa(n.tipo, n.etapa);
   return (
     (clientes ? campo("n-cliente", "Cliente", opcoesCliente, { ajuda: 'Não está na lista? <a href="#/novo-cliente">Cadastrar novo cliente</a>' }) : "") +
     `<fieldset class="pl-campo pl-campo--largo"><legend>Tipo de negócio</legend><div class="pl-opcoes">${tipos}</div></fieldset>` +
@@ -124,7 +131,11 @@ export async function ligarNegocio(form, n = {}) {
   });
 
   await Promise.all([carregarOfertas(n.modulos || []), carregarContatos((n.contatos || []).map((c) => c.id))]);
-  form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", () => carregarOfertas([])));
+  form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", () => {
+    carregarOfertas([]);
+    const sel = form.querySelector("#n-etapa");
+    if (sel) sel.innerHTML = opcoesEtapa(tipoAtual(), sel.value);
+  }));
   form.querySelector("#n-cliente")?.addEventListener("change", () => carregarContatos([]));
   return { modulos: () => ofertas.valores(), responsaveis: () => equipe.valores(), contatos: () => contatos.valores() };
 }

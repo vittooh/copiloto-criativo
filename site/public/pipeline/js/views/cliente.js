@@ -1,6 +1,6 @@
 // Página do cliente: dados editáveis, contatos (adicionar, editar, excluir) e todos os negócios do cliente.
 import { api } from "../api.js";
-import { meta, nomeTipo, nomeSituacao, linkVoltar } from "../estado.js";
+import { meta, nomeTipo, nomeSituacao, linkVoltar, etapasDoTipo } from "../estado.js";
 import { esc, moeda } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
@@ -30,7 +30,7 @@ export async function renderCliente(el, id) {
         <section class="pl-secao" aria-labelledby="s-neg"><h2 id="s-neg">Negócios</h2>
           ${negocios.length ? `<ul class="pl-negocios-cliente">${negocios.map((n) => `<li>
             <div><a href="#/negocio/${n.id}">${esc(n.titulo)}</a><span class="pl-sub">${esc(nomeTipo(n.tipo))} · ${esc(nomeSituacao(n.situacao))}</span></div>
-            ${barraEtapas(meta.etapas, n.etapa)}
+            ${barraEtapas(etapasDoTipo(n.tipo), n.etapa)}
             <span class="num">${moeda(n.valor_centavos)}</span></li>`).join("")}</ul>`
             : '<div class="pl-vazio"><p>Este cliente ainda não tem negócios.</p></div>'}
         </section>

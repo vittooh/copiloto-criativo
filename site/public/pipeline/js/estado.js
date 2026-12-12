@@ -6,7 +6,7 @@ export const filtros = { tipo: "", q: "", visao: "quadro" };
 try { Object.assign(filtros, JSON.parse(localStorage.getItem(CHAVE) || "{}")); } catch { /* ignora valor corrompido */ }
 export const salvarFiltros = () => { try { localStorage.setItem(CHAVE, JSON.stringify(filtros)); } catch { /* sem storage */ } };
 
-export const meta = { tipos: [], etapas: [], situacoes: [] };
+export const meta = { tipos: [], etapas: [], situacoes: [], fluxo: {} };
 
 // Formulário com alterações ainda não salvas (o roteador pergunta antes de sair da tela).
 export const pendente = { ativo: false };
@@ -17,6 +17,20 @@ export const nomeEtapa = (c) => nome(meta.etapas, c);
 export const nomeTipo = (c) => nome(meta.tipos, c);
 export const nomeSituacao = (c) => nome(meta.situacoes, c);
 export const indiceEtapa = (c) => meta.etapas.findIndex((e) => e.chave === c);
+
+// Fluxo por tipo: regra da etapa (obrigatoria | opcional | bloqueada) e as etapas por onde o tipo passa.
+export const regraEtapa = (tipo, etapa) => meta.fluxo?.[tipo]?.[etapa] || "obrigatoria";
+export const etapasDoTipo = (tipo) => (tipo ? meta.etapas.filter((e) => regraEtapa(tipo, e.chave) !== "bloqueada") : meta.etapas);
+// Vizinhas permitidas da etapa atual, para Voltar/Avançar; "pular" = a primeira obrigatória depois de uma sequência de opcionais.
+export function vizinhas(tipo, etapa) {
+  const seq = etapasDoTipo(tipo), i = seq.findIndex((e) => e.chave === etapa);
+  const ant = i > 0 ? seq[i - 1] : null, prox = i >= 0 && i < seq.length - 1 ? seq[i + 1] : null;
+  let pular = null;
+  if (prox && regraEtapa(tipo, prox.chave) === "opcional") {
+    for (let k = i + 2; k < seq.length; k++) if (regraEtapa(tipo, seq[k].chave) !== "opcional") { pular = seq[k]; break; }
+  }
+  return { ant, prox, pular };
+}
 
 // Link "Voltar" para a última listagem usada (quadro ou lista).
 const DESTINOS = { quadro: "o quadro", lista: "a lista", clientes: "os clientes" };

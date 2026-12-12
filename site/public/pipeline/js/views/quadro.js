@@ -1,6 +1,6 @@
 // Quadro: 8 colunas por etapa. Cartões se movem arrastando ou pelos botões Voltar/Avançar (teclado e celular).
 import { api } from "../api.js";
-import { meta, filtros, queryNegocios, nomeTipo, nomeEtapa, indiceEtapa } from "../estado.js";
+import { meta, filtros, queryNegocios, nomeTipo, nomeEtapa, etapasDoTipo, vizinhas } from "../estado.js";
 import { esc, moeda, dataBR, atrasado } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { nomesResponsaveis } from "./responsaveis.js";
@@ -14,8 +14,7 @@ export function linhaPasso(n) {
 }
 
 function cartao(n) {
-  const i = indiceEtapa(n.etapa), ult = meta.etapas.length - 1;
-  const ant = i > 0 ? meta.etapas[i - 1] : null, prox = i < ult ? meta.etapas[i + 1] : null;
+  const { ant, prox } = vizinhas(n.tipo, n.etapa);
   return `<article class="pl-cartao" draggable="true" data-id="${n.id}" data-etapa="${n.etapa}" aria-labelledby="ct-${n.id}">
     <p class="pl-cartao__cliente">${esc(n.cliente_nome)}</p>
     <h3 class="pl-cartao__titulo" id="ct-${n.id}"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a></h3>
@@ -41,7 +40,9 @@ export async function mover(id, etapa) {
 export async function renderQuadro(el) {
   const { negocios } = await api(queryNegocios());
   const filtrado = filtros.tipo || filtros.q;
-  const colunas = meta.etapas.map((e) => {
+  // Filtrado por tipo, o quadro mostra só as etapas por onde aquele tipo passa.
+  const etapas = etapasDoTipo(filtros.tipo);
+  const colunas = etapas.map((e) => {
     const ns = negocios.filter((n) => n.etapa === e.chave);
     const soma = ns.reduce((a, n) => a + (n.valor_centavos || 0), 0);
     return `<section class="pl-coluna" data-etapa="${e.chave}" aria-labelledby="col-${e.chave}">
@@ -57,7 +58,7 @@ export async function renderQuadro(el) {
   el.innerHTML = `
     <div class="pl-cab"><div><h1>${esc(titulo)}</h1><p>Negócios em andamento e pausados, por etapa. Arraste o cartão ou use Voltar e Avançar.</p></div></div>
     ${aviso}
-    <p class="pl-dica">São ${meta.etapas.length} etapas: deslize para o lado para ver todas.</p>
+    <p class="pl-dica">São ${etapas.length} etapas: deslize para o lado para ver todas.</p>
     <div class="pl-quadro">${colunas}</div>`;
   ligar(el);
 }

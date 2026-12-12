@@ -27,6 +27,13 @@ export async function renderConfiguracoes(el, foco) {
 
   el.innerHTML = `
     <div class="pl-cab"><div><h1>Configurações</h1><p>O que aparece nos formulários e no quadro. As mudanças valem na hora.</p></div></div>
+    <nav aria-label="Seções das configurações"><ul class="pl-indice">
+      <li><a href="#c-tipos" data-ir="c-tipos">Tipos de negócio</a></li>
+      <li><a href="#c-ofertas" data-ir="c-ofertas">O que oferecemos</a></li>
+      <li><a href="#c-etapas" data-ir="c-etapas">Etapas e fluxo</a></li>
+      <li><a href="#c-cat" data-ir="c-cat">Catálogo por etapa</a></li>
+      <li><a href="#c-equipe" data-ir="c-equipe">Equipe</a></li>
+    </ul></nav>
 
     <section class="pl-secao pl-config" aria-labelledby="c-tipos"><h2 id="c-tipos">Tipos de negócio</h2>
       <p class="pl-sub">Tipo com negócios não pode ser apagado: desative para ele sair das opções novas.</p>
@@ -60,14 +67,25 @@ export async function renderConfiguracoes(el, foco) {
         <button class="pl-acao" type="submit">Adicionar</button><p class="pl-erro" role="alert"></p></form>
     </section>
 
-    <section class="pl-secao pl-config" aria-labelledby="c-etapas"><h2 id="c-etapas">Etapas do quadro</h2>
-      <p class="pl-sub">Renomeie ou mude a ordem. Criar ou apagar etapas fica para depois.</p>
-      <ul class="pl-config__lista" data-secao="etapas">${c.etapas.map((e, i) => `<li><form class="pl-config__linha" data-chave="${esc(e.chave)}" novalidate>
-        <label class="cc-visually-hidden" for="e-${esc(e.chave)}">Nome da etapa</label>
-        <input id="e-${esc(e.chave)}" name="nome" maxlength="60" value="${esc(e.nome)}">
-        ${setas(i, c.etapas.length, e.nome)}
-        <button class="pl-acao" type="submit">Salvar</button>
-        <p class="pl-erro" role="alert"></p></form></li>`).join("")}</ul>
+    <section class="pl-secao pl-config pl-config--larga" aria-labelledby="c-etapas"><h2 id="c-etapas">Etapas do quadro e fluxo por tipo</h2>
+      <p class="pl-sub">Para cada tipo de negócio, diga se a etapa é <strong>obrigatória</strong>, se <strong>pode pular</strong> ou se fica <strong>bloqueada</strong> (o tipo nunca passa por ela). As mudanças são salvas sozinhas.</p>
+      <p class="pl-erro" id="fluxo-erro" role="alert"></p>
+      <div class="pl-tabela-wrap"><table class="pl-fluxo">
+        <caption class="cc-visually-hidden">Etapas e regra de cada tipo de negócio</caption>
+        <thead><tr><th scope="col">Etapa</th>${c.tipos.map((t) => `<th scope="col">${esc(t.nome)}${t.ativo ? "" : " (desativado)"}</th>`).join("")}<th scope="col"><span class="cc-visually-hidden">Ações</span></th></tr></thead>
+        <tbody data-secao="etapas">${c.etapas.map((e, i) => `<tr data-chave="${esc(e.chave)}">
+          <th scope="row"><label class="cc-visually-hidden" for="e-${esc(e.chave)}">Nome da etapa</label><input id="e-${esc(e.chave)}" class="pl-fluxo__nome" maxlength="60" value="${esc(e.nome)}" data-nome-original="${esc(e.nome)}"></th>
+          ${c.tipos.map((t) => { const r = c.fluxo[t.chave]?.[e.chave] || "obrigatoria"; return `<td class="pl-fluxo__celula is-${r}"><label class="cc-visually-hidden" for="f-${esc(t.chave)}-${esc(e.chave)}">${esc(e.nome)} em ${esc(t.nome)}</label><select id="f-${esc(t.chave)}-${esc(e.chave)}" data-tipo="${esc(t.chave)}" data-etapa="${esc(e.chave)}" data-atual="${r}">
+            <option value="obrigatoria"${r === "obrigatoria" ? " selected" : ""}>Obrigatória</option>
+            <option value="opcional"${r === "opcional" ? " selected" : ""}>Pode pular</option>
+            <option value="bloqueada"${r === "bloqueada" ? " selected" : ""}>Bloqueada</option></select></td>`; }).join("")}
+          <td class="pl-fluxo__acoes"><form class="pl-config__linha" novalidate>${setas(i, c.etapas.length, e.nome)}<button type="button" class="pl-link" data-apagar-etapa="${esc(e.chave)}">Apagar<span class="cc-visually-hidden"> ${esc(e.nome)}</span></button><p class="pl-erro" role="alert"></p></form></td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+      <form class="pl-config__linha pl-config__novo" data-novo="etapa" novalidate>
+        <label class="cc-visually-hidden" for="e-novo">Nova etapa</label>
+        <input id="e-novo" name="nome" maxlength="60" placeholder="Nova etapa, ex.: Pós-venda">
+        <button class="pl-acao" type="submit">Adicionar etapa</button><p class="pl-erro" role="alert"></p></form>
     </section>
 
     <section class="pl-secao pl-config" aria-labelledby="c-cat"><h2 id="c-cat">O que dá para oferecer em cada etapa</h2>
@@ -115,6 +133,14 @@ export async function renderConfiguracoes(el, foco) {
   const erro = (f, e) => { f.querySelector(".pl-erro").textContent = e.message; };
   const tenta = (f, fn) => async (ev) => { ev?.preventDefault?.(); try { await fn(); } catch (e) { erro(f, e); } };
 
+  // índice: rola até a seção sem trocar de tela
+  el.querySelectorAll(".pl-indice [data-ir]").forEach((l) => l.addEventListener("click", (e) => {
+    e.preventDefault();
+    const h = el.querySelector(`#${l.dataset.ir}`);
+    h.scrollIntoView({ block: "start" });
+    h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+  }));
+
   // trocar filtros (tipo/etapa) das seções
   el.querySelectorAll("[data-escolha]").forEach((s) => s.addEventListener("change", () => { escolha[s.dataset.escolha] = s.value; renderConfiguracoes(el, `[data-escolha="${s.dataset.escolha}"]`); }));
 
@@ -145,11 +171,36 @@ export async function renderConfiguracoes(el, foco) {
   });
   ligarSetas(secOf, ofertas.map((m) => m.id), async (nova) => { await api("modulos/ordem", { method: "POST", body: { tipo: escolha.tipo, ids: nova } }); await refazer("Ordem salva."); });
 
-  // etapas
+  // etapas: renomear salva sozinho (ao sair do campo ou Enter); regra por tipo salva ao escolher
   const secEt = el.querySelector('[data-secao="etapas"]');
-  secEt.querySelectorAll("form").forEach((f) => f.addEventListener("submit", tenta(f, async () => {
-    await api(`etapas/${f.dataset.chave}`, { method: "PATCH", body: { nome: f.nome.value } }); await refazer("Etapa salva.");
-  })));
+  const erroFluxo = el.querySelector("#fluxo-erro");
+  secEt.querySelectorAll(".pl-fluxo__nome").forEach((inp) => {
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+    inp.addEventListener("change", async () => {
+      const chave = inp.closest("tr").dataset.chave;
+      try {
+        await api(`etapas/${chave}`, { method: "PATCH", body: { nome: inp.value } });
+        inp.dataset.nomeOriginal = inp.value; erroFluxo.textContent = "";
+        await carregarMeta(); await atualizarResumo(); avisar("Etapa renomeada.");
+      } catch (e) { erroFluxo.textContent = e.message; inp.value = inp.dataset.nomeOriginal; }
+    });
+  });
+  secEt.querySelectorAll("select[data-tipo]").forEach((sel) => sel.addEventListener("change", async () => {
+    try {
+      await api("fluxo", { method: "PUT", body: { tipo: sel.dataset.tipo, etapa: sel.dataset.etapa, regra: sel.value } });
+      sel.dataset.atual = sel.value;
+      sel.closest("td").className = `pl-fluxo__celula is-${sel.value}`;
+      erroFluxo.textContent = "";
+      await carregarMeta(); await atualizarResumo();
+      avisar("Fluxo salvo.");
+    } catch (e) { sel.value = sel.dataset.atual; erroFluxo.textContent = e.message; }
+  }));
+  secEt.querySelectorAll("[data-apagar-etapa]").forEach((b) => b.addEventListener("click", async () => {
+    const nome = b.closest("tr").querySelector(".pl-fluxo__nome").value;
+    if (!confirm(`Apagar a etapa "${nome}"? O catálogo dela também será apagado.`)) return;
+    try { await api(`etapas/${b.dataset.apagarEtapa}`, { method: "DELETE" }); await refazer("Etapa apagada."); }
+    catch (e) { erroFluxo.textContent = e.message; }
+  }));
   ligarSetas(secEt, c.etapas.map((e) => e.chave), async (nova) => { await api("etapas/ordem", { method: "POST", body: { chaves: nova } }); await refazer("Ordem salva."); });
 
   // catálogo
@@ -173,6 +224,7 @@ export async function renderConfiguracoes(el, foco) {
     oferta: (f) => api("modulos", { method: "POST", body: { tipo: escolha.tipo, nome: f.nome.value } }),
     catalogo: (f) => api("oportunidades", { method: "POST", body: { tipo: escolha.tipoCat, etapa: escolha.etapa, texto: f.texto.value } }),
     pessoa: (f) => api("pessoas", { method: "POST", body: { nome: f.nome.value, email: f.email.value } }),
+    etapa: (f) => api("etapas", { method: "POST", body: { nome: f.nome.value } }),
   };
   el.querySelectorAll("form[data-novo]").forEach((f) => f.addEventListener("submit", tenta(f, async () => {
     await novos[f.dataset.novo](f);
