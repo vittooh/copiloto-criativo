@@ -30,7 +30,7 @@ export async function renderLista(el) {
   const linhas = negocios.map((n) => `<tr>
       <td data-rotulo="Cliente"><a href="#/cliente/${n.cliente_id}">${esc(n.cliente_nome)}</a></td>
       <td data-rotulo="Negócio"><a class="pl-link-negocio" href="#/negocio/${n.id}">${esc(n.titulo)}</a>${n.modulos.length ? `<span class="pl-sub">${n.modulos.map(esc).join(" · ")}</span>` : n.oferta ? `<span class="pl-sub">${esc(n.oferta)}</span>` : ""}</td>
-      <td data-rotulo="Tipo">${esc(nomeTipo(n.tipo))}${n.responsaveis.length ? `<span class="pl-sub">Resp.: ${esc(nomesResponsaveis(n.responsaveis))}</span>` : ""}</td>
+      <td data-rotulo="Tipo">${esc(nomeTipo(n.tipo))}${n.contatos.length ? `<span class="pl-sub">Cliente: ${esc(nomesResponsaveis(n.contatos))}</span>` : ""}${n.responsaveis.length ? `<span class="pl-sub">Copiloto: ${esc(nomesResponsaveis(n.responsaveis))}</span>` : ""}</td>
       <td data-rotulo="Etapa">${barraEtapas(meta.etapas, n.etapa)}</td>
       <td data-rotulo="Valor" class="num">${moeda(n.valor_centavos)}</td>
       <td data-rotulo="Próximo passo">${esc(n.proximo_passo || "—")}${n.proximo_passo_data ? `<span class="pl-sub num">${dataBR(n.proximo_passo_data)}${atrasado(n.proximo_passo_data) && ["andamento", "pausado"].includes(n.situacao) ? ' <span class="pl-atrasado">Atrasado</span>' : ""}</span>` : ""}</td>

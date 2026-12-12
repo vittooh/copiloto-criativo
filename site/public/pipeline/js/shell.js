@@ -23,7 +23,9 @@ export async function atualizarResumo() {
     `<li><button type="button" data-tipo="${esc(chave)}" aria-pressed="${filtros.tipo === chave}">` +
     `<span class="pl-tipo__nome">${esc(nome)}</span><span class="pl-tipo__n num">${x.n}</span>` +
     `<span class="pl-tipo__valor num">${x.n ? moeda(x.valor) : "Nenhum aberto"}</span></button></li>`;
-  ul.innerHTML = item("", "Todos", total) + meta.tipos.map((t) => item(t.chave, t.nome, r.porTipo[t.chave])).join("");
+  // Tipos desativados só aparecem no filtro enquanto tiverem negócios abertos.
+  const visiveis = meta.tipos.filter((t) => t.ativo || (r.porTipo[t.chave] || {}).n);
+  ul.innerHTML = item("", "Todos", total) + visiveis.map((t) => item(t.chave, t.nome, r.porTipo[t.chave] || { n: 0, valor: 0 })).join("");
 }
 
 export function montarShell() {

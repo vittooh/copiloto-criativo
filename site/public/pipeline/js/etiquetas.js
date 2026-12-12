@@ -20,12 +20,12 @@ export function montarEtiquetas(el, { opcoes = [], marcadas = [], rotulo = "Mód
         <legend>${esc(rotulo)}</legend>
         <div class="pl-opcoes">${todas.map((o, i) => `<label><input type="checkbox" value="${esc(o)}" data-i="${i}"${marcadasAgora.some((m) => m.toLowerCase() === o.toLowerCase()) ? " checked" : ""}>${esc(o)}</label>`).join("")}</div>
         <div class="pl-etiquetas__novo">
-          <label for="${id}-novo">Adicionar outro módulo</label>
+          <label for="${id}-novo">Adicionar outra opção</label>
           <div class="pl-etiquetas__linha">
             <input id="${id}-novo" autocomplete="off" maxlength="80" placeholder="Digite e aperte Enter" aria-describedby="${id}-ajuda">
             <button type="button" class="pl-acao" data-add>Adicionar</button>
           </div>
-          <small id="${id}-ajuda">Enter ou vírgula adiciona. Para tirar um módulo, desmarque.</small>
+          <small id="${id}-ajuda">Enter ou vírgula adiciona. Para tirar uma opção, desmarque.</small>
         </div>
       </fieldset>`;
     if (foco) el.querySelector(`#${id}-novo`).focus();

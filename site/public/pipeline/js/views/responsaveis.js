@@ -1,55 +1,53 @@
-// Seleção de responsáveis (pessoas da equipe) no formulário do negócio, com cadastro rápido de pessoa nova.
-import { api } from "../api.js";
+// Seleção de pessoas no formulário do negócio. Serve para os responsáveis no cliente (contatos da empresa)
+// e para os responsáveis no Copiloto (equipe). "adicionar" (opcional) cadastra uma pessoa nova e a deixa marcada.
 import { esc } from "../formato.js";
 
 export const nomesResponsaveis = (lista) => (lista || []).map((p) => p.nome).join(", ");
 
-export function montarResponsaveis(el, { pessoas = [], marcados = [] } = {}) {
+export function montarPessoas(el, { titulo, prefixo, pessoas = [], marcados = [], adicionar = null, vazio = "Ninguém cadastrado ainda.", tituloNovo = "Adicionar pessoa" } = {}) {
   let todas = pessoas.slice();
-  let sel = new Set(marcados);
+  const sel = new Set(marcados);
 
   const desenhar = (foco) => {
     el.innerHTML = `
       <fieldset class="pl-campo pl-campo--largo pl-etiquetas">
-        <legend>Responsáveis</legend>
+        <legend>${esc(titulo)}</legend>
         ${todas.length
           ? `<div class="pl-opcoes">${todas.map((p) => `<label><input type="checkbox" value="${p.id}"${sel.has(p.id) ? " checked" : ""}>${esc(p.nome)}<span class="pl-sub">${p.email ? esc(p.email) : "sem e-mail"}</span></label>`).join("")}</div>`
-          : '<p class="pl-sub">Ninguém da equipe cadastrado ainda.</p>'}
-        <div class="pl-etiquetas__novo">
-          <p class="pl-resp__titulo">Adicionar pessoa da equipe</p>
+          : `<p class="pl-sub">${esc(vazio)}</p>`}
+        ${adicionar ? `<div class="pl-etiquetas__novo">
+          <p class="pl-resp__titulo">${esc(tituloNovo)}</p>
           <div class="pl-resp__linha">
-            <div class="pl-campo"><label for="r-nome">Nome</label><input id="r-nome" maxlength="120" autocomplete="off"></div>
-            <div class="pl-campo"><label for="r-email">E-mail</label><input id="r-email" type="email" maxlength="254" autocomplete="off" placeholder="nome@empresa.com"></div>
+            <div class="pl-campo"><label for="${prefixo}-nome">Nome</label><input id="${prefixo}-nome" maxlength="120" autocomplete="off"></div>
+            <div class="pl-campo"><label for="${prefixo}-email">E-mail</label><input id="${prefixo}-email" type="email" maxlength="254" autocomplete="off" placeholder="nome@empresa.com"></div>
             <button type="button" class="pl-acao" data-add-pessoa>Adicionar</button>
           </div>
           <p class="pl-erro" data-erro-pessoa role="alert"></p>
-        </div>
+        </div>` : ""}
       </fieldset>`;
-    if (foco) el.querySelector("#r-nome").focus();
+    if (foco) el.querySelector(`#${prefixo}-nome`)?.focus();
   };
 
-  const adicionar = async () => {
-    const nome = el.querySelector("#r-nome").value, email = el.querySelector("#r-email").value;
-    const erro = el.querySelector("[data-erro-pessoa]");
+  const add = async () => {
+    const nome = el.querySelector(`#${prefixo}-nome`).value, email = el.querySelector(`#${prefixo}-email`).value;
     try {
-      const { pessoa } = await api("pessoas", { method: "POST", body: { nome, email } });
-      todas = [...todas, pessoa].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-      sel.add(pessoa.id);
+      const p = await adicionar({ nome, email });
+      todas = [...todas, p].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+      sel.add(p.id);
       desenhar(true);
       el.dispatchEvent(new Event("change", { bubbles: true }));
-    } catch (e) { erro.textContent = e.message; }
+    } catch (e) { el.querySelector("[data-erro-pessoa]").textContent = e.message; }
   };
 
   el.addEventListener("change", (e) => {
     const c = e.target.closest('input[type="checkbox"]');
     if (!c) return;
-    const id = Number(c.value);
-    if (c.checked) sel.add(id); else sel.delete(id);
+    if (c.checked) sel.add(Number(c.value)); else sel.delete(Number(c.value));
   });
-  el.addEventListener("click", (e) => { if (e.target.closest("[data-add-pessoa]")) adicionar(); });
+  el.addEventListener("click", (e) => { if (e.target.closest("[data-add-pessoa]")) add(); });
   // Enter nos campos da pessoa nova adiciona a pessoa (e não envia o formulário do negócio).
   el.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && (e.target.id === "r-nome" || e.target.id === "r-email")) { e.preventDefault(); adicionar(); }
+    if (e.key === "Enter" && (e.target.id === `${prefixo}-nome` || e.target.id === `${prefixo}-email`)) { e.preventDefault(); add(); }
   });
 
   desenhar(false);

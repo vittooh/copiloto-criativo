@@ -5,7 +5,7 @@ import { esc, parseMoeda, moeda } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
 import { montarEtiquetas } from "../etiquetas.js";
-import { montarResponsaveis } from "./responsaveis.js";
+import { montarPessoas } from "./responsaveis.js";
 
 const campo = (id, rotulo, html, { largo = false, ajuda = "" } = {}) =>
   `<div class="pl-campo${largo ? " pl-campo--largo" : ""}"><label for="${id}">${rotulo}</label>${html}${ajuda ? `<small id="${id}-ajuda">${ajuda}</small>` : ""}</div>`;
@@ -59,6 +59,7 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
         .join("")}</select>`
     : "";
   const tipos = meta.tipos
+    .filter((t) => t.ativo || t.chave === n.tipo)
     .map((t) => `<label><input type="radio" name="tipo" value="${t.chave}"${t.chave === n.tipo ? " checked" : ""} required>${esc(t.nome)}</label>`)
     .join("");
   const etapas = meta.etapas.map((e) => `<option value="${e.chave}"${e.chave === (n.etapa || "contato") ? " selected" : ""}>${esc(e.nome)}</option>`).join("");
@@ -66,10 +67,10 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
     (clientes ? campo("n-cliente", "Cliente", opcoesCliente, { ajuda: 'Não está na lista? <a href="#/novo-cliente">Cadastrar novo cliente</a>' }) : "") +
     `<fieldset class="pl-campo pl-campo--largo"><legend>Tipo de negócio</legend><div class="pl-opcoes">${tipos}</div></fieldset>` +
     campo("n-titulo", "Título", texto("n-titulo", "titulo", n.titulo, 'required maxlength="160" placeholder="Ex.: Trilha de IA para a diretoria"'), { largo: true }) +
-    `<div class="pl-campo--largo" id="n-modulos"${n.tipo === "treinamento" ? "" : " hidden"}></div>` +
-    `<div class="pl-campo pl-campo--largo" id="n-oferta-bloco"${n.tipo === "treinamento" ? " hidden" : ""}><label for="n-oferta">O que está sendo oferecido</label>${texto("n-oferta", "oferta", n.oferta, 'maxlength="400"')}</div>` +
+    `<div class="pl-campo--largo" id="n-modulos"></div>` +
     campo("n-valor", "Valor (R$)", texto("n-valor", "valor", valorEmTexto(n.valor_centavos), 'inputmode="decimal" data-mascara="moeda" placeholder="Ex.: 48.000,00" aria-describedby="n-valor-ajuda"'), { ajuda: "Deixe em branco se ainda não tem valor." }) +
     (mostrarEtapa ? campo("n-etapa", "Etapa", `<select id="n-etapa" name="etapa">${etapas}</select>`) : "") +
+    `<div class="pl-campo--largo" id="n-contatos"></div>` +
     `<div class="pl-campo--largo" id="n-resp"></div>` +
     campo("n-origem", "Origem do contato", texto("n-origem", "origem", n.origem, 'maxlength="120" placeholder="Ex.: indicação, evento"')) +
     campo("n-passo", "Próximo passo", texto("n-passo", "proximo_passo", n.proximo_passo, 'maxlength="300"'), { largo: true }) +
@@ -78,23 +79,53 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
   );
 }
 
-// Liga máscaras e a seleção de módulos (só em Treinamentos) a um formulário com camposNegocio.
+// Monta um componente numa caixa nova (os componentes ligam eventos na caixa; trocar a caixa evita eventos dobrados).
+function caixaNova(container) {
+  container.innerHTML = "";
+  const box = document.createElement("div");
+  container.append(box);
+  return box;
+}
+
+// Liga máscaras, as ofertas do tipo escolhido e os responsáveis (no cliente e no Copiloto) a um formulário com camposNegocio.
 // Devolve o controle usado por lerNegocio.
 export async function ligarNegocio(form, n = {}) {
   ligarMascaras(form);
-  const [{ modulos }, { pessoas }] = await Promise.all([api("modulos?tipo=treinamento"), api("pessoas")]);
-  const resp = montarResponsaveis(form.querySelector("#n-resp"), { pessoas, marcados: (n.responsaveis || []).map((p) => p.id) });
-  const etiquetas = montarEtiquetas(form.querySelector("#n-modulos"), {
-    opcoes: modulos.map((m) => m.nome), marcadas: n.modulos || [], rotulo: "Módulos oferecidos", id: "n-mod",
-  });
-  const alternar = () => {
-    const t = (form.querySelector('input[name="tipo"]:checked') || {}).value;
-    form.querySelector("#n-modulos").hidden = t !== "treinamento";
-    form.querySelector("#n-oferta-bloco").hidden = t === "treinamento";
+  const { pessoas } = await api("pessoas");
+  const tipoAtual = () => (form.querySelector('input[name="tipo"]:checked') || {}).value;
+  const clienteAtual = () => n.cliente_id && !form.querySelector("#n-cliente") ? n.cliente_id : Number(form.querySelector("#n-cliente")?.value) || null;
+
+  let ofertas = { valores: () => [] };
+  const carregarOfertas = async (marcadas) => {
+    const cont = form.querySelector("#n-modulos");
+    const t = tipoAtual();
+    if (!t) { cont.innerHTML = '<p class="pl-sub">Escolha o tipo de negócio para ver o que oferecemos nele.</p>'; ofertas = { valores: () => [] }; return; }
+    const { modulos } = await api(`modulos?tipo=${encodeURIComponent(t)}`);
+    ofertas = montarEtiquetas(caixaNova(cont), { opcoes: modulos.map((m) => m.nome), marcadas, rotulo: "O que está sendo oferecido", id: "n-mod" });
   };
-  form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", alternar));
-  alternar();
-  return { modulos: () => etiquetas.valores(), responsaveis: () => resp.valores() };
+
+  let contatos = { valores: () => [] };
+  const carregarContatos = async (marcados) => {
+    const cont = form.querySelector("#n-contatos");
+    const cid = clienteAtual();
+    if (!cid) { cont.innerHTML = '<p class="pl-sub">Escolha o cliente para marcar os responsáveis dele.</p>'; contatos = { valores: () => [] }; return; }
+    const r = await api(`clientes/${cid}`);
+    contatos = montarPessoas(caixaNova(cont), {
+      titulo: "Responsáveis no cliente", prefixo: "rc", pessoas: r.contatos, marcados,
+      vazio: "Esta empresa ainda não tem contatos.", tituloNovo: "Adicionar contato desta empresa",
+      adicionar: async (b) => (await api(`clientes/${cid}/contatos`, { method: "POST", body: b })).contato,
+    });
+  };
+
+  const equipe = montarPessoas(caixaNova(form.querySelector("#n-resp")), {
+    titulo: "Responsáveis no Copiloto", prefixo: "re", pessoas, marcados: (n.responsaveis || []).map((p) => p.id),
+    vazio: "Cadastre a equipe em Configurações.",
+  });
+
+  await Promise.all([carregarOfertas(n.modulos || []), carregarContatos((n.contatos || []).map((c) => c.id))]);
+  form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", () => carregarOfertas([])));
+  form.querySelector("#n-cliente")?.addEventListener("change", () => carregarContatos([]));
+  return { modulos: () => ofertas.valores(), responsaveis: () => equipe.valores(), contatos: () => contatos.valores() };
 }
 
 // Lê o formulário de negócio. Lança Error com mensagem amigável se o valor não for entendido.
@@ -109,8 +140,9 @@ export function lerNegocio(form, ctl) {
   if (out.valor_centavos === null && v !== "") throw new Error(`Não entendi o valor "${v}". Use, por exemplo, 48.000,00.`);
   if (!out.tipo) throw new Error("Escolha o tipo de negócio.");
   if (ctl) {
-    out.modulos = out.tipo === "treinamento" ? ctl.modulos() : [];
+    out.modulos = ctl.modulos();
     out.responsaveis = ctl.responsaveis();
+    out.contatos = ctl.contatos();
   }
   return out;
 }

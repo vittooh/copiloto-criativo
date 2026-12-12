@@ -21,7 +21,8 @@ function cartao(n) {
     <h3 class="pl-cartao__titulo" id="ct-${n.id}"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a></h3>
     <div class="pl-cartao__linha"><span>${esc(nomeTipo(n.tipo))}</span><span class="pl-cartao__valor num">${moeda(n.valor_centavos)}</span></div>
     ${n.modulos && n.modulos.length ? `<ul class="pl-tags" aria-label="Módulos">${n.modulos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
-    ${n.responsaveis && n.responsaveis.length ? `<p class="pl-cartao__passo">Resp.: ${esc(nomesResponsaveis(n.responsaveis))}</p>` : ""}
+    ${n.contatos && n.contatos.length ? `<p class="pl-cartao__passo">Cliente: ${esc(nomesResponsaveis(n.contatos))}</p>` : ""}
+    ${n.responsaveis && n.responsaveis.length ? `<p class="pl-cartao__passo">Copiloto: ${esc(nomesResponsaveis(n.responsaveis))}</p>` : ""}
     ${n.situacao === "pausado" ? '<p class="pl-cartao__passo pl-pausado">Pausado</p>' : ""}
     ${linhaPasso(n)}
     <div class="pl-cartao__mover">
