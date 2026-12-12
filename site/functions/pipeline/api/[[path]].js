@@ -360,6 +360,99 @@ async function criarMaterial(db, coluna, dono, b) {
   return { material: await material(db, r.meta.last_row_id) };
 }
 
+// ---------- ideias e produtos ----------
+const ideiaEtapas = async (db) => (await db.prepare("SELECT chave, nome, ordem FROM ideia_etapas ORDER BY ordem").all()).results;
+
+async function ideia(db, iid) {
+  const i = await db.prepare(
+    `SELECT i.*, p.nome AS autor_nome, p.email AS autor_email, m.nome AS oferta_nome
+       FROM ideias i LEFT JOIN pessoas p ON p.id = i.autor_id LEFT JOIN modulos m ON m.id = i.modulo_id WHERE i.id = ?1`
+  ).bind(iid).first();
+  if (!i) throw new Erro(404, "Ideia não encontrada.");
+  const { autor_nome, autor_email, oferta_nome, ...resto } = i;
+  return {
+    ...resto,
+    autor: i.autor_id ? { id: i.autor_id, nome: autor_nome, email: autor_email } : null,
+    oferta: i.modulo_id ? { id: i.modulo_id, nome: oferta_nome } : null,
+  };
+}
+
+// Valida os campos da ideia (parcial no PATCH). tipos/etapas/autor conferidos no banco.
+async function dadosIdeia(db, b, parcial) {
+  const tem = (k) => !parcial || k in b;
+  const out = {};
+  if (tem("titulo")) { out.titulo = txt(b.titulo, 160); if (!out.titulo) throw new Erro(400, "Informe o título da ideia."); }
+  if (tem("descricao")) out.descricao = txt(b.descricao, 4000) || null;
+  if (tem("tipo")) {
+    const t = await db.prepare("SELECT chave FROM tipos WHERE chave = ?1").bind(String(b.tipo || "")).first();
+    if (!t) throw new Erro(400, "Tipo inválido.");
+    out.tipo = t.chave;
+  }
+  if ("etapa" in b && b.etapa) {
+    const e = await db.prepare("SELECT chave FROM ideia_etapas WHERE chave = ?1").bind(String(b.etapa)).first();
+    if (!e) throw new Erro(400, "Etapa inválida.");
+    out.etapa = e.chave;
+  }
+  if ("autor_id" in b) {
+    if (b.autor_id == null || b.autor_id === "") out.autor_id = null;
+    else if (!Number.isInteger(b.autor_id) || !(await db.prepare("SELECT 1 AS ok FROM pessoas WHERE id = ?1").bind(b.autor_id).first())) throw new Erro(400, "Autor inválido.");
+    else out.autor_id = b.autor_id;
+  }
+  return out;
+}
+
+const histIdeia = (db, iid, tipo, de, para, texto, autor, quando) =>
+  db.prepare("INSERT INTO ideia_historico (ideia_id, quando, tipo, de, para, texto, autor_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)").bind(iid, quando, tipo, de, para, texto, autor);
+
+async function listarIdeias(db, sp) {
+  const where = [], args = [];
+  const tipo = sp.get("tipo");
+  if (tipo) { args.push(tipo); where.push("i.tipo = ?" + args.length); }
+  const q = txt(sp.get("q"), 100);
+  if (q) { args.push("%" + q.replace(/[\\%_]/g, (m) => "\\" + m) + "%"); where.push(`(i.titulo LIKE ?${args.length} ESCAPE '\\' OR i.descricao LIKE ?${args.length} ESCAPE '\\')`); }
+  const { results } = await db.prepare(
+    `SELECT i.id, i.titulo, i.descricao, i.tipo, i.etapa, i.autor_id, i.modulo_id, i.criado_em, i.atualizado_em, p.nome AS autor_nome,
+            (SELECT COUNT(*) FROM ideia_historico h WHERE h.ideia_id = i.id AND h.tipo = 'nota') AS n_notas
+       FROM ideias i LEFT JOIN pessoas p ON p.id = i.autor_id
+      ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY i.atualizado_em DESC, i.id DESC`
+  ).bind(...args).all();
+  return { ideias: results };
+}
+
+async function criarIdeia(db, b) {
+  const d = await dadosIdeia(db, b, false);
+  if (!d.etapa) d.etapa = (await ideiaEtapas(db))[0]?.chave;
+  const t = agora();
+  const r = await db.prepare("INSERT INTO ideias (titulo, descricao, tipo, etapa, autor_id, criado_em, atualizado_em) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)")
+    .bind(d.titulo, d.descricao ?? null, d.tipo, d.etapa, d.autor_id ?? null, t).run();
+  const iid = r.meta.last_row_id;
+  await histIdeia(db, iid, "criado", null, d.etapa, null, d.autor_id ?? null, t).run();
+  return { ideia: await ideia(db, iid) };
+}
+
+async function alterarIdeia(db, iid, b) {
+  const atual = await ideia(db, iid);
+  const d = await dadosIdeia(db, b, true);
+  const t = agora();
+  const stmts = [];
+  const up = stmtAtualizar(db, "ideias", iid, d);
+  if (up) stmts.push(up);
+  if (d.etapa && d.etapa !== atual.etapa) stmts.push(histIdeia(db, iid, "etapa", atual.etapa, d.etapa, null, null, t));
+  if (stmts.length) await db.batch(stmts);
+  return { ideia: await ideia(db, iid) };
+}
+
+// Inclui a ideia em "O que oferecemos" do tipo dela (ou liga a uma opção que já existe com o mesmo nome).
+async function ofertaDaIdeia(db, iid) {
+  const i = await ideia(db, iid);
+  if (!i.oferta) {
+    const [nome] = await registrarModulos(db, i.tipo, [i.titulo.slice(0, 80)]);
+    const m = await db.prepare("SELECT id FROM modulos WHERE tipo = ?1 AND nome = ?2").bind(i.tipo, nome).first();
+    await db.prepare("UPDATE ideias SET modulo_id = ?1, atualizado_em = ?2 WHERE id = ?3").bind(m.id, agora(), iid).run();
+  }
+  return { ideia: await ideia(db, iid) };
+}
+
 // ---------- configuração ----------
 const ORDEM_MODULOS = "ORDER BY CASE WHEN ordem = 0 THEN 1 ELSE 0 END, ordem, nome COLLATE NOCASE";
 
@@ -417,21 +510,76 @@ async function config(db) {
   const modulos = (await db.prepare(`SELECT id, tipo, nome, fixo, ordem FROM modulos ${ORDEM_MODULOS}`).all()).results;
   const ops = (await db.prepare("SELECT * FROM oportunidades ORDER BY tipo, etapa, ordem, id").all()).results;
   const pessoas = (await db.prepare("SELECT id, nome, email FROM pessoas ORDER BY nome COLLATE NOCASE, id").all()).results;
-  return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, modulos, oportunidades: ops, pessoas };
+  return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, ideiaEtapas: await ideiaEtapas(db), modulos, oportunidades: ops, pessoas };
 }
 
 // ---------- roteador ----------
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
-  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, situacoes: SITUACOES, categorias: CATEGORIAS }; }],
+  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, ideiaEtapas: await ideiaEtapas(db), situacoes: SITUACOES, categorias: CATEGORIAS }; }],
   ["GET", "config", (db) => config(db)],
+  ["GET", "ideias", (db, p, req, url) => listarIdeias(db, url.searchParams)],
+  ["POST", "ideias", async (db, p, req) => [201, await criarIdeia(db, await lerCorpo(req))]],
+  ["GET", "ideias/:id", async (db, p) => {
+    const i = await ideia(db, p.id);
+    const historico = (await db.prepare(
+      "SELECT h.*, p.nome AS autor_nome FROM ideia_historico h LEFT JOIN pessoas p ON p.id = h.autor_id WHERE h.ideia_id = ?1 ORDER BY h.quando DESC, h.id DESC"
+    ).bind(p.id).all()).results;
+    return { ideia: i, historico };
+  }],
+  ["PATCH", "ideias/:id", async (db, p, req) => alterarIdeia(db, p.id, await lerCorpo(req))],
+  ["DELETE", "ideias/:id", async (db, p) => {
+    await ideia(db, p.id);
+    await db.batch([db.prepare("DELETE FROM ideia_historico WHERE ideia_id = ?1").bind(p.id), db.prepare("DELETE FROM ideias WHERE id = ?1").bind(p.id)]);
+    return [204, null];
+  }],
+  ["POST", "ideias/:id/notas", async (db, p, req) => {
+    await ideia(db, p.id);
+    const b = await lerCorpo(req);
+    const texto = txt(b.texto, 4000);
+    if (!texto) throw new Erro(400, "Escreva o comentário.");
+    const autor = Number.isInteger(b.autor_id) && (await db.prepare("SELECT 1 AS ok FROM pessoas WHERE id = ?1").bind(b.autor_id).first()) ? b.autor_id : null;
+    const t = agora();
+    const r = await histIdeia(db, p.id, "nota", null, null, texto, autor, t).run();
+    await db.prepare("UPDATE ideias SET atualizado_em = ?1 WHERE id = ?2").bind(t, p.id).run();
+    return [201, { item: await db.prepare("SELECT * FROM ideia_historico WHERE id = ?1").bind(r.meta.last_row_id).first() }];
+  }],
+  ["POST", "ideias/:id/oferta", (db, p) => ofertaDaIdeia(db, p.id)],
+  ["POST", "ideia-etapas", async (db, p, req) => {
+    const nome = txt((await lerCorpo(req)).nome, 60);
+    if (!nome) throw new Erro(400, "Informe o nome da etapa.");
+    const base = slug(nome) || "etapa";
+    let chave = base;
+    for (let i = 2; await db.prepare("SELECT 1 AS ok FROM ideia_etapas WHERE chave = ?1").bind(chave).first(); i++) chave = `${base}-${i}`;
+    await db.prepare("INSERT INTO ideia_etapas (chave, nome, ordem) VALUES (?1, ?2, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM ideia_etapas))").bind(chave, nome).run();
+    return [201, { etapa: await db.prepare("SELECT chave, nome, ordem FROM ideia_etapas WHERE chave = ?1").bind(chave).first() }];
+  }],
+  ["POST", "ideia-etapas/ordem", async (db, p, req) => {
+    await reordenar(db, "ideia_etapas", "chave", (await lerCorpo(req)).chaves, (await ideiaEtapas(db)).map((e) => e.chave));
+    return { ok: true };
+  }],
+  ["PATCH", "ideia-etapas/:chave", async (db, p, req) => {
+    if (!(await db.prepare("SELECT 1 AS ok FROM ideia_etapas WHERE chave = ?1").bind(p.chave).first())) throw new Erro(404, "Etapa não encontrada.");
+    const nome = txt((await lerCorpo(req)).nome, 60);
+    if (!nome) throw new Erro(400, "Informe o nome da etapa.");
+    await db.prepare("UPDATE ideia_etapas SET nome = ?1 WHERE chave = ?2").bind(nome, p.chave).run();
+    return { etapa: await db.prepare("SELECT chave, nome, ordem FROM ideia_etapas WHERE chave = ?1").bind(p.chave).first() };
+  }],
+  ["DELETE", "ideia-etapas/:chave", async (db, p) => {
+    if (!(await db.prepare("SELECT 1 AS ok FROM ideia_etapas WHERE chave = ?1").bind(p.chave).first())) throw new Erro(404, "Etapa não encontrada.");
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM ideias WHERE etapa = ?1").bind(p.chave).first();
+    if (n.n) throw new Erro(409, `Há ${n.n} ${n.n === 1 ? "ideia" : "ideias"} nessa etapa. Mova antes de apagar.`);
+    if ((await db.prepare("SELECT COUNT(*) AS n FROM ideia_etapas").first()).n <= 1) throw new Erro(400, "O quadro de ideias precisa de ao menos uma etapa.");
+    await db.prepare("DELETE FROM ideia_etapas WHERE chave = ?1").bind(p.chave).run();
+    return [204, null];
+  }],
   ["POST", "tipos", async (db, p, req) => [201, await criarTipo(db, await lerCorpo(req))]],
   ["POST", "tipos/ordem", async (db, p, req) => { const L = await listas(db); await reordenar(db, "tipos", "chave", (await lerCorpo(req)).chaves, L.chaves.tipos); return { ok: true }; }],
   ["PATCH", "tipos/:chave", async (db, p, req) => alterarTipo(db, p.chave, await lerCorpo(req))],
   ["DELETE", "tipos/:chave", async (db, p) => {
     await tipo(db, p.chave);
-    const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE tipo = ?1").bind(p.chave).first();
-    if (n.n) throw new Erro(409, "Há negócios com esse tipo. Desative em vez de apagar.");
+    const n = await db.prepare("SELECT (SELECT COUNT(*) FROM negocios WHERE tipo = ?1) + (SELECT COUNT(*) FROM ideias WHERE tipo = ?1) AS n").bind(p.chave).first();
+    if (n.n) throw new Erro(409, "Há negócios ou ideias com esse tipo. Desative em vez de apagar.");
     await db.batch([
       db.prepare("DELETE FROM oportunidades WHERE tipo = ?1").bind(p.chave),
       db.prepare("DELETE FROM modulos WHERE tipo = ?1").bind(p.chave),
