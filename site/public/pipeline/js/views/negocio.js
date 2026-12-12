@@ -1,14 +1,14 @@
 // Página do negócio: etapa, edição, situação (perdido exige motivo), histórico, anotações e o catálogo "o que dá para oferecer".
 import { api } from "../api.js";
 import { meta, nomeEtapa, nomeTipo, nomeSituacao, linkVoltar, etapasDoTipo, vizinhas } from "../estado.js";
-import { esc, moeda, quandoBR } from "../formato.js";
+import { esc, moeda, quandoBR, dataBR } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { camposNegocio, lerNegocio, ligarNegocio, mostrarErro, barraSalvar, ligarBarraSalvar } from "./formularios.js";
 import { renderMateriais, ligarMateriais } from "./materiais.js";
 
 export function fraseHistorico(h) {
-  if (h.tipo === "criado") return `Negócio criado em ${esc(nomeEtapa(h.para))}.`;
+  if (h.tipo === "criado") return `Negócio criado em ${esc(nomeEtapa(h.para))}.${h.texto ? ` ${esc(h.texto)}.` : ""}`;
   if (h.tipo === "etapa") return `Etapa: ${esc(nomeEtapa(h.de))} → ${esc(nomeEtapa(h.para))}`;
   if (h.tipo === "situacao") return `Situação: ${esc(nomeSituacao(h.de))} → ${esc(nomeSituacao(h.para))}${h.texto ? ` (${esc(h.texto)})` : ""}`;
   return esc(h.texto);
@@ -20,7 +20,7 @@ const pessoasLinha = (rotulo, lista, alvo) => lista && lista.length
   : `<p>${rotulo}: <span class="pl-vazio-inline">ninguém ainda</span> · <a href="#${alvo}" data-ir="${alvo}">Definir</a></p>`;
 
 export async function renderNegocio(el, id) {
-  const { negocio: n, cliente, historico, oportunidades, materiais } = await api(`negocios/${id}`);
+  const { negocio: n, cliente, historico, oportunidades, materiais, lead } = await api(`negocios/${id}`);
   const { ant, prox, pular } = vizinhas(n.tipo, n.etapa);
   const situacoes = meta.situacoes.map((s) => `<option value="${s.chave}"${s.chave === n.situacao ? " selected" : ""}>${esc(s.nome)}</option>`).join("");
   el.innerHTML = `
@@ -30,6 +30,7 @@ export async function renderNegocio(el, id) {
       <p class="num">${moeda(n.valor_centavos)} · ${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? ` (${esc(n.motivo_perda)})` : ""}</p>
       ${pessoasLinha("Responsáveis no cliente", n.contatos, "n-contatos")}
       ${pessoasLinha("Responsáveis no Copiloto", n.responsaveis, "n-resp")}
+      ${lead ? `<p>Veio do <a href="#/lead/${lead.id}">lead de <span class="num">${dataBR(lead.data_contato)}</span></a> · ${esc(lead.origem_nome)}</p>` : ""}
       ${n.modulos.length ? `<ul class="pl-tags" aria-label="Módulos">${n.modulos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
     </div></div>
     <div class="pl-detalhe">

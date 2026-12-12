@@ -1,7 +1,7 @@
 // Cadastro de cliente e de negócio. camposNegocio/lerNegocio também servem à edição na página do negócio.
 import { api } from "../api.js";
 import { meta, pendente, linkVoltar, etapasDoTipo } from "../estado.js";
-import { esc, parseMoeda, moeda } from "../formato.js";
+import { esc, parseMoeda, moeda, dataBR } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
 import { montarEtiquetas } from "../etiquetas.js";
@@ -183,28 +183,37 @@ export function mostrarErro(form, err) {
   p.textContent = err.message;
 }
 
-export async function renderNovoNegocio(el, clienteId) {
-  const { clientes } = await api("clientes");
+export async function renderNovoNegocio(el, clienteId, leadId = null) {
+  const [{ clientes }, lead] = await Promise.all([api("clientes"), leadId ? api(`leads/${leadId}`).then((r) => r.lead).catch(() => null) : null]);
+  if (lead) clienteId = lead.cliente_id;
   if (!clientes.length) {
     el.innerHTML = `${linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1></div></div>
       <div class="pl-vazio"><p>Cadastre um cliente antes de criar o primeiro negócio.</p><a class="pl-acao" href="#/novo-cliente">Cadastrar cliente</a></div>`;
     return;
   }
+  // Vindo de um lead: a empresa, o contato na empresa e o contato no Copiloto já entram marcados.
+  const inicial = { cliente_id: clienteId };
+  if (lead) {
+    if (lead.contato_id) inicial.contatos = [{ id: lead.contato_id }];
+    if (lead.pessoa_id) inicial.responsaveis = [{ id: lead.pessoa_id }];
+  }
   el.innerHTML = `
-    ${linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1><p>Um cliente pode ter vários negócios, de tipos diferentes.</p></div></div>
+    ${lead ? `<a class="pl-voltar" href="#/lead/${lead.id}">← Voltar para o lead</a>` : linkVoltar()}<div class="pl-cab"><div><h1>Novo negócio</h1>
+      <p>${lead ? `A partir do lead de <span class="num">${dataBR(lead.data_contato)}</span> (${esc(lead.origem_nome)}).` : "Um cliente pode ter vários negócios, de tipos diferentes."}</p></div></div>
     <form class="pl-form" id="f-negocio" novalidate>
-      ${camposNegocio({ cliente_id: clienteId }, { clientes })}
+      ${camposNegocio(inicial, { clientes })}
       <p class="pl-erro" id="f-erro" role="alert"></p>
       ${barraSalvar("Salvar negócio", '<a class="pl-link" href="#/quadro">Cancelar</a>')}
     </form>`;
   const form = el.querySelector("#f-negocio");
-  const ctl = await ligarNegocio(form, { cliente_id: clienteId });
+  const ctl = await ligarNegocio(form, inicial);
   const limpar = ligarBarraSalvar(form, { inicial: "Preencha e salve" });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
       const corpo = lerNegocio(form, ctl);
       if (!corpo.cliente_id) throw new Error("Escolha o cliente.");
+      if (lead && corpo.cliente_id === lead.cliente_id) corpo.lead_id = lead.id;
       const { negocio } = await api("negocios", { method: "POST", body: corpo });
       limpar();
       await atualizarResumo();

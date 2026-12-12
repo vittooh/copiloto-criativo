@@ -34,7 +34,7 @@ export async function renderLeads(el) {
   const abas = SITUACOES.map(([v, t]) =>
     `<button type="button" class="pl-acao" data-sit="${v}" aria-pressed="${v === situacao}">${t} <span class="num">${v ? contagem[v] : total}</span></button>`).join("");
   const linhas = leads.map((l) => `<tr>
-      <td data-rotulo="Data" class="num"><a class="pl-link-negocio" href="#/lead/${l.id}">${dataBR(l.data_contato)}</a></td>
+      <td data-rotulo="Data"><a class="pl-link-negocio num" href="#/lead/${l.id}">${dataBR(l.data_contato)}</a></td>
       <td data-rotulo="Empresa"><a href="#/cliente/${l.cliente_id}">${esc(l.cliente_nome)}</a></td>
       <td data-rotulo="Origem">${esc(l.origem_nome)}</td>
       <td data-rotulo="Na empresa">${esc(l.contato_nome || "—")}</td>

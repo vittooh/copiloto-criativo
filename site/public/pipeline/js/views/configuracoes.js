@@ -1,5 +1,5 @@
 // Configurações: tipos de negócio, o que oferecemos em cada tipo (derivações), etapas (nome e ordem),
-// catálogo "o que dá para oferecer" por tipo e etapa, e a equipe (responsáveis no Copiloto).
+// catálogo "o que dá para oferecer" por tipo e etapa, origens dos leads e a equipe (responsáveis no Copiloto).
 import { api } from "../api.js";
 import { carregarMeta } from "../estado.js";
 import { esc } from "../formato.js";
@@ -33,6 +33,7 @@ export async function renderConfiguracoes(el, foco) {
       <li><a href="#c-etapas" data-ir="c-etapas">Etapas e fluxo</a></li>
       <li><a href="#c-cat" data-ir="c-cat">Catálogo por etapa</a></li>
       <li><a href="#c-ideias" data-ir="c-ideias">Etapas das ideias</a></li>
+      <li><a href="#c-origens" data-ir="c-origens">Origens dos leads</a></li>
       <li><a href="#c-equipe" data-ir="c-equipe">Equipe</a></li>
     </ul></nav>
 
@@ -122,6 +123,22 @@ export async function renderConfiguracoes(el, foco) {
         <button class="pl-acao" type="submit">Adicionar etapa</button><p class="pl-erro" role="alert"></p></form>
     </section>
 
+    <section class="pl-secao pl-config" aria-labelledby="c-origens"><h2 id="c-origens">Origens dos leads</h2>
+      <p class="pl-sub">De onde vêm os leads. Origem já usada em leads não pode ser apagada: desative para ela sair das opções novas.</p>
+      <ul class="pl-config__lista" data-secao="origens">${c.origens.map((o, i) => `<li><form class="pl-config__linha" data-id="${o.id}" novalidate>
+        <label class="cc-visually-hidden" for="o-${o.id}">Nome da origem</label>
+        <input id="o-${o.id}" name="nome" maxlength="60" value="${esc(o.nome)}">
+        <label class="pl-config__check"><input type="checkbox" name="ativo"${o.ativo ? " checked" : ""}> Ativa</label>
+        ${setas(i, c.origens.length, o.nome)}
+        <button class="pl-acao" type="submit">Salvar</button>
+        <button type="button" class="pl-link" data-apagar>Apagar<span class="cc-visually-hidden"> ${esc(o.nome)}</span></button>
+        <p class="pl-erro" role="alert"></p></form></li>`).join("")}</ul>
+      <form class="pl-config__linha pl-config__novo" data-novo="origem" novalidate>
+        <label class="cc-visually-hidden" for="o-novo">Nova origem</label>
+        <input id="o-novo" name="nome" maxlength="60" placeholder="Nova origem, ex.: Podcast">
+        <button class="pl-acao" type="submit">Adicionar origem</button><p class="pl-erro" role="alert"></p></form>
+    </section>
+
     <section class="pl-secao pl-config" aria-labelledby="c-equipe"><h2 id="c-equipe">Equipe (responsáveis no Copiloto)</h2>
       <p class="pl-sub">Quem pode ser responsável interno pelos negócios. O e-mail vai servir também para o login, quando ele existir.</p>
       <ul class="pl-config__lista" data-secao="equipe">${c.pessoas.map((p) => `<li><form class="pl-config__linha pl-config__linha--pessoa" data-id="${p.id}" novalidate>
@@ -175,6 +192,21 @@ export async function renderConfiguracoes(el, foco) {
     }));
   });
   ligarSetas(secTipos, c.tipos.map((t) => t.chave), async (nova) => { await api("tipos/ordem", { method: "POST", body: { chaves: nova } }); await refazer("Ordem salva."); });
+
+  // origens dos leads
+  const secOr = el.querySelector('[data-secao="origens"]');
+  secOr.querySelectorAll("form").forEach((f) => {
+    f.addEventListener("submit", tenta(f, async () => {
+      await api(`origens/${f.dataset.id}`, { method: "PATCH", body: { nome: f.nome.value, ativo: f.ativo.checked ? 1 : 0 } });
+      await refazer("Origem salva.");
+    }));
+    f.querySelector("[data-apagar]").addEventListener("click", tenta(f, async () => {
+      if (!confirm(`Apagar a origem "${f.nome.value}"?`)) return;
+      await api(`origens/${f.dataset.id}`, { method: "DELETE" });
+      await refazer("Origem apagada.");
+    }));
+  });
+  ligarSetas(secOr, c.origens.map((o) => o.id), async (nova) => { await api("origens/ordem", { method: "POST", body: { ids: nova } }); await refazer("Ordem salva."); });
 
   // ofertas
   const secOf = el.querySelector('[data-secao="ofertas"]');
@@ -262,6 +294,7 @@ export async function renderConfiguracoes(el, foco) {
     pessoa: (f) => api("pessoas", { method: "POST", body: { nome: f.nome.value, email: f.email.value } }),
     etapa: (f) => api("etapas", { method: "POST", body: { nome: f.nome.value } }),
     "ideia-etapa": (f) => api("ideia-etapas", { method: "POST", body: { nome: f.nome.value } }),
+    origem: (f) => api("origens", { method: "POST", body: { nome: f.nome.value } }),
   };
   el.querySelectorAll("form[data-novo]").forEach((f) => f.addEventListener("submit", tenta(f, async () => {
     await novos[f.dataset.novo](f);
