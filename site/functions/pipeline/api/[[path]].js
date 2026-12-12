@@ -1,6 +1,6 @@
 // API do pipeline de vendas do Copiloto crIAtivo. Uma rota so: /pipeline/api/<qualquer coisa>.
 // Banco D1 proprio (binding PIPELINE). Uso interno; sem login por enquanto (vira um _middleware.js em /pipeline depois).
-import { TIPOS, ETAPAS, SITUACOES, CATEGORIAS, Erro, json, lerCorpo, txt, agora, validarNegocio, validarModulos, validarMaterial } from "../../lib/pipeline.js";
+import { TIPOS, ETAPAS, SITUACOES, CATEGORIAS, Erro, json, lerCorpo, txt, agora, validarNegocio, validarModulos, validarMaterial, validarPessoa, validarResponsaveis } from "../../lib/pipeline.js";
 
 const id = (s) => (/^\d{1,9}$/.test(s) ? Number(s) : null);
 const opcional = (v, max) => { const t = txt(v, max); return t === "" ? null : t; };
@@ -103,6 +103,58 @@ const ABERTOS = ["andamento", "pausado"];
 const hist = (db, nid, tipo, de, para, texto, quando) =>
   db.prepare("INSERT INTO historico (negocio_id, quando, tipo, de, para, texto) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(nid, quando, tipo, de, para, texto);
 
+// ---------- equipe (responsáveis) ----------
+async function pessoa(db, pid) {
+  const p = await db.prepare("SELECT id, nome, email FROM pessoas WHERE id = ?1").bind(pid).first();
+  if (!p) throw new Erro(404, "Pessoa não encontrada.");
+  return p;
+}
+
+async function salvarPessoa(db, pid, b) {
+  const d = validarPessoa(b, pid !== null);
+  if (d.email) {
+    const ja = await db.prepare("SELECT id FROM pessoas WHERE email = ?1 COLLATE NOCASE AND id <> ?2").bind(d.email, pid ?? 0).first();
+    if (ja) throw new Erro(409, "Já existe uma pessoa com esse e-mail.");
+  }
+  if (pid === null) {
+    const r = await db.prepare("INSERT INTO pessoas (nome, email, criado_em) VALUES (?1, ?2, ?3)").bind(d.nome, d.email ?? null, agora()).run();
+    return { pessoa: await pessoa(db, r.meta.last_row_id) };
+  }
+  await pessoa(db, pid);
+  await atualizar(db, "pessoas", pid, d, false);
+  return { pessoa: await pessoa(db, pid) };
+}
+
+// Responsáveis de vários negócios de uma vez: { negocio_id: [{id, nome, email}] }, por nome.
+async function responsaveisDe(db, ids) {
+  const mapa = Object.fromEntries(ids.map((i) => [i, []]));
+  if (!ids.length) return mapa;
+  const { results } = await db.prepare(
+    `SELECT nr.negocio_id, p.id, p.nome, p.email FROM negocio_responsaveis nr JOIN pessoas p ON p.id = nr.pessoa_id
+      WHERE nr.negocio_id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")}) ORDER BY p.nome COLLATE NOCASE, p.id`
+  ).bind(...ids).all();
+  for (const r of results) mapa[r.negocio_id].push({ id: r.id, nome: r.nome, email: r.email });
+  return mapa;
+}
+
+async function comResponsaveis(db, negocios) {
+  const mapa = await responsaveisDe(db, negocios.map((n) => n.id));
+  return negocios.map((n) => ({ ...n, responsaveis: mapa[n.id] }));
+}
+
+// Troca os responsáveis do negócio pela lista de ids (todos precisam existir).
+async function definirResponsaveis(db, nid, valor) {
+  const ids = validarResponsaveis(valor);
+  if (ids.length) {
+    const r = await db.prepare(`SELECT COUNT(*) AS n FROM pessoas WHERE id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")})`).bind(...ids).first();
+    if (r.n !== ids.length) throw new Erro(400, "Responsável não encontrado.");
+  }
+  await db.batch([
+    db.prepare("DELETE FROM negocio_responsaveis WHERE negocio_id = ?1").bind(nid),
+    ...ids.map((pid) => db.prepare("INSERT INTO negocio_responsaveis (negocio_id, pessoa_id) VALUES (?1, ?2)").bind(nid, pid)),
+  ]);
+}
+
 // A coluna modulos guarda um array JSON; nas respostas ela sai como array.
 function comModulos(n) {
   let m = [];
@@ -113,7 +165,7 @@ function comModulos(n) {
 async function negocio(db, nid) {
   const n = await db.prepare("SELECT * FROM negocios WHERE id = ?1").bind(nid).first();
   if (!n) throw new Erro(404, "Negócio não encontrado.");
-  return comModulos(n);
+  return (await comResponsaveis(db, [comModulos(n)]))[0];
 }
 
 // Troca cada nome pelo nome já cadastrado (sem diferenciar maiúsculas) e cadastra os novos.
@@ -155,13 +207,14 @@ async function listarNegocios(db, sp) {
       ${where.length ? "WHERE " + where.join(" AND ") : ""}
       ORDER BY n.proximo_passo_data IS NULL, n.proximo_passo_data, n.atualizado_em DESC, n.id DESC`
   ).bind(...args).all();
-  return { negocios: results.map(comModulos) };
+  return { negocios: await comResponsaveis(db, results.map(comModulos)) };
 }
 
 async function criarNegocio(db, b) {
   const d = validarNegocio(b, false);
   const cid = Number.isInteger(b.cliente_id) ? b.cliente_id : id(String(b.cliente_id ?? ""));
   if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Cliente inválido.");
+  if ("responsaveis" in b) validarResponsaveis(b.responsaveis);
   d.modulos = await modulosDoNegocio(db, d.tipo, b.modulos);
   const t = agora();
   const cols = ["cliente_id", ...Object.keys(d), "criado_em", "atualizado_em"];
@@ -169,6 +222,10 @@ async function criarNegocio(db, b) {
   const r = await db.prepare(`INSERT INTO negocios (${cols.join(", ")}) VALUES (${cols.map((_, i) => "?" + (i + 1)).join(", ")})`).bind(...vals).run();
   const nid = r.meta.last_row_id;
   await hist(db, nid, "criado", null, d.etapa, null, t).run();
+  if ("responsaveis" in b) {
+    try { await definirResponsaveis(db, nid, b.responsaveis); }
+    catch (e) { await db.batch([db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(nid), db.prepare("DELETE FROM negocios WHERE id = ?1").bind(nid)]); throw e; }
+  }
   return { negocio: await negocio(db, nid) };
 }
 
@@ -192,6 +249,7 @@ async function alterarNegocio(db, nid, b) {
   if (up) stmts.push(up);
   if (d.etapa && d.etapa !== atual.etapa) stmts.push(hist(db, nid, "etapa", atual.etapa, d.etapa, null, t));
   if (d.situacao && d.situacao !== atual.situacao) stmts.push(hist(db, nid, "situacao", atual.situacao, d.situacao, d.motivo_perda ?? null, t));
+  if ("responsaveis" in b) await definirResponsaveis(db, nid, b.responsaveis);
   if (stmts.length) await db.batch(stmts);
   return { negocio: await negocio(db, nid) };
 }
@@ -240,6 +298,9 @@ async function criarMaterial(db, coluna, dono, b) {
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
   ["GET", "meta", () => ({ tipos: TIPOS, etapas: ETAPAS, situacoes: SITUACOES, categorias: CATEGORIAS })],
+  ["GET", "pessoas", async (db) => ({ pessoas: (await db.prepare("SELECT id, nome, email FROM pessoas ORDER BY nome COLLATE NOCASE, id").all()).results })],
+  ["POST", "pessoas", async (db, p, req) => [201, await salvarPessoa(db, null, await lerCorpo(req))]],
+  ["PATCH", "pessoas/:id", async (db, p, req) => salvarPessoa(db, p.id, await lerCorpo(req))],
   ["GET", "modulos", async (db, p, req, url) => {
     const tipo = url.searchParams.get("tipo") || "treinamento";
     const { results } = await db.prepare("SELECT id, nome, fixo FROM modulos WHERE tipo = ?1 ORDER BY fixo DESC, CASE WHEN fixo = 1 THEN ordem END, nome COLLATE NOCASE").bind(tipo).all();
@@ -288,6 +349,7 @@ const ROTAS = [
     await db.batch([
       db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM materiais WHERE negocio_id = ?1").bind(p.id),
+      db.prepare("DELETE FROM negocio_responsaveis WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocios WHERE id = ?1").bind(p.id),
     ]);
     return [204, null];

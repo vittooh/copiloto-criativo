@@ -120,3 +120,29 @@ export function validarMaterial(b, parcial = false) {
   if (parcial && "nome" in b && !txt(b.nome, 160)) throw new Erro(400, "Informe o nome do material.");
   return out;
 }
+
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+// Pessoa da equipe: nome obrigatório; e-mail opcional, guardado em minúsculas.
+export function validarPessoa(b, parcial = false) {
+  const tem = (k) => !parcial || k in b;
+  const out = {};
+  if (tem("nome")) {
+    out.nome = txt(b.nome, 120);
+    if (!out.nome) throw new Erro(400, "Informe o nome da pessoa.");
+  }
+  if (tem("email")) {
+    const e = txt(b.email, 254).toLowerCase();
+    if (e && !EMAIL.test(e)) throw new Erro(400, "E-mail inválido.");
+    out.email = e || null;
+  }
+  return out;
+}
+
+// Lista de ids de responsáveis: inteiros, sem repetir, no máximo 10.
+export function validarResponsaveis(v) {
+  if (!Array.isArray(v) || v.some((x) => !Number.isInteger(x) || x < 1)) throw new Erro(400, "Responsáveis inválidos.");
+  const ids = [...new Set(v)];
+  if (ids.length > 10) throw new Erro(400, "No máximo 10 responsáveis por negócio.");
+  return ids;
+}
