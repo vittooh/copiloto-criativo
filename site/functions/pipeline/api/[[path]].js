@@ -6,11 +6,25 @@ const id = (s) => (/^\d{1,9}$/.test(s) ? Number(s) : null);
 const opcional = (v, max) => { const t = txt(v, max); return t === "" ? null : t; };
 
 // ---------- listas configuráveis (tipos e etapas) ----------
+const REGRAS = ["obrigatoria", "opcional", "bloqueada"];
+
 async function listas(db) {
   const tipos = (await db.prepare("SELECT chave, nome, ordem, ativo FROM tipos ORDER BY ordem, nome").all()).results;
   const etapas = (await db.prepare("SELECT chave, nome, ordem FROM etapas ORDER BY ordem").all()).results;
-  return { tipos, etapas, chaves: { tipos: tipos.map((t) => t.chave), etapas: etapas.map((e) => e.chave) } };
+  const gravadas = (await db.prepare("SELECT tipo, etapa, regra FROM fluxo").all()).results;
+  // fluxo[tipo][etapa] = regra (sem linha gravada = obrigatoria)
+  const fluxo = Object.fromEntries(tipos.map((t) => [t.chave, Object.fromEntries(etapas.map((e) => [e.chave, "obrigatoria"]))]));
+  for (const g of gravadas) if (fluxo[g.tipo] && g.etapa in fluxo[g.tipo]) fluxo[g.tipo][g.etapa] = g.regra;
+  return { tipos, etapas, fluxo, chaves: { tipos: tipos.map((t) => t.chave), etapas: etapas.map((e) => e.chave) } };
 }
+
+function exigirEtapaPermitida(L, tipo, etapa) {
+  if (L.fluxo[tipo]?.[etapa] === "bloqueada") {
+    const nomeE = L.etapas.find((e) => e.chave === etapa)?.nome || etapa, nomeT = L.tipos.find((t) => t.chave === tipo)?.nome || tipo;
+    throw new Erro(400, `A etapa "${nomeE}" está bloqueada para ${nomeT}.`);
+  }
+}
+const primeiraPermitida = (L, tipo) => L.etapas.find((e) => L.fluxo[tipo]?.[e.chave] !== "bloqueada")?.chave;
 
 // ---------- clientes ----------
 const CAMPOS_CLIENTE = { nome: 120, segmento: 80, cidade: 80, site: 200, observacoes: 4000 };
@@ -252,6 +266,8 @@ async function criarNegocio(db, b) {
   const L = await listas(db);
   const d = validarNegocio(b, false, L.chaves);
   if (!L.tipos.find((t) => t.chave === d.tipo).ativo) throw new Erro(400, "Esse tipo de negócio está desativado.");
+  if (b.etapa == null || b.etapa === "") d.etapa = primeiraPermitida(L, d.tipo);
+  exigirEtapaPermitida(L, d.tipo, d.etapa);
   const cid = Number.isInteger(b.cliente_id) ? b.cliente_id : id(String(b.cliente_id ?? ""));
   if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Cliente inválido.");
   if ("responsaveis" in b) validarResponsaveis(b.responsaveis);
@@ -284,6 +300,7 @@ async function alterarNegocio(db, nid, b) {
   const L = await listas(db);
   const d = validarNegocio(b, true, L.chaves);
   if (d.tipo && d.tipo !== atual.tipo && !L.tipos.find((t) => t.chave === d.tipo).ativo) throw new Erro(400, "Esse tipo de negócio está desativado.");
+  if ((d.tipo && d.tipo !== atual.tipo) || (d.etapa && d.etapa !== atual.etapa)) exigirEtapaPermitida(L, d.tipo || atual.tipo, d.etapa || atual.etapa);
   if (d.situacao === undefined && "motivo_perda" in d && atual.situacao !== "perdido") delete d.motivo_perda;
   const tipoFinal = d.tipo || atual.tipo;
   if ("modulos" in b) d.modulos = await modulosDoNegocio(db, tipoFinal, b.modulos);
@@ -400,13 +417,13 @@ async function config(db) {
   const modulos = (await db.prepare(`SELECT id, tipo, nome, fixo, ordem FROM modulos ${ORDEM_MODULOS}`).all()).results;
   const ops = (await db.prepare("SELECT * FROM oportunidades ORDER BY tipo, etapa, ordem, id").all()).results;
   const pessoas = (await db.prepare("SELECT id, nome, email FROM pessoas ORDER BY nome COLLATE NOCASE, id").all()).results;
-  return { tipos: L.tipos, etapas: L.etapas, modulos, oportunidades: ops, pessoas };
+  return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, modulos, oportunidades: ops, pessoas };
 }
 
 // ---------- roteador ----------
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
-  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, situacoes: SITUACOES, categorias: CATEGORIAS }; }],
+  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, situacoes: SITUACOES, categorias: CATEGORIAS }; }],
   ["GET", "config", (db) => config(db)],
   ["POST", "tipos", async (db, p, req) => [201, await criarTipo(db, await lerCorpo(req))]],
   ["POST", "tipos/ordem", async (db, p, req) => { const L = await listas(db); await reordenar(db, "tipos", "chave", (await lerCorpo(req)).chaves, L.chaves.tipos); return { ok: true }; }],
@@ -418,9 +435,46 @@ const ROTAS = [
     await db.batch([
       db.prepare("DELETE FROM oportunidades WHERE tipo = ?1").bind(p.chave),
       db.prepare("DELETE FROM modulos WHERE tipo = ?1").bind(p.chave),
+      db.prepare("DELETE FROM fluxo WHERE tipo = ?1").bind(p.chave),
       db.prepare("DELETE FROM tipos WHERE chave = ?1").bind(p.chave),
     ]);
     return [204, null];
+  }],
+  ["POST", "etapas", async (db, p, req) => {
+    const nome = txt((await lerCorpo(req)).nome, 60);
+    if (!nome) throw new Erro(400, "Informe o nome da etapa.");
+    const base = slug(nome) || "etapa";
+    let chave = base;
+    for (let i = 2; await db.prepare("SELECT 1 AS ok FROM etapas WHERE chave = ?1").bind(chave).first(); i++) chave = `${base}-${i}`;
+    await db.prepare("INSERT INTO etapas (chave, nome, ordem) VALUES (?1, ?2, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM etapas))").bind(chave, nome).run();
+    return [201, { etapa: await db.prepare("SELECT chave, nome, ordem FROM etapas WHERE chave = ?1").bind(chave).first() }];
+  }],
+  ["DELETE", "etapas/:chave", async (db, p) => {
+    const e = await db.prepare("SELECT chave FROM etapas WHERE chave = ?1").bind(p.chave).first();
+    if (!e) throw new Erro(404, "Etapa não encontrada.");
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE etapa = ?1").bind(p.chave).first();
+    if (n.n) throw new Erro(409, `Há ${n.n} ${n.n === 1 ? "negócio" : "negócios"} nessa etapa. Mova antes de apagar.`);
+    const total = await db.prepare("SELECT COUNT(*) AS n FROM etapas").first();
+    if (total.n <= 1) throw new Erro(400, "O quadro precisa de ao menos uma etapa.");
+    await db.batch([
+      db.prepare("DELETE FROM oportunidades WHERE etapa = ?1").bind(p.chave),
+      db.prepare("DELETE FROM fluxo WHERE etapa = ?1").bind(p.chave),
+      db.prepare("DELETE FROM etapas WHERE chave = ?1").bind(p.chave),
+    ]);
+    return [204, null];
+  }],
+  ["PUT", "fluxo", async (db, p, req) => {
+    const b = await lerCorpo(req);
+    const L = await listas(db);
+    if (!L.chaves.tipos.includes(b.tipo) || !L.chaves.etapas.includes(b.etapa) || !REGRAS.includes(b.regra)) throw new Erro(400, "Tipo, etapa ou regra inválidos.");
+    if (b.regra === "bloqueada") {
+      const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE tipo = ?1 AND etapa = ?2").bind(b.tipo, b.etapa).first();
+      if (n.n) throw new Erro(409, `Há ${n.n} ${n.n === 1 ? "negócio" : "negócios"} desse tipo nessa etapa. Mova antes de bloquear.`);
+      const livres = L.chaves.etapas.filter((e) => e !== b.etapa && L.fluxo[b.tipo][e] !== "bloqueada");
+      if (!livres.length) throw new Erro(400, "O tipo precisa de ao menos uma etapa que não esteja bloqueada.");
+    }
+    await db.prepare("INSERT INTO fluxo (tipo, etapa, regra) VALUES (?1, ?2, ?3) ON CONFLICT(tipo, etapa) DO UPDATE SET regra = ?3").bind(b.tipo, b.etapa, b.regra).run();
+    return { tipo: b.tipo, etapa: b.etapa, regra: b.regra };
   }],
   ["POST", "etapas/ordem", async (db, p, req) => { const L = await listas(db); await reordenar(db, "etapas", "chave", (await lerCorpo(req)).chaves, L.chaves.etapas); return { ok: true }; }],
   ["PATCH", "etapas/:chave", async (db, p, req) => {
