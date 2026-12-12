@@ -154,3 +154,85 @@ test("apagar lead sem negocio da 204", async () => {
   assert.equal((await chamar(env, "DELETE", "leads/1")).status, 204);
   assert.equal((await chamar(env, "GET", "leads/1")).status, 404);
 });
+
+// ---------- negocio a partir do lead ----------
+const negDoLead = (env, extra = {}) => chamar(env, "POST", "negocios", { cliente_id: 1, tipo: "mentoria", titulo: "N", lead_id: 1, ...extra });
+
+test("criar negocio a partir do lead converte o lead", async () => {
+  const env = await base();
+  await novoLead(env);
+  const r = await negDoLead(env);
+  assert.equal(r.status, 201);
+  assert.deepEqual([r.dados.negocio.lead_id, r.dados.negocio.origem], [1, "Indicação"]);
+  const l = (await chamar(env, "GET", "leads/1")).dados.lead;
+  assert.equal(l.situacao, "convertido");
+  assert.deepEqual(l.negocios, [{ id: 1, titulo: "N" }]);
+  const v = (await chamar(env, "GET", "negocios/1")).dados;
+  assert.deepEqual(v.lead, { id: 1, data_contato: "2026-12-10", origem_nome: "Indicação" });
+  const criado = v.historico.find((h) => h.tipo === "criado");
+  assert.equal(criado.texto, "A partir do lead de 10/12/2026 (Indicação)");
+});
+
+test("negocio sem lead devolve lead null", async () => {
+  const env = await base();
+  await chamar(env, "POST", "negocios", { cliente_id: 1, tipo: "mentoria", titulo: "N" });
+  assert.equal((await chamar(env, "GET", "negocios/1")).dados.lead, null);
+});
+
+test("dois negocios do mesmo lead", async () => {
+  const env = await base();
+  await novoLead(env);
+  await negDoLead(env);
+  await negDoLead(env, { titulo: "M" });
+  assert.deepEqual((await chamar(env, "GET", "leads/1")).dados.lead.negocios.map((n) => n.titulo), ["N", "M"]);
+});
+
+test("lead de outra empresa da 400 e nao cria negocio", async () => {
+  const env = await base();
+  await novoLead(env, { cliente_id: 2 });
+  const r = await negDoLead(env);
+  assert.equal(r.status, 400);
+  assert.equal(r.dados.erro, "Esse lead é de outra empresa.");
+  assert.equal((await negDoLead(env, { lead_id: 99 })).dados.erro, "Lead inválido.");
+  assert.equal((await chamar(env, "GET", "negocios")).dados.negocios.length, 0);
+});
+
+test("lead descartado vira convertido ao gerar negocio", async () => {
+  const env = await base();
+  await novoLead(env);
+  await chamar(env, "PATCH", "leads/1", { situacao: "descartado", motivo_descarte: "Sem verba" });
+  await negDoLead(env);
+  const l = (await chamar(env, "GET", "leads/1")).dados.lead;
+  assert.deepEqual([l.situacao, l.motivo_descarte], ["convertido", null]);
+});
+
+test("apagar lead que virou negocio da 409", async () => {
+  const env = await base();
+  await novoLead(env);
+  await negDoLead(env);
+  const r = await chamar(env, "DELETE", "leads/1");
+  assert.equal(r.status, 409);
+  assert.equal(r.dados.erro, "Esse lead já virou negócio. Descarte em vez de apagar.");
+});
+
+test("origem informada no negocio nao e sobrescrita", async () => {
+  const env = await base();
+  await novoLead(env);
+  assert.equal((await negDoLead(env, { origem: "Feira" })).dados.negocio.origem, "Feira");
+});
+
+test("lead_id nao muda por PATCH", async () => {
+  const env = await base();
+  await novoLead(env);
+  await chamar(env, "POST", "negocios", { cliente_id: 1, tipo: "mentoria", titulo: "N" });
+  await chamar(env, "PATCH", "negocios/1", { lead_id: 1 });
+  assert.equal((await chamar(env, "GET", "negocios/1")).dados.negocio.lead_id, null);
+});
+
+test("negocio recusado por responsavel invalido deixa o lead em aberto", async () => {
+  const env = await base();
+  await novoLead(env);
+  const r = await negDoLead(env, { responsaveis: [99] });
+  assert.equal(r.status >= 400, true);
+  assert.equal((await chamar(env, "GET", "leads/1")).dados.lead.situacao, "aberto");
+});

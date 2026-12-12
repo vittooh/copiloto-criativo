@@ -272,18 +272,29 @@ async function criarNegocio(db, b) {
   if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Cliente inválido.");
   if ("responsaveis" in b) validarResponsaveis(b.responsaveis);
   const contatos = "contatos" in b ? await conferirContatos(db, cid, b.contatos) : null;
+  let deLead = null;
+  if (b.lead_id != null && b.lead_id !== "") {
+    const lid = Number.isInteger(b.lead_id) ? b.lead_id : id(String(b.lead_id));
+    deLead = lid && (await db.prepare("SELECT l.id, l.cliente_id, l.data_contato, o.nome AS origem_nome FROM leads l JOIN origens o ON o.id = l.origem_id WHERE l.id = ?1").bind(lid).first());
+    if (!deLead) throw new Erro(400, "Lead inválido.");
+    if (deLead.cliente_id !== cid) throw new Erro(400, "Esse lead é de outra empresa.");
+    d.lead_id = deLead.id;
+    if (!d.origem) d.origem = deLead.origem_nome;
+  }
   d.modulos = await modulosDoNegocio(db, d.tipo, b.modulos);
   const t = agora();
   const cols = ["cliente_id", ...Object.keys(d), "criado_em", "atualizado_em"];
   const vals = [cid, ...Object.values(d), t, t];
   const r = await db.prepare(`INSERT INTO negocios (${cols.join(", ")}) VALUES (${cols.map((_, i) => "?" + (i + 1)).join(", ")})`).bind(...vals).run();
   const nid = r.meta.last_row_id;
-  await hist(db, nid, "criado", null, d.etapa, null, t).run();
+  const textoLead = deLead ? `A partir do lead de ${deLead.data_contato.split("-").reverse().join("/")} (${deLead.origem_nome})` : null;
+  await hist(db, nid, "criado", null, d.etapa, textoLead, t).run();
   if ("responsaveis" in b) {
     try { await definirResponsaveis(db, nid, b.responsaveis); }
     catch (e) { await db.batch([db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(nid), db.prepare("DELETE FROM negocios WHERE id = ?1").bind(nid)]); throw e; }
   }
   if (contatos) await db.batch(stmtsContatos(db, nid, contatos));
+  if (deLead) await db.prepare("UPDATE leads SET situacao = 'convertido', motivo_descarte = NULL, atualizado_em = ?1 WHERE id = ?2").bind(t, deLead.id).run();
   return { negocio: await negocio(db, nid) };
 }
 
@@ -292,7 +303,8 @@ async function verNegocio(db, nid) {
   const cliente = await db.prepare("SELECT id, nome FROM clientes WHERE id = ?1").bind(n.cliente_id).first();
   const historico = (await db.prepare("SELECT * FROM historico WHERE negocio_id = ?1 ORDER BY quando DESC, id DESC").bind(nid).all()).results;
   const oportunidades = (await db.prepare("SELECT * FROM oportunidades WHERE tipo = ?1 AND etapa = ?2 ORDER BY ordem, id").bind(n.tipo, n.etapa).all()).results;
-  return { negocio: n, cliente, historico, oportunidades, materiais: await listarMateriais(db, "negocio_id", nid) };
+  const lead = n.lead_id ? await db.prepare("SELECT l.id, l.data_contato, o.nome AS origem_nome FROM leads l JOIN origens o ON o.id = l.origem_id WHERE l.id = ?1").bind(n.lead_id).first() : null;
+  return { negocio: n, cliente, historico, oportunidades, materiais: await listarMateriais(db, "negocio_id", nid), lead };
 }
 
 async function alterarNegocio(db, nid, b) {
