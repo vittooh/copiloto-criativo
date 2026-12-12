@@ -6,6 +6,7 @@ import { renderQuadro } from "./views/quadro.js";
 import { renderLista } from "./views/lista.js";
 import { renderNegocio } from "./views/negocio.js";
 import { renderCliente } from "./views/cliente.js";
+import { renderClientes } from "./views/clientes.js";
 import { renderNovoCliente, renderNovoNegocio } from "./views/formularios.js";
 
 const main = document.getElementById("conteudo");
@@ -20,10 +21,11 @@ function rota() {
 async function render({ foco = true } = {}) {
   const { p, qs } = rota();
   let visao = p[0] || filtros.visao || "quadro";
-  if (visao === "quadro" || visao === "lista") { filtros.visao = visao; salvarFiltros(); }
+  if (visao === "quadro" || visao === "lista" || visao === "clientes") { filtros.visao = visao; salvarFiltros(); }
   marcarVisao(visao);
   try {
     if (visao === "lista") await renderLista(main);
+    else if (visao === "clientes") await renderClientes(main);
     else if (visao === "negocio" && /^\d+$/.test(p[1] || "")) await renderNegocio(main, Number(p[1]));
     else if (visao === "cliente" && /^\d+$/.test(p[1] || "")) await renderCliente(main, Number(p[1]));
     else if (visao === "novo-negocio") await renderNovoNegocio(main, Number(qs.get("cliente")) || null);
@@ -44,10 +46,13 @@ async function iniciar() {
     return;
   }
   montarShell();
-  quandoFiltroMudar(() => {
-    const v = rota().p[0];
-    if (v !== "quadro" && v !== "lista") location.hash = "#/" + (filtros.visao || "quadro");
-    else render({ foco: false });
+  // Busca vale para quadro, lista e clientes; o filtro de tipo só para quadro e lista.
+  quandoFiltroMudar((tipo) => {
+    const v = rota().p[0] || "quadro";
+    const aceita = v === "quadro" || v === "lista" || (v === "clientes" && tipo === "q");
+    if (aceita) return render({ foco: false });
+    const destino = tipo === "q" && filtros.visao === "clientes" ? "clientes" : filtros.visao === "lista" ? "lista" : "quadro";
+    location.hash = "#/" + destino;
   });
   // Antes de sair de um formulário com alterações não salvas, pergunta. Recusando, volta para a tela de antes.
   let hashAtual = location.hash, voltando = false;

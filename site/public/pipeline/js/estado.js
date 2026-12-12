@@ -19,9 +19,10 @@ export const nomeSituacao = (c) => nome(meta.situacoes, c);
 export const indiceEtapa = (c) => meta.etapas.findIndex((e) => e.chave === c);
 
 // Link "Voltar" para a última listagem usada (quadro ou lista).
+const DESTINOS = { quadro: "o quadro", lista: "a lista", clientes: "os clientes" };
 export function linkVoltar() {
-  const v = filtros.visao === "lista" ? "lista" : "quadro";
-  return `<a class="pl-voltar" href="#/${v}">← Voltar para ${v === "lista" ? "a lista" : "o quadro"}</a>`;
+  const v = DESTINOS[filtros.visao] ? filtros.visao : "quadro";
+  return `<a class="pl-voltar" href="#/${v}">← Voltar para ${DESTINOS[v]}</a>`;
 }
 
 // Monta a query de /negocios a partir dos filtros (situação opcional).

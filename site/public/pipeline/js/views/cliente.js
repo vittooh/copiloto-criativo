@@ -4,7 +4,7 @@ import { meta, nomeTipo, nomeSituacao, linkVoltar } from "../estado.js";
 import { esc, moeda } from "../formato.js";
 import { barraEtapas } from "../barra.js";
 import { atualizarResumo, avisar } from "../shell.js";
-import { camposCliente, lerCliente, mostrarErro } from "./formularios.js";
+import { camposCliente, lerCliente, mostrarErro, barraSalvar, ligarBarraSalvar } from "./formularios.js";
 import { renderMateriais, ligarMateriais } from "./materiais.js";
 import { ligarMascaras } from "../mascaras.js";
 
@@ -37,7 +37,7 @@ export async function renderCliente(el, id) {
         <section class="pl-secao" aria-labelledby="s-dados"><h2 id="s-dados">Dados do cliente</h2>
           <form class="pl-form" id="f-cliente" novalidate>${camposCliente(c)}
             <p class="pl-erro" role="alert"></p>
-            <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar alterações</button></div></form>
+            ${barraSalvar("Salvar alterações")}</form>
         </section>
       </div>
       <aside class="pl-lateral" aria-label="Contatos e ações">
@@ -63,12 +63,14 @@ export async function renderCliente(el, id) {
   ligarMascaras(el);
   ligarMateriais(el, { tipo: "clientes", id }, () => renderCliente(el, id));
   const fc = el.querySelector("#f-cliente");
+  const semPendencia = ligarBarraSalvar(fc);
   fc.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
       await api(`clientes/${id}`, { method: "PATCH", body: lerCliente(fc) });
+      semPendencia();
       avisar("Cliente salvo.");
-      await renderCliente(el, id);
+      location.hash = "#/clientes";
     } catch (err) { mostrarErro(fc, err); }
   });
 

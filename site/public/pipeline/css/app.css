@@ -59,6 +59,7 @@ h3 { font-size: 16px; line-height: 1.4; }
 .pl-busca { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin-bottom: 32px; }
 .pl-busca label { color: var(--pl-muted); font-size: 14px; }
 main { flex: 1; outline: none; }
+main:focus, main:focus-visible { outline: none; }
 .pl-rodape { margin-top: 64px; padding: 24px 0; border-top: 1px solid var(--pl-border); text-align: center; color: var(--pl-faint); font-size: 14px; }
 .pl-rodape p { margin: 0; }
 

@@ -34,7 +34,7 @@ export function montarShell() {
     salvarFiltros();
     document.querySelectorAll("#pl-tipos button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     fecharMenu();
-    aoMudarFiltro();
+    aoMudarFiltro("tipo");
   });
 
   const q = document.getElementById("pl-q");
@@ -42,9 +42,9 @@ export function montarShell() {
   let espera;
   q.addEventListener("input", () => {
     clearTimeout(espera);
-    espera = setTimeout(() => { filtros.q = q.value.trim(); salvarFiltros(); aoMudarFiltro(); }, 250);
+    espera = setTimeout(() => { filtros.q = q.value.trim(); salvarFiltros(); aoMudarFiltro("q"); }, 250);
   });
-  document.getElementById("pl-busca").addEventListener("submit", (e) => { e.preventDefault(); filtros.q = q.value.trim(); salvarFiltros(); aoMudarFiltro(); });
+  document.getElementById("pl-busca").addEventListener("submit", (e) => { e.preventDefault(); filtros.q = q.value.trim(); salvarFiltros(); aoMudarFiltro("q"); });
 
   const menu = document.getElementById("pl-menu"), side = document.getElementById("pl-side");
   menu.addEventListener("click", () => {

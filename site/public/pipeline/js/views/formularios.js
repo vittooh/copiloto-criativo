@@ -30,20 +30,22 @@ export const lerCliente = (form) => {
 
 export async function renderNovoCliente(el) {
   el.innerHTML = `
-    ${linkVoltar()}<div class="pl-cab"><div><h1>Novo cliente</h1><p>Depois de salvar, você pode adicionar contatos e negócios.</p></div></div>
+    ${linkVoltar()}<div class="pl-cab"><div><h1>Novo cliente</h1><p>Depois de salvar, abra o cliente na lista para adicionar contatos, links e negócios.</p></div></div>
     <form class="pl-form" id="f-cliente" novalidate>
       ${camposCliente()}
       <p class="pl-erro" id="f-erro" role="alert"></p>
-      <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar cliente</button><a class="pl-link" href="#/quadro">Cancelar</a></div>
+      ${barraSalvar("Salvar cliente", '<a class="pl-link" href="#/clientes">Cancelar</a>')}
     </form>`;
   const form = el.querySelector("#f-cliente");
   ligarMascaras(form);
+  const limpar = ligarBarraSalvar(form, { inicial: "Preencha e salve" });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      const { cliente } = await api("clientes", { method: "POST", body: lerCliente(form) });
+      await api("clientes", { method: "POST", body: lerCliente(form) });
+      limpar();
       avisar("Cliente cadastrado.");
-      location.hash = `#/cliente/${cliente.id}`;
+      location.hash = "#/clientes";
     } catch (err) { mostrarErro(form, err); }
   });
 }
