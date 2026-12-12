@@ -46,3 +46,37 @@ export async function lerCorpo(request) {
 export const txt = (v, max = 200) => String(v == null ? "" : v).trim().slice(0, max);
 
 export const agora = () => new Date().toISOString();
+
+const CHAVES = (l) => l.map((x) => x.chave);
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
+const TEXTOS_NEGOCIO = { titulo: 160, oferta: 400, motivo_perda: 300, responsavel: 80, origem: 120, proximo_passo: 300 };
+
+// Valida e limpa os campos de um negocio. parcial=true (PATCH): so os campos presentes. Devolve so campos conhecidos.
+export function validarNegocio(dados, parcial = false) {
+  const tem = (k) => !parcial || k in dados;
+  const out = {};
+  for (const [k, max] of Object.entries(TEXTOS_NEGOCIO)) if (tem(k)) { const t = txt(dados[k], max); out[k] = t === "" ? null : t; }
+  if (tem("titulo") && !out.titulo) throw new Erro(400, "Informe o título do negócio.");
+  for (const [k, lista, padrao] of [["tipo", TIPOS], ["etapa", ETAPAS, "contato"], ["situacao", SITUACOES, "andamento"]]) {
+    if (!tem(k)) continue;
+    const v = dados[k] == null || dados[k] === "" ? padrao : dados[k];
+    if (!CHAVES(lista).includes(v)) throw new Erro(400, `Valor inválido para ${k}.`);
+    out[k] = v;
+  }
+  if (tem("valor_centavos")) {
+    const v = dados.valor_centavos;
+    if (v == null || v === "") out.valor_centavos = null;
+    else if (Number.isInteger(v) && v >= 0) out.valor_centavos = v;
+    else throw new Erro(400, "Valor inválido.");
+  }
+  for (const k of ["proximo_passo_data", "previsao_fechamento"]) {
+    if (!tem(k)) continue;
+    const v = dados[k];
+    if (v == null || v === "") out[k] = null;
+    else if (typeof v === "string" && DATA.test(v) && !isNaN(Date.parse(v))) out[k] = v;
+    else throw new Erro(400, "Data inválida (use AAAA-MM-DD).");
+  }
+  if (out.situacao === "perdido" && !out.motivo_perda) throw new Erro(400, "Informe o motivo da perda.");
+  if (out.situacao && out.situacao !== "perdido") out.motivo_perda = null;
+  return out;
+}

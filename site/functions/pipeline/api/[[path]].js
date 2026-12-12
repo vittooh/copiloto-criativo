@@ -1,6 +1,6 @@
 // API do pipeline de vendas do Copiloto crIAtivo. Uma rota so: /pipeline/api/<qualquer coisa>.
 // Banco D1 proprio (binding PIPELINE). Uso interno; sem login por enquanto (vira um _middleware.js em /pipeline depois).
-import { TIPOS, ETAPAS, SITUACOES, Erro, json, lerCorpo, txt, agora } from "../../lib/pipeline.js";
+import { TIPOS, ETAPAS, SITUACOES, Erro, json, lerCorpo, txt, agora, validarNegocio } from "../../lib/pipeline.js";
 
 const id = (s) => (/^\d{1,9}$/.test(s) ? Number(s) : null);
 const opcional = (v, max) => { const t = txt(v, max); return t === "" ? null : t; };
@@ -47,12 +47,18 @@ async function verCliente(db, cid) {
   return { cliente: c, contatos, negocios };
 }
 
-async function atualizar(db, tabela, rid, d, comData = true) {
+// UPDATE so dos campos em d (nomes de coluna vem das listas fixas de campos, nunca do cliente HTTP).
+function stmtAtualizar(db, tabela, rid, d, comData = true) {
   const ks = Object.keys(d);
   if (comData) { d.atualizado_em = agora(); ks.push("atualizado_em"); }
-  if (!ks.length) return;
+  if (!ks.length) return null;
   const sets = ks.map((k, i) => `${k} = ?${i + 1}`).join(", ");
-  await db.prepare(`UPDATE ${tabela} SET ${sets} WHERE id = ?${ks.length + 1}`).bind(...ks.map((k) => d[k]), rid).run();
+  return db.prepare(`UPDATE ${tabela} SET ${sets} WHERE id = ?${ks.length + 1}`).bind(...ks.map((k) => d[k]), rid);
+}
+
+async function atualizar(db, tabela, rid, d, comData = true) {
+  const s = stmtAtualizar(db, tabela, rid, d, comData);
+  if (s) await s.run();
 }
 
 async function excluirCliente(db, cid) {
@@ -90,6 +96,100 @@ async function criarContato(db, cid, b) {
   return { contato: await contato(db, r.meta.last_row_id) };
 }
 
+// ---------- negocios ----------
+const CHAVES = (l) => l.map((x) => x.chave);
+const ABERTOS = ["andamento", "pausado"];
+const hist = (db, nid, tipo, de, para, texto, quando) =>
+  db.prepare("INSERT INTO historico (negocio_id, quando, tipo, de, para, texto) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(nid, quando, tipo, de, para, texto);
+
+async function negocio(db, nid) {
+  const n = await db.prepare("SELECT * FROM negocios WHERE id = ?1").bind(nid).first();
+  if (!n) throw new Erro(404, "Negócio não encontrado.");
+  return n;
+}
+
+function filtroDe(v, lista, nome) {
+  if (!v) return null;
+  if (!CHAVES(lista).includes(v)) throw new Erro(400, `Filtro inválido: ${nome}.`);
+  return v;
+}
+
+async function listarNegocios(db, sp) {
+  const where = [], args = [];
+  const add = (cond, v) => { args.push(v); where.push(cond.replaceAll("?", "?" + args.length)); };
+  const tipo = filtroDe(sp.get("tipo"), TIPOS, "tipo"), etapa = filtroDe(sp.get("etapa"), ETAPAS, "etapa");
+  if (tipo) add("n.tipo = ?", tipo);
+  if (etapa) add("n.etapa = ?", etapa);
+  const sit = sp.get("situacao") || "";
+  if (sit === "") where.push("n.situacao IN ('andamento','pausado')");
+  else if (sit !== "todas") add("n.situacao = ?", filtroDe(sit, SITUACOES, "situacao"));
+  const q = txt(sp.get("q"), 100);
+  if (q) add("(n.titulo LIKE ? ESCAPE '\\' OR c.nome LIKE ? ESCAPE '\\')", "%" + q.replace(/[\\%_]/g, (m) => "\\" + m) + "%");
+  const { results } = await db.prepare(
+    `SELECT n.*, c.nome AS cliente_nome FROM negocios n JOIN clientes c ON c.id = n.cliente_id
+      ${where.length ? "WHERE " + where.join(" AND ") : ""}
+      ORDER BY n.proximo_passo_data IS NULL, n.proximo_passo_data, n.atualizado_em DESC, n.id DESC`
+  ).bind(...args).all();
+  return { negocios: results };
+}
+
+async function criarNegocio(db, b) {
+  const d = validarNegocio(b, false);
+  const cid = Number.isInteger(b.cliente_id) ? b.cliente_id : id(String(b.cliente_id ?? ""));
+  if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Cliente inválido.");
+  const t = agora();
+  const cols = ["cliente_id", ...Object.keys(d), "criado_em", "atualizado_em"];
+  const vals = [cid, ...Object.values(d), t, t];
+  const r = await db.prepare(`INSERT INTO negocios (${cols.join(", ")}) VALUES (${cols.map((_, i) => "?" + (i + 1)).join(", ")})`).bind(...vals).run();
+  const nid = r.meta.last_row_id;
+  await hist(db, nid, "criado", null, d.etapa, null, t).run();
+  return { negocio: await negocio(db, nid) };
+}
+
+async function verNegocio(db, nid) {
+  const n = await negocio(db, nid);
+  const cliente = await db.prepare("SELECT id, nome FROM clientes WHERE id = ?1").bind(n.cliente_id).first();
+  const historico = (await db.prepare("SELECT * FROM historico WHERE negocio_id = ?1 ORDER BY quando DESC, id DESC").bind(nid).all()).results;
+  const oportunidades = (await db.prepare("SELECT * FROM oportunidades WHERE tipo = ?1 AND etapa = ?2 ORDER BY ordem, id").bind(n.tipo, n.etapa).all()).results;
+  return { negocio: n, cliente, historico, oportunidades };
+}
+
+async function alterarNegocio(db, nid, b) {
+  const atual = await negocio(db, nid);
+  const d = validarNegocio(b, true);
+  if (d.situacao === undefined && "motivo_perda" in d && atual.situacao !== "perdido") delete d.motivo_perda;
+  const t = agora();
+  const stmts = [];
+  const up = stmtAtualizar(db, "negocios", nid, d);
+  if (up) stmts.push(up);
+  if (d.etapa && d.etapa !== atual.etapa) stmts.push(hist(db, nid, "etapa", atual.etapa, d.etapa, null, t));
+  if (d.situacao && d.situacao !== atual.situacao) stmts.push(hist(db, nid, "situacao", atual.situacao, d.situacao, d.motivo_perda ?? null, t));
+  if (stmts.length) await db.batch(stmts);
+  return { negocio: await negocio(db, nid) };
+}
+
+async function resumo(db) {
+  const porTipo = Object.fromEntries(TIPOS.map((x) => [x.chave, { n: 0, valor: 0 }]));
+  const porEtapa = Object.fromEntries(ETAPAS.map((x) => [x.chave, { n: 0, valor: 0 }]));
+  const { results } = await db.prepare(
+    "SELECT tipo, etapa, COUNT(*) AS n, COALESCE(SUM(valor_centavos), 0) AS valor FROM negocios WHERE situacao IN ('andamento','pausado') GROUP BY tipo, etapa"
+  ).all();
+  for (const r of results) {
+    porTipo[r.tipo].n += r.n; porTipo[r.tipo].valor += r.valor;
+    porEtapa[r.etapa].n += r.n; porEtapa[r.etapa].valor += r.valor;
+  }
+  return { porTipo, porEtapa };
+}
+
+async function oportunidades(db, sp) {
+  const where = [], args = [];
+  const tipo = filtroDe(sp.get("tipo"), TIPOS, "tipo"), etapa = filtroDe(sp.get("etapa"), ETAPAS, "etapa");
+  if (tipo) { args.push(tipo); where.push("tipo = ?" + args.length); }
+  if (etapa) { args.push(etapa); where.push("etapa = ?" + args.length); }
+  const { results } = await db.prepare(`SELECT * FROM oportunidades ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY tipo, etapa, ordem, id`).bind(...args).all();
+  return { oportunidades: results };
+}
+
 // ---------- roteador ----------
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
@@ -113,6 +213,27 @@ const ROTAS = [
     await contato(db, p.id);
     await db.prepare("DELETE FROM contatos WHERE id = ?1").bind(p.id).run();
     return [204, null];
+  }],
+  ["GET", "resumo", (db) => resumo(db)],
+  ["GET", "oportunidades", (db, p, req, url) => oportunidades(db, url.searchParams)],
+  ["GET", "negocios", (db, p, req, url) => listarNegocios(db, url.searchParams)],
+  ["POST", "negocios", async (db, p, req) => [201, await criarNegocio(db, await lerCorpo(req))]],
+  ["GET", "negocios/:id", (db, p) => verNegocio(db, p.id)],
+  ["PATCH", "negocios/:id", async (db, p, req) => alterarNegocio(db, p.id, await lerCorpo(req))],
+  ["DELETE", "negocios/:id", async (db, p) => {
+    await negocio(db, p.id);
+    await db.batch([
+      db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(p.id),
+      db.prepare("DELETE FROM negocios WHERE id = ?1").bind(p.id),
+    ]);
+    return [204, null];
+  }],
+  ["POST", "negocios/:id/notas", async (db, p, req) => {
+    await negocio(db, p.id);
+    const texto = txt((await lerCorpo(req)).texto, 4000);
+    if (!texto) throw new Erro(400, "Escreva a anotação.");
+    const r = await hist(db, p.id, "nota", null, null, texto, agora()).run();
+    return [201, { item: await db.prepare("SELECT * FROM historico WHERE id = ?1").bind(r.meta.last_row_id).first() }];
   }],
 ];
 
