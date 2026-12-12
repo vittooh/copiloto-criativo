@@ -250,3 +250,6 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 .pl-equipe > li { padding: 12px 0; border-bottom: 1px solid var(--pl-border); }
 #f-pessoa { max-width: 900px; }
 @media (max-width: 900px) { .pl-resp__linha, .pl-equipe__linha { grid-template-columns: minmax(0, 1fr); } }
+
+/* avançar/voltar etapa na página do negócio */
+.pl-etapa-mover { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
