@@ -1,2 +1,119 @@
-export async function renderNovoCliente(el) { el.innerHTML = "<h1>Novo cliente</h1>"; }
-export async function renderNovoNegocio(el) { el.innerHTML = "<h1>Novo negócio</h1>"; }
+// Cadastro de cliente e de negócio. camposNegocio/lerNegocio também servem à edição na página do negócio.
+import { api } from "../api.js";
+import { meta } from "../estado.js";
+import { esc, parseMoeda, moeda } from "../formato.js";
+import { atualizarResumo, avisar } from "../shell.js";
+
+const campo = (id, rotulo, html, { largo = false, ajuda = "" } = {}) =>
+  `<div class="pl-campo${largo ? " pl-campo--largo" : ""}"><label for="${id}">${rotulo}</label>${html}${ajuda ? `<small id="${id}-ajuda">${ajuda}</small>` : ""}</div>`;
+const texto = (id, nome, valor, extra = "") =>
+  `<input id="${id}" name="${nome}" value="${esc(valor ?? "")}" ${extra}>`;
+const valorEmTexto = (c) => (c == null ? "" : moeda(c).replace(/^R\$\s*/, ""));
+
+// ---------- cliente ----------
+export function camposCliente(c = {}) {
+  return (
+    campo("c-nome", "Nome da empresa", texto("c-nome", "nome", c.nome, 'required maxlength="120" autocomplete="organization"'), { largo: true }) +
+    campo("c-segmento", "Segmento", texto("c-segmento", "segmento", c.segmento, 'maxlength="80"')) +
+    campo("c-cidade", "Cidade", texto("c-cidade", "cidade", c.cidade, 'maxlength="80"')) +
+    campo("c-site", "Site", texto("c-site", "site", c.site, 'maxlength="200" inputmode="url"'), { largo: true }) +
+    campo("c-obs", "Observações", `<textarea id="c-obs" name="observacoes" maxlength="4000">${esc(c.observacoes ?? "")}</textarea>`, { largo: true })
+  );
+}
+
+export const lerCliente = (form) => {
+  const f = new FormData(form);
+  return Object.fromEntries(["nome", "segmento", "cidade", "site", "observacoes"].map((k) => [k, f.get(k) || ""]));
+};
+
+export async function renderNovoCliente(el) {
+  el.innerHTML = `
+    <div class="pl-cab"><div><h1>Novo cliente</h1><p>Depois de salvar, você pode adicionar contatos e negócios.</p></div></div>
+    <form class="pl-form" id="f-cliente" novalidate>
+      ${camposCliente()}
+      <p class="pl-erro" id="f-erro" role="alert"></p>
+      <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar cliente</button><a class="pl-link" href="#/quadro">Cancelar</a></div>
+    </form>`;
+  const form = el.querySelector("#f-cliente");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const { cliente } = await api("clientes", { method: "POST", body: lerCliente(form) });
+      avisar("Cliente cadastrado.");
+      location.hash = `#/cliente/${cliente.id}`;
+    } catch (err) { mostrarErro(form, err); }
+  });
+}
+
+// ---------- negócio ----------
+export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } = {}) {
+  const opcoesCliente = clientes
+    ? `<select id="n-cliente" name="cliente_id" required><option value="">Escolha um cliente</option>${clientes
+        .map((c) => `<option value="${c.id}"${c.id === n.cliente_id ? " selected" : ""}>${esc(c.nome)}</option>`)
+        .join("")}</select>`
+    : "";
+  const tipos = meta.tipos
+    .map((t) => `<label><input type="radio" name="tipo" value="${t.chave}"${t.chave === n.tipo ? " checked" : ""} required>${esc(t.nome)}</label>`)
+    .join("");
+  const etapas = meta.etapas.map((e) => `<option value="${e.chave}"${e.chave === (n.etapa || "contato") ? " selected" : ""}>${esc(e.nome)}</option>`).join("");
+  return (
+    (clientes ? campo("n-cliente", "Cliente", opcoesCliente, { ajuda: 'Não está na lista? <a href="#/novo-cliente">Cadastrar novo cliente</a>' }) : "") +
+    `<fieldset class="pl-campo pl-campo--largo"><legend>Tipo de negócio</legend><div class="pl-opcoes">${tipos}</div></fieldset>` +
+    campo("n-titulo", "Título", texto("n-titulo", "titulo", n.titulo, 'required maxlength="160" placeholder="Ex.: Trilha de IA para a diretoria"'), { largo: true }) +
+    campo("n-oferta", "O que está sendo oferecido", texto("n-oferta", "oferta", n.oferta, 'maxlength="400"'), { largo: true }) +
+    campo("n-valor", "Valor (R$)", texto("n-valor", "valor", valorEmTexto(n.valor_centavos), 'inputmode="decimal" placeholder="Ex.: 48.000,00" aria-describedby="n-valor-ajuda"'), { ajuda: "Deixe em branco se ainda não tem valor." }) +
+    (mostrarEtapa ? campo("n-etapa", "Etapa", `<select id="n-etapa" name="etapa">${etapas}</select>`) : "") +
+    campo("n-resp", "Responsável", texto("n-resp", "responsavel", n.responsavel, 'maxlength="80"')) +
+    campo("n-origem", "Origem do contato", texto("n-origem", "origem", n.origem, 'maxlength="120" placeholder="Ex.: indicação, evento"')) +
+    campo("n-passo", "Próximo passo", texto("n-passo", "proximo_passo", n.proximo_passo, 'maxlength="300"'), { largo: true }) +
+    campo("n-passo-data", "Data do próximo passo", texto("n-passo-data", "proximo_passo_data", n.proximo_passo_data, 'type="date"')) +
+    campo("n-prev", "Previsão de fechamento", texto("n-prev", "previsao_fechamento", n.previsao_fechamento, 'type="date"'))
+  );
+}
+
+// Lê o formulário de negócio. Lança Error com mensagem amigável se o valor não for entendido.
+export function lerNegocio(form) {
+  const f = new FormData(form);
+  const out = {};
+  for (const k of ["tipo", "titulo", "oferta", "etapa", "responsavel", "origem", "proximo_passo", "proximo_passo_data", "previsao_fechamento"])
+    if (f.has(k)) out[k] = f.get(k) || "";
+  if (f.has("cliente_id")) out.cliente_id = Number(f.get("cliente_id")) || null;
+  const v = String(f.get("valor") || "").trim();
+  out.valor_centavos = v === "" ? null : parseMoeda(v);
+  if (out.valor_centavos === null && v !== "") throw new Error(`Não entendi o valor "${v}". Use, por exemplo, 48.000,00.`);
+  if (!out.tipo) throw new Error("Escolha o tipo de negócio.");
+  return out;
+}
+
+export function mostrarErro(form, err) {
+  const p = form.querySelector(".pl-erro");
+  p.textContent = err.message;
+}
+
+export async function renderNovoNegocio(el, clienteId) {
+  const { clientes } = await api("clientes");
+  if (!clientes.length) {
+    el.innerHTML = `<div class="pl-cab"><div><h1>Novo negócio</h1></div></div>
+      <div class="pl-vazio"><p>Cadastre um cliente antes de criar o primeiro negócio.</p><a class="pl-acao" href="#/novo-cliente">Cadastrar cliente</a></div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="pl-cab"><div><h1>Novo negócio</h1><p>Um cliente pode ter vários negócios, de tipos diferentes.</p></div></div>
+    <form class="pl-form" id="f-negocio" novalidate>
+      ${camposNegocio({ cliente_id: clienteId }, { clientes })}
+      <p class="pl-erro" id="f-erro" role="alert"></p>
+      <div class="pl-form__acoes"><button class="pl-acao" type="submit">Salvar negócio</button><a class="pl-link" href="#/quadro">Cancelar</a></div>
+    </form>`;
+  const form = el.querySelector("#f-negocio");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const corpo = lerNegocio(form);
+      if (!corpo.cliente_id) throw new Error("Escolha o cliente.");
+      const { negocio } = await api("negocios", { method: "POST", body: corpo });
+      await atualizarResumo();
+      avisar("Negócio criado.");
+      location.hash = `#/negocio/${negocio.id}`;
+    } catch (err) { mostrarErro(form, err); }
+  });
+}

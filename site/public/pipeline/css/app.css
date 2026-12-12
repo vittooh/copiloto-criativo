@@ -76,7 +76,7 @@ input::placeholder, textarea::placeholder { color: var(--pl-faint); }
 .pl-acao:hover:not([disabled]) { border-color: var(--pl-text); }
 .pl-acao[disabled] { color: var(--pl-off); border-color: var(--pl-border); cursor: not-allowed; }
 .pl-acao--perigo { color: var(--pl-err); border-color: currentColor; }
-.pl-link { background: none; border: 0; padding: 0; color: var(--pl-text); font: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.pl-link { display: inline-flex; align-items: center; background: none; border: 0; padding: 0; color: var(--pl-text); font: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
 
 /* ---------------------------------------------------------------- cabeçalho de tela */
 .pl-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
