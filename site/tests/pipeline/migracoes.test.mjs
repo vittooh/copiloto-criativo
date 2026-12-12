@@ -78,3 +78,32 @@ test("migracao 0005 preserva negocios, historico, materiais e responsaveis", asy
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM historico").get().n, 0, "cascade do historico continua valendo");
   assert.equal(db.prepare("PRAGMA foreign_key_check").all().length, 0);
 });
+
+test("0009 cria leads e origens", () => {
+  const db = criarD1();
+  for (const t of ["leads", "origens"])
+    assert.ok(db.raw.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(t), t);
+  assert.deepEqual(db.raw.prepare("SELECT nome FROM origens ORDER BY ordem").all().map((r) => r.nome),
+    ["Indicação", "Evento", "LinkedIn", "Instagram", "Site", "WhatsApp", "E-mail", "Outro"]);
+});
+
+test("lead recusa situacao invalida", () => {
+  const db = criarD1();
+  db.raw.prepare("INSERT INTO clientes (nome, criado_em, atualizado_em) VALUES ('A','x','x')").run();
+  assert.throws(() =>
+    db.raw.prepare("INSERT INTO leads (cliente_id, origem_id, data_contato, situacao, criado_em, atualizado_em) VALUES (1,1,'2026-12-10','xyz','x','x')").run());
+});
+
+test("apagar contato deixa contato_id do lead nulo", () => {
+  const db = criarD1();
+  db.raw.exec("INSERT INTO clientes (nome, criado_em, atualizado_em) VALUES ('A','x','x')");
+  db.raw.exec("INSERT INTO contatos (cliente_id, nome) VALUES (1, 'Danilo')");
+  db.raw.exec("INSERT INTO leads (cliente_id, origem_id, data_contato, contato_id, criado_em, atualizado_em) VALUES (1,1,'2026-12-10',1,'x','x')");
+  db.raw.exec("DELETE FROM contatos WHERE id = 1");
+  assert.equal(db.raw.prepare("SELECT contato_id FROM leads WHERE id = 1").get().contato_id, null);
+});
+
+test("negocios tem lead_id", () => {
+  const db = criarD1();
+  assert.ok(db.raw.prepare("PRAGMA table_info(negocios)").all().some((c) => c.name === "lead_id"));
+});
