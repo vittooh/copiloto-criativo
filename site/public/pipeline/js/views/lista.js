@@ -27,13 +27,13 @@ export async function renderLista(el) {
   }
   const total = negocios.reduce((a, n) => a + (n.valor_centavos || 0), 0);
   const linhas = negocios.map((n) => `<tr>
-      <td><a href="#/cliente/${n.cliente_id}">${esc(n.cliente_nome)}</a></td>
-      <td><a href="#/negocio/${n.id}">${esc(n.titulo)}</a>${n.oferta ? `<span class="pl-sub">${esc(n.oferta)}</span>` : ""}</td>
-      <td>${esc(nomeTipo(n.tipo))}</td>
-      <td>${barraEtapas(meta.etapas, n.etapa)}</td>
-      <td class="num">${moeda(n.valor_centavos)}</td>
-      <td>${esc(n.proximo_passo || "—")}${n.proximo_passo_data ? `<span class="pl-sub num">${dataBR(n.proximo_passo_data)}${atrasado(n.proximo_passo_data) && ["andamento", "pausado"].includes(n.situacao) ? ' <span class="pl-atrasado">Atrasado</span>' : ""}</span>` : ""}</td>
-      <td>${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? `<span class="pl-sub">${esc(n.motivo_perda)}</span>` : ""}</td>
+      <td data-rotulo="Cliente"><a href="#/cliente/${n.cliente_id}">${esc(n.cliente_nome)}</a></td>
+      <td data-rotulo="Negócio"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a>${n.oferta ? `<span class="pl-sub">${esc(n.oferta)}</span>` : ""}</td>
+      <td data-rotulo="Tipo">${esc(nomeTipo(n.tipo))}</td>
+      <td data-rotulo="Etapa">${barraEtapas(meta.etapas, n.etapa)}</td>
+      <td data-rotulo="Valor" class="num">${moeda(n.valor_centavos)}</td>
+      <td data-rotulo="Próximo passo">${esc(n.proximo_passo || "—")}${n.proximo_passo_data ? `<span class="pl-sub num">${dataBR(n.proximo_passo_data)}${atrasado(n.proximo_passo_data) && ["andamento", "pausado"].includes(n.situacao) ? ' <span class="pl-atrasado">Atrasado</span>' : ""}</span>` : ""}</td>
+      <td data-rotulo="Situação">${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? `<span class="pl-sub">${esc(n.motivo_perda)}</span>` : ""}</td>
     </tr>`).join("");
 
   el.innerHTML = `

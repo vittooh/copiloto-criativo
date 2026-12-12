@@ -22,8 +22,8 @@ function cartao(n) {
     ${n.situacao === "pausado" ? '<p class="pl-cartao__passo pl-pausado">Pausado</p>' : ""}
     ${linhaPasso(n)}
     <div class="pl-cartao__mover">
-      <button type="button" class="pl-acao" data-mover="${ant ? ant.chave : ""}" ${ant ? "" : "disabled"} aria-label="${ant ? `Voltar ${esc(n.titulo)} para ${esc(ant.nome)}` : "Já está na primeira etapa"}">Voltar</button>
-      <button type="button" class="pl-acao" data-mover="${prox ? prox.chave : ""}" ${prox ? "" : "disabled"} aria-label="${prox ? `Avançar ${esc(n.titulo)} para ${esc(prox.nome)}` : "Já está na última etapa"}">Avançar</button>
+      ${ant ? `<button type="button" class="pl-acao" data-mover="${ant.chave}" aria-label="Voltar ${esc(n.titulo)} para ${esc(ant.nome)}">Voltar</button>` : ""}
+      ${prox ? `<button type="button" class="pl-acao" data-mover="${prox.chave}" aria-label="Avançar ${esc(n.titulo)} para ${esc(prox.nome)}">Avançar</button>` : ""}
     </div>
   </article>`;
 }
@@ -43,7 +43,7 @@ export async function renderQuadro(el) {
     return `<section class="pl-coluna" data-etapa="${e.chave}" aria-labelledby="col-${e.chave}">
       <header class="pl-coluna__cab"><h2 id="col-${e.chave}">${esc(e.nome)}</h2>
         <span class="pl-coluna__meta num">${ns.length} ${ns.length === 1 ? "negócio" : "negócios"}${ns.length ? " · " + moeda(soma) : ""}</span></header>
-      ${ns.map(cartao).join("")}
+      ${ns.length ? ns.map(cartao).join("") : '<p class="pl-coluna__vazia">Nenhum negócio nesta etapa.</p>'}
     </section>`;
   }).join("");
   const titulo = filtros.tipo ? nomeTipo(filtros.tipo) : "Todos os negócios";
@@ -53,6 +53,7 @@ export async function renderQuadro(el) {
   el.innerHTML = `
     <div class="pl-cab"><div><h1>${esc(titulo)}</h1><p>Negócios em andamento e pausados, por etapa. Arraste o cartão ou use Voltar e Avançar.</p></div></div>
     ${aviso}
+    <p class="pl-dica">São 8 etapas: deslize para o lado para ver todas.</p>
     <div class="pl-quadro">${colunas}</div>`;
   ligar(el);
 }
@@ -62,13 +63,13 @@ function ligar(el) {
   const refazer = async (id, etapa, foco) => {
     try { await mover(id, etapa); } catch (e) { avisar(e.message); }
     await renderQuadro(el);
-    const b = foco && el.querySelector(`.pl-cartao[data-id="${id}"] [data-mover]:not([disabled])`);
+    const b = foco && el.querySelector(`.pl-cartao[data-id="${id}"] [data-mover]`);
     if (b) b.focus();
   };
 
   quadro.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-mover]");
-    if (!b || b.disabled) return;
+    if (!b) return;
     refazer(b.closest(".pl-cartao").dataset.id, b.dataset.mover, true);
   });
 

@@ -20,7 +20,7 @@
 }
 
 html, body { background: var(--pl-ground); color: var(--pl-text); }
-body { margin: 0; min-height: 100vh; font-family: var(--cc-font-family-body); font-size: 16px; line-height: 1.5; }
+body { margin: 0; min-height: 100dvh; font-family: var(--cc-font-family-body); font-size: 16px; line-height: 1.5; }
 [hidden] { display: none !important; }
 .num { font-variant-numeric: tabular-nums; }
 a { color: var(--pl-text); text-decoration-color: currentColor; }
@@ -33,9 +33,9 @@ h2 { font-size: 20px; line-height: 1.3; }
 h3 { font-size: 16px; line-height: 1.4; }
 
 /* ---------------------------------------------------------------- shell */
-.pl-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.pl-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100dvh; }
 .pl-bar { display: none; }
-.pl-side { position: sticky; top: 0; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 24px 12px 16px; border-right: 1px solid var(--pl-border); overflow-y: auto; }
+.pl-side { position: sticky; top: 0; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 24px 12px 16px; border-right: 1px solid var(--pl-border); overflow-y: auto; }
 .pl-logo { display: block; padding: 0 12px; }
 .pl-logo img { display: block; width: 180px; height: auto; }
 .pl-produto { margin: 4px 12px 16px; color: var(--pl-muted); font-size: 14px; }
@@ -97,8 +97,10 @@ input::placeholder, textarea::placeholder { color: var(--pl-faint); }
 .pl-barra--grande .pl-barra__nome { font-size: 18px; font-weight: 500; }
 
 /* ---------------------------------------------------------------- quadro */
-.pl-quadro { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(248px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 16px; }
-.pl-coluna { display: flex; flex-direction: column; gap: 8px; min-height: 320px; padding: 12px; border-radius: 8px; background: var(--pl-surface); }
+.pl-quadro { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(248px, 1fr); align-items: start; gap: 12px; overflow-x: auto; padding-bottom: 16px; }
+.pl-coluna { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: var(--pl-surface); }
+.pl-coluna__vazia { margin: 0; padding: 4px 4px 8px; color: var(--pl-faint); font-size: 14px; }
+.pl-dica { display: none; margin: 0 0 12px; color: var(--pl-muted); font-size: 14px; }
 .pl-coluna.is-alvo { outline: 2px dashed var(--pl-muted); outline-offset: -2px; }
 .pl-coluna__cab { display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 8px; }
 .pl-coluna__cab h2 { font-size: 15px; font-family: var(--cc-font-family-body); font-weight: 600; }
@@ -183,13 +185,27 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
   .pl-logo { display: none; }
   .pl-canvas { padding: 16px 16px 0; }
   .pl-busca { max-width: none; margin-bottom: 24px; }
-  .pl-quadro { grid-auto-columns: 84%; }
+  .pl-quadro { grid-auto-columns: 100%; scroll-snap-type: x mandatory; }
+  .pl-coluna { scroll-snap-align: start; }
+  .pl-dica { display: block; }
   .pl-form { grid-template-columns: minmax(0, 1fr); }
   .pl-detalhe { grid-template-columns: minmax(0, 1fr); }
   .pl-tempo > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .pl-negocios-cliente > li { grid-template-columns: minmax(0, 1fr) auto; }
   .pl-negocios-cliente > li > .pl-barra { grid-column: 1 / -1; grid-row: 2; }
   h1 { font-size: 24px; }
+  /* lista vira blocos empilhados; a ordenação continua pelos botões do cabeçalho, que ficam numa linha */
+  .pl-tabela thead tr { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .pl-tabela thead th:not([aria-sort]) { display: none; }
+  .pl-tabela thead th { padding: 0; border: 0; }
+  .pl-tabela thead tr::before { content: "Ordenar por:"; align-self: center; color: var(--pl-faint); font-size: 14px; }
+  .pl-tabela tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--pl-border); }
+  .pl-tabela tbody td { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 4px 0; border: 0; text-align: left; }
+  .pl-tabela tbody td.num { text-align: left; }
+  .pl-tabela tbody td::before { content: attr(data-rotulo); color: var(--pl-faint); font-size: 14px; }
+  .pl-tabela tbody td > * { grid-column: 2; }
+  .pl-tabela .pl-barra { flex-wrap: wrap; }
+  .pl-tabela tbody tr:hover { background: none; }
 }
 .pl-stack { display: flex; flex-direction: column; gap: 12px; }
 .pl-painel h3 { font-size: 15px; font-family: var(--cc-font-family-body); font-weight: 600; margin-top: 8px; }
