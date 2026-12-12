@@ -1,0 +1,57 @@
+// Roteador por hash: #/quadro, #/lista, #/cliente/:id, #/negocio/:id, #/novo-negocio?cliente=:id, #/novo-cliente.
+import { carregarMeta, filtros, salvarFiltros } from "./estado.js";
+import { montarShell, atualizarResumo, marcarVisao, quandoFiltroMudar } from "./shell.js";
+import { esc } from "./formato.js";
+import { renderQuadro } from "./views/quadro.js";
+import { renderLista } from "./views/lista.js";
+import { renderNegocio } from "./views/negocio.js";
+import { renderCliente } from "./views/cliente.js";
+import { renderNovoCliente, renderNovoNegocio } from "./views/formularios.js";
+
+const main = document.getElementById("conteudo");
+
+function rota() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const [caminho, qs = ""] = h.split("?");
+  const p = caminho.split("/");
+  return { p, qs: new URLSearchParams(qs) };
+}
+
+async function render({ foco = true } = {}) {
+  const { p, qs } = rota();
+  let visao = p[0] || filtros.visao || "quadro";
+  if (visao === "quadro" || visao === "lista") { filtros.visao = visao; salvarFiltros(); }
+  marcarVisao(visao);
+  try {
+    if (visao === "lista") await renderLista(main);
+    else if (visao === "negocio" && /^\d+$/.test(p[1] || "")) await renderNegocio(main, Number(p[1]));
+    else if (visao === "cliente" && /^\d+$/.test(p[1] || "")) await renderCliente(main, Number(p[1]));
+    else if (visao === "novo-negocio") await renderNovoNegocio(main, Number(qs.get("cliente")) || null);
+    else if (visao === "novo-cliente") await renderNovoCliente(main);
+    else { marcarVisao("quadro"); await renderQuadro(main); }
+  } catch (e) {
+    main.innerHTML = `<div class="pl-vazio"><p>${esc(e.status === 404 ? "Não encontrado." : e.message)}</p><a class="pl-acao" href="#/quadro">Voltar ao quadro</a></div>`;
+  }
+  const h1 = main.querySelector("h1");
+  if (h1) document.title = h1.textContent + " · Pipeline de vendas";
+  if (foco) main.focus({ preventScroll: false });
+}
+
+async function iniciar() {
+  try { await carregarMeta(); }
+  catch (e) {
+    main.innerHTML = `<div class="pl-vazio"><p>Não foi possível falar com a API: ${esc(e.message)}</p></div>`;
+    return;
+  }
+  montarShell();
+  quandoFiltroMudar(() => {
+    const v = rota().p[0];
+    if (v !== "quadro" && v !== "lista") location.hash = "#/" + (filtros.visao || "quadro");
+    else render({ foco: false });
+  });
+  window.addEventListener("hashchange", () => render());
+  await atualizarResumo();
+  await render({ foco: false });
+}
+
+iniciar();
