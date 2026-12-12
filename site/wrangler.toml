@@ -34,3 +34,11 @@ database_id = "2abbc62a-5416-4a91-94b9-aff6cfa88ff7"
 binding = "ACIUB"
 database_name = "aciub-ia"
 database_id = "45df148a-afed-460c-9fa6-0f8caf487d25"
+
+# Pipeline de vendas (banco proprio do Copiloto, NAO e do fredparreira; comeca vazio).
+# database_id provisorio ate rodar `npx wrangler d1 create copiloto-pipeline`. Ver migrations/pipeline/README.md.
+[[d1_databases]]
+binding = "PIPELINE"
+database_name = "copiloto-pipeline"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations/pipeline"
