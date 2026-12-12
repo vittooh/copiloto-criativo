@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia de Prompts Aroeira</title>
+<meta name="description" content="Guia do Piloto de IA do Hands-On Aroeira: prompts prontos, dicas de IA e ideias para cada momento do dia. Copiloto CrIAtivo, por Fred Parreira.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Guia de Prompts Aroeira">
+<meta property="og:description" content="Prompts prontos, dicas e ideias para cada momento do Hands-On.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/guia-aroeira/app.css">
+<style>
+/* Guia de Prompts: shell "open plane" da folha de app (sidebar rotulada sobre o fundo, sem barra superior).
+   No celular a sidebar vira uma barra fixa com o logo e as abas rolando de lado.
+   Cada card de prompt é um pequeno construtor: campos à esquerda, o prompt montado ao vivo à direita.
+   Lime: a ação de copiar e as lacunas que ainda faltam no prompt. */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 12px 20px;display:flex;flex-direction:column;gap:6px;background:var(--ground);z-index:20}
+.side .logo{display:block;padding:0 12px;line-height:0}
+.side .logo img{height:30px;width:auto}
+.side .scope{margin:10px 12px 8px;font-size:14px;color:var(--muted);line-height:1.4}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tabs .grp-l{margin:20px 12px 6px;font-size:13px;color:var(--faint)}
+.tabs button{text-align:left;background:none;border:0;color:var(--muted);font:400 15px/1.2 var(--f-body);padding:0 12px;min-height:36px;border-radius:8px;cursor:pointer;flex:none}
+.tabs button:hover{color:var(--text);background:var(--raised)}
+.tabs button[aria-selected="true"]{background:var(--active);color:var(--text);font-weight:500}
+.side-foot{margin-top:auto;padding:20px 12px 0;font-size:13px;color:var(--faint);line-height:1.5}
+.mainc{min-width:0;padding:36px 40px 0;max-width:1220px;width:100%;display:flex;flex-direction:column;gap:24px}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .side{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:8px;padding:10px 16px 8px;border-right:0;border-bottom:1px solid var(--border);overflow:visible}
+  .side .logo{padding:0}.side .logo img{height:26px}
+  .side .scope{margin:0 0 0 auto;font-size:13px}
+  .tabs{flex-direction:row;overflow-x:auto;width:100%;gap:4px;scrollbar-width:none;padding-bottom:2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .grp-l,.side-foot{display:none}
+  .tabs button{min-height:44px;white-space:nowrap;padding:0 14px}
+  .mainc{padding:24px 16px 0}
+}
+@media (max-width:420px){.side .scope{display:none}}
+/* título */
+.head{display:flex;flex-direction:column;gap:6px}
+.head h1{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.lede{color:var(--muted);font-size:16px;margin:0;max-width:72ch}
+/* as 4 regras: uma faixa dividida */
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
+.rules div{padding:16px 18px;font-size:15px;line-height:1.45;color:var(--muted);min-width:0}
+.rules div+div{border-left:1px solid var(--border)}
+.rules b{display:block;color:var(--text);font-family:var(--f-display);font-weight:700;font-size:16px;margin-bottom:4px}
+@media (max-width:1100px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rules div:nth-child(3){border-left:0}.rules div:nth-child(n+3){border-top:1px solid var(--border)}}
+@media (max-width:560px){.rules{grid-template-columns:1fr}.rules div+div{border-left:0;border-top:1px solid var(--border)}}
+/* cards */
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.sec-head h2{font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.2;margin:0}
+.sec-head .lede{font-size:16px!important}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card h3,.tip h3{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.25;margin:0}
+.when{color:var(--muted);margin:4px 0 0;font-size:15px}
+.card-top{display:flex;gap:14px;align-items:flex-start}
+@media (min-width:1180px){
+  .card:has(> .prev):has(> .fields){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-items:start}
+  .card:has(> .prev):has(> .fields)>:not(.fields):not(.prev){grid-column:1/-1}
+  .card:has(> .prev):has(> .fields)>.fields{grid-template-columns:minmax(0,1fr)}
+  .card:has(> .prev):has(> .fields)>.prev{align-self:stretch}
+}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fields .full{grid-column:1/-1}
+@media (max-width:640px){.fields{grid-template-columns:1fr}}
+.grp .fields{grid-template-columns:minmax(0,160px) minmax(0,1fr)}
+@media (max-width:640px){.grp .fields{grid-template-columns:1fr}}
+select{appearance:auto}
+.prev{border-radius:var(--r-ctl);background:var(--raised);padding:16px 18px;min-width:0}
+.prev-h{font-size:13px;color:var(--muted);margin-bottom:8px}
+.prev pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--f-body);font-size:15px;line-height:1.6;color:var(--text)}
+.prev .gap{color:var(--text);background:#262626;text-decoration:underline 2px var(--lime);text-underline-offset:4px;border-radius:2px;padding:0 3px;font-weight:500}
+.row{justify-content:space-between}
+.btn:not(.ghost){background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.btn:not(.ghost):hover:not(:disabled){background:var(--lime-hover);border-color:var(--lime-hover)}
+.btn:not(.ghost):disabled{background:var(--raised);border-color:var(--raised);color:var(--faint)}
+.after{margin:0;color:var(--muted);font-size:15px;flex:1 1 320px}
+.after b{color:var(--text);font-weight:600}
+.note{font-size:15px;color:var(--muted);margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--control);border-radius:10px;padding:3px;gap:2px}
+.seg button{font:500 15px/1 var(--f-body);border:0;background:transparent;color:var(--muted);padding:0 14px;min-height:38px;border-radius:7px;cursor:pointer}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--text);color:#000}
+/* dicas */
+.block-t{font-family:var(--f-display);font-weight:700;font-size:18px;margin:12px 0 0}
+.tips{display:flex;flex-direction:column;gap:16px}
+@media (min-width:900px){
+  .tip:has(.prev){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 24px;align-items:start}
+  .tip:has(.prev)>h3{grid-column:1;grid-row:1}
+  .tip:has(.prev)>p{grid-column:1;grid-row:2}
+  .tip:has(.prev)>.prev{grid-column:2;grid-row:1/span 2}
+  .tip:has(.prev)>.btn{grid-column:2;grid-row:3;margin-top:8px;justify-self:start}
+}
+.tip{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tip p{margin:0;color:var(--muted);font-size:15px}
+.tip .prev pre{font-size:14px}
+.tip .btn{align-self:flex-start}
+.ideas{display:flex;flex-direction:column}
+.ideas div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:15px}
+.ideas div:first-child{border-top:0}
+.ideas div.one{grid-template-columns:1fr}
+.ideas b{font-family:var(--f-display);font-weight:700}
+@media (max-width:520px){.ideas div{grid-template-columns:1fr;gap:2px}}
+.caso{display:flex;flex-direction:column;gap:12px;padding:16px 0;border-top:1px solid var(--rule)}
+.caso:first-of-type{border-top:0;padding-top:0}
+.caso>b{font-family:var(--f-display);font-weight:700}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+@media (max-width:760px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grp{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px 32px;align-items:start}
+.grp>.row{grid-column:2}
+@media (max-width:900px){.grp{display:flex}}
+.grp-st{margin:0;font-size:15px;color:var(--muted);flex:1 1 220px}
+.grp-st.ok{color:var(--text)}
+.grp-st.err{color:var(--err)}
+.qr{background:#fff;border-radius:8px;padding:12px;width:min(260px,100%);align-self:flex-start}
+.qr svg{display:block;width:100%;height:auto}
+.url{margin:0;font-size:14px;color:var(--muted);word-break:break-all}
+a.btn{text-decoration:none}
+.card a{color:var(--text)}
+.msg.err{color:var(--err)}
+/* rodapé */
+.foot{display:flex;flex-direction:column;gap:20px;margin-top:24px;padding-bottom:24px}
+.foot-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.foot-top p{margin:0}
+/* Timer: telão em preto, dígitos grandes, a barra do tempo em lime */
+body.so-timer .head,body.so-timer .rules,body.so-timer .grp,body.so-timer .foot,body.so-timer #sec-timer .sec-head{display:none}
+.tm{background:#000;color:#fff;border:1px solid var(--border);border-radius:var(--r-card);padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:clamp(14px,2.5vw,32px);min-width:0;container-type:inline-size}
+.tm:fullscreen{border:0;border-radius:0;justify-content:space-between;overflow:auto}
+.tm-logos{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.tm-logos img{display:block;height:auto;max-width:46%}
+.tm-logos .cc{width:clamp(150px,26vw,400px)}
+.tm-logos .ar{width:clamp(56px,7vw,110px);background:#fff;padding:clamp(6px,.8vw,10px);border-radius:8px}
+.tm-dig{font-family:var(--f-display);font-weight:600;line-height:.95;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-size:min(32cqi,360px);white-space:nowrap}
+.tm:fullscreen .tm-dig{font-size:min(32cqi,58vh)}
+.tm-dig.longo{font-size:min(25cqi,280px)}
+.tm:fullscreen .tm-dig.longo{font-size:min(25cqi,46vh)}
+.tm-dig.fim1{color:var(--lime)}
+.tm.fim{animation:tmPisca 1s steps(1) infinite}
+@keyframes tmPisca{50%{outline:8px solid var(--lime);outline-offset:-8px}}
+.tm-msg{text-align:center;font-family:var(--f-display);font-weight:700;font-size:clamp(22px,4vw,44px);min-height:1.2em;margin:0}
+.tm-bar{height:10px;border-radius:999px;background:var(--raised);overflow:hidden}
+.tm-bar i{display:block;height:100%;width:100%;background:var(--lime);transform-origin:left;transition:transform .25s linear}
+.tm-ctl{display:flex;flex-direction:column;gap:16px;transition:opacity .4s}
+.tm:fullscreen.idle .tm-ctl{opacity:0}
+.tm-ctl input{width:170px}
+.tm-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+/* mini timer: coluna à direita; no celular, barra embaixo */
+.tmm{position:fixed;top:0;bottom:0;right:0;width:clamp(200px,20vw,280px);z-index:50;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:16px;background:#000;color:#fff;border-left:1px solid var(--border);padding:24px max(24px,env(safe-area-inset-right,0px)) 24px 24px}
+.tmm[hidden]{display:none}
+body.com-mini{padding-right:clamp(200px,20vw,280px)}
+.tmm-bar{position:absolute;left:-1px;top:0;bottom:0;width:6px;background:var(--raised)}
+.tmm-bar i{display:block;width:100%;height:100%;background:var(--lime);transform-origin:bottom;transition:transform .25s linear}
+.tmm-lbl{font-size:14px;color:var(--muted);text-align:center}
+.tmm button{font:inherit;cursor:pointer;border:0;border-radius:8px;min-height:48px}
+.tmm .tmm-t{background:none;color:#fff;font-family:var(--f-display);font-weight:600;font-size:clamp(40px,4.4vw,64px);line-height:1;font-variant-numeric:tabular-nums;padding:8px 0;white-space:nowrap}
+.tmm .tmm-t.fim1{color:var(--lime)}
+.tmm .tmm-go{background:var(--lime);color:#000;font-family:var(--f-display);font-weight:700;font-size:17px}
+.tmm .tmm-plus{background:var(--raised);color:#fff;font-family:var(--f-display);font-weight:700;font-size:17px}
+.tmm.fim{border-left-color:var(--lime);animation:tmPisca 1s steps(1) infinite}
+@media (max-width:760px){
+  .tmm{top:auto;left:0;width:auto;flex-direction:row;align-items:center;gap:10px;border-left:0;border-top:1px solid var(--border);padding:12px 16px max(12px,env(safe-area-inset-bottom,0px))}
+  body.com-mini{padding-right:0;padding-bottom:100px}
+  .tmm-bar{left:0;right:0;top:-1px;bottom:auto;width:auto;height:6px}
+  .tmm-bar i{transform-origin:left}
+  .tmm-lbl{display:none}
+  .tmm .tmm-t{font-size:36px;margin-right:auto;padding:0 4px}
+  .tmm-go,.tmm .tmm-plus{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){.tmm.fim,.tm.fim{animation:none;outline:8px solid var(--lime);outline-offset:-8px}}
+/* Votação: só a votação */
+body:not(.tab-comeco) .grp{display:none}
+body.so-votacao .head,body.so-votacao .rules,body.so-votacao .grp,body.so-votacao .foot,body.so-votacao #sec-votacao .sec-head{display:none}
+#vote-root{max-width:760px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="/guia-aroeira/" aria-label="Copiloto crIAtivo, Guia de Prompts"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="137" height="30" alt="Copiloto crIAtivo"></a>
+    <p class="scope">Hands-On de IA · Bioenergética Aroeira</p>
+    <nav class="tabs" role="tablist" aria-label="Momentos do dia" id="tabs"></nav>
+    <p class="side-foot">Uma trilha de Fred Parreira</p>
+  </aside>
+
+  <div class="mainc">
+  <header class="head">
+    <h1>Guia de prompts</h1>
+    <p class="lede">Prompts prontos, dicas e ideias para cada momento do dia. Preencha os campos com o que está na folha: o prompt sai pronto, é só copiar e colar na IA.</p>
+  </header>
+
+  <section class="rules" aria-label="Como usar">
+    <div><b>Papel primeiro, IA depois.</b> Escrevam na folha. Só então o Piloto cola o prompt.</div>
+    <div><b>Uma conversa só, o dia inteiro.</b> Comece pelo Prompt 0 e não abra outra.</div>
+    <div><b>Leia com desconfiança.</b> O que a IA inventou, sai. Anotem no rodapé da folha.</div>
+    <div><b>Claude só com dado fictício ou público.</b> Dado interno sem pessoa: só no Copilot da Aroeira.</div>
+  </section>
+
+  <section class="card grp" aria-labelledby="grp-t">
+    <div><h3 id="grp-t">O grupo de vocês</h3><p class="when">Escolham o número do grupo e escrevam o nome do líder. Fica salvo para a equipe do Hands-On.</p></div>
+    <div class="fields">
+      <label for="grp-n">Grupo<select id="grp-n"><option value="">Escolha</option></select></label>
+      <label for="grp-l">Nome do líder<input id="grp-l" maxlength="80" autocomplete="name" placeholder="Nome e sobrenome"></label>
+    </div>
+    <div class="row"><p class="grp-st" id="grp-st" role="status" aria-live="polite"></p><button class="btn" type="button" id="grp-save">Salvar grupo</button></div>
+  </section>
+
+  <main id="sections"></main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <p>Copiloto crIAtivo, um produto de Fred Parreira · <a href="https://fredparreira.me/privacidade/">Política de privacidade</a></p>
+      <button class="btn ghost" type="button" id="clear">Limpar campos</button>
+    </div>
+    <p class="dbl">Created By DBL Labs</p>
+  </footer>
+  </div>
+</div>
+
+<script src="/guia-aroeira/pitch.js?v=3"></script>
+<script>
+(function(){
+  var KEY='aroeira-guia-v2';
+  /* ===== VOTAÇÃO (Pitch Battle) =====
+     A lógica e os nomes dos grupos ficam em /guia-aroeira/pitch.js */
+  function voteHtml(){return '<div id="vote-root"></div>';}
+  function voteInit(){var r=document.getElementById('vote-root');if(r&&window.VOTO)VOTO.mountCelular(r,VOTO.httpApi('/api/guia-aroeira/votacao'));}
+  var S={};
+  try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
+  if(S.tool==null)S.tool='';
+  if(S.tipo==null)S.tipo='';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+  var F={
+    problema:{l:'O problema, em uma frase',ph:'As horas paradas da moenda nunca batem na reunião diária.',full:1},
+    pnome:{l:'Persona · nome fictício e idade',ph:'Marcos, 41 anos'},
+    pcargo:{l:'Cargo, área e tempo de casa',ph:'Supervisor de turno da indústria, 8 anos de casa'},
+    pdia:{l:'O dia dela',ph:'Turno das 6h, fala com operadores e PCP pelo rádio, abre o SAP e 3 planilhas',a:1},
+    palcancar:{l:'O que precisa alcançar (um verbo)',ph:'Chegar à reunião diária com um número que todos aceitam',a:1},
+    patrapalha:{l:'O que mais atrapalha',ph:'Apontamentos que não batem, conferência na mão, discussão sobre o número',a:1},
+    ptentou:{l:'O que já tentou',ph:'Planilha própria, ligar para cada área antes da reunião',a:1},
+    inicio:{l:'Começa quando',ph:'A moenda para'},
+    fim:{l:'Termina quando',ph:'Sai a ação da reunião diária'},
+    e1:{l:'Etapa 1: nome / o que acontece / onde trava',ph:'Parada: operador avisa no rádio / causa não fica anotada',a:1},
+    e2:{l:'Etapa 2: nome / o que acontece / onde trava',ph:'Apontamento: cada área aponta no seu sistema / critério diferente',a:1},
+    e3:{l:'Etapa 3: nome / o que acontece / onde trava',ph:'Consolidação: PCP junta 3 planilhas / tudo na mão, de madrugada',a:1},
+    e4:{l:'Etapa 4: nome / o que acontece / onde trava',ph:'Reunião diária: as 3 áreas apresentam / discussão sobre o número',a:1},
+    e5:{l:'Etapa 5: nome / o que acontece / onde trava',ph:'Plano de ação: decide a manutenção / decisão em cima de número errado',a:1},
+    etapaX:{l:'A etapa circulada na Folha 1 (número e nome)',ph:'Etapa 3, consolidação',full:1},
+    cp1:{l:'Como poderíamos…',m:'o que mudar',ph:'fazer as 3 áreas chegarem com o mesmo número de horas paradas',a:1,full:1},
+    cp2:{l:'para…',m:'para quem',ph:'o PCP e os supervisores de turno'},
+    cp3:{l:'de forma que…',m:'o resultado',ph:'a reunião diária comece pelo problema, não pelo número'},
+    cp4:{l:'sem…',m:'a restrição',ph:'criar mais um formulário',full:1},
+    i1:{l:'Um(a)…',m:'a solução',ph:'painel de divergências do dia'},
+    i2:{l:'que permite a…',m:'quem usa',ph:'Marcos, supervisor de turno'},
+    i3:{l:'(o verbo)…',m:'o que a pessoa faz',ph:'ver o que não bate em 5 minutos'},
+    i4:{l:'sem…',m:'a dor que some',ph:'conciliar planilha na mão'},
+    pf1:{l:'Ponto frágil 1',ph:'O apontamento chega atrasado e o painel mostra divergência que não existe',a:1,full:1},
+    pf2:{l:'Ponto frágil 2',ph:'',a:1,full:1},
+    pf3:{l:'Ponto frágil 3',ph:'',a:1,full:1},
+    P:{l:'P · Persona',ph:'Assistente de Paradas da Aroeira. Fala com supervisores de turno e PCP, direto e sem jargão.',a:1},
+    A:{l:'A · Ação',ph:'Todo dia, comparar os apontamentos das 3 áreas, apontar o que não bate e sugerir a classificação pelo critério.',a:1},
+    C:{l:'C · Contexto',ph:'Planilha de apontamentos da safra (fictícia), critério de classificação de paradas e glossário de causas.',a:1},
+    T:{l:'T · Travas',ph:'Nunca decidir a causa final. Sem nome nem matrícula. Se faltar dado, dizer "não sei".',a:1},
+    O:{l:'O · Output',ph:'Quadro com data, equipamento, o que cada área apontou e a divergência, da maior para a menor. Fecho: o que conferir.',a:1},
+    colunas:{l:'O que a base precisa ter',ph:'data, equipamento, área, causa apontada, horas paradas',full:1},
+    linhas:{l:'Quantas linhas',ph:'40'},
+    r1:{l:'O teste',m:'teste 1',ph:'Pedimos para comparar as paradas de 12/06',a:1},
+    rs1:{l:'O resultado',m:'resultado 1',ph:'Mostrou as 4 divergências em quadro',a:1},
+    r2:{l:'O teste',m:'teste 2',ph:'',a:1},
+    rs2:{l:'O resultado',m:'resultado 2',ph:'',a:1},
+    r3:{l:'O teste',m:'teste 3',ph:'',a:1},
+    rs3:{l:'O resultado',m:'resultado 3',ph:'',a:1},
+    caso:{l:'O caso que falhou',ph:'Caso 2 · Manutenção não apontou o turno C',full:1},
+    esperado:{l:'O que esperávamos',ph:'Que dissesse "não apontado" e não calculasse divergência',a:1},
+    obtido:{l:'O que veio',ph:'Calculou 40 minutos de divergência com um número inventado',a:1},
+    diario:{l:'O que já mudamos (diário de versões)',ph:'v1: anexamos o glossário porque o caso 3 falhou',a:1,full:1},
+    g1i:{l:'Indicador',m:'indicador 1',ph:'Horas por semana na conciliação'},
+    g1h:{l:'Hoje',m:'hoje',ph:'6 h (est.)'},
+    g1c:{l:'Com o produto',m:'com o produto',ph:'1 h'},
+    g1m:{l:'Como medir',ph:'Cronometrar uma semana'},
+    g2i:{l:'Indicador',m:'indicador 2',ph:'Divergências que chegam à reunião'},
+    g2h:{l:'Hoje',m:'hoje',ph:''},
+    g2c:{l:'Com o produto',m:'com o produto',ph:''},
+    g2m:{l:'Como medir',ph:''},
+    g3i:{l:'Indicador',m:'indicador 3',ph:'Retrabalho, erro ou custo evitado'},
+    g3h:{l:'Hoje',m:'hoje',ph:''},
+    g3c:{l:'Com o produto',m:'com o produto',ph:''},
+    g3m:{l:'Como medir',ph:''},
+    ganho:{l:'O ganho, em uma frase para o pitch',ph:'5 horas por semana do PCP de volta (est.), e a reunião começa pelo problema',a:1,full:1},
+    muda:{l:'O que muda',ph:'Trocamos a trava: se faltar apontamento, ele escreve "não apontado" e não calcula',a:1,full:1},
+    pqual:{l:'O quê',m:'o próximo passo',ph:'Rodar com os apontamentos reais de uma semana',full:1},
+    pquem:{l:'Quem',m:'quem',ph:'PCP'},
+    pquando:{l:'Até quando',m:'quando',ph:'sexta-feira'}
+  };
+
+  function v(k){var x=(S[k]||'').trim();return x?{t:x}:{t:'['+(F[k].m||F[k].l).toUpperCase()+']',g:1};}
+  function has(k){return !!(S[k]||'').trim();}
+  function cpTxt(){return [L('Como poderíamos '),v('cp1'),L(' para '),v('cp2'),L(' de forma que '),v('cp3'),L(' sem '),v('cp4'),L('?')];}
+  function ideiaTxt(){return [L('Um(a) '),v('i1'),L(' que permite a '),v('i2'),L(' '),v('i3'),L(' sem '),v('i4'),L('.')];}
+  function frageis(){var a=['pf1','pf2','pf3'].filter(has);if(!a.length)return [];return [L('\nPontos frágeis que o grupo manteve:')].concat(a.map(function(k){return L('\n- '+S[k].trim());})).concat([L('\n')]);}
+  function vv(k){return S[k]==='ok'?L('aprovado'):S[k]==='x'?L('recusado'):{t:'[APROVADO OU RECUSADO]',g:1};}
+  var DEC={persistir:'Persistir',ajustar:'Ajustar',pivotar:'Pivotar'};
+  function pacto(){return ['P','A','C','T','O'].map(function(k){return [{t:k+' ('+F[k].l.split('· ')[1]+'): '},v(k),{t:'\n'}];}).reduce(function(a,b){return a.concat(b);},[]);}
+  function L(s){return {t:s};}
+  function toolName(){return S.tool==='claude'?'Claude':S.tool==='copilot'?'Copilot':'';}
+  var TIPOS=['página','relatório','processo'];
+  function chosen(){return !!(S.tool&&TIPOS.indexOf(S.tipo)>-1);}
+  var PEND={t:'[ESCOLHAM O PRODUTO E A FERRAMENTA NA FOLHA 2]',g:1};
+  function choiceCard(big){
+    if(!big)return '<article class="card choice"><h3>O produto escolhido</h3><p class="when" id="chosen-txt"></p></article>';
+    return '<article class="card choice"><h3>O produto de vocês</h3><p class="when">Depois do voto, com a ideia escolhida. Marquem o mesmo que na caixa 4 da Folha 2: o Prompt de Validação e o Prompt 6 usam essa escolha.</p><div class="controls"><div><div class="lbl" style="margin-bottom:8px">O produto do grupo</div><div class="seg" data-kind="tipo" role="group" aria-label="Tipo de produto"><button type="button" data-v="página">Página</button><button type="button" data-v="relatório">Relatório</button><button type="button" data-v="processo">Processo</button></div></div><div><div class="lbl" style="margin-bottom:8px">Onde vão construir</div><div class="seg" data-kind="tool" role="group" aria-label="Ferramenta"><button type="button" data-v="copilot">Copilot</button><button type="button" data-v="claude">Claude</button></div></div></div><p class="note">Na dúvida: dado interno da Aroeira, Copilot. Página com dado fictício, Claude.</p></article>';}
+  function persona(){return [L('Nome: '),v('pnome'),L('\nCargo: '),v('pcargo'),L('\nO dia: '),v('pdia'),L('\nPrecisa alcançar: '),v('palcancar'),L('\nO que mais atrapalha: '),v('patrapalha'),L('\nO que já tentou: '),v('ptentou')];}
+
+  var P=[
+    {id:'p0',sec:'comeco',n:'0',t:'O contexto e a persona',w:'Assim que o problema e a persona estiverem escritos na Folha 1 (caixas 2 e 3). Antes de qualquer outro prompt.',f:['problema','pnome','pcargo','pdia','palcancar','patrapalha','ptentou'],
+     a:'A IA confirma o contexto e aponta o que falta na persona. Completem na folha só o que fizer sentido. A persona vira o P do PACTO na Folha 3.',
+     b:function(){return [L('Você é o membro extra do nosso grupo num Hands-On de IA e Design Thinking na Bioenergética Aroeira, uma usina de bioenergia (cana, açúcar, etanol e energia). Você sugere. Quem decide é o grupo.\n\nO problema do nosso grupo: '),v('problema'),L('\n\nA persona, quem mais sofre com ele (nome fictício):\n')].concat(persona()).concat([L('\n\nRegras para o dia inteiro:\n- Use só o que eu colar. O que faltar, marque "não consta".\n- Não invente números, nomes ou prazos.\n- Não proponha solução antes de eu pedir.\n- Não use dado de pessoa real.\n- Termine sempre com "O que falta no contexto".\n\nConfirme o contexto. Depois, diga o que está vago ou faltando na persona, marcando com (?) o que você supôs.')]);}},
+    {id:'p1',sec:'f1',n:'1',t:'O processo',w:'Depois que o grupo escreveu as 5 etapas na Folha 1. A IA aponta o que ficou faltando.',f:['inicio','fim','e1','e2','e3','e4','e5'],
+     a:'Quem viu acontecer circula na folha a etapa que mais dói. Pode ser diferente da que a IA apontou.',
+     b:function(){return [L('Este é o processo que a pessoa que sofre com o problema vive hoje, em 5 etapas, como o grupo desenhou.\n\nComeça quando: '),v('inicio'),L('\n1. '),v('e1'),L('\n2. '),v('e2'),L('\n3. '),v('e3'),L('\n4. '),v('e4'),L('\n5. '),v('e5'),L('\nTermina quando: '),v('fim'),L('\n\nResponda:\n1. Que etapa costuma ser esquecida num processo como esse?\n2. Em qual das 5 o problema mais trava, e por quê?\n3. O que acontece quando dá errado, e o processo não conta?\n\nNão proponha solução.')];}},
+    {id:'p2',sec:'f1',n:'2',t:'Por que a etapa trava',w:'Depois que o grupo circulou na Folha 1 a etapa que mais dói. Uma segunda opinião antes de ir para a Folha 2.',f:['etapaX'],
+     a:'É uma segunda opinião, não a resposta. Quem viu acontecer decide a etapa.',
+     b:function(){return [L('Circulamos esta etapa como a que mais dói: '),v('etapaX'),L('\nUse o processo e a persona que já passamos nesta conversa. Analise em 4 tópicos curtos:\n1. Isso é causa ou ainda é sintoma? Por quê?\n2. Que causas não consideramos?\n3. Onde temos mais alavanca para agir esta semana?\n4. Que pergunta faríamos na usina para confirmar?\n\nNão proponha solução e não invente números.')];}},
+    {id:'p3',sec:'f2',n:'3',t:'Três ideias às cegas',w:'Durante o Toró de Parpites, com o Como poderíamos escrito na caixa 1 da Folha 2. Sem mostrar a tela.',f:['cp1','cp2','cp3','cp4'],
+     a:'O Piloto copia cada ideia num post-it igual aos dos colegas e mistura na mesa. Depois do voto, revela quais eram da IA.',
+     b:function(){return [L('Nosso desafio: ')].concat(cpTxt()).concat([L('\n\nMe dê 3 ideias de solução, uma linha cada, começando com verbo: 1 página ou painel, 1 relatório e 1 mudança de processo.\nTodas construíveis hoje no Copilot ou no Claude, sem integração com sistema.\nSem dado de pessoa. Não explique e não numere: só as 3 linhas.')]);}},
+    {id:'p4',sec:'f2',n:'4',t:'',h:'Prompt de Validação da Ideia',w:'Depois do voto, com a ideia escrita na caixa 3 e o produto marcado na caixa 4 da Folha 2. Na mesma conversa do Prompt 0.',f:['i1','i2','i3','i4'],
+     a:'Anotem na caixa 5 só os pontos frágeis que o grupo decidiu manter. O PACTO é um rascunho: o grupo revisa letra por letra e passa a limpo na caixa 1 da Folha 3.',
+     b:function(){return [L('Escolhemos esta ideia: ')].concat(ideiaTxt()).concat([L(' Vamos construir: ')]).concat(chosen()?[L('um(a) '+S.tipo+', no '+toolName())]:[PEND]).concat([L('. Use tudo o que já passamos nesta conversa: o problema, a persona, o processo e a etapa que mais dói.\n\nFaça em 2 etapas.\n\nETAPA 1 · Validação (uma rodada só)\nListe até 5 pontos que precisamos validar antes de construir, cada um como uma pergunta curta para o grupo. Depois pare e espere a nossa resposta. Vamos responder só os que quisermos. Para ignorar um ponto, escreveremos "pular". Se pularmos todos, siga com o que você tem e marque com (supondo) o que você assumiu.\n\nETAPA 2 · Depois da nossa resposta\nNão faça novas perguntas. Entregue:\n1. Os 3 pontos frágeis da ideia, uma linha cada. Seja dura: não elogie e não proponha outra ideia.\n2. O PACTO do produto, uma ou duas frases por letra:\nP (Persona): para quem o produto trabalha e o tom.\nA (Ação): a missão, com até 3 passos.\nC (Contexto): o que só existe aqui (base, critério, glossário) e o que precisamos anexar.\nT (Travas): o que ele nunca faz e quando diz "não sei". Os 3 pontos frágeis entram aqui.\nO (Output): a saída fixa e um exemplo curto de resposta boa.\n\nTermine com esta frase: "Este PACTO é um rascunho. Revisem letra por letra, passem a limpo na Folha 3 e sigam para a próxima folha."\n\nNão invente números, nomes ou sistemas. Sem dado de pessoa real.')]);}},
+    {id:'p6',sec:'f3',n:'6',t:'Construir o produto',w:'Com o PACTO revisado e passado a limpo na caixa 1 da Folha 3. Digitem aqui o que está no papel, não a resposta da IA.',f:['P','A','C','T','O'],
+     a:'Rodem o caso 1 assim que ficar pronto. A primeira versão pode sair meio estranha.',
+     b:function(){
+       if(!chosen())return [PEND,L('\n\nO prompt de construção muda conforme o tipo de produto e a ferramenta. Marquem os dois na Folha 2.')];
+       var t=S.tipo;var pk=[L('O PACTO, revisado pelo grupo:\n')].concat(pacto()).concat(frageis());
+       if(t==='página'){
+         return [L('Construa agora exatamente o que este PACTO pede: uma página web de uma tela, em um único arquivo HTML completo, que funcione no navegador. Entregue o código inteiro, pronto para abrir, não um plano.\n\n')].concat(pk).concat([L('\nRegras: siga o PACTO à risca e não acrescente nada que ele não peça. No máximo 3 áreas na tela; sem login, sem menu, sem logo; só dados fictícios; texto em português. Se não houver base anexada, crie dentro da página 15 linhas de dados fictícios, sem nome de pessoa, CPF ou matrícula. Se uma letra estiver fraca, marque [FRACO], diga o que falta e siga com o resto.'+(S.tool==='copilot'?'\nEntregue o código completo em um bloco só, para salvarmos como produto.html e abrir no navegador.':''))]);
+       }
+       if(t==='relatório'){
+         return [L('Gere agora exatamente o relatório que este PACTO pede, a partir da planilha anexada. Entregue o relatório final, não um plano.\n\n')].concat(pk).concat([L('\nMostre cada número e de qual coluna ele saiu. Não arredonde e não invente: o que não estiver na planilha, escreva "não consta". Se a planilha não estiver anexada, pare e peça antes de começar. Se uma letra estiver fraca, marque [FRACO], diga o que falta e siga com o resto.')]);
+       }
+       return [L('Redesenhe agora o processo como este PACTO pede e entregue o processo novo pronto para usar, não um plano.\n\nO processo de hoje (Folha 1):\n1. '),v('e1'),L('\n2. '),v('e2'),L('\n3. '),v('e3'),L('\n4. '),v('e4'),L('\n5. '),v('e5'),L('\n\n')].concat(pk).concat([L('\nPara cada etapa nova, entregue: quem faz · o que entra · o que sai · se a IA entra (sim ou não) · e, se entra, o prompt salvo da etapa no formato PACTO. Responda com uma tabela e depois os prompts. Não acrescente nada que o PACTO não peça.')]);
+     },
+     n2:function(){if(!chosen())return 'Ainda sem produto escolhido.';return S.tool==='claude'
+       ? (S.tipo==='página'?'No Claude, a página aparece ao lado da conversa, pronta para testar.':'No Claude, só com dado fictício ou público.')
+       : (S.tipo==='página'?'Página funciona melhor no Claude. No Copilot, copiem o código para o Bloco de Notas, salvem como produto.html e abram no navegador.':S.tipo==='relatório'?'Rode no Copilot do Excel, direto na planilha, ou anexe o arquivo no Copilot Chat.':'Salve cada prompt de etapa num documento do time: é o processo novo.');}},
+    {id:'p9',sec:'pitch',n:'9',t:'O roteiro do pitch',w:'Com a Folha 3 preenchida e a decisão e o próximo passo acima. O roteiro sai do que vocês escreveram no app, sem foto.',f:[],
+     a:'Quem vai apresentar reescreve com as próprias palavras e ensaia uma vez. Mostrem o produto funcionando: não descrevam.',
+     b:function(){
+       var gs=[1,2,3].filter(function(n){return has('g'+n+'i')||has('g'+n+'h')||has('g'+n+'c');});if(!gs.length)gs=[1];
+       var gl=[];gs.forEach(function(n,i){if(i)gl.push(L(' · '));gl.push(v('g'+n+'i'),L(': hoje '),v('g'+n+'h'),L(', com o produto '),v('g'+n+'c'));});
+       var dec=DEC[S.decisao]?L(DEC[S.decisao]):{t:'[PERSISTIR, AJUSTAR OU PIVOTAR]',g:1};
+       return [L('Escreva o roteiro falado do nosso pitch: 3 minutos, no máximo 420 palavras, em 5 partes. Use só o que está abaixo e o que já conversamos. Não invente números.\n\n1. Quem sofre e o problema\nProblema: '),v('problema'),L('\nPersona: '),v('pnome'),L(', '),v('pcargo'),
+         L('\n\n2. A etapa que mais dói\n'),v('etapaX'),
+         L('\n\n3. O produto e o ganho (vamos mostrar funcionando)\nA ideia: ')].concat(ideiaTxt()).concat([L('\nO produto: ')]).concat(chosen()?[L('um(a) '+S.tipo+', no '+toolName())]:[PEND]).concat([L('.\nGanhos: ')]).concat(gl).concat([L('\nEm uma frase: '),v('ganho'),
+         L('\n\n4. O teste\nTeste 1: '),v('r1'),L(' · resultado: '),v('rs1'),L(' · '),vv('c1'),
+         L('\nTeste 2: '),v('r2'),L(' · resultado: '),v('rs2'),L(' · '),vv('c2'),
+         L('\nTeste 3: '),v('r3'),L(' · resultado: '),v('rs3'),L(' · '),vv('c3'),
+         L('\nA decisão: '),dec,L('. O que muda: '),v('muda'),
+         L('\n\n5. O próximo passo\n'),v('pqual'),L(' · '),v('pquem'),L(' · até '),v('pquando'),
+         L('\n\nPrimeira pessoa do plural, sem introdução, sem jargão. Uma história, não uma lista. Na parte 4, conte o que foi recusado e o que mudamos por causa disso.')]);}}
+  ];
+
+  var SECS=[
+    {id:'comeco',tab:'Começo · Folha 1',t:'Começo · Folha 1',d:'Um prompt só, assim que o grupo tiver o problema. Ele vale para o dia inteiro.'},
+    {id:'f1',tab:'Folha 1',t:'Folha 1 · O Processo',d:'40 min. Os papéis, o processo em 5 etapas e a etapa que mais dói.'},
+    {id:'f2',tab:'Folha 2',t:'Folha 2 · A Ideia',d:'40 min. Muitas ideias, uma escolhida, os riscos na mesa.'},
+    {id:'f3',tab:'Folha 3',t:'Folha 3 · O Produto',d:'O PACTO revisado, a construção em rodadas, os testes e os ganhos. Só se muda uma letra por vez.'},
+    {id:'pitch',tab:'Folha 3 · Pitch',t:'Folha 3 · Pitch',d:'O fecho do grupo: a decisão, o próximo passo e o roteiro. Três minutos, o produto funcionando.'},
+    {id:'votacao',tab:'Votação',t:'Votação do Pitch Battle',d:'Cada grupo apresenta em 5 minutos. Quando o tempo acaba, a votação abre aqui: uma nota de 1 a 10 por grupo.'},
+    {id:'truques',tab:'Truques',t:'Truques de IA',d:'Jeitos rápidos de dar contexto e tirar mais da IA. Valem para o dia inteiro.'},
+    {id:'socorro',tab:'Socorro',t:'Prompts de socorro',d:'Para qualquer hora do dia.'},
+    {id:'materiais',tab:'Materiais',t:'Materiais do Hands-On',d:'A pasta do Google Drive com os arquivos do dia.'},
+    {id:'timer',tab:'Timer',t:'Timer',d:'Para o telão.'}
+  ];
+  var DRIVE='https://drive.google.com/drive/folders/1SI3ll9MS24J08DE_gRbofNVBTe5gTAc3';
+  var DRIVE_QR='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="QR code da pasta no Google Drive"><rect width="45" height="45" fill="#fff"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM30 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM29 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM38 13h1v1h-1zM39 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM36 14h1v1h-1zM37 14h1v1h-1zM39 14h1v1h-1zM40 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM37 15h1v1h-1zM40 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM36 16h1v1h-1zM38 16h1v1h-1zM39 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM36 18h1v1h-1zM37 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM40 19h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM34 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM37 21h1v1h-1zM38 21h1v1h-1zM39 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM39 22h1v1h-1zM40 22h1v1h-1zM5 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM35 23h1v1h-1zM40 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM37 25h1v1h-1zM5 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM37 26h1v1h-1zM39 26h1v1h-1zM40 26h1v1h-1zM5 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM39 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM38 28h1v1h-1zM40 28h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM38 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM36 30h1v1h-1zM39 30h1v1h-1zM40 30h1v1h-1zM4 31h1v1h-1zM6 31h1v1h-1zM7 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM40 31h1v1h-1zM4 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM12 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM39 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM37 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM20 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM38 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h1v1h-1zM15 37h1v1h-1zM16 37h1v1h-1zM18 37h1v1h-1zM19 37h1v1h-1zM22 37h1v1h-1zM25 37h1v1h-1zM26 37h1v1h-1zM30 37h1v1h-1zM31 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM14 38h1v1h-1zM15 38h1v1h-1zM17 38h1v1h-1zM18 38h1v1h-1zM19 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM22 38h1v1h-1zM24 38h1v1h-1zM26 38h1v1h-1zM28 38h1v1h-1zM30 38h1v1h-1zM33 38h1v1h-1zM38 38h1v1h-1zM39 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM17 39h1v1h-1zM18 39h1v1h-1zM19 39h1v1h-1zM23 39h1v1h-1zM25 39h1v1h-1zM27 39h1v1h-1zM30 39h1v1h-1zM31 39h1v1h-1zM33 39h1v1h-1zM34 39h1v1h-1zM36 39h1v1h-1zM37 39h1v1h-1zM40 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM14 40h1v1h-1zM16 40h1v1h-1zM17 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM22 40h1v1h-1zM26 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM34 40h1v1h-1zM36 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1z"/></svg>';
+  var TIPS={
+    comeco:[
+      {t:'Foto da parede',d:'Fotografe os post-its e peça para a IA organizar. Sem nome de pessoa na foto.',p:'[Anexe a foto]\nTranscreva todos os post-its desta foto, um por linha. Depois agrupe por tema em até 6 grupos, com um nome curto para cada. Marque com (?) o que não conseguiu ler. Não invente post-it.'},
+      {t:'Uma conversa só',d:'Tudo o que o grupo colar fica na memória da conversa. Abrir outra apaga o contexto e a IA volta a responder genérico.'},
+      {t:'Peça para ela perguntar',d:'Antes de responder, a IA pode entrevistar vocês. Ótimo quando o problema ainda está vago.',p:'Antes de responder, me faça 5 perguntas, uma de cada vez, para entender melhor o nosso problema. Só depois resuma o que entendeu.'}
+    ],
+    f1:[
+      {t:'Entreviste a persona',d:'A IA responde como a persona. Uma pergunta por vez. O que surgir completa a caixa 3, como hipótese.',p:'Você vai interpretar esta pessoa da Bioenergética Aroeira:\n[cole a persona da caixa 3]\n\nResponda como ela, com as palavras e a pressão do dia dela. Não seja educada demais. Vou fazer 5 perguntas, uma de cada vez:\n1. Me conta a última vez que esse problema te atrapalhou.\n2. O que foi mais difícil?\n3. O que você já tentou?\n4. O que você esperava que acontecesse?\n5. Se pudesse mudar uma coisa, o que seria?\nNão invente números, nomes reais ou sistemas.'},
+      {t:'Fotografe o processo',d:'Fluxo à mão, quadro branco ou tela do sistema (sem dado de pessoa) viram etapas numeradas.',p:'[Anexe a foto]\nTransforme este fluxo em etapas numeradas: quem faz, o que acontece e onde costuma travar. Marque com (?) o que não está claro na foto.'},
+      {t:'Anexe o procedimento',d:'Tem um POP, uma ata ou uma planilha (sem pessoa)? No Copilot da Aroeira, anexe e pergunte o que ele não responde.',p:'Anexei o procedimento atual. Diga o que ele diz sobre o nosso problema e o que ele NÃO responde. Cite o trecho de onde tirou cada ponto.'}
+    ],
+    f2:[
+      {t:'Dê um exemplo',d:'Cole 1 ou 2 ideias que o grupo gostou. A IA copia o nível, não só o tema.',p:'Estas são 2 ideias que gostamos:\n- [ideia 1]\n- [ideia 2]\nMe dê mais 5 no mesmo nível de ousadia e de concretude.'},
+      {t:'Peça variedade',d:'Sem pedir, ela entrega 5 versões da mesma ideia. Peça tipos diferentes.',p:'Dessas ideias, me dê uma versão para cada: uma barata para fazer semana que vem, uma digital, uma de processo e uma ousada.'},
+      {t:'Cole um link',d:'Norma, notícia, site de outra usina. Peça só o que importa para o desafio.',p:'[cole a URL]\nResuma só o que pode inspirar uma solução para o nosso desafio: [Como poderíamos]. Se a página não abrir, me diga.'}
+    ],
+    f3:[
+      {t:'Página que funciona',d:'Uma tela, até 3 áreas, sem login. Melhor no Claude, com dado fictício. Peça para ela dizer o que entendeu antes de construir.',p:'Antes de construir, me diga o que você entendeu da página. Depois construa em um único arquivo HTML, uma tela, até 3 áreas, sem login, sem menu, só com a base fictícia anexada.'},
+      {t:'Uma mudança por vez',d:'"Troque o filtro de lugar" funciona. "Melhore tudo" não. Mudou uma letra? Rode o caso de novo e anote no verso da folha.'},
+      {t:'Peça para ela quebrar',d:'Ela cria os casos que vocês não pensaram. Escolham 3 para a caixa 2.',p:'Este é o PACTO do nosso produto:\n[cole as 5 letras]\nCrie 5 casos de teste para tentar quebrá-lo: 1 normal, 2 com dado faltando ou errado, 1 fora da base e 1 pedido que ele deveria recusar. Para cada: o pedido, o que deveria acontecer e a letra que ele testa.'},
+      {t:'Calcule o ganho',d:'Sem número de hoje? Peça para a IA ajudar a estimar e marque (est.) na caixa 3.',p:'Nosso produto: [a ideia]\nHoje a tarefa leva [tempo] e acontece [frequência]. Monte uma conta simples do ganho por semana e por mês. Mostre a conta, marque o que é estimativa e não invente o que eu não disse.'}
+    ],
+    pitch:[
+      {t:'Ensaie com a banca',d:'A IA faz o papel da banca e pergunta o que vocês ainda não sabem responder.',p:'Você é a banca do Pitch Battle. Leia este roteiro: [cole]. Faça as 3 perguntas mais difíceis que um diretor da usina faria. Uma de cada vez.'},
+      {t:'Corte para 3 minutos',d:'Leia em voz alta com cronômetro. Passou? Peça o corte.',p:'Corte este roteiro para 380 palavras sem perder a parte do teste. Mantenha a primeira pessoa do plural.'}
+    ]
+  };
+  var IDEAS=[
+    ['Indústria','Painel que compara os apontamentos de parada das áreas e mostra o que não bate.'],
+    ['Agrícola','Página com o checklist da frente de colheita, que avisa o que falta antes de liberar.'],
+    ['Manutenção','Relatório semanal das falhas que mais se repetem, com a coluna de origem de cada número.'],
+    ['SSMA','Processo que transforma o relato de quase acidente em registro padrão, sem nome de pessoa.'],
+    ['Pessoas','Processo de integração do safrista com um prompt por etapa e o roteiro do primeiro dia.'],
+    ['Financeiro','Relatório que cruza pedido, nota e recebimento e lista só as divergências.'],
+    ['Energia','Página que resume a geração do dia contra a meta, para a reunião das 8h.']
+  ];
+  var TRICKS=[
+    {t:'Link',d:'Cole a URL de algo público. Peça o resumo do que importa e se a página abriu de verdade.',p:'[cole a URL]\nResuma só o que importa para: [o nosso problema]. Se não conseguir abrir a página, diga isso e não invente.'},
+    {t:'Documento',d:'Anexe o arquivo e peça trecho de onde saiu cada resposta. Interno, só no Copilot da Aroeira.',p:'Use só o documento anexado. Para cada resposta, cite o trecho. O que não estiver nele, escreva "não consta".'},
+    {t:'Foto',d:'Quadro, folha preenchida, fluxo à mão. Peça transcrição antes de análise.',p:'[Anexe a foto]\nPrimeiro transcreva tudo o que está escrito. Depois organize em tópicos. Marque com (?) o que não conseguiu ler.'},
+    {t:'Exemplo',d:'Mostre uma saída boa. É o jeito mais rápido de acertar o formato (a letra O).',p:'Responda exatamente neste formato:\n[cole um exemplo de resposta boa]\nAgora faça o mesmo para: [o pedido].'},
+    {t:'Página HTML',d:'Peça um único arquivo HTML, uma tela, dados fictícios. No Claude ela abre ao lado e já dá para testar.',p:'Construa uma página web de uma tela, em um único arquivo HTML, com a base fictícia anexada. Até 3 áreas, sem login e sem menu. Texto em português.'},
+    {t:'Dados fictícios',d:'Precisa testar e não pode usar dado real? A IA gera a base, com erros de propósito.',p:'Crie uma tabela fictícia de 30 linhas com: [colunas]. Inclua 3 linhas com dado faltando e 3 com erro. Título: DADOS FICTÍCIOS. Sem nome de pessoa.'},
+    {t:'Inverta o papel',d:'Ela pergunta, vocês respondem. Bom para quando o grupo ainda não sabe o que pedir.',p:'Me entreviste com 5 perguntas, uma de cada vez, para escrever o PACTO do nosso produto. No fim, monte as 5 letras.'},
+    {t:'Segunda opinião',d:'Peça para ela atacar a própria resposta antes de vocês confiarem.',p:'Quais são os 3 motivos pelos quais essa resposta pode estar errada? Seja dura.'}
+  ];
+  var STUCK=['Mude uma coisa por vez e rode de novo.','Faltou dado? Gere a base fictícia (dica Dados fictícios, na aba Truques).','Ficou genérico? É o C: anexe mais contexto.','Perdeu o rumo? Volte para a ideia em uma frase, na Folha 2.','Travou de vez? Chame o Fred.'];
+  function tipCard(id,x){return '<div class="tip"><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p>'+(x.p?'<div class="prev"><pre id="pv-'+id+'">'+esc(x.p)+'</pre></div><button class="btn ghost" type="button" data-copy="'+id+'">Copiar</button>':'')+'</div>';}
+  function tipsHtml(arr,pre){return '<div class="tips">'+arr.map(function(x,i){return tipCard(pre+i,x);}).join('')+'</div>';}
+  var SOS=[
+    ['Perdeu o fio','Resuma tudo o que o nosso grupo já fez hoje, na ordem.'],
+    ['Sem tempo','Me dê só a versão de 3 linhas.'],
+    ['Resposta genérica','Isso serve para qualquer empresa. Reescreva usando só o nosso contexto da usina.'],
+    ['Desconfiança','Quais são os 3 motivos pelos quais essa resposta pode estar errada?']
+  ];
+  var FIX=[
+    ['C','Resposta genérica, serve para qualquer empresa','Anexar base, exemplo ou critério'],
+    ['T','Inventou número, nome ou prazo','Trava explícita, mais "se faltar, diga não sei"'],
+    ['O','Formato errado ou longo demais','Dar um exemplo de saída boa'],
+    ['A','Fez outra tarefa ou foi além','Verbo único, passos numerados'],
+    ['P','Tom errado, fala com o público errado','Dizer para quem trabalha e como fala']
+  ];
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function field(k){var d=F[k];var id='f-'+k;var cls=d.full?' class="full"':'';
+    var inp=d.a?'<textarea id="'+id+'" data-k="'+k+'" placeholder="'+esc(d.ph)+'" rows="2"></textarea>':'<input id="'+id+'" data-k="'+k+'" placeholder="'+esc(d.ph)+'">';
+    return '<label for="'+id+'"'+cls+'>'+esc(d.l)+inp+'</label>';}
+  var used={};
+  function fieldU(k,sfx){var h=field(k);if(used[k]){h=h.replace('id="f-'+k+'"','id="f-'+k+'-'+sfx+'"').replace('for="f-'+k+'"','for="f-'+k+'-'+sfx+'"');}used[k]=1;return h;}
+  function card(p){
+    var fs=p.f.map(function(k){return fieldU(k,p.id);}).join('');
+    return '<article class="card" id="'+p.id+'"><div class="card-top"><div><h3>'+(p.h?esc(p.h):'Prompt '+p.n+(p.t?' · '+esc(p.t):''))+'</h3><p class="when">'+esc(p.w)+'</p></div></div>'+
+      (fs?'<div class="fields">'+fs+'</div>':'')+
+      '<div class="prev"><div class="prev-h">Prompt pronto para copiar</div><pre id="pv-'+p.id+'"></pre></div>'+
+      (p.n2?'<p class="note" id="n2-'+p.id+'"></p>':'')+
+      '<div class="row"><p class="after"><b>Depois:</b> '+esc(p.a)+'</p><button class="btn" type="button" data-copy="'+p.id+'">Copiar prompt</button></div></article>';
+  }
+  /* caixas do papel (Folha 2 e Folha 3): mesmas chaves em mais de uma aba, ids com sufixo */
+  function box(t,d,inner,foot){return '<article class="card"><div><h3>'+esc(t)+'</h3>'+(d?'<p class="when">'+esc(d)+'</p>':'')+'</div>'+inner+(foot?'<p class="note">'+esc(foot)+'</p>':'')+'</article>';}
+  function seg(kind,label,opts){return '<div class="seg" data-kind="'+kind+'" role="group" aria-label="'+esc(label)+'">'+opts.map(function(o){return '<button type="button" data-v="'+o[0]+'"'+(o[2]?' aria-label="'+esc(o[2])+'"':'')+'>'+esc(o[1])+'</button>';}).join('')+'</div>';}
+  function caixa5(sfx){return box('Caixa 5 · Os 3 pontos frágeis','Os que o grupo decidiu manter, do Prompt de Validação. Primeiro na folha, depois aqui. Eles viram as Travas (T) do PACTO.','<div class="fields">'+['pf1','pf2','pf3'].map(function(k){return fieldU(k,sfx);}).join('')+'</div>');}
+  function caixa2(sfx){return box('Caixa 2 · 3 casos de teste','Escrevam o teste, rodem no produto e anotem o resultado.',[1,2,3].map(function(n){
+      return '<div class="caso"><b>Teste '+n+'</b><div class="fields">'+fieldU('r'+n,sfx)+fieldU('rs'+n,sfx)+'</div><div class="vv">'+seg('c'+n,'Teste '+n+': aprovado ou recusado',[['ok','Aprovado'],['x','Recusado']])+'</div></div>';}).join(''),
+    'Falhou? Descubram qual letra do PACTO falhou e mudem só ela. Anotem no verso.');}
+  function caixa3(sfx){return box('Caixa 3 · Os ganhos que vamos ter','Tempo, retrabalho, erro, dinheiro. Sem número de hoje? Estimem e marquem (est.).',[1,2,3].map(function(n){return '<div class="g4">'+['i','h','c','m'].map(function(x){return fieldU('g'+n+x,sfx);}).join('')+'</div>';}).join('')+'<div class="fields">'+fieldU('ganho',sfx)+'</div>');}
+  function caixa4(){return box('Caixa 4 · A decisão','','<div>'+seg('decisao','A decisão',[['persistir','Persistir'],['ajustar','Ajustar'],['pivotar','Pivotar']])+'</div><div class="fields">'+fieldU('muda','pitch')+'</div>');}
+  function caixa5p(){return box('Caixa 5 · O próximo passo','','<div class="fields">'+['pqual','pquem','pquando'].map(function(k){return fieldU(k,'pitch');}).join('')+'</div>');}
+  var BEFORE={
+    p4:function(){return choiceCard(true);},
+    p6:function(){return choiceCard(false);},
+    p9:function(){return caixa4()+caixa5p();}
+  };
+  var AFTER={
+    p4:function(){return caixa5('f2');},
+    p6:function(){return caixa2('f3')+caixa3('f3');}
+  };
+  var main=document.getElementById('sections');var tabs=document.getElementById('tabs');
+  SECS.forEach(function(s){
+    var GL={comeco:'O dia, folha a folha',votacao:'Pitch Battle',truques:'Apoio'};if(GL[s.id]){var gl=document.createElement('p');gl.className='grp-l';gl.setAttribute('role','presentation');gl.textContent=GL[s.id];tabs.appendChild(gl);}
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab-'+s.id;b.textContent=s.tab;b.dataset.s=s.id;b.setAttribute('aria-controls','sec-'+s.id);tabs.appendChild(b);
+    var html='<section class="sec" id="sec-'+s.id+'" role="tabpanel" aria-labelledby="tab-'+s.id+'"><div class="sec-head"><h2>'+esc(s.t)+'</h2><p class="lede" style="font-size:16px">'+esc(s.d)+'</p></div>';
+    P.filter(function(p){return p.sec===s.id;}).forEach(function(p){if(BEFORE[p.id])html+=BEFORE[p.id]();html+=card(p);if(AFTER[p.id])html+=AFTER[p.id]();});
+    if(TIPS[s.id]){html+='<h3 class="block-t">Dicas de IA para este momento</h3>'+tipsHtml(TIPS[s.id],'tip-'+s.id+'-');}
+    if(s.id==='f2'){html+='<article class="card"><h3>Ideias para destravar</h3><p class="when">Exemplos de produto que cabem em um dia, por área. Ponto de partida, não gaiola.</p><div class="ideas">'+IDEAS.map(function(r){return '<div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>';}).join('')+'</div></article>';}
+    if(s.id==='f3'){html+='<article class="card"><h3>Quando travar</h3><div class="ideas">'+STUCK.map(function(r,i){return '<div class="one"><span>'+esc(r)+'</span></div>';}).join('')+'</div></article>';}
+    if(s.id==='truques'){html+=tipsHtml(TRICKS,'trk');}
+    if(s.id==='socorro'){SOS.forEach(function(r,i){html+='<article class="card"><h3>'+esc(r[0])+'</h3><div class="prev"><pre id="pv-sos'+i+'">'+esc(r[1])+'</pre></div><div class="row"><span></span><button class="btn" type="button" data-copy="sos'+i+'">Copiar prompt</button></div></article>';});}
+    if(s.id==='materiais'){html+='<article class="card"><h3>Pasta no Google Drive</h3><p class="when">Toquem no botão ou apontem a câmera do celular para o QR code.</p><div class="qr">'+DRIVE_QR+'</div><div class="row"><a class="btn" href="'+DRIVE+'" target="_blank" rel="noopener">Abrir a pasta</a></div><p class="url">'+esc(DRIVE)+'</p></article>';}
+    if(s.id==='pitch'){html+='<article class="card exp" id="exportar"><h3>Exportar o trabalho do grupo</h3><p class="when">No fim do dia, com tudo preenchido. Sai um arquivo .md com o que vocês escreveram, organizado pelas folhas, e uma cópia chega para o Fred. <a href="https://fredparreira.me/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</p><div class="row"><button class="btn" type="button" id="exp-md">Baixar o arquivo .md</button><button class="btn ghost" type="button" id="exp-copy">Copiar o texto</button></div><p class="note" id="exp-st" role="status"></p></article>';}
+    if(s.id==='votacao'){html+=voteHtml();}
+    if(s.id==='timer'){html+='<div class="tm" id="tm"><div class="tm-logos"><img class="cc" src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="Copiloto crIAtivo"><img class="ar" src="/guia-aroeira/img/aroeira.png" alt="Bioenergética Aroeira"></div>'+
+      '<div class="tm-dig" id="tm-dig" role="timer" aria-live="off">05:00</div><div class="tm-bar" aria-hidden="true"><i id="tm-bar"></i></div><p class="tm-msg" id="tm-msg" role="status"></p>'+
+      '<div class="tm-ctl"><div class="tm-row"><div class="seg" id="tm-pre" role="group" aria-label="Tempo">'+[1,3,5,10,20,30].map(function(m){return '<button type="button" data-m="'+m+'">'+m+' min</button>';}).join('')+'</div>'+
+      '<label for="tm-in">Outro tempo (minutos ou mm:ss)<input id="tm-in" inputmode="decimal" placeholder="ex.: 7 ou 2:30" autocomplete="off"></label></div>'+
+      '<div class="tm-row"><div><div class="lbl" style="margin-bottom:8px">Som do fim</div><div class="seg" id="tm-som" role="group" aria-label="Som do fim"><button type="button" data-s="bipe">Bipe</button><button type="button" data-s="gongo">Gongo</button><button type="button" data-s="fanfarra">Fanfarra</button><button type="button" data-s="rock">Rock</button><button type="button" data-s="sertanejo">Sertanejo</button></div></div><button class="btn ghost" type="button" id="tm-ouvir">Ouvir</button></div>'+
+      '<div class="tm-row"><button class="btn" type="button" id="tm-go">Iniciar</button><button class="btn ghost" type="button" id="tm-plus">+1 min</button><button class="btn ghost" type="button" id="tm-reset">Zerar</button><button class="btn ghost" type="button" id="tm-fs">Tela cheia</button></div></div></div>';}
+    html+='</section>';main.insertAdjacentHTML('beforeend',html);
+  });
+
+  function render(){
+    P.forEach(function(p){
+      var parts=p.b();var el=document.getElementById('pv-'+p.id);
+      el.innerHTML=parts.map(function(x){return x.g?'<span class="gap">'+esc(x.t)+'</span>':esc(x.t);}).join('');
+      if(p.n2){document.getElementById('n2-'+p.id).textContent=p.n2();}
+    });
+    document.querySelectorAll('.seg[data-kind] button').forEach(function(b){var k=b.parentNode.dataset.kind;b.setAttribute('aria-pressed',String(b.dataset.v===S[k]));});
+    var ct=document.getElementById('chosen-txt');if(ct)ct.textContent=chosen()?'Vocês escolheram: '+S.tipo+', no '+toolName()+'. Para trocar, voltem à Folha 2.':'Escolham o produto e a ferramenta na Folha 2.';
+  }
+  document.querySelectorAll('[data-k]').forEach(function(el){el.value=S[el.dataset.k]||'';});
+  main.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(!k)return;S[k]=e.target.value;
+    document.querySelectorAll('[data-k="'+k+'"]').forEach(function(o){if(o!==e.target)o.value=e.target.value;});save();render();});
+  main.addEventListener('click',function(e){var b=e.target.closest('.seg[data-kind] button');if(!b)return;S[b.parentNode.dataset.kind]=b.dataset.v;save();render();});
+
+  function show(id){SECS.forEach(function(s){var on=s.id===id;document.getElementById('sec-'+s.id).hidden=!on;document.getElementById('tab-'+s.id).setAttribute('aria-selected',String(on));});document.body.classList.toggle('so-votacao',id==='votacao');document.body.classList.toggle('so-timer',id==='timer');document.body.classList.toggle('tab-comeco',id==='comeco');S.tab=id;save();if(window.tmMini)window.tmMini();}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;show(b.dataset.s);window.scrollTo({top:tabs.offsetTop-8,behavior:'smooth'});});
+
+  main.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var pre=document.getElementById('pv-'+b.dataset.copy);var txt=pre.textContent;
+    function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar prompt';},1600);}
+    function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado: copie';setTimeout(function(){b.textContent='Copiar prompt';},2400);}
+    try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(err){fb();}});
+
+  /* exportação: tudo o que o grupo escreveu, em Markdown, na ordem das folhas */
+  function mdV(k){var x=(S[k]||'').trim();return x?x.replace(/\r?\n/g,'\n  '):'_não preenchido_';}
+  function mdC(k){var x=(S[k]||'').trim();return x?x.replace(/\|/g,'/').replace(/\r?\n/g,' '):'';}
+  function mdFrase(partes){var vazio=partes.every(function(x){return typeof x==='string'||!has(x.k);});if(vazio)return '_não preenchido_';
+    return partes.map(function(x){return typeof x==='string'?x:(has(x.k)?S[x.k].trim():'['+(F[x.k].m||F[x.k].l)+']');}).join('');}
+  function K(k){return {k:k};}
+  function grupoAtual(){return S.grupoSalvo&&S.grupoSalvo.g?S.grupoSalvo.g:(S.grupo||'');}
+  function gerarMd(){
+    var g=grupoAtual(),li=S.grupoSalvo&&S.grupoSalvo.l?S.grupoSalvo.l:(S.lider||'').trim();
+    var d=new Date(),dt=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    var o=[];function l(x){o.push(x===undefined?'':x);}
+    l('# Hands-On IA · Bioenergética Aroeira');l();
+    l('**Grupo:** '+(g?'Grupo '+g:'_não informado_')+'  ');l('**Líder:** '+(li||'_não informado_')+'  ');l('**Exportado em:** '+dt);l();
+    l('## 1. Começo · Folha 1');l();
+    l('### O problema');l(mdV('problema'));l();
+    l('### A persona');['pnome','pcargo','pdia','palcancar','patrapalha','ptentou'].forEach(function(k){l('- **'+F[k].l+':** '+mdV(k));});l();
+    l('## 2. Folha 1 · O Processo');l();
+    l('### O processo em 5 etapas');l('- **Começa quando:** '+mdV('inicio'));[1,2,3,4,5].forEach(function(n){l('- **Etapa '+n+':** '+mdV('e'+n));});l('- **Termina quando:** '+mdV('fim'));l();
+    l('### A etapa que mais dói');l(mdV('etapaX'));l();
+    l('## 3. Folha 2 · A Ideia');l();
+    l('### Como poderíamos');l(mdFrase(['Como poderíamos ',K('cp1'),' para ',K('cp2'),' de forma que ',K('cp3'),' sem ',K('cp4'),'?']));l();
+    l('### A ideia escolhida');l(mdFrase(['Um(a) ',K('i1'),' que permite a ',K('i2'),' ',K('i3'),' sem ',K('i4'),'.']));l();
+    l('### O produto');l('- **Tipo:** '+(TIPOS.indexOf(S.tipo)>-1?S.tipo:'_não escolhido_'));l('- **Ferramenta:** '+(toolName()||'_não escolhida_'));l();
+    l('### Os 3 pontos frágeis');['pf1','pf2','pf3'].forEach(function(k,i){l((i+1)+'. '+mdV(k));});l();
+    l('## 4. Folha 3 · O Produto');l();
+    l('### O PACTO');['P','A','C','T','O'].forEach(function(k){l('- **'+F[k].l+':** '+mdV(k));});l();
+    l('### Casos de teste');l('| Teste | O teste | O resultado | Status |');l('|---|---|---|---|');
+    [1,2,3].forEach(function(n){var st=S['c'+n]==='ok'?'Aprovado':S['c'+n]==='x'?'Recusado':'';l('| '+n+' | '+mdC('r'+n)+' | '+mdC('rs'+n)+' | '+st+' |');});l();
+    l('### Os ganhos');l('| Indicador | Hoje | Com o produto | Como medir |');l('|---|---|---|---|');
+    [1,2,3].forEach(function(n){l('| '+['i','h','c','m'].map(function(x){return mdC('g'+n+x);}).join(' | ')+' |');});l();
+    l('**O ganho em uma frase:** '+mdV('ganho'));l();
+    l('## 5. Folha 3 · Pitch');l();
+    l('### A decisão');l('- **Decisão:** '+(DEC[S.decisao]||'_não escolhida_'));l('- **O que muda:** '+mdV('muda'));l();
+    l('### O próximo passo');l('- **O quê:** '+mdV('pqual'));l('- **Quem:** '+mdV('pquem'));l('- **Até quando:** '+mdV('pquando'));l();
+    var extra=['caso','esperado','obtido','diario','colunas','linhas'].filter(has);
+    if(extra.length){l('## Outros registros');l();extra.forEach(function(k){l('- **'+F[k].l+':** '+mdV(k));});l();}
+    return o.join('\n');
+  }
+  function nomeMd(){var g=grupoAtual(),d=new Date();
+    return 'aroeira-'+(g?'grupo-'+g:'sem-grupo')+'-'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.md';}
+  var expSt=document.getElementById('exp-st');
+  function expMsg(t){expSt.textContent=t;}
+  /* cópia para o nosso lado: D1 guia-aroeira, tabela entregas (cada clique é uma versão) */
+  function enviarCopia(md,antes){
+    expMsg(antes+' Enviando a cópia para a gente…');
+    var g=Number(grupoAtual())||null,li=S.grupoSalvo&&S.grupoSalvo.l?S.grupoSalvo.l:(S.lider||'').trim();
+    fetch('/api/guia-aroeira/entregas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({aparelho:S.aparelho,grupo:g,lider:li,md:md})})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(){expMsg(antes+' A cópia chegou para a gente.');})
+      .catch(function(){expMsg(antes+' A cópia não chegou para a gente agora (sem internet?). Tentem de novo ou mandem o arquivo.');});
+  }
+  document.getElementById('exp-md').addEventListener('click',function(){
+    var md=gerarMd(),nome=nomeMd();
+    try{var url=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));var a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      enviarCopia(md,'Arquivo '+nome+' baixado.'+(grupoAtual()?'':' Preencham o grupo na aba Começo para o nome sair certo.'));}
+    catch(e){enviarCopia(md,'Não deu para baixar aqui. Usem Copiar o texto.');}
+  });
+  document.getElementById('exp-copy').addEventListener('click',function(){
+    var md=gerarMd();
+    function fb(){var t=document.createElement('textarea');t.value=md;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();enviarCopia(md,ok?'Texto copiado.':'Não deu para copiar. Usem Baixar o arquivo .md.');}
+    try{navigator.clipboard.writeText(md).then(function(){enviarCopia(md,'Texto copiado.');},fb);}catch(e){fb();}
+  });
+
+  var clr=document.getElementById('clear');var armed=false;
+  clr.addEventListener('click',function(){if(!armed){armed=true;clr.textContent='Confirmar: apagar tudo';setTimeout(function(){armed=false;clr.textContent='Limpar campos';},3000);return;}
+    var keep={tool:'',tipo:'',tab:S.tab,aparelho:S.aparelho,grupo:S.grupo,lider:S.lider,grupoSalvo:S.grupoSalvo};S=keep;save();document.querySelectorAll('[data-k]').forEach(function(el){el.value='';});armed=false;clr.textContent='Limpar campos';render();});
+
+  render();voteInit();
+  var h=(location.hash||'').slice(1);
+  show(h&&document.getElementById('sec-'+h)?h:(S.tab&&document.getElementById('sec-'+S.tab)?S.tab:'comeco'));
+  window.addEventListener('hashchange',function(){var x=location.hash.slice(1);if(document.getElementById('sec-'+x))show(x);});
+
+  /* timer do telão: conta pelo relógio (Date.now), não por tique, para não atrasar com a aba em segundo plano */
+  (function(){
+    var box=document.getElementById('tm'),dig=document.getElementById('tm-dig'),bar=document.getElementById('tm-bar'),msg=document.getElementById('tm-msg'),
+        pre=document.getElementById('tm-pre'),inp=document.getElementById('tm-in'),go=document.getElementById('tm-go');
+    var total=(S.tmSeg>0?S.tmSeg:300)*1000,left=total,fim=0,iv=null,ac=null,emUso=false;
+    /* mini timer: aparece no canto quando o timer está rodando, pausado ou tocando e a pessoa está em outra aba */
+    var mm=document.createElement('div');mm.className='tmm';mm.id='tmm';mm.hidden=true;mm.setAttribute('role','group');mm.setAttribute('aria-label','Timer');
+    mm.innerHTML='<div class="tmm-bar" aria-hidden="true"><i></i></div><div class="tmm-lbl">Timer</div><button type="button" class="tmm-t" title="Abrir o timer" aria-label="Abrir o timer">00:00</button><button type="button" class="tmm-go">Pausar</button><button type="button" class="tmm-plus" aria-label="Mais 1 minuto">+1 min</button>';
+    document.body.appendChild(mm);
+    var mmB=mm.querySelector('.tmm-bar i'),mmT=mm.querySelector('.tmm-t'),mmGo=mm.querySelector('.tmm-go');
+    function mini(){var ativo=!!(iv||al||(emUso&&left>0));mm.hidden=!(ativo&&S.tab!=='timer');document.body.classList.toggle('com-mini',!mm.hidden);if(mm.hidden)return;var fr=total?Math.max(left,0)/total:0;mmB.style.transform=matchMedia('(max-width:760px)').matches?'scaleX('+fr+')':'scaleY('+fr+')';
+      mmT.textContent=fmt(Math.max(left,0));mmT.classList.toggle('fim1',left>0&&left<=60000);mm.classList.toggle('fim',!!al);
+      mmGo.textContent=al?'Parar':iv?'Pausar':'Continuar';}
+    window.tmMini=mini;
+    mmT.addEventListener('click',function(){show('timer');});
+    mmGo.addEventListener('click',function(){go.click();});
+    mm.querySelector('.tmm-plus').addEventListener('click',function(){document.getElementById('tm-plus').click();});
+    function fmt(ms){var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+('0'+m).slice(-2):('0'+m).slice(-2))+':'+('0'+x).slice(-2);}
+    function draw(){dig.textContent=fmt(Math.max(left,0));dig.classList.toggle('longo',dig.textContent.length>5);bar.style.transform='scaleX('+(total?Math.max(left,0)/total:0)+')';mini();dig.classList.toggle('fim1',left>0&&left<=60000);
+      pre.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.m*60000===total));});}
+    /* 3 sons sintetizados (sem arquivo): nota = [inicio, freq, duracao, volume, forma] */
+    var SONS={
+      bipe:[[0,880,.28,.4,'square'],[.35,880,.28,.4,'square'],[.7,880,.28,.4,'square']],
+      gongo:[[0,220,3.5,.42,'sine'],[0,466,3,.33,'sine'],[0,694,2.4,.24,'sine'],[0,1024,1.6,.15,'sine'],[1.5,220,3.5,.42,'sine'],[1.5,466,3,.33,'sine'],[1.5,694,2.4,.24,'sine'],[1.5,1024,1.6,.15,'sine']],
+      fanfarra:[[0,523,.18,.48,'triangle'],[.2,659,.18,.48,'triangle'],[.4,784,.18,.48,'triangle'],[.6,1047,.9,.56,'triangle'],[.6,784,.9,.32,'triangle'],[.6,659,.9,.24,'triangle']]
+    };
+    /* rock: acordes de quinta em dente de serra com distorção; sertanejo: melodia em terças com timbre de sanfona (duas vozes levemente desafinadas) */
+    function acorde(t,f,d,v){return [[t,f,d,v,'sawtooth','dist'],[t,f*1.5,d,v*.8,'sawtooth','dist'],[t,f*2,d,v*.6,'sawtooth','dist']];}
+    SONS.rock=[].concat(acorde(0,82.4,.22,.2),acorde(.25,82.4,.22,.2),acorde(.5,98,.22,.2),acorde(.75,110,.35,.2),acorde(1.15,82.4,1.4,.22));
+    function tercas(t,a,b,d){var v=.1;return [[t,a,d,v,'square'],[t,a*1.006,d,v,'square'],[t,b,d,v,'square'],[t,b*1.006,d,v,'square']];}
+    SONS.sertanejo=[].concat(tercas(0,392,494,.2),tercas(.22,440,523,.2),tercas(.44,494,587,.2),tercas(.66,523,659,.2),tercas(.9,587,740,.3),tercas(1.25,494,587,1.1),[[1.25,392,1.1,.1,'square'],[1.25,392*1.006,1.1,.1,'square']]);
+    var som=SONS[S.tmSom]?S.tmSom:'bipe',somB=document.getElementById('tm-som');
+    function drawSom(){somB.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===som));});}
+    var out=null;
+    function saida(){if(!out){var c=ac.createDynamicsCompressor();c.threshold.value=-18;c.ratio.value=20;c.knee.value=0;c.attack.value=0;c.release.value=.25;var m=ac.createGain();m.gain.value=1.75;c.connect(m);m.connect(ac.destination);out=c;}return out;}
+    function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();var t0=ac.currentTime+.05,dst=saida(),sh=null;
+      if(SONS[som].some(function(n){return n[5]==='dist';})){sh=ac.createWaveShaper();var cv=new Float32Array(1024);for(var i=0;i<1024;i++){var x=i/511.5-1;cv[i]=Math.tanh(x*6)*.6;}sh.curve=cv;sh.connect(dst);}
+      SONS[som].forEach(function(n){var o=ac.createOscillator(),g=ac.createGain(),t=t0+n[0];o.type=n[4];o.frequency.value=n[1];o.connect(g);g.connect(n[5]==='dist'&&sh?sh:dst);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(n[3],t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);o.start(t);o.stop(t+n[2]+.05);});}catch(e){}}
+    somB.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;som=b.dataset.s;S.tmSom=som;save();drawSom();beep();});
+    document.getElementById('tm-ouvir').addEventListener('click',beep);
+    drawSom();
+    /* alarme: repete o som até alguém parar; intervalo = 3 s ou a duração do som + 0,8 s, o que for maior */
+    var al=null;
+    function durSom(){return SONS[som].reduce(function(m,n){return Math.max(m,n[0]+n[2]);},0);}
+    function stop(){clearInterval(iv);iv=null;clearTimeout(al);al=null;}
+    function alarme(){beep();al=setTimeout(alarme,Math.max(3000,(durSom()+.8)*1000));}
+    function tick(){left=fim-Date.now();if(left<=0){left=0;stop();box.classList.add('fim');msg.textContent='Tempo!';go.textContent='Parar alarme';alarme();}draw();}
+    function start(){emUso=true;if(left<=0)left=total;box.classList.remove('fim');msg.textContent='';fim=Date.now()+left;stop();iv=setInterval(tick,200);go.textContent='Pausar';
+      try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){} tick();}
+    function pause(){stop();left=Math.max(fim-Date.now(),0);go.textContent='Continuar';msg.textContent='Pausado';draw();}
+    function set(ms){emUso=false;stop();total=left=ms;S.tmSeg=Math.round(ms/1000);save();box.classList.remove('fim');msg.textContent='';go.textContent='Iniciar';draw();}
+    function parse(t){t=String(t).trim().replace(',','.');var m=t.match(/^(\d{1,3}):([0-5]?\d)$/);if(m)return (+m[1]*60+ +m[2])*1000;var n=parseFloat(t);return /^\d+(\.\d+)?$/.test(t)&&n>0&&n<=600?Math.round(n*60)*1000:0;}
+    pre.addEventListener('click',function(e){var b=e.target.closest('button');if(b){inp.value='';set(+b.dataset.m*60000);}});
+    function useInp(){var ms=parse(inp.value);if(ms){set(ms);inp.setCustomValidity('');}else if(inp.value.trim()){inp.setCustomValidity('Use minutos (7) ou mm:ss (2:30).');inp.reportValidity();}}
+    inp.addEventListener('change',useInp);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();useInp();}});
+    go.addEventListener('click',function(){if(al){emUso=false;stop();box.classList.remove('fim');msg.textContent='';go.textContent='Iniciar';draw();return;}iv?pause():start();});
+    document.getElementById('tm-reset').addEventListener('click',function(){set(total);});
+    document.getElementById('tm-plus').addEventListener('click',function(){if(iv){fim+=60000;total+=60000;}else{stop();left=Math.max(left,0)+60000;total=Math.max(total,left);box.classList.remove('fim');msg.textContent='';go.textContent='Iniciar';}draw();});
+    var fsB=document.getElementById('tm-fs');
+    fsB.addEventListener('click',function(){if(document.fullscreenElement){document.exitFullscreen();}else if(box.requestFullscreen){box.requestFullscreen().catch(function(){});}});
+    document.addEventListener('fullscreenchange',function(){fsB.textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';});
+    var idle;box.addEventListener('mousemove',function(){box.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){box.classList.add('idle');},2500);});
+    document.addEventListener('keydown',function(e){var tg=e.target;if(S.tab!=='timer'||(tg&&tg.closest&&tg.closest('input,textarea,select,button')))return;if(e.code==='Space'){e.preventDefault();go.click();}});
+    draw();
+  })();
+
+  /* grupo + lider: salva no servidor (D1) e lembra no navegador */
+  var gN=document.getElementById('grp-n'),gL=document.getElementById('grp-l'),gB=document.getElementById('grp-save'),gS=document.getElementById('grp-st');
+  for(var i=1;i<=6;i++){var o=document.createElement('option');o.value=String(i);o.textContent='Grupo '+i;gN.appendChild(o);}
+  if(!S.aparelho){var r=new Uint8Array(18);(window.crypto||window.msCrypto).getRandomValues(r);S.aparelho=Array.prototype.map.call(r,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');save();}
+  gN.value=S.grupo||'';gL.value=S.lider||'';
+  function gMsg(t,c){gS.textContent=t;gS.className='grp-st'+(c?' '+c:'');}
+  if(S.grupoSalvo)gMsg('Salvo: Grupo '+S.grupoSalvo.g+', líder '+S.grupoSalvo.l+'.','ok');
+  function gDirty(){S.grupo=gN.value;S.lider=gL.value;save();if(S.grupoSalvo&&(S.grupoSalvo.g!==gN.value||S.grupoSalvo.l!==gL.value.trim()))gMsg('Alterado. Toquem em Salvar grupo.');}
+  gN.addEventListener('change',gDirty);gL.addEventListener('input',gDirty);
+  gB.addEventListener('click',function(){
+    var g=gN.value,l=gL.value.trim();
+    if(!g){gMsg('Escolham o número do grupo.','err');gN.focus();return;}
+    if(l.length<2){gMsg('Escrevam o nome do líder.','err');gL.focus();return;}
+    gB.disabled=true;gMsg('Salvando...');
+    fetch('/guia-aroeira/api/grupo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({aparelho:S.aparelho,grupo:Number(g),lider:l})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||'erro');return j;});})
+      .then(function(){S.grupoSalvo={g:g,l:l};save();gMsg('Salvo: Grupo '+g+', líder '+l+'.','ok');})
+      .catch(function(e){gMsg((e&&e.message&&e.message!=='erro'&&e.message!=='Failed to fetch'?e.message:'Não salvou. Confiram a internet e tentem de novo.'),'err');})
+      .then(function(){gB.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>

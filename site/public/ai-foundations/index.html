@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Foundations para advogados · 11 e 12/12 · Copiloto crIAtivo</title>
+<meta name="description" content="Turma fundadora de IA para advogados em Uberlândia, 11 e 12 de dezembro: primeiro o método, depois o Claude, com 3h de mentoria 1:1. De 10 a 15 vagas. R$ 1.497 no Pix.">
+<link rel="canonical" href="https://www.fredparreira.me/ai-foundations/">
+<meta property="og:title" content="AI Foundations para advogados · turma fundadora 11 e 12/12">
+<meta property="og:description" content="A trilha que tira a IA do prompt solto e coloca no dia a dia do seu escritório. Uberlândia, 10 a 15 vagas.">
+<meta property="og:url" content="https://www.fredparreira.me/ai-foundations/">
+<meta property="og:image" content="https://www.fredparreira.me/ai-foundations/og-ai-foundations.png">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/assets/cc/site.css">
+<style>
+/* AI Foundations · direção "a frase é o layout" (mesma da home). Preto primeiro, um lime: a ação.
+   Cada seção é uma frase com a sua prova ao lado. Tokens do DS (--cc-*) mapeados em papéis. */
+:root{
+  --bg:var(--cc-color-surface-0);--surface:var(--cc-color-surface-1);--surface-2:var(--cc-color-surface-2);
+  --ink:var(--cc-color-text-1);--muted:var(--cc-color-text-2);--accent:var(--cc-color-brand-lime);--on-accent:var(--cc-color-text-on-lime);
+  --paper:var(--cc-color-brand-white);--paper-ink:var(--cc-color-brand-black);--paper-muted:#4D4D4D;
+  --display:var(--cc-font-family-display);--text:var(--cc-font-family-body);
+  --m:clamp(16px,2.2vw,32px);--gap:24px;--sec:clamp(96px,11vw,176px);
+  --t-xl:clamp(52px,8.4vw,136px);--t-h2:clamp(30px,4.4vw,68px);--t-st:clamp(22px,2.3vw,34px);--t-body:18px;--t-small:15px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:var(--t-body);line-height:1.55;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.sec{padding-block:var(--sec);position:relative}
+.light{background:var(--paper);color:var(--paper-ink);--ink:var(--paper-ink);--muted:var(--paper-muted)}
+.light a{text-decoration-color:currentColor}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:800;line-height:1;letter-spacing:-.03em}
+h3{font-size:var(--t-st);font-weight:700;line-height:1.12;letter-spacing:-.015em}
+p{margin:0}
+.st{font-family:var(--display);font-size:var(--t-st);font-weight:600;line-height:1.2;letter-spacing:-.01em;max-width:34ch}
+.muted{color:var(--muted)}
+.small{font-size:var(--t-small);color:var(--muted);line-height:1.5;max-width:72ch}
+main p{max-width:72ch}
+.num{font-variant-numeric:tabular-nums}
+.pic{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+figure{margin:0}
+figcaption{font-size:var(--t-small);color:var(--muted);margin-top:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.cc-btn{min-height:56px}
+.cc-btn--cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.textlink{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:5px;text-decoration-thickness:2px;padding-block:10px;display:inline-block}
+.textlink:hover{text-decoration-color:var(--accent)}
+.light .textlink:hover{text-decoration-color:var(--paper-ink);text-decoration-thickness:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.readbar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);z-index:60}
+
+/* ---------- hero: a frase partida por um quadro ---------- */
+.hero-pin{position:relative;background:var(--bg)}
+.stage{position:relative;min-height:calc(100svh - 58px);display:grid;grid-template-rows:1fr auto;padding-block:32px 40px;overflow:hidden}
+.hero-line{align-self:center;position:relative}
+.hl{font-size:clamp(46px,8.4vw,136px);font-weight:800;line-height:.98;letter-spacing:-.045em;display:grid;gap:.08em}
+.hl .l1{display:block}
+.hl .l2{display:flex;align-items:center;gap:.22em}
+.strip{flex:1;min-width:2em;height:.8em;border-radius:14px;overflow:hidden;position:relative;background:var(--surface-2);align-self:center}
+.reel-track{display:flex;flex-direction:column;height:100%;will-change:transform}
+.reel-track figure{height:100%;flex:none;margin:0}
+.reel-track img{height:100%}
+.hero-foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;row-gap:28px}
+.hero-say{grid-column:1/6;display:grid;gap:24px}
+.hero-say p{font-size:20px;line-height:1.5;max-width:44ch}
+.hero-say b{font-weight:700}
+.countdown{grid-column:9/13;justify-self:end;text-align:right;display:grid;gap:8px}
+#cd-label{font-size:var(--t-small);color:var(--muted);max-width:30ch;justify-self:end}
+.cd{display:flex;gap:20px;justify-content:flex-end}
+.cd span{display:grid;justify-items:end}
+.cd b{font-family:var(--display);font-weight:800;font-size:clamp(34px,3.2vw,52px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cd small{font-size:var(--t-small);color:var(--muted)}
+.seats{font-size:var(--t-small);color:var(--ink)}
+@media (min-width:1001px){
+  .hero-pin{height:200svh}
+  .stage{position:sticky;top:58px;height:calc(100svh - 58px)}
+}
+@media (max-width:1000px){
+  .stage{min-height:0;padding-block:40px 64px;display:block}
+  .hl{font-size:clamp(36px,11vw,92px)}
+  .hl .l2{flex-direction:column;align-items:stretch;gap:.14em}
+  .strip{flex:none;height:auto;aspect-ratio:2/1;width:100%}
+  .reel-track{transform:none!important}
+  .reel-track figure+figure{display:none}
+  .hl .l2>span:last-child{text-align:right}
+  .hero-foot{display:grid;grid-template-columns:1fr;margin-top:40px}
+  .hero-say,.countdown{grid-column:1/-1}
+  .countdown{justify-self:start;text-align:left}
+  #cd-label{justify-self:start}
+  .cd{justify-content:flex-start}.cd span{justify-items:start}
+}
+
+/* ---------- rotina: frase, tabela empurrada à direita ---------- */
+.rot h2{grid-column:1/-1;padding-left:3vw;max-width:15ch}
+.rot-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:96px;align-items:end}
+.rot-pic{grid-column:1/5;aspect-ratio:4/5;overflow:hidden}
+.rot-name{grid-column:7/8;align-self:start;font-size:var(--t-small);color:var(--muted);padding-top:4px}
+.rows{grid-column:8/13;list-style:none;margin:0;padding:0;display:grid;gap:26px;align-self:start}
+.rows li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px;align-items:baseline}
+.rows li b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2}
+.rows li span{color:var(--muted)}
+.rows li.grp{margin-top:18px}
+.rows li.last b{font-size:24px}
+@media (max-width:1000px){
+  .rot h2{padding-left:0}
+  .rot-body{margin-top:48px;display:flex;flex-direction:column;align-items:stretch;gap:40px}
+  .rot-name{display:none}
+  .rows li{grid-template-columns:1fr;gap:4px}
+  .rot-pic{width:62%;align-self:flex-end;order:2}
+}
+
+/* ---------- a conta: dois números gigantes, vivos ---------- */
+.conta-top{align-items:start;row-gap:40px}
+.conta-top .lead{grid-column:1/6;display:grid;gap:24px}
+.conta-top .ctrls{grid-column:7/13;display:grid;gap:32px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:var(--t-small);list-style:none;margin:0;padding:0}
+.ctl{display:grid;gap:10px}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.ctl-head label{font-weight:600;font-size:18px}
+.ctl-head output{font-family:var(--display);font-weight:800;font-size:clamp(28px,2.6vw,40px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:pointer;margin:0}
+.light input[type=range]{accent-color:#000}
+.spec{margin-top:160px;align-items:end;row-gap:48px}
+.spec>div{display:grid;gap:12px;align-content:end}
+.spec .a{grid-column:1/7}.spec .b{grid-column:7/13}
+.spec .cap{font-size:18px;color:var(--muted)}
+.spec .v{font-family:var(--display);font-weight:800;font-size:clamp(64px,10vw,168px);line-height:.86;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec .b .v{font-size:clamp(48px,6.6vw,112px)}
+.spec .sub{font-size:var(--t-body)}
+.ledger{grid-column:7/13;display:grid;gap:10px;margin-top:8px}
+.ledger div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-block:6px;background:var(--surface);padding-inline:16px;border-radius:4px}
+.ledger b{font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+.conta-note{grid-column:1/-1;margin-top:20px}
+.risks{margin-top:clamp(96px,10vw,160px);row-gap:40px}
+.risks>div{grid-column:span 4;display:grid;gap:12px;align-content:start}
+.risks h3{font-size:clamp(24px,2vw,30px)}
+@media (max-width:1000px){
+  .conta-top .lead,.conta-top .ctrls,.spec .a,.spec .b,.ledger{grid-column:1/-1}
+  .risks>div{grid-column:1/-1}
+  .spec .v{font-size:clamp(64px,22vw,140px)}
+  .spec .b .v{font-size:clamp(44px,14vw,96px)}
+}
+
+/* ---------- método: linhas que descem em escada ---------- */
+.met h2{grid-column:1/-1}
+.stair{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:52px;margin-top:88px;list-style:none;padding:0}
+.stair li{display:grid;gap:12px}
+.stair li:nth-child(1){grid-column:1/8}.stair li:nth-child(2){grid-column:2/9}.stair li:nth-child(3){grid-column:3/10}.stair li:nth-child(4){grid-column:4/11}.stair li:nth-child(5){grid-column:5/13}
+.stair .ln{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,64px);line-height:1;letter-spacing:-.035em}
+.stair .lo{color:var(--muted)}
+.stair p{font-size:18px;max-width:40ch}
+.stair li.top .ln{color:var(--ink)}
+.stair li.top p{font-weight:700}
+.why{grid-column:1/-1;margin-top:clamp(96px,10vw,152px);row-gap:28px;align-items:start}
+.why h3{grid-column:1/5}
+.why ul{grid-column:6/13;list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.why li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:baseline}
+.why li b{font-family:var(--display);font-size:24px;font-weight:700}
+.why .so{grid-column:6/13;font-weight:700}
+.steps-in .stair li{animation:stepin .8s var(--ease) both}
+.steps-in .stair li:nth-child(2){animation-delay:.08s}.steps-in .stair li:nth-child(3){animation-delay:.16s}.steps-in .stair li:nth-child(4){animation-delay:.24s}.steps-in .stair li:nth-child(5){animation-delay:.32s}
+#steps.in li{animation:stepin .8s var(--ease) both}
+#steps.in li:nth-child(2){animation-delay:.08s}#steps.in li:nth-child(3){animation-delay:.16s}#steps.in li:nth-child(4){animation-delay:.24s}#steps.in li:nth-child(5){animation-delay:.32s}
+@keyframes stepin{from{opacity:.001;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){
+  .stair{row-gap:40px;margin-top:56px}
+  .stair li:nth-child(n){grid-column:1/-1}
+  .stair li:nth-child(2){padding-left:6vw}.stair li:nth-child(3){padding-left:12vw}.stair li:nth-child(4){padding-left:18vw}.stair li:nth-child(5){padding-left:24vw}
+  .why h3,.why ul,.why .so{grid-column:1/-1}
+  .why li{grid-template-columns:1fr;gap:2px}
+}
+
+/* ---------- depois: fileiras com fotos na margem ---------- */
+.dep-head{grid-column:5/13;display:grid;gap:28px;padding-block:6vh 10vh}
+.dep-head h2{max-width:14ch}
+.dep-head .lead{font-size:20px;max-width:44ch}
+.caps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;gap:clamp(64px,7vw,112px)}
+.caps li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.caps .t{grid-column:5/10;display:grid;gap:14px}
+.caps h3{font-size:clamp(28px,3vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.caps p{max-width:34ch;font-size:18px}
+.caps figure{grid-column:10/13;justify-self:end;overflow:hidden}
+.caps .f1{width:min(240px,100%);aspect-ratio:4/5}
+.caps .f2{width:min(320px,100%);aspect-ratio:3/2}
+.caps .f3{width:min(180px,100%);aspect-ratio:1}
+.dep-end{grid-column:5/13;margin-top:clamp(80px,9vw,140px)}
+.dep-end .st{max-width:28ch}
+.mark-on{background:var(--accent);color:var(--on-accent);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (max-width:1000px){
+  .dep-head,.dep-end{grid-column:1/-1;padding-block:0 48px}
+  .caps li{display:flex;flex-direction:column;gap:20px}
+  .caps figure{align-self:flex-end;width:70%!important}
+  .caps li:nth-child(3) figure{align-self:flex-start;width:55%!important}
+}
+
+/* ---------- a trilha: entregas em tabela ---------- */
+.tri h2{grid-column:1/10}
+.tri .lead{grid-column:1/8;margin-top:28px;font-size:20px;max-width:46ch}
+.deliv{grid-column:1/-1;margin-top:88px;display:grid;gap:0}
+.dgrp{font-family:var(--display);font-weight:700;font-size:var(--t-small);padding:28px 0 12px;color:var(--muted)}
+.dgrp:first-child{padding-top:0}
+.drow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:22px 0;align-items:baseline}
+.drow .w{grid-column:1/4;font-size:var(--t-small);color:var(--muted)}
+.drow h3{grid-column:4/7;font-size:clamp(26px,2.4vw,38px);font-weight:800;letter-spacing:-.03em}
+.drow p{grid-column:7/10;font-size:18px}
+.drow .o{grid-column:10/13;font-size:18px;font-weight:600}
+.drow .o span{display:block;font-weight:400;color:var(--muted);font-size:var(--t-small)}
+.drow.keep{background:#F2F2F2;padding-inline:16px;margin-inline:-16px;border-radius:4px}
+.drow.keep+.drow.keep{margin-top:8px}
+.facts{grid-column:1/-1;margin-top:64px;font-family:var(--display);font-size:var(--t-st);font-weight:600;line-height:1.25;max-width:40ch}
+.facts b{font-weight:800;font-variant-numeric:tabular-nums}
+.more{grid-column:1/-1;margin-top:72px;background:#F2F2F2;border-radius:4px;padding:0 24px}
+.more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,26px)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"Abrir";font-family:var(--text);font-size:var(--t-small);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.more[open]>summary::after{content:"Fechar"}
+.more-in{display:grid;gap:20px;padding:8px 0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:0;cursor:pointer;font:600 16px var(--text);min-height:44px;padding:10px 18px;border-radius:8px;background:var(--paper);color:var(--paper-ink);transition:background .18s,color .18s}
+.tab:hover{background:#E4E4E4}
+.tab[aria-selected="true"]{background:var(--paper-ink);color:var(--paper)}
+.agenda{display:grid;gap:4px}
+.ag{display:grid;grid-template-columns:72px minmax(0,220px) minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 16px;border-radius:4px;background:var(--paper)}
+.ag time{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--paper-muted)}
+.ag b{font-weight:600}
+.ag span{color:var(--paper-muted);font-size:18px}
+.ag.on b{font-weight:800}
+.ag.on span{color:var(--paper-ink)}
+.agenda .small{padding:12px 16px 0}
+@media (max-width:1000px){
+  .tri h2,.tri .lead{grid-column:1/-1}
+  .drow{display:grid;grid-template-columns:1fr;gap:6px}
+  .drow .w,.drow h3,.drow p,.drow .o{grid-column:1/-1}
+  .ag{grid-template-columns:64px minmax(0,1fr)}
+  .ag span{grid-column:1/-1}
+}
+
+/* ---------- comparativo ---------- */
+.cmp-h{grid-column:1/9}
+.cmp-wrap{grid-column:1/-1;margin-top:64px;overflow-x:auto;min-width:0;max-width:100%}
+table.cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:18px}
+.cmp th,.cmp td{padding:18px 16px;text-align:center;border-bottom:1px solid var(--cc-color-surface-border)}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-family:var(--display);font-weight:700;font-size:var(--t-small);color:var(--muted);vertical-align:bottom}
+.cmp th.us,.cmp td.us{background:var(--paper);color:var(--paper-ink);font-weight:800}
+.cmp thead th.us{font-size:20px;color:var(--paper-ink);border-radius:4px 4px 0 0}
+.cmp .yes{font-weight:700}
+.cmp .no{color:var(--muted)}
+.cmp-src{grid-column:1/9;margin-top:24px}
+@media (max-width:700px){.cmp-wrap{overflow:visible}table.cmp{min-width:0;font-size:15px;table-layout:fixed}.cmp th,.cmp td{overflow-wrap:anywhere;hyphens:auto}.cmp th:first-child{width:34%}.cmp th,.cmp td{padding:12px 6px}.cmp thead th.us{font-size:18px}}
+
+/* ---------- prova: números alinhados na vírgula ---------- */
+.prova-h{grid-column:1/6;align-self:center;display:grid;gap:20px}
+.prova-h .first{color:var(--muted)}
+.fig{grid-column:7/13;display:grid;gap:20px}
+.fig .r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.7fr) minmax(0,1.4fr);align-items:baseline;column-gap:4px}
+.fig .w,.fig .d{font-family:var(--display);font-weight:800;font-size:clamp(56px,6.4vw,104px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
+.fig .w{text-align:right}
+.fig .c{font-size:18px;padding-left:16px}
+.prova-pics{grid-column:1/-1;margin-top:clamp(80px,9vw,140px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:24px;align-items:end}
+.prova-pics .v{grid-column:1/5;aspect-ratio:9/14;overflow:hidden;background:#111}
+.prova-pics .v video{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.prova-pics .p1{grid-column:5/10;aspect-ratio:3/2;overflow:hidden}
+.prova-pics .p2{grid-column:10/13;aspect-ratio:3/4;overflow:hidden}
+.prova-pics figcaption{color:var(--paper-muted)}
+.fund{grid-column:5/13;margin-top:56px;display:grid;gap:14px;max-width:62ch}
+.fund h3{font-size:clamp(24px,2vw,30px)}
+@media (max-width:1000px){
+  .prova-h,.fig,.fund{grid-column:1/-1}
+  .fig{margin-top:40px}
+  .fig .r{grid-template-columns:52% minmax(0,1fr);row-gap:4px}
+  .fig .w,.fig .d{font-size:clamp(48px,15vw,96px)}
+  .fig .c{grid-column:1/-1;padding-left:0}
+  .prova-pics .v{grid-column:1/8}.prova-pics .p1{grid-column:1/-1}.prova-pics .p2{grid-column:8/13;grid-row:1}
+}
+
+/* ---------- quem conduz: retrato como capitular ---------- */
+.quem h2{grid-column:3/13}
+.who{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:72px;row-gap:56px}
+.who .facts-side{grid-column:1/3;display:grid;gap:14px;align-content:start;font-size:var(--t-small);color:var(--muted)}
+.who .bio{grid-column:3/13;font-size:clamp(22px,2.3vw,34px);line-height:1.25;font-family:var(--text);font-weight:400}
+.who .bio+.bio{grid-column:3/13}
+.who .bio img{float:left;width:3.75em;height:3.75em;object-fit:cover;margin:.2em .55em .1em 0;filter:grayscale(1)}
+.who .bio strong{font-weight:700;color:var(--ink)}
+.who .bio .soft{color:var(--muted)}
+@media (max-width:1000px){
+  .quem h2,.who .facts-side,.who .bio,.who .bio+.bio{grid-column:1/-1}
+  .who .bio img{width:4.9em;height:4.9em}
+  .who .facts-side{order:3;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---------- objeções: perguntas grandes, respostas ao lado ---------- */
+.faq{grid-column:1/-1;display:grid;gap:clamp(56px,6vw,84px)}
+.qa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline}
+.qa h2,.qa h3{grid-column:1/7;font-size:clamp(26px,2.6vw,40px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.qa h2{color:var(--muted)}
+.qa p{grid-column:8/13;font-size:18px;max-width:40ch}
+@media (max-width:1000px){
+  .qa{display:grid;grid-template-columns:1fr;gap:12px}
+  .qa h2,.qa h3,.qa p{grid-column:1/-1;font-size:inherit}
+  .qa h2,.qa h3{font-size:24px}
+  .qa p{font-size:18px;max-width:none}
+}
+
+/* ---------- régua ---------- */
+.reg h2{grid-column:1/6}
+.anchors{grid-column:6/13;list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.anchors li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;row-gap:6px;align-items:baseline}
+.anchors li b{grid-row:1/3}
+.anchors .k,.anchors .small{grid-column:2}
+@media (max-width:600px){.anchors{gap:100px}.anchors li{grid-template-columns:1fr}.anchors li b{grid-row:auto}.anchors .k,.anchors .small{grid-column:1}}
+.anchors b{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.03em;line-height:1.02;font-variant-numeric:tabular-nums}
+.anchors .k{font-size:18px}
+@media (max-width:1000px){.reg h2,.anchors{grid-column:1/-1}.anchors{margin-top:48px}}
+
+/* ---------- investimento: a oferta numa frase ---------- */
+.inv{min-height:80svh}
+.offer{grid-column:1/-1;font-size:clamp(40px,8vw,132px);font-weight:800;line-height:.98;letter-spacing:-.045em}
+.offer .p{display:inline-block;background:var(--paper-ink);color:var(--paper);padding:0 .15em;line-height:1;font-variant-numeric:tabular-nums}
+.inv-foot{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:64px;align-items:end;row-gap:28px}
+.inv-foot .what{grid-column:1/7;display:grid;gap:14px}
+.inv-foot .what p:first-child{font-size:20px}
+.inv-foot .cta{grid-column:9/13;justify-self:end;display:grid;gap:12px;justify-items:end;text-align:right}
+.inc{max-width:60ch;list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px}
+.inc li{padding-left:22px;position:relative}
+.inc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;background:currentColor}
+.ganho{grid-column:1/-1;margin-top:clamp(96px,10vw,152px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:40px;align-items:start}
+.ganho .gl{grid-column:1/6;display:grid;gap:28px}
+.ganho .gr{grid-column:7/13;display:grid;gap:20px}
+.ganho .big{display:grid;gap:6px}
+.ganho .big .v{font-family:var(--display);font-weight:800;font-size:clamp(64px,8vw,132px);line-height:.9;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ganho .rws{display:grid;gap:8px}
+.ganho .rws div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;background:#F2F2F2;padding:8px 16px;border-radius:4px}
+.ganho .rws b{font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ganho .rws .hi{background:var(--paper-ink);color:var(--paper)}
+@media (max-width:1000px){
+  .offer{font-size:clamp(36px,10vw,80px)}
+  .offer .p{display:inline-block;margin-block:.06em}
+  .inv-foot .what,.inv-foot .cta,.ganho .gl,.ganho .gr{grid-column:1/-1}
+  .ganho{row-gap:112px}
+  .inv-foot .cta{justify-self:stretch;justify-items:stretch;text-align:left}
+  .inv-foot .cta .cc-btn{width:100%}
+}
+
+/* ---------- por que agora ---------- */
+.agora .l{grid-column:1/7;display:grid;gap:28px;align-content:start}
+.agora .date{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,100px);line-height:.95;letter-spacing:-.04em}
+.agora .r{grid-column:8/13;list-style:none;margin:0;padding:0;display:grid;gap:28px;align-content:start}
+.agora .r li{display:grid;gap:4px}
+.agora .r b{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.15}
+@media (max-width:1000px){.agora .l,.agora .r{grid-column:1/-1}.agora .r{margin-top:48px}}
+
+/* ---------- fecho invertido ---------- */
+.fecho{min-height:90svh;display:flex;flex-direction:column}
+.fecho .wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.fecho h2{font-size:clamp(64px,10.5vw,176px);line-height:.9;letter-spacing:-.05em;font-weight:800}
+.next{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.next li{display:grid;gap:6px;align-content:start}
+.next b{font-family:var(--display);font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.1}
+.fecho-foot{margin-top:auto;padding-top:72px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;row-gap:24px}
+.fecho-foot p{grid-column:1/6;font-size:20px}
+.fecho-foot .act{grid-column:7/13;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:flex-end;align-items:center}
+.fone{font-weight:700}
+#copy{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--paper-ink);background:transparent;color:var(--paper-ink);font:600 15px var(--text);cursor:pointer;transition:background .18s,color .18s}
+#copy:hover{background:var(--paper-ink);color:var(--paper)}
+@media (max-width:1000px){
+  .fecho{min-height:80svh}
+  .fecho h2{font-size:clamp(56px,15vw,120px)}
+  .next{grid-template-columns:1fr;gap:20px}
+  .fecho-foot p,.fecho-foot .act{grid-column:1/-1}
+  .fecho-foot .act{justify-content:flex-start}
+  .fecho-foot .act .cc-btn{width:100%}
+}
+
+/* ---------- privacidade e termos ---------- */
+.legal-s{padding-block:clamp(72px,8vw,120px)}
+.legal-s h2{grid-column:1/5;font-size:clamp(28px,2.6vw,40px)}
+.legal{grid-column:6/13;display:grid;gap:8px}
+.legal details{background:var(--surface);border-radius:4px;padding:0 20px}
+.legal summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-family:var(--display);font-weight:700;font-size:20px}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary::after{content:"Abrir";font-family:var(--text);font-weight:600;font-size:var(--t-small);text-decoration:underline;text-underline-offset:4px}
+.legal details[open] summary::after{content:"Fechar"}
+.legal .body{display:grid;gap:12px;padding-bottom:24px;font-size:18px;color:var(--muted)}
+.legal .body b{color:var(--ink)}
+.legal ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.signoff{grid-column:6/13;margin-top:32px;display:grid;gap:12px}
+@media (max-width:1000px){.legal-s h2,.legal,.signoff{grid-column:1/-1}.legal{margin-top:32px}}
+
+/* ---------- movimento ---------- */
+.reveal.in{animation:rise .7s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:.001;transform:translateY(28px)}to{opacity:1;transform:none}}
+.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.04)}}
+.drift img{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.zoom{overflow:hidden}
+.zoom img{transition:transform .6s var(--ease)}
+.zoom:hover img{transform:scale(1.04)}
+.qa,.anchors li,.agora .r li{transition:transform .25s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [hidden]{display:none!important}
+.readbar{display:none}
+  .hero-pin{height:auto!important}
+  .stage{position:relative!important;top:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+
+<!--ccs:header-->
+<header class="ccs-header">
+  <div class="ccs-bar">
+    <a class="ccs-logo" href="/" aria-label="Copiloto crIAtivo, início"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="137" height="30" alt="Copiloto crIAtivo"></a>
+    <button class="ccs-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="ccs-nav"><svg class="ccs-burger-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+    <nav class="ccs-nav" id="ccs-nav" aria-label="Principal">
+      <a class="ccs-link" href="/#trilha">A trilha</a>
+      <a class="ccs-link" href="/#produtos">Produtos</a>
+      <a class="ccs-link" href="/case-unimed/">Case Unimed</a>
+      <a class="ccs-link" href="/#quem">Quem somos</a>
+      <a class="ccs-link" href="/entrar/">Entrar</a>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536" data-wa="Oi! Vi a página do AI Foundations para advogados e quero saber da turma de 11 e 12/12.">Fale com a gente</a>
+    </nav>
+  </div>
+</header>
+<!--/ccs:header-->
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero-pin" id="topo" aria-labelledby="h-topo">
+  <div class="stage wrap">
+    <div class="hero-line">
+      <h1 id="h-topo" class="hl"><span class="l1">AI Foundations</span><span class="l2"><span class="strip" aria-hidden="true"><span class="reel-track" id="reel">
+        <figure><img class="pic" src="img/law-books-6.jpg" width="1400" height="1050" alt="" style="object-position:50% 62%"></figure>
+        <figure><img class="pic" src="img/reading-a-letter-at-a-portable-desk.jpg" width="1400" height="1050" alt="" loading="lazy" style="object-position:40% 45%"></figure>
+        <figure><img class="pic" src="img/legal-contract-signature-warm-tones.jpg" width="1400" height="1050" alt="" loading="lazy"></figure>
+      </span></span><span>para advogados</span></span></h1>
+    </div>
+    <div class="hero-foot">
+      <div class="hero-say">
+        <p><b>Turma fundadora em Uberlândia, 11 e 12 de dezembro.</b> A trilha que tira a IA do prompt solto e coloca no dia a dia do seu escritório. Primeiro o método, depois o Claude, com mentoria até virar rotina.</p>
+        <div class="btn-row">
+          <a class="cc-btn cc-btn--cta" href="#conta">Fazer a minha conta</a>
+          <a class="textlink" href="#trilha">Como funciona</a>
+        </div>
+      </div>
+      <div class="countdown" aria-live="polite">
+        <span id="cd-label">Reservas para a turma de 11 e 12/12 encerram em</span>
+        <div class="cd" id="cd"><span><b id="cd-d">16</b><small>dias</small></span><span><b id="cd-h">00</b><small>horas</small></span><span><b id="cd-m">00</b><small>min</small></span></div>
+        <span class="seats">Só 10 a 15 vagas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTADO ATUAL ================= -->
+<section class="sec light rot" aria-labelledby="h-rot">
+  <div class="wrap g">
+    <h2 id="h-rot" class="reveal">Você reconhece a sua rotina aqui?</h2>
+    <div class="rot-body">
+      <figure class="rot-pic zoom reveal" style="--d:.12s"><img class="pic" src="img/reading-a-letter-at-a-portable-desk.jpg" width="1400" height="1050" alt="Pintura do século XVII: um homem lê uma carta numa escrivaninha cheia de documentos lacrados" loading="lazy" style="object-position:72% 40%"></figure>
+      <span class="rot-name reveal">A semana</span>
+      <ul class="rows">
+        <li class="reveal"><b>Minutas e peças</b><span>Recomeçar do zero o que já foi escrito dez vezes.</span></li>
+        <li class="reveal" style="--d:.05s"><b>Pesquisa de jurisprudência</b><span>Horas garimpando decisão para sustentar uma tese.</span></li>
+        <li class="reveal" style="--d:.1s"><b>Resumo de processos</b><span>Ler autos e intimações só para entender onde está.</span></li>
+        <li class="reveal grp" style="--d:.15s"><b>Revisão de contratos</b><span>Cláusula por cláusula, sempre do mesmo jeito.</span></li>
+        <li class="reveal" style="--d:.2s"><b>E-mails e clientes</b><span>Responder, relatar, explicar o andamento.</span></li>
+        <li class="reveal" style="--d:.25s"><b>Revisão de qualidade</b><span>Horas relendo, conferindo e corrigindo antes de mandar para o cliente.</span></li>
+        <li class="reveal grp last" style="--d:.3s"><b>IA testada e largada</b><span>Insatisfeito com o resultado: respostas genéricas e medo de a tese estar errada.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUSTO DE HOJE (calculadora 1) ================= -->
+<section class="sec" id="conta" aria-labelledby="h-conta">
+  <div class="wrap">
+    <div class="g conta-top">
+      <div class="lead">
+        <h2 id="h-conta" class="reveal">Faça a sua conta</h2>
+        <p class="st reveal" style="--d:.06s">Quantas horas da sua semana vão para tarefa que se repete?</p>
+        <p class="reveal" style="--d:.1s">Você sente que o escritório depende de você para tudo? Pense nas atividades que você poderia delegar:</p>
+        <ul class="chips reveal" style="--d:.12s"><li>Peças e minutas</li><li>Pesquisa</li><li>Resumo de processos</li><li>Contratos</li><li>E-mails e andamentos</li><li>Revisão de qualidade</li></ul>
+      </div>
+      <div class="ctrls reveal" style="--d:.1s">
+        <div class="ctl"><div class="ctl-head"><label for="horas">Horas por semana em tarefas que dá para delegar</label><output id="o-horas" for="horas" class="num">10h</output></div><input id="horas" type="range" min="1" max="40" step="1" value="10"></div>
+        <div class="ctl"><div class="ctl-head"><label for="hora">Quanto vale uma hora sua</label><output id="o-hora" for="hora" class="num">R$ 200</output></div><input id="hora" type="range" min="50" max="800" step="10" value="200"></div>
+        <p class="small">Não sabe o valor da sua hora? Divida o faturamento médio do mês pelas horas trabalhadas no mês.</p>
+      </div>
+    </div>
+    <div class="g spec">
+      <div class="a reveal"><span class="v" id="r-ano-h">480h</span><span class="cap">por ano: é quanto essas tarefas levam hoje, ou <span id="r-dias">60 dias úteis inteiros de 8h</span></span></div>
+      <div class="b reveal" style="--d:.1s"><span class="v" id="r-ano">R$ 96.000</span><span class="cap">de custo por ano, ou <b id="r-mes" class="num">R$ 8.660</b> por mês</span></div>
+      <p class="small conta-note">Conta: horas × valor da hora × 4,33 semanas por mês; 48 semanas por ano. Quanto a trilha te devolve aparece junto do investimento, mais abaixo.</p>
+    </div>
+    <div class="g risks">
+      <div class="reveal"><h3>E o risco</h3><p>IA usada sem método, de forma isolada: ela inventa, ela erra e não trabalha para você. Em peça assinada, o erro é seu.</p></div>
+      <div class="reveal" style="--d:.08s"><h3>E a concorrência</h3><p>O colega que já usa IA com método entrega mais rápido, pelo mesmo honorário.</p></div>
+      <div class="reveal" style="--d:.16s"><h3>E a regra</h3><p>A OAB publicou <a href="https://www.oab.org.br/noticia/62704/oab-aprova-recomendacoes-para-uso-de-ia-na-pratica-juridica" target="_blank" rel="noopener">recomendações para o uso de IA na advocacia</a> (nov/2024). O tema já é de agora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFRAME: a escada ================= -->
+<section class="sec light met" aria-labelledby="h-met">
+  <div class="wrap g">
+    <h2 id="h-met" class="reveal">Não é a ferramenta. É o método.</h2>
+    <ol class="stair" id="steps" aria-label="Escada de maturidade em IA, do primeiro ao quinto degrau">
+      <li><span class="ln lo">Primeiro, a pergunta solta.</span><p>Escreve, recebe uma resposta genérica, desconfia.</p></li>
+      <li><span class="ln lo">Depois, o prompt estruturado.</span><p><b>A maioria para aqui</b> e acha que já fez IA.</p></li>
+      <li><span class="ln">Então, o prompt salvo.</span><p>O ganho mora daqui em diante, quando a IA conhece o seu escritório.</p></li>
+      <li><span class="ln">Aí, o agente.</span><p>Uma rotina inteira que roda no seu padrão.</p></li>
+      <li class="top"><span class="ln">Por fim, o processo do escritório.</span><p>Onde a trilha te leva.</p></li>
+    </ol>
+    <div class="g why">
+      <h3 class="reveal">Por que tanta gente testa e larga</h3>
+      <ul>
+        <li class="reveal"><b>Não sabe pedir</b><span>A resposta vem genérica.</span></li>
+        <li class="reveal" style="--d:.06s"><b>Não sabe checar</b><span>Medo de alucinação.</span></li>
+        <li class="reveal" style="--d:.12s"><b>Não sabe proteger</b><span>Medo do sigilo do cliente.</span></li>
+      </ul>
+      <p class="so reveal">Por isso a trilha começa pelo básico e só depois vai ao Claude. Foi assim na Aroeira e na Unimed em 2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTADO FUTURO ================= -->
+<section class="sec dep" aria-labelledby="h-dep">
+  <div class="wrap g">
+    <div class="dep-head">
+      <h2 id="h-dep" class="reveal">O seu escritório digital</h2>
+      <p class="lead reveal" style="--d:.06s">Pronto para trabalhar: a equipe que o advogado solo nunca pôde contratar. Com ela, você vai:</p>
+    </div>
+    <ul class="caps">
+      <li><div class="t reveal"><h3>Produzir peças</h3><p>Primeiro rascunho no seu modelo e no seu tom, pronto para revisar.</p></div><figure class="f1 zoom reveal" style="--d:.1s"><img class="pic" src="img/legal-contract-signature-warm-tones.jpg" width="1400" height="1050" alt="Contrato impresso com uma caneta-tinteiro sobre a linha de assinatura" loading="lazy" style="object-position:45% 50%"></figure></li>
+      <li><div class="t reveal"><h3>Validar teses</h3><p>Testar argumentos, achar contrapontos e checar a fonte antes de assinar.</p></div><figure class="f2 zoom reveal" style="--d:.1s"><img class="pic" src="img/law-books-6.jpg" width="1400" height="1050" alt="Balança da justiça diante de volumes de códigos de processo civil" loading="lazy" style="object-position:55% 70%"></figure></li>
+      <li><div class="t reveal"><h3>Construir documentos</h3><p>Contratos, pareceres e relatórios no padrão visual do escritório.</p></div></li>
+      <li><div class="t reveal"><h3>Consultor sênior em qualquer área do direito</h3><p>Um parceiro para pensar o caso, de qualquer área, a qualquer hora.</p></div><figure class="f3 zoom reveal" style="--d:.1s"><img class="pic" src="img/reading-a-letter-at-a-portable-desk.jpg" width="1400" height="1050" alt="Detalhe de pintura do século XVII com documentos dobrados e um lacre vermelho" loading="lazy" style="object-position:30% 70%"></figure></li>
+      <li><div class="t reveal"><h3>Automatizar o administrativo</h3><p>E-mails, andamentos e organização rodando com menos esforço seu.</p></div></li>
+    </ul>
+    <p class="dep-end st reveal">E você volta a fazer o que só você faz: pensar a estratégia, atender o cliente e decidir.</p>
+  </div>
+</section>
+
+<!-- ================= A TRILHA ================= -->
+<section class="sec light tri" id="trilha" aria-labelledby="h-tri">
+  <div class="wrap g">
+    <h2 id="h-tri" class="reveal">Primeiro o método. Depois o Claude.</h2>
+    <p class="lead reveal" style="--d:.06s">Até virar rotina. São cinco entregas: três na trilha de 15 horas e duas montadas com você, que digitalizam o seu escritório.</p>
+    <div class="deliv">
+      <div class="drow reveal"><span class="w">Sexta · 18h às 22h · presencial</span><h3>Básico</h3><p>Pedir certo, checar a resposta e proteger o sigilo, em qualquer IA.</p><span class="o"><span>Você sai com</span>Seu primeiro assistente rodando numa tarefa real.</span></div>
+      <div class="drow reveal"><span class="w">Sábado · 8h às 18h · presencial</span><h3>Claude</h3><p>Seus modelos viram base da IA, com Projects e Skills.</p><span class="o"><span>Você sai com</span>Seu escritório digital montado no Claude.</span></div>
+      <div class="drow reveal"><span class="w">3h individuais · online</span><h3>Mentorias 1:1</h3><p>1h em dezembro, pausa nas festas para testar, 2h em janeiro.</p><span class="o"><span>Você sai com</span>O Mapa de IA do escritório, com o antes e depois medido.</span></div>
+      <div class="drow keep reveal"><span class="w">Entregável extra · montado com você</span><h3>Claude do escritório</h3><p>Tom, estrutura das peças, modelos e regras de sigilo da casa.</p><span class="o"><span>Você sai com</span>Um Claude que responde como alguém da equipe.</span></div>
+      <div class="drow keep reveal"><span class="w">Entregável extra · montado com você</span><h3>Kit de agentes</h3><p>Agentes para as rotinas mais repetidas, no padrão visual e de escrita.</p><span class="o"><span>Você sai com</span>Documentos com a cara do seu escritório.</span></div>
+    </div>
+    <p class="facts reveal"><b data-count="15" data-suffix="h">15h</b> por advogado, <b data-count="5">5</b> entregas, <b data-count="3" data-suffix="h">3h</b> de mentoria 1:1 e <b data-count="7">7</b> dias de garantia.</p>
+
+    <details class="more reveal"><summary>Quer ver o roteiro hora a hora?</summary><div class="more-in">
+    <div class="tabs" role="tablist" aria-label="Etapas da trilha">
+      <button class="tab" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="true">Básico · sexta</button>
+      <button class="tab" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false">Claude · sábado</button>
+      <button class="tab" role="tab" id="tab-3" aria-controls="pane-3" aria-selected="false">Mentorias</button>
+    </div>
+    <div id="pane-1" role="tabpanel" aria-labelledby="tab-1" class="agenda">
+      <div class="ag"><time>18:00</time><b>Abertura</b><span>Acordos da turma e “o país e o bicho”: por que a IA responde o mais óbvio</span></div>
+      <div class="ag"><time>18:15</time><b>Como a IA pensa</b><span>“Complete a próxima palavra” com frase jurídica e a IA em cinco passos</span></div>
+      <div class="ag"><time>18:40</time><b>Plano de Voo</b><span>As 3 tarefas do seu escritório: a repetitiva, a difícil e a que só você faz</span></div>
+      <div class="ag on"><time>19:00</time><b>O Estagiário</b><span>Prompt como briefing, num resumo de intimação fictícia</span></div>
+      <div class="ag"><time>19:40</time><b>Pausa com lanche</b><span>Conversa livre com a turma</span></div>
+      <div class="ag"><time>20:00</time><b>A Checagem</b><span>Jurisprudência inventada, ciclo da alucinação e como conferir</span></div>
+      <div class="ag"><time>20:30</time><b>Sigilo e ética</b><span>Semáforo do Dado, tipos de plano e as recomendações da OAB</span></div>
+      <div class="ag on"><time>21:00</time><b>Primeiro assistente</b><span>Um assistente salvo para 1 tarefa real do seu escritório</span></div>
+      <div class="ag"><time>21:40</time><b>Fecho</b><span>Compromisso para o sábado: o seu assistente abre o dia de Claude</span></div>
+    </div>
+    <div id="pane-2" role="tabpanel" aria-labelledby="tab-2" class="agenda" hidden>
+      <div class="ag"><time>08:00</time><b>Abertura</b><span>O seu assistente da sexta e o salto do degrau 3 ao 5</span></div>
+      <div class="ag on"><time>09:00</time><b>O Arquivo</b><span>Seus 3 modelos viram documentos que a IA entende. A mesma pergunta, antes e depois</span></div>
+      <div class="ag on"><time>10:30</time><b>O Bibliotecário</b><span>Claude Projects com o acervo e o “manual do escritório”</span></div>
+      <div class="ag"><time>12:00</time><b>Almoço</b><span>Incluso</span></div>
+      <div class="ag on"><time>13:15</time><b>O Associado</b><span>Skills: um procedimento padrão vira rotina reutilizável</span></div>
+      <div class="ag"><time>15:00</time><b>O Revisor</b><span>Checagem cruzada, pedir fonte e conferir, sigilo no Claude</span></div>
+      <div class="ag"><time>16:15</time><b>Demonstração</b><span>Cada advogado mostra o seu Project e a sua Skill funcionando</span></div>
+      <div class="ag"><time>17:30</time><b>Fecho</b><span>Compromisso público e agenda das mentorias</span></div>
+    </div>
+    <div id="pane-3" role="tabpanel" aria-labelledby="tab-3" class="agenda" hidden>
+      <div class="ag on"><time>Dez</time><b>Montagem · 1h</b><span>Levar o Project para o seu acervo real, com a regra de sigilo do escritório</span></div>
+      <div class="ag"><time>Festas</time><b>Pausa</b><span>Testar e organizar: usar, anotar o que travou, arrumar o acervo</span></div>
+      <div class="ag on"><time>Jan</time><b>Rotina · 1h</b><span>Ajustar a Skill com o que o teste mostrou e colocar a segunda rotina para rodar</span></div>
+      <div class="ag on"><time>Jan</time><b>Medição · 1h</b><span>Antes e depois: horas devolvidas por semana e plano dos próximos 90 dias</span></div>
+      <p class="small">As mentorias cabem entre o sábado da turma e 1 mês e meio depois, com no máximo 1h por semana. Em janeiro, os prazos processuais ficam suspensos de 20/12 a 20/01 (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm" target="_blank" rel="noopener">art. 220 do CPC</a>).</p>
+    </div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= COMPARATIVO ================= -->
+<section class="sec" aria-labelledby="h-cmp">
+  <div class="wrap g">
+    <h2 id="h-cmp" class="cmp-h reveal">O que mais existe por aí, e o que muda aqui</h2>
+    <div class="cmp-wrap reveal" style="--d:.08s">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="sr-only">Critério</span></th><th scope="col">Curso gravado de IA para advogados</th><th scope="col">Imersão presencial de IA</th><th scope="col" class="us">AI Foundations</th></tr></thead>
+        <tbody>
+          <tr><td>Feito para o jurídico</td><td class="yes">Sim</td><td class="no">Não</td><td class="us">Sim</td></tr>
+          <tr><td>Presencial, mão na massa</td><td class="no">Não</td><td class="yes">Sim</td><td class="us">Sim</td></tr>
+          <tr><td>Mentoria individual no seu acervo</td><td class="no">Não</td><td class="no">Não</td><td class="us">Sim, 3h</td></tr>
+          <tr><td>Claude a fundo (Projects e Skills)</td><td class="no">Não</td><td class="no">Não</td><td class="us">Sim</td></tr>
+          <tr><td>Medição de antes e depois</td><td class="no">Não</td><td class="no">Não</td><td class="us">Sim</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small cmp-src reveal">Páginas consultadas em nov/2026: 5 cursos gravados de IA para advogados (IAB, StartSe, EBRADI, Bernardo de Azevedo, Contador de Valor) e imersões da <a href="https://pages.startse.com/ia-para-negocios" target="_blank" rel="noopener">StartSe</a> e da <a href="https://lp-proinfo.fia.com.br/imersao-ia" target="_blank" rel="noopener">FIA</a>, voltadas a negócios. “Não” indica que não aparece na oferta.</p>
+  </div>
+</section>
+
+<!-- ================= PROVA ================= -->
+<section class="sec light" aria-labelledby="h-prova">
+  <div class="wrap g">
+    <div class="prova-h">
+      <h2 id="h-prova" class="reveal">O formato já rodou</h2>
+      <p class="st reveal" style="--d:.06s">A turma jurídica é a primeira. Antes dela, a Trilha de IA Unimed Uberlândia, 2026: setor de saúde, mesmo método, letramento antes da prática.</p>
+    </div>
+    <div class="fig">
+      <div class="r reveal"><span class="w">4</span><span class="d">,87</span><span class="c">nota do primeiro letramento, de 5, com 23 avaliações</span></div>
+      <div class="r reveal" style="--d:.06s"><span class="w">4</span><span class="d">,97</span><span class="c">nota do segundo letramento, de 5, com 31 avaliações</span></div>
+      <div class="r reveal" style="--d:.12s"><span class="w">4</span><span class="d">,99</span><span class="c">nota da imersão prática, de 5, com 37 avaliações</span></div>
+      <div class="r reveal" style="--d:.18s"><span class="w">100</span><span class="d"></span><span class="c">de NPS na imersão prática, nenhum detrator</span></div>
+    </div>
+    <div class="prova-pics">
+      <figure class="v reveal"><video src="img/v-grupos.mp4" poster="img/v-grupos.webp" muted loop playsinline autoplay preload="metadata" aria-label="Participantes da trilha Unimed trabalhando em notebooks durante a imersão prática"></video><figcaption>Imersão prática, Trilha de IA Unimed Uberlândia</figcaption></figure>
+      <figure class="p1 zoom reveal" style="--d:.08s"><img class="pic" src="img/medicos-fred-1200.webp" width="610" height="381" alt="Fred Parreira com médicos cooperados num auditório da Unimed Uberlândia" loading="lazy"><figcaption>Encontro com médicos cooperados</figcaption></figure>
+      <figure class="p2 zoom reveal" style="--d:.16s"><img class="pic" src="img/etapa4-1200.webp" width="1200" height="2134" alt="Plateia levantando a mão durante um encontro da trilha Unimed" loading="lazy" style="object-position:50% 60%"><figcaption>Letramento com a plateia</figcaption></figure>
+    </div>
+    <p class="small" style="grid-column:1/-1;margin-top:20px">Entregue por Fred Parreira (Copiloto CrIAtivo). Avaliações de quem respondeu ao fim de cada encontro.</p>
+    <div class="fund reveal">
+      <h3>Por que “turma fundadora”</h3>
+      <p>Ainda não temos um case jurídico medido. Esta turma constrói o primeiro: as horas devolvidas de cada advogado viram a prova da próxima. Por isso o preço é de fundação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUEM CONDUZ ================= -->
+<section class="sec quem" aria-labelledby="h-quem">
+  <div class="wrap g">
+    <h2 id="h-quem" class="reveal">Quem conduz a turma</h2>
+    <div class="who">
+      <div class="facts-side reveal"><span>Uberlândia, MG</span><span>Turma fundadora, dezembro de 2026</span><span>WhatsApp (34) 99177-5536</span></div>
+      <p class="bio reveal"><img src="img/fred.jpg" width="320" height="320" alt="Fred Parreira" loading="lazy"><strong>Fred Parreira</strong>, M.Sc. UFTM, mentor de produto e IA aplicada. <span class="soft">Mestrado em IA aplicada ao Design Thinking, com pesquisa de 101 participantes e 95% de aprovação. Mais de 100 empresas e eventos atendidos com palestras, workshops e treinamentos. Mais de 300 alunos formados, NPS 80.</span></p>
+      <p class="bio reveal" style="--d:.08s"><img src="img/guilherme.jpg" width="320" height="320" alt="Guilherme Paschoal" loading="lazy"><strong>Guilherme Paschoal</strong>, advogado e co-facilitador da trilha. <span class="soft">Advogado que fala a língua da tecnologia. Implementou sistemas de gestão com IA em empresas que todo mundo conhece e no próprio escritório. Criou uma estrutura que fecha contratos sozinha.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJEÇÕES ================= -->
+<section class="sec light" aria-labelledby="h-faq">
+  <div class="wrap g">
+    <div class="faq">
+      <div class="qa reveal"><h2 id="h-faq">Você pode estar pensando...</h2><p class="muted">Seis dúvidas que a gente sempre ouve, com a resposta direta.</p></div>
+      <div class="qa reveal"><h3>“Eu já uso o ChatGPT.”</h3><p>Ótimo: você começa no degrau 2. A trilha leva ao 3, 4 e 5, onde a IA vira rotina do escritório.</p></div>
+      <div class="qa reveal"><h3>“Não tenho tempo.”</h3><p>São 2 dias presenciais, sexta à noite e sábado. Depois, 3 mentorias de 1h: uma em dezembro e duas em janeiro, no recesso, nunca mais de 1h por semana.</p></div>
+      <div class="qa reveal"><h3>“Curso online sai mais barato.”</h3><p>Sai. Num levantamento de cursos gravados de IA para advogados, a média foi de R$ 684, sem 1:1 e sem montar nada no seu acervo. Aqui você sai com a IA rodando no seu escritório.</p></div>
+      <div class="qa reveal"><h3>“E o sigilo do cliente?”</h3><p>É o primeiro bloco do Básico: o Semáforo do Dado, as recomendações da OAB (nov/2024) e exemplos sempre fictícios em aula.</p></div>
+      <div class="qa reveal"><h3>“E se eu não conseguir aplicar?”</h3><p>Para isso existem as 3 mentorias no seu acervo real, com medição de antes e depois. E há garantia de 7 dias.</p></div>
+      <div class="qa reveal"><h3>“O Claude é pago?”</h3><p>É: o plano Pro custa US$ 20 por mês e não está incluído no preço. A gente avisa antes para não ser surpresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÂNCORA ================= -->
+<section class="sec reg" aria-labelledby="h-reg">
+  <div class="wrap g">
+    <h2 id="h-reg" class="reveal">Antes do preço, a régua</h2>
+    <ul class="anchors">
+      <li class="reveal"><b id="a-custo">R$ 8.660 por mês</b><span class="k">O custo de hoje, na sua conta</span><span class="small">Com os números que você colocou lá em cima</span></li>
+      <li class="reveal" style="--d:.06s"><b>De R$&nbsp;3.000 a R$&nbsp;6.800</b><span class="k">Imersões presenciais de IA</span><span class="small">2 dias, sem 1:1 no seu acervo (<a href="https://pages.startse.com/ia-para-negocios" target="_blank" rel="noopener">StartSe</a> e <a href="https://lp-proinfo.fia.com.br/imersao-ia" target="_blank" rel="noopener">FIA</a>)</span></li>
+      <li class="reveal" style="--d:.12s"><b>R$ 3.394</b><span class="k">As 5 entregas, se compradas separadas</span><span class="small">Básico + Claude + 3h de mentoria a R$ 400/h (estimativa nossa)</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= INVESTIMENTO + GANHO (calculadora 2) ================= -->
+<section class="sec light inv" id="investimento" aria-labelledby="h-inv">
+  <div class="wrap g">
+    <h2 id="h-inv" class="offer reveal">Tudo por <span class="p" data-count="1497" data-prefix="R$ " data-thousands="1">R$ 1.497</span> no Pix</h2>
+    <div class="inv-foot">
+      <div class="what reveal">
+        <p><b>Turma fundadora AI Foundations para Advogados.</b> Trilha completa, 15 horas, 5 entregas. Ou R$ 1.797 em até 6x de R$ 299,50 no cartão.</p>
+        <ul class="inc">
+          <li>As 5 entregas: Básico, Claude, 3h de mentoria 1:1, Claude do escritório e kit de agentes</li>
+          <li>Certificado e grupo da turma</li>
+          <li>Não inclui o plano Claude Pro (US$ 20 por mês)</li>
+          <li><b>Garantia de 7 dias.</b> Não fez sentido? Você pede o reembolso.</li>
+        </ul>
+      </div>
+      <div class="cta reveal" style="--d:.08s">
+        <a class="cc-btn cc-btn--cta cc-btn--lg" href="https://wa.me/5534991775536?text=Quero%20reservar%20minha%20vaga%20na%20turma%20fundadora%20AI%20Foundations%20para%20Advogados%20de%2011%20e%2012%2F12" target="_blank" rel="noopener">Reservar minha vaga</a>
+        <span class="small">Reserva pelo WhatsApp, até sexta, 04/12</span>
+      </div>
+    </div>
+    <div class="ganho">
+      <div class="gl reveal">
+        <h3>E quanto a trilha te devolve?</h3>
+        <div class="ctl"><div class="ctl-head"><label for="corte">Quanto dessas horas a IA assume, com método</label><output id="o-corte" for="corte" class="num">20%</output></div><input id="corte" type="range" min="10" max="60" step="5" value="20"></div>
+        <p class="small">Começa em 20%, uma estimativa conservadora. Usa as suas <b id="u-horas">10h</b> por semana e a sua hora de <b id="u-hora">R$ 200</b>.</p>
+      </div>
+      <div class="gr reveal" style="--d:.08s">
+        <div class="big"><span class="v" id="g-ano-h">96h</span><span>de tempo ganho por ano, ou <span id="g-dias">12 dias úteis inteiros de 8h</span></span></div>
+        <div class="rws">
+          <div><span>Horas ganhas por semana</span><b id="g-sem">2h</b></div>
+          <div><span>Valor devolvido por mês</span><b id="g-mes">R$ 1.732</b></div>
+          <div class="hi"><span>A trilha se paga em</span><b id="g-pay">3,7 semanas</b></div>
+          <div><span>Em 1 ano, o tempo ganho vale</span><b id="g-roi">13x o investimento</b></div>
+        </div>
+        <p class="small">O “se paga em” usa os R$ 1.497 à vista. Na última mentoria, a gente mede o ganho real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POR QUE AGORA ================= -->
+<section class="sec agora" aria-labelledby="h-agora">
+  <div class="wrap g">
+    <div class="l">
+      <h2 id="h-agora" class="reveal">Poucas vagas, data marcada</h2>
+      <p class="date reveal" style="--d:.06s">11 e 12 de dezembro</p>
+      <p class="reveal" style="--d:.1s">Sexta, 18h às 22h · Sábado, 8h às 18h. Reservas até sexta, 04/12.</p>
+    </div>
+    <ul class="r">
+      <li class="reveal"><b>10 a 15 vagas</b><span class="muted">Para caber 1:1 de verdade.</span></li>
+      <li class="reveal" style="--d:.06s"><b>Presencial em Uberlândia</b><span class="muted">Local a definir.</span></li>
+      <li class="reveal" style="--d:.12s"><b>Janeiro no recesso, a seu favor</b><span class="muted">Agenda leve para organizar.</span></li>
+      <li class="reveal" style="--d:.18s"><span class="small">Se a turma não atingir o mínimo de reservas, você recebe o reembolso integral.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PRÓXIMO PASSO ================= -->
+<section class="sec light fecho" aria-labelledby="h-fecho">
+  <div class="wrap">
+    <h2 id="h-fecho" class="reveal">Bora começar?</h2>
+    <ol class="next" aria-label="O próximo passo leva 5 minutos">
+      <li class="reveal"><b>Reserve até 04/12</b><span>Turma de 11 e 12 de dezembro.</span></li>
+      <li class="reveal" style="--d:.06s"><b>Garanta a vaga</b><span>R$ 1.497 no Pix ou R$ 1.797 em até 6x.</span></li>
+      <li class="reveal" style="--d:.12s"><b>Faça o pré-trabalho</b><span>Diagnóstico rápido, Claude Pro ativo e 3 modelos anonimizados.</span></li>
+    </ol>
+    <div class="fecho-foot">
+      <p class="reveal">O próximo passo leva 5 minutos.</p>
+      <div class="act reveal" style="--d:.06s">
+        <span class="fone">WhatsApp: <span id="fone">(34) 99177-5536</span></span>
+        <button type="button" id="copy">Copiar número</button>
+        <a class="cc-btn cc-btn--cta cc-btn--lg" href="https://wa.me/5534991775536?text=Quero%20reservar%20minha%20vaga%20na%20turma%20fundadora%20AI%20Foundations%20para%20Advogados%20de%2011%20e%2012%2F12" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVACIDADE E TERMOS ================= -->
+<section class="legal-s" aria-labelledby="h-legal">
+  <div class="wrap g">
+    <h2 id="h-legal">Privacidade e termos desta página</h2>
+    <div class="legal">
+      <details id="privacidade"><summary>Aviso de privacidade</summary><div class="body">
+        <p>Este aviso detalha esta página e complementa a <a href="https://fredparreira.me/privacidade/">política de privacidade geral de fredparreira.me</a>.</p>
+        <p><b>Quem é o responsável.</b> Fred Parreira, em parceria com Guilherme Paschoal, organizadores da trilha AI Foundations para Advogados, em Uberlândia, MG. Contato: WhatsApp (34) 99177-5536.</p>
+        <p><b>O que esta página coleta.</b> Nenhum dado pessoal. As calculadoras rodam só no seu navegador: os números que você coloca não são enviados nem guardados por nós. A página não tem formulário de cadastro nem pixel de anúncio.</p>
+        <p><b>Terceiros envolvidos.</b> A página é hospedada no claude.ai e carrega fontes do Google Fonts. Esses serviços podem registrar dados técnicos de acesso, como endereço IP e navegador, conforme as políticas de privacidade deles.</p>
+        <p><b>Quando você fala com a gente.</b> Se você nos chamar pelo WhatsApp, usamos seu nome, telefone e o que você nos contar só para responder, reservar sua vaga, emitir a cobrança e organizar a turma e as mentorias. Não vendemos nem compartilhamos esses dados com terceiros para marketing.</p>
+        <p><b>Seus direitos.</b> Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados, ou retirar o seu consentimento, a qualquer momento, pelo mesmo WhatsApp.</p>
+        <p><b>Durante a trilha.</b> Os exercícios usam exemplos fictícios ou anonimizados. Não traga dados reais de clientes para a sala nem para as mentorias sem antes anonimizá-los.</p>
+        <p>Última atualização: novembro de 2026.</p>
+      </div></details>
+      <details id="termos"><summary>Termos de uso</summary><div class="body">
+        <p><b>Finalidade da página.</b> Esta página apresenta a turma fundadora da trilha AI Foundations para Advogados. Ao usá-la, você concorda com estes termos.</p>
+        <ul>
+          <li><b>Calculadoras são estimativas.</b> Os resultados dependem dos números que você coloca e de premissas declaradas na própria página. Não são promessa de economia, de faturamento ou de resultado.</li>
+          <li><b>Preços, datas e vagas.</b> Valem para a turma fundadora de 11 e 12 de dezembro de 2026 e podem mudar sem aviso até a reserva ser confirmada. Se a turma não atingir o mínimo de reservas, você recebe o reembolso integral.</li>
+          <li><b>Garantia.</b> Você pode pedir o reembolso integral em até 7 dias após o pagamento, pelo WhatsApp.</li>
+          <li><b>O que não está incluído.</b> O plano Claude Pro (US$ 20 por mês) é contratado e pago por você, direto com a Anthropic.</li>
+          <li><b>Uso profissional da IA.</b> A trilha ensina método. A revisão e a responsabilidade pelas peças, pareceres e orientações que você produzir com IA continuam sendo suas, nos termos do Estatuto da Advocacia e das recomendações da OAB.</li>
+          <li><b>Marcas.</b> Claude é marca da Anthropic. ChatGPT é marca da OpenAI. Esta trilha é independente e não tem vínculo com essas empresas. Unimed, Aroeira, StartSe e FIA são citadas apenas como referência.</li>
+          <li><b>Conteúdo.</b> Textos, roteiros e materiais desta página e da trilha são dos organizadores. Não reproduza sem autorização.</li>
+        </ul>
+        <p>Dúvidas sobre estes termos: WhatsApp (34) 99177-5536. Última atualização: novembro de 2026.</p>
+      </div></details>
+    </div>
+    <div class="signoff">
+      <p class="small">AI Foundations para Advogados · Fred Parreira &amp; Guilherme Paschoal · Uberlândia, MG · Turma fundadora, 11 e 12 de dezembro de 2026 · <a href="https://www.fredparreira.me" target="_blank" rel="noopener">www.fredparreira.me</a> · @fredparreira.me · <a href="#privacidade">Privacidade</a> · <a href="#termos">Termos de uso</a></p>
+      <p class="small">Imagens: “Law Books 6”, de Vdollero, CC BY-SA 4.0; “Legal Contract &amp; Signature”, de Blogtrepreneur, CC BY 2.0; leitura de documentos, de Adriaen van Ostade, foto CC BY 2.0; todas via Wikimedia Commons, em preto e branco. Fotos e vídeo da Trilha de IA Unimed Uberlândia: acervo Copiloto crIAtivo.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--ccs:footer-->
+<footer class="ccs-footer">
+  <div class="ccs-f-top">
+    <div class="ccs-f-main">
+      <p class="ccs-f-invite">Uma vaga na turma fundadora?</p>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536" data-wa="Quero reservar minha vaga na turma fundadora AI Foundations para Advogados de 11 e 12/12">Fale com a gente</a>
+    </div>
+    <div class="ccs-f-links">
+      <a href="/entrar/">Área do participante</a>
+      <a href="/case-unimed/">Case Unimed</a>
+      <a href="/case-aroeira/">Case Aroeira</a>
+      <a href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">LinkedIn Fred Parreira</a>
+      <a href="mailto:fred@fredparreira.me">fred@fredparreira.me</a>
+    </div>
+  </div>
+  <div class="ccs-f-legal">
+    <span>Copiloto crIAtivo, um produto de Fred Parreira · Uberlândia, MG · © 2026</span>
+    <a href="https://fredparreira.me/privacidade/">Política de privacidade</a>
+  </div>
+  <div class="ccs-f-mark" aria-hidden="true"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="" width="2776" height="606" loading="lazy"></div>
+  <p class="ccs-f-dbl">Created By DBL Labs</p>
+</footer>
+<!--/ccs:footer-->
+
+<script>
+const PRECO = 1497;
+const $ = (id) => document.getElementById(id);
+const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const nf = (n, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setText(id, t) { const el = $(id); if (!el || el.textContent === t) return; el.textContent = t; if (!reduce) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); } }
+
+/* calculadora 1: custo de hoje */
+function calcHoje() {
+  const h = +$("horas").value, v = +$("hora").value;
+  setText("o-horas", h + "h"); setText("o-hora", brl(v));
+  const anoH = h * 48, mes = h * v * 4.33, ano = h * v * 48;
+  setText("r-ano-h", nf(anoH, 0) + "h");
+  setText("r-dias", nf(anoH / 8, 0) + " dias úteis inteiros de 8h");
+  setText("r-mes", brl(mes)); setText("r-ano", brl(ano));
+  setText("a-custo", brl(mes) + " por mês");
+  setText("u-horas", h + "h"); setText("u-hora", brl(v));
+  calcGanho();
+}
+/* calculadora 2: o que a trilha devolve */
+function calcGanho() {
+  const h = +$("horas").value, v = +$("hora").value, c = +$("corte").value;
+  setText("o-corte", c + "%");
+  const semH = h * c / 100, semR = semH * v, anoH = semH * 48;
+  setText("g-ano-h", nf(anoH, 0) + "h");
+  setText("g-dias", nf(anoH / 8, 0) + " dias úteis inteiros de 8h");
+  setText("g-sem", nf(semH) + "h");
+  setText("g-mes", brl(semR * 4.33));
+  setText("g-pay", semR > 0 ? nf(PRECO / semR) + " semanas" : "-");
+  setText("g-roi", semR > 0 ? nf(semR * 48 / PRECO, 0) + "x o investimento" : "-");
+}
+["horas", "hora"].forEach((id) => $(id).addEventListener("input", calcHoje));
+$("corte").addEventListener("input", calcGanho);
+calcHoje();
+
+/* abas */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function pick(t) { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; }); }
+tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t)); t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); });
+
+/* contagem regressiva até o prazo de reserva (horário de Brasília) */
+const PRAZOS = [{ fim: new Date("2026-12-04T23:59:59-03:00"), txt: "Reservas para a turma de 11 e 12/12 encerram em" }];
+function tick() {
+  const agora = new Date(); const p = PRAZOS.find((x) => x.fim > agora);
+  if (!p) { $("cd-label").textContent = "Reservas encerradas: fale com a gente sobre a próxima turma."; $("cd").hidden = true; return; }
+  $("cd-label").textContent = p.txt;
+  const ms = p.fim - agora, d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  $("cd-d").textContent = d; $("cd-h").textContent = String(h).padStart(2, "0"); $("cd-m").textContent = String(m).padStart(2, "0");
+}
+tick(); setInterval(tick, 30000);
+
+/* animações: entrada das seções, contadores e escada (a página fica completa sem elas) */
+function countUp(el) {
+  const alvo = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "", mil = el.dataset.thousands;
+  const fmt = (n) => pre + (mil ? Math.round(n).toLocaleString("pt-BR") : Math.round(n)) + suf;
+  const t0 = performance.now(), dur = 1100;
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in");
+    if (el.dataset.count) countUp(el);
+    el.querySelectorAll && el.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(el);
+  }), { rootMargin: "0px 0px 12% 0px", threshold: 0 });
+  document.querySelectorAll(".reveal, #steps").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top > innerHeight) io.observe(el); });
+}
+
+/* barra de leitura */
+const bar = $("readbar");
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* copiar número */
+$("copy").addEventListener("click", async () => {
+  const b = $("copy");
+  try { await navigator.clipboard.writeText("+55 34 99177-5536"); b.textContent = "Número copiado"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("fone")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Selecionado: copie com Ctrl+C"; }
+  setTimeout(() => (b.textContent = "Copiar número"), 2500);
+});
+/* links do rodapé abrem o aviso de privacidade e os termos */
+document.querySelectorAll('a[href="#privacidade"], a[href="#termos"]').forEach((a) => a.addEventListener("click", () => { const d = $(a.getAttribute("href").slice(1)); if (d) d.open = true; }));
+</script>
+<script>
+/* hero: o quadro do meio passa as fotos enquanto a frase fica parada (só no desktop, sem movimento reduzido) */
+(function () {
+  const pin = document.querySelector(".hero-pin"), track = document.getElementById("reel");
+  if (!pin || !track) return;
+  const wide = matchMedia("(min-width:1001px)");
+  function move() {
+    if (reduce || !wide.matches) { track.style.transform = ""; return; }
+    const total = pin.offsetHeight - innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / total)) : 0;
+    const step = track.children[0].offsetHeight;
+    track.style.transform = "translateY(" + (-p * (track.children.length - 1) * step).toFixed(1) + "px)";
+  }
+  addEventListener("scroll", move, { passive: true }); addEventListener("resize", move); move();
+})();
+/* vídeo da prova: sem reprodução automática para quem pediu menos movimento */
+if (reduce) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+</script>
+<script src="/assets/cc/site.js" defer></script>
+</body>
+</html>

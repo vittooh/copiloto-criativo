@@ -1,0 +1,36 @@
+# Site proprio do Copiloto crIAtivo (projeto Cloudflare Pages ainda NAO criado).
+# Os bancos D1 sao OS MESMOS do projeto fredparreira: os dados nao migram, o binding e compartilhado.
+# Para testar local: npx wrangler pages dev public --port <N> --persist-to <pasta-local>
+# NUNCA use --remote em testes: grava no banco de producao.
+name = "copiloto-criativo"
+pages_build_output_dir = "public"
+compatibility_date = "2026-10-01"
+
+[[kv_namespaces]]
+binding = "QR"
+id = "54380a240e5e451f96f740ae654d2081"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cides-ia"
+database_id = "82daa0b9-377d-4c3b-aba4-88b08b63f208"
+
+[[d1_databases]]
+binding = "GAME"
+database_name = "copiloto-gamificacao"
+database_id = "d971a0c0-e2cd-487c-91e5-96dded072f86"
+
+[[d1_databases]]
+binding = "AROEIRA"
+database_name = "aroeira-copiloto"
+database_id = "710fa18b-e7cd-4cb1-b097-74a4b06c1755"
+
+[[d1_databases]]
+binding = "GUIA_AROEIRA"
+database_name = "guia-aroeira"
+database_id = "2abbc62a-5416-4a91-94b9-aff6cfa88ff7"
+
+[[d1_databases]]
+binding = "ACIUB"
+database_name = "aciub-ia"
+database_id = "45df148a-afed-460c-9fa6-0f8caf487d25"

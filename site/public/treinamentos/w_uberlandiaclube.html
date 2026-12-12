@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompts de Bolso · Uberlândia Clube · Copiloto crIAtivo</title>
+<meta name="description" content="21 prompts prontos para o seu negócio, do Workshop básico de IA do Uberlândia Clube. Responda 4 perguntas e os prompts se ajustam ao seu papel, segmento e dor.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Prompts de Bolso · 21 prompts prontos para o seu negócio">
+<meta property="og:description" content="Material do Workshop básico de IA · Uberlândia Clube · Copiloto crIAtivo · Fred Parreira">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/assets/cc/site.css">
+<style>
+/* Prompts de Bolso · página-brinde do workshop. Mesma direção da home ("a frase é o layout"):
+   cada seção é uma frase com a prova ao lado. Preto primeiro; o lime marca a ação.
+   Os valores depois da vírgula em var() só valem quando a página é baixada para uso offline. */
+:root{
+  --bg:var(--cc-color-surface-0,#000);--surface:var(--cc-color-surface-1,#0D0D0D);--surface-2:var(--cc-color-surface-2,#1A1A1A);--border:var(--cc-color-surface-border,#262626);
+  --ink:var(--cc-color-text-1,#fff);--muted:var(--cc-color-text-2,#B3B3B3);--accent:var(--cc-color-brand-lime,#DCFF00);--on-accent:#000;
+  --p-persona:var(--cc-color-brand-lime,#DCFF00);--p-tarefa:var(--cc-color-feedback-machine,#11BBD4);--p-contexto:var(--cc-color-brand-warm,#E7DCC5);--p-formato:#B3B3B3;
+  --red:var(--cc-color-feedback-error,#FF00E0);--green:var(--cc-color-feedback-success,#00FF84);--yellow:#FFD500;
+  --display:'Exo 2',system-ui,-apple-system,'Segoe UI',sans-serif;--text:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --m:clamp(16px,2.2vw,32px);--gap:24px;--sec:clamp(96px,10vw,160px);
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--text);font-size:18px;line-height:1.55;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+h3{font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+p{margin:0}
+main p{max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--m)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.sec{padding-block:var(--sec)}
+.light{background:#fff;color:#000;--ink:#000;--muted:#4D4D4D;--surface:#F2F2F2;--surface-2:#E6E6E6;--border:#D0D0D0;color-scheme:light}
+.lead{font-size:20px;line-height:1.5}
+.small{font-size:15px;color:var(--muted);line-height:1.5}
+.pic{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.top img{height:30px;width:auto}
+.top span{font-size:15px;color:var(--muted)}
+
+/* hero: a frase com a mesa no meio */
+.hero{padding-block:clamp(48px,8vh,96px) clamp(80px,9vw,140px)}
+.hl{font-size:clamp(42px,8.2vw,132px);font-weight:800;line-height:.98;letter-spacing:-.045em;display:grid;gap:.08em}
+.hl .l2{display:flex;align-items:center;gap:.22em}
+.strip{flex:1;min-width:2em;height:.8em;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.hero-say{margin-top:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:24px;align-items:end}
+.hero-say .lead{grid-column:1/7}
+.hero-say .go{grid-column:9/13;justify-self:end;display:grid;gap:10px;justify-items:end;text-align:right}
+@media (max-width:900px){
+  .hl{font-size:clamp(38px,11vw,84px)}
+  .hl .l2{flex-direction:column;align-items:stretch;gap:.14em}
+  .strip{flex:none;height:auto;aspect-ratio:2/1}
+  .hero-say .lead,.hero-say .go{grid-column:1/-1}
+  .hero-say .go{justify-self:start;justify-items:start;text-align:left}
+}
+
+/* o que levar: frase à esquerda, lista à direita, foto embaixo */
+.take h2{grid-column:1/6;align-self:start}
+.take ul{grid-column:7/13;grid-row:1/3;list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.take li{display:grid;gap:8px}
+.take li p{color:var(--muted)}
+.take figure{grid-column:1/6;grid-row:2;align-self:start;aspect-ratio:4/5;overflow:hidden;margin-top:48px;max-width:420px}
+@media (max-width:900px){.take h2,.take ul,.take figure{grid-column:1/-1}.take ul{margin-top:40px}.take figure{grid-row:auto;width:62%;justify-self:end}}
+
+/* perguntas */
+.quiz-head{grid-column:1/6;align-self:start;display:grid;gap:24px;position:sticky;top:32px}
+.quiz-h{grid-column:1/-1;margin-bottom:48px}
+#quiz{grid-column:7/13;display:flex;flex-direction:column;gap:40px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+legend{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2;margin-bottom:14px;padding:0}
+legend [data-step]{color:var(--muted);font-weight:600}
+legend [data-step]::after{content:" · "}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-size:16px;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.chip span:hover{background:#2A2A2A;transform:translateY(-1px)}
+.chip input:checked+span{background:var(--ink);color:#000;font-weight:600}
+.chip input:checked+span::before{content:"";width:8px;height:8px;border-radius:50%;background:#000;margin-right:8px}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+label.field{display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--muted)}
+input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;width:100%}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:2px}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border:0;border-radius:8px;font:700 16px var(--display);text-decoration:none;cursor:pointer;transition:transform .18s,background .18s,color .18s,box-shadow .18s}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn--cta{background:var(--accent);color:#000;font-weight:800;font-size:17px;padding:16px 26px;box-shadow:4px 4px 0 #000} /* taste-skill-ignore: stamp da CTA, exigida pelo DS */
+.btn--cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000} /* taste-skill-ignore */
+.btn--cta:active{transform:none;box-shadow:none}
+.btn--outline{background:var(--surface-2);color:var(--ink)}
+.btn--outline:hover{background:var(--ink);color:#000}
+.btn--ghost{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:5px;padding-inline:4px}
+.btn--dark{background:#000;color:#fff}
+.btn--dark:hover{background:#262626}
+@media (max-width:900px){.quiz-head,#quiz{grid-column:1/-1}.quiz-head{position:static}#quiz{margin-top:48px}}
+
+/* resultado */
+.res-head{grid-column:1/-1;display:grid;gap:16px}
+#resTitle{font-size:clamp(22px,4vw,60px)}
+#summary{font-size:16px;color:var(--muted)}
+#resTitle::first-letter{text-transform:uppercase}
+.anat-intro{grid-column:1/7;display:grid;gap:16px;align-content:start;margin-top:64px}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px 20px}
+.lbl{font-family:var(--display);font-weight:700;font-size:15px;line-height:1.4;color:var(--pc,currentColor);display:inline-flex;align-items:center;gap:8px}
+.lbl::before{content:"";width:12px;height:12px;border-radius:2px;background:currentColor}
+.lbl--persona{color:var(--p-persona)}.lbl--tarefa{color:var(--p-tarefa)}.lbl--contexto{color:var(--p-contexto)}.lbl--formato{color:var(--p-formato)}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:700 16px var(--display);background:none;border:0;color:var(--ink);padding:0;min-height:44px;justify-self:start}
+.switch .track{width:44px;height:24px;border-radius:999px;background:var(--surface-2);position:relative;transition:background .18s}
+.switch .track::after{content:'';position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:left .18s,background .18s}
+.switch[aria-pressed=true] .track{background:var(--accent)}
+.switch[aria-pressed=true] .track::after{left:24px;background:#000}
+.switch:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.guard{grid-column:8/13;display:grid;gap:14px;align-content:start;margin-top:64px;background:var(--surface);border-radius:4px;padding:24px}
+.guard h3{font-size:22px}
+.guard ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.guard li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;font-size:16px}
+.tag{font-family:var(--display);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.tag--r{color:var(--red)}.tag--y{color:var(--yellow)}.tag--g{color:var(--green)}
+@media (max-width:900px){.res-head,.anat-intro,.guard{grid-column:1/-1}.guard{margin-top:32px}}
+
+/* lista de prompts (gerada pelo script) */
+#list{grid-column:1/-1;display:grid;gap:clamp(72px,7vw,112px);margin-top:clamp(72px,7vw,112px)}
+.block{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:16px;align-items:start}
+.block-head{grid-column:1/5;display:grid;gap:12px;align-content:start;position:sticky;top:24px}
+.block-head h2{font-size:clamp(28px,2.8vw,44px)}
+.block-note{font-size:15px;color:var(--muted)}
+.badge{justify-self:start;font:700 15px var(--display);background:var(--ink);color:#000;padding:4px 10px;border-radius:4px}
+.block-items{grid-column:5/13;display:grid;gap:16px}
+.prompt{background:var(--surface);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:background .18s}
+.prompt:hover{background:#141414}
+.prompt-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+@media (max-width:600px){.prompt-top{flex-direction:column;gap:4px}}
+.prompt h3{font-size:22px}
+.num{font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptext{margin:0;font-size:16px;line-height:1.6;color:#E6E6E6;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+.ptext mark{background:transparent;color:var(--accent);font-weight:600}
+.part{display:block}
+.part .lbl{display:none;margin-bottom:4px}
+.anat .ptext{gap:14px}
+.anat .part{padding-left:14px;border-left:3px solid var(--pc)}
+.anat .part .lbl{display:inline-flex}
+.part--persona{--pc:var(--p-persona)}.part--tarefa{--pc:var(--p-tarefa)}.part--contexto{--pc:var(--p-contexto)}.part--formato{--pc:var(--p-formato)}
+.anat-note{display:none;font-size:15px;color:var(--muted)}
+.anat .anat-note{display:block}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.copy,.mini{font:600 15px var(--text);background:var(--surface-2);color:var(--ink);border:0;border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer;transition:background .18s,color .18s}
+.copy:hover,.mini:hover{background:#333}
+.copy:focus-visible,.mini:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.copy{background:var(--ink);color:#000}
+.copy:hover{background:#D9D9D9}
+.copy.ok{background:var(--accent);color:#000}
+.mini[aria-pressed=true]{background:var(--ink);color:#000}
+.dl{grid-column:5/13;display:flex;flex-wrap:wrap;gap:12px;margin-top:56px}
+@media (max-width:900px){.block-head,.block-items,.dl{grid-column:1/-1}.block-head{position:static}.dl{margin-top:40px}}
+
+/* a última pergunta (fundo claro) */
+.hook-h{grid-column:1/-1;margin-bottom:48px}
+.hook-head{grid-column:1/6;display:grid;gap:24px;align-content:start}
+.hook-head figure{aspect-ratio:4/5;overflow:hidden;max-width:420px;margin-top:16px}
+.hook-body{grid-column:7/13;display:grid;gap:28px}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tcard{background:var(--surface);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;cursor:pointer;transition:background .18s,box-shadow .18s}
+.tcard.on{background:#000;color:#fff;--muted:#B3B3B3}
+.tcard.on textarea{background:#1A1A1A;color:#fff;border-color:#333}
+.tcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px}
+.tnum{font:700 15px var(--display);color:var(--muted)}
+.tcard h3{font-size:22px}
+.tcard p{font-size:16px;color:var(--muted)}
+.tcard .tag-ia{font:700 16px var(--display)}
+.pick{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:700 16px var(--display)}
+.pick input{width:22px;height:22px;accent-color:var(--accent);margin:0}
+.light .pick input{accent-color:#000}
+.pick input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.chosen{display:none;font:700 15px var(--display);background:var(--accent);color:#000;padding:2px 10px;border-radius:4px}
+.tcard.on .chosen{display:block}
+.sel{user-select:all;font-weight:700}
+.hook-body small{font-size:15px;color:var(--muted)}
+@media (max-width:900px){.hook-head,.hook-body{grid-column:1/-1}.hook-body{margin-top:40px}.tasks{grid-template-columns:1fr}}
+
+/* para seguir junto */
+.prod-head{grid-column:1/8;display:grid;gap:24px}
+.prod-pic{grid-column:9/13;grid-row:1/3;aspect-ratio:4/5;overflow:hidden;align-self:start}
+.nums{grid-column:1/8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--gap);margin-top:56px}
+.nums div{display:grid;gap:4px}
+.nums b{font:800 clamp(44px,5vw,80px)/1 var(--display);letter-spacing:-.04em}
+.nums span{font-size:16px;color:var(--muted)}
+.offers{grid-column:1/-1;list-style:none;margin:clamp(80px,8vw,128px) 0 0;padding:0;display:grid;gap:0}
+.offers li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-block:24px;align-items:baseline}
+.offers .n{grid-column:1/4;font-size:16px;color:var(--muted)}
+.offers h3{grid-column:4/8;font-size:clamp(22px,2vw,30px)}
+.offers p{grid-column:8/13;font-size:16px;color:var(--muted)}
+.offers li.star h3{font-size:clamp(26px,2.6vw,40px)}
+.prod-foot{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:24px;margin-top:56px;align-items:end}
+.prod-foot .small{grid-column:1/7}
+.ctas{grid-column:8/13;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:flex-end}
+@media (max-width:900px){
+  .prod-head,.nums,.prod-pic{grid-column:1/-1}.prod-pic{grid-row:auto;width:62%;justify-self:end;margin-top:40px}
+  .offers li{grid-template-columns:1fr;gap:6px}.offers .n,.offers h3,.offers p{grid-column:1/-1}
+  .prod-foot .small,.ctas{grid-column:1/-1}.ctas{justify-content:flex-start}
+}
+.credits{padding-block:32px;font-size:15px;color:var(--muted);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px var(--gap)}
+@media (max-width:900px){.credits{grid-template-columns:1fr}}
+.quiz-pic{aspect-ratio:3/2;overflow:hidden;margin-top:24px}
+
+/* movimento: entrada por partes, só com script e sem movimento reduzido */
+.rv.on{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:.001;transform:translateY(26px)}to{opacity:1;transform:none}}
+.prompt.on{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/" aria-label="Copiloto crIAtivo, início"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="137" height="30" alt="Copiloto crIAtivo"></a>
+  <span>Workshop básico de IA · Uberlândia Clube</span>
+</header>
+
+<main>
+  <section class="wrap hero ws" aria-labelledby="h-ws">
+    <h1 id="h-ws" class="hl"><span>A IA que já está</span><span class="l2"><span class="strip" aria-hidden="true"><img class="pic drift" src="img/coffee-desk-laptop-notebook-24244320481.jpg" width="1400" height="933" alt=""></span><span>na sua mesa.</span></span></h1>
+    <div class="hero-say">
+      <p class="lead">Em 2 horas no Uberlândia Clube, a gente tirou o mistério da IA e colocou a mão na massa no ChatGPT: como ela pensa, como pedir do jeito certo, como pesquisar com fonte e onde tomar cuidado. Esta página é o que você leva para casa, em outubro de 2026.</p>
+      <div class="go"><a class="btn btn--cta" href="#quiz">Montar meus 21 prompts</a><span class="small">4 perguntas rápidas, menos de 1 minuto</span></div>
+    </div>
+  </section>
+
+  <section class="sec light take" aria-labelledby="h-take">
+    <div class="wrap g">
+      <h2 id="h-take" class="rv">O que fica do workshop</h2>
+      <ul>
+        <li class="rv"><h3>A IA prevê, não sabe.</h3><p>Ela calcula a próxima palavra mais provável. Contexto forte gera resposta boa. Pergunta vaga gera chute.</p></li>
+        <li class="rv" style="--d:.06s"><h3>A resposta é o espelho da pergunta.</h3><p>Persona, tarefa, contexto e formato. Os 21 prompts abaixo seguem essa anatomia.</p></li>
+        <li class="rv" style="--d:.12s"><h3>Dado de pessoa não vai.</h3><p>CPF, senha, dados bancários e de clientes ficam fora. Na dúvida: se vazasse hoje, quem seria prejudicado?</p></li>
+        <li class="rv" style="--d:.18s"><h3>Comece por uma tarefa.</h3><p>Use a IA na mesma tarefa 10 vezes. A primeira fica ruim, a décima fica melhor do que era antes.</p></li>
+      </ul>
+      <figure class="rv"><img class="pic" src="img/centro-uberlandia-brasil.jpg" width="1400" height="1050" alt="Centro de Uberlândia à noite, com a torre de TV iluminada" loading="lazy" style="object-position:30% 50%"><figcaption>Uberlândia, onde os prompts abaixo se passam</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-quiz">
+    <div class="wrap g">
+      <h2 id="h-quiz" class="quiz-h rv">21 prompts prontos para o seu negócio</h2>
+      <div class="quiz-head">
+        <p class="lead rv" style="--d:.06s">Responda 4 perguntas rápidas. Os prompts se ajustam ao seu papel, ao seu segmento e à dor que mais aperta hoje. Depois é só copiar e colar no ChatGPT.</p>
+        <figure class="quiz-pic rv" style="--d:.1s"><img class="pic" src="img/uberlandia-brazil.jpg" width="1400" height="1050" alt="Prédios de Uberlândia sob um céu carregado, vistos de um terraço" loading="lazy"><figcaption>O contexto dos prompts já vem com “em Uberlândia (MG)”</figcaption></figure>
+        <b id="uid" hidden></b>
+      </div>
+      <form id="quiz" autocomplete="off">
+        <fieldset id="fs-role">
+          <legend><span data-step>pergunta 1</span>Qual é o seu papel?</legend>
+          <div class="chips" id="role"></div>
+        </fieldset>
+        <fieldset id="fs-seg">
+          <legend><span data-step>pergunta 2</span>Qual é o segmento?</legend>
+          <div class="chips" id="seg"></div>
+        </fieldset>
+        <fieldset id="fs-size">
+          <legend><span data-step>pergunta 3</span><span id="sizeQ">Quantas pessoas trabalham na empresa?</span></legend>
+          <div class="chips" id="size"></div>
+        </fieldset>
+        <fieldset id="fs-pain">
+          <legend><span data-step>pergunta 4</span>Onde o calo mais aperta hoje?</legend>
+          <div class="chips" id="pain"></div>
+        </fieldset>
+        <label class="field" for="what" id="whatWrap">Opcional: o que a empresa vende ou faz, em uma frase
+          <input type="text" id="what" placeholder="ex.: loja de calçados femininos no centro de Uberlândia">
+        </label>
+        <div><button type="button" class="btn btn--cta" id="go">Ver meus prompts</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="resTitle">
+    <div class="wrap g">
+      <div class="status res-head" id="prompts" aria-live="polite">
+        <p id="summary"></p>
+        <h2 id="resTitle">Seus 21 prompts</h2>
+        <p class="small">Tudo entre colchetes, em destaque, é para você trocar pelo seu caso. Quanto mais contexto, melhor a resposta.</p>
+      </div>
+      <div class="anat-intro">
+        <h3>A anatomia de um bom pedido</h3>
+        <p>Quase todo prompt aqui tem 4 partes. Ligue a anatomia para ver cada uma separada, e desligue para voltar ao texto corrido.</p>
+        <div class="legend-row">
+          <span class="lbl lbl--persona">persona: quem a IA deve ser</span>
+          <span class="lbl lbl--tarefa">tarefa: o que fazer</span>
+          <span class="lbl lbl--contexto">contexto: o seu cenário</span>
+          <span class="lbl lbl--formato">formato: como entregar</span>
+        </div>
+        <button type="button" class="switch" id="anatAll" aria-pressed="false"><span class="track" aria-hidden="true"></span>Mostrar a anatomia em todos</button>
+      </div>
+      <aside class="guard" aria-labelledby="h-guard">
+        <h3 id="h-guard">Antes de colar qualquer coisa</h3>
+        <ul>
+          <li><span class="tag tag--r">Vermelho</span><span>CPF, senha, dados bancários, nome e telefone de cliente: não vai em nenhuma IA.</span></li>
+          <li><span class="tag tag--y">Amarelo</span><span>Números e documentos da empresa sem identificar ninguém: só com o treino desligado (Configurações, Controles de dados, "Melhorar o modelo para todos").</span></li>
+          <li><span class="tag tag--g">Verde</span><span>O que já é público (site, post, norma): pode ir.</span></li>
+        </ul>
+        <p class="small">Na dúvida: se vazasse hoje, quem seria prejudicado?</p>
+      </aside>
+
+      <div id="list"></div>
+
+      <div class="dl">
+        <button type="button" class="btn btn--outline" id="copyAll">Copiar os 21 de uma vez</button>
+        <button type="button" class="btn btn--outline" id="dlTxt">Baixar meus 21 prompts</button>
+        <button type="button" class="btn btn--ghost" id="dlPage">Baixar a página para usar offline</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="hook" aria-labelledby="h-hook">
+    <div class="wrap g">
+      <h2 id="h-hook" class="hook-h rv">Qual tarefa você tiraria da mesa amanhã?</h2>
+      <div class="hook-head">
+        <p class="rv" style="--d:.06s">A última pergunta. Escreva as duas tarefas e escolha a que você quer tirar da mesa primeiro. Ela vai pronta para o WhatsApp do Fred, junto com o seu segmento, e ele te devolve uma sugestão de por onde começar.</p>
+        <figure class="rv" style="--d:.1s"><img class="pic" src="img/centraludi.jpg" width="1024" height="768" alt="Bairros e prédios de Uberlândia vistos do alto, entre árvores" loading="lazy" style="object-position:55% 50%"><figcaption>Uberlândia vista do alto</figcaption></figure>
+      </div>
+      <div class="hook-body">
+        <div class="tasks" role="radiogroup" aria-label="Qual tarefa você quer tirar da mesa primeiro?">
+          <div class="tcard" id="tc1">
+            <div class="tcard-top"><span class="tnum">Tarefa um</span><span class="chosen">A escolhida</span></div>
+            <h3>Repetitiva e chata</h3>
+            <p>A que você faz toda semana e, se sumisse amanhã, não sentiria falta.</p>
+            <span class="tag-ia">Aqui a IA resolve.</span>
+            <label class="field" for="t1">A tarefa
+              <textarea id="t1" placeholder="ex.: responder preço e prazo no WhatsApp"></textarea>
+            </label>
+            <label class="pick"><input type="radio" name="choice" id="choice-1" value="1">É esta que eu quero tirar</label>
+          </div>
+          <div class="tcard" id="tc2">
+            <div class="tcard-top"><span class="tnum">Tarefa dois</span><span class="chosen">A escolhida</span></div>
+            <h3>Difícil, feita sem tempo</h3>
+            <p>A que você sabe fazer bem, mas entrega pela metade porque o dia não cabe.</p>
+            <span class="tag-ia">Aqui a IA te auxilia.</span>
+            <label class="field" for="t2">A tarefa
+              <textarea id="t2" placeholder="ex.: montar o orçamento detalhado de uma obra"></textarea>
+            </label>
+            <label class="pick"><input type="radio" name="choice" id="choice-2" value="2">É esta que eu quero tirar</label>
+          </div>
+        </div>
+        <label class="field" for="nm">Seu nome
+          <input type="text" id="nm" placeholder="ex.: Maria">
+        </label>
+        <div><a class="btn btn--cta" id="wa" href="https://wa.me/5534991775536" target="_blank" rel="noopener">Mandar para o Fred</a></div>
+        <small>Se o botão não abrir, chame no WhatsApp <span class="sel">(34) 99177-5536</span>.<b id="uid2" hidden></b></small>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec prod" id="continuar" aria-labelledby="h-prod">
+    <div class="wrap g">
+      <div class="prod-head">
+        <h2 id="h-prod" class="rv">Inovação não é sobre tecnologia. É sobre gente.</h2>
+        <p class="lead rv" style="--d:.06s">O Fred Parreira ajuda pessoas e empresas a transformar problemas complexos em soluções simples, com IA e Design Thinking. Este workshop é a porta de entrada de um caminho maior.</p>
+      </div>
+      <figure class="prod-pic rv" style="--d:.1s"><img class="pic" src="img/fred.webp" width="1200" height="1500" alt="Fred Parreira" loading="lazy"></figure>
+      <div class="nums">
+        <div class="rv"><b>+12</b><span>anos de mercado</span></div>
+        <div class="rv" style="--d:.06s"><b>+100</b><span>empresas e eventos atendidos</span></div>
+        <div class="rv" style="--d:.12s"><b>+R$20M</b><span>captados em P&amp;D</span></div>
+        <div class="rv" style="--d:.18s"><b>+80</b><span>episódios do UberHub Podcast</span></div>
+      </div>
+      <ul class="offers">
+        <li class="star rv"><span class="n">Copiloto crIAtivo</span><h3>A trilha de IA para a sua empresa</h3><p>Do uso solto de IA até casos de uso rodando: diagnóstico de maturidade, workshops de letramento, imersão prática com problemas reais e mentoria. Na Unimed Uberlândia, foram +400 colaboradores e +100 médicos cooperados.</p></li>
+        <li class="rv"><span class="n">Workshops de impacto</span><h3>Treinamento que sai do slide</h3><p>Times saindo da teoria para a prática em IA, Design Thinking, agilidade, Design Sprint e Lean Inception.</p></li>
+        <li class="rv"><span class="n">Palco e eventos</span><h3>Palestras para eventos que querem virar a chave</h3><p>Como a palestra Mente Inovadora na Era da IA, com dinâmica, plateia participando e material para levar.</p></li>
+        <li class="rv"><span class="n">Mentoria estratégica</span><h3>Mentoria para líderes e squads</h3><p>Individual para líderes e PMs, ou em grupo para times de produto.</p></li>
+        <li class="rv"><span class="n">Innovation as a service</span><h3>Inovação sem um C-level fixo</h3><p>Consultoria executiva e conselho de inovação para empresas que querem ritmo sem aumentar a folha.</p></li>
+      </ul>
+      <div class="prod-foot">
+        <p class="small">M.Sc. em Inovação (UFTM) com foco em IA e Design Thinking · autor de <i>Simplificando a Criação de Produtos Digitais</i> (download gratuito no site) · já atendeu Itaú, Rede, VLI, Cargill, Unimed, Algar Telecom, Sankhya e Amcham.</p>
+        <div class="ctas">
+          <a class="btn btn--ghost" id="site" href="https://fredparreira.me/" target="_blank" rel="noopener">Ver o site completo</a>
+          <a class="btn btn--cta" id="talk" href="https://wa.me/5534991775536?text=Oi%20Fred!%20Vi%20a%20p%C3%A1gina%20dos%20Prompts%20de%20Bolso%20e%20quero%20conversar." target="_blank" rel="noopener">Vamos conversar?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap credits">
+    <p>Material do Workshop básico de IA do Uberlândia Clube, por Fred Parreira. A IA acelera. Quem pilota é a gente. · fredparreira.me · @fredparreira.me</p>
+    <p>Imagens: “Coffee-desk-laptop-notebook”, de Pixel.la, CC0; “Centro-Uberlândia-Brasil”, de Will7, CC BY-SA 4.0; “Uberlândia, Brazil”, de CivArmy, CC BY 4.0; “Centraludi”, de will7, CC BY-SA 3.0; todas via Wikimedia Commons, em preto e branco. Foto de Fred Parreira: acervo Copiloto crIAtivo.</p>
+    <p id="privacy" hidden></p>
+  </div>
+</main>
+
+<!--ccs:footer-->
+<footer class="ccs-footer">
+  <div class="ccs-f-top">
+    <div class="ccs-f-main">
+      <p class="ccs-f-invite">Quer levar isso para a sua empresa?</p>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536" data-wa="Oi Fred! Vi a página dos Prompts de Bolso do Uberlândia Clube e quero conversar.">Fale com a gente</a>
+    </div>
+    <div class="ccs-f-links">
+      <a href="/entrar/">Área do participante</a>
+      <a href="/case-unimed/">Case Unimed</a>
+      <a href="/case-aroeira/">Case Aroeira</a>
+      <a href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">LinkedIn Fred Parreira</a>
+      <a href="mailto:fred@fredparreira.me">fred@fredparreira.me</a>
+    </div>
+  </div>
+  <div class="ccs-f-legal">
+    <span>Copiloto crIAtivo, um produto de Fred Parreira · Uberlândia, MG · © 2026</span>
+    <a href="https://fredparreira.me/privacidade/">Política de privacidade</a>
+  </div>
+  <div class="ccs-f-mark" aria-hidden="true"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="" width="2776" height="606" loading="lazy"></div>
+  <p class="ccs-f-dbl">Created By DBL Labs</p>
+</footer>
+<!--/ccs:footer-->
+
+<script>
+(function(){
+/* ---------- registro (só ativo quando servido pelo Google Apps Script) ---------- */
+/* ---------- registro na planilha ----------
+   Dentro do Google Apps Script: usa google.script.run.
+   No seu site (ou qualquer outro lugar): envia para o ENDPOINT (função doPost do mesmo script). */
+const ENDPOINT = ""; /* versão do site: não grava em planilha */
+const GAS = (typeof google !== "undefined" && google.script && google.script.run) ? google.script.run : null;
+const IN_CLAUDE = /claude\.ai|claudeusercontent|anthropic/.test(location.hostname + (document.referrer||""));
+const REMOTE = !GAS && !IN_CLAUDE && /^https?:$/.test(location.protocol) && !!ENDPOINT;
+let TURMA = "";
+try { TURMA = new URLSearchParams(location.search).get("t") || ""; } catch(e){}
+if (GAS && google.script.url) { try { google.script.url.getLocation(l => { TURMA = (l.parameter && l.parameter.t) || ""; log("abriu"); }); } catch(e){} }
+if (GAS || REMOTE) document.getElementById("privacy").hidden = false;
+
+function makeId(){ const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<4;i++) s+=a[Math.floor(Math.random()*a.length)]; return "UC-"+s; }
+let UID; try { UID = localStorage.getItem("pb_uid"); } catch(e){}
+if (!UID) { UID = makeId(); try { localStorage.setItem("pb_uid", UID); } catch(e){} }
+document.getElementById("uid").textContent = UID;
+document.getElementById("uid2").textContent = UID;
+
+function log(evento, extra){
+  if (!GAS && !REMOTE) return;
+  const isPes = st.role === "pessoal";
+  const payload = Object.assign({
+    id: UID, turma: TURMA, evento,
+    papel: ROLE[st.role],
+    segmento: isPes ? "" : SEG[st.seg].label,
+    tamanho: (isPes || st.role==="autonomo") ? "" : SIZE[st.size],
+    dor: painsFor()[st.pain] || "",
+    oque: isPes ? "" : st.what,
+    ua: (REMOTE ? "site · " : "") + navigator.userAgent.slice(0,110)
+  }, extra || {});
+  if (GAS) { try { GAS.withFailureHandler(()=>{}).logEvent(payload); } catch(e){} return; }
+  try {
+    fetch(ENDPOINT, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)}).catch(()=>{});
+  } catch(e){}
+}
+
+/* ---------- dados ---------- */
+const ROLE = {dono:"Dono ou sócio", gestor:"Gestor ou líder", func:"Funcionário", autonomo:"Autônomo ou profissional liberal", pessoal:"Uso pessoal ou aposentado"};
+const SEG = {
+  varejo:{label:"Comércio e loja", negocio:"uma loja", area:"comércio", persona:"consultor de varejo com 15 anos de experiência em lojas de bairro", cliente:"clientes que compram na loja e pelo WhatsApp", oferta:"um produto da loja", perguntas:"tem no meu tamanho? faz entrega? parcela?", data:"datas como Dia das Mães, Dia dos Namorados, Black Friday e Natal", numeros:"vendas por dia, ticket médio e produtos parados no estoque", rede:"Instagram com foto de produto", equipe:"vendedores", orcamento:"um orçamento ou reserva de produto"},
+  construcao:{label:"Construção e engenharia", negocio:"uma empresa de construção", area:"construção e reformas", persona:"engenheiro civil e gestor de obras com 15 anos de experiência", cliente:"pessoas que estão construindo ou reformando", oferta:"uma obra ou serviço de reforma", perguntas:"quanto custa o m²? qual o prazo? vocês dão garantia?", data:"a época de mais obras e o começo do ano", numeros:"custo por obra, prazo previsto x realizado e margem por serviço", rede:"Instagram com antes e depois da obra", equipe:"mestres de obras e equipe de campo", orcamento:"um orçamento de obra"},
+  servicos:{label:"Serviços profissionais", negocio:"um escritório de serviços (contabilidade, advocacia ou consultoria)", area:"serviços profissionais (contabilidade, advocacia ou consultoria)", persona:"consultor de gestão de escritórios com 15 anos de experiência", cliente:"empresários e pessoas físicas que contratam o escritório", oferta:"um serviço do escritório", perguntas:"quanto custa? quais documentos eu preciso? qual o prazo?", data:"datas como imposto de renda, fechamento de mês e início de ano", numeros:"horas por cliente, inadimplência e receita recorrente", rede:"LinkedIn e Instagram com conteúdo educativo", equipe:"assistentes e analistas", orcamento:"uma proposta de honorários"},
+  saude:{label:"Saúde e bem-estar", negocio:"um consultório ou clínica", area:"saúde e bem-estar", persona:"gestor de clínicas com 15 anos de experiência", cliente:"pacientes e clientes do consultório", oferta:"uma consulta ou sessão", perguntas:"atende convênio? tem horário à noite? como funciona a primeira sessão?", data:"campanhas como Outubro Rosa, Novembro Azul e Setembro Amarelo", numeros:"faltas, horários vagos e retorno de pacientes", rede:"Instagram com conteúdo educativo, sem expor pacientes", equipe:"recepção e equipe de atendimento", orcamento:"um orçamento de tratamento"},
+  criativo:{label:"Design, arquitetura e arte", negocio:"um estúdio de design, arquitetura ou arte", area:"design, arquitetura e arte", persona:"diretor criativo com 15 anos de experiência em estúdios pequenos", cliente:"clientes que contratam projeto ou compram peças", oferta:"um projeto ou peça", perguntas:"quanto custa o projeto? em quanto tempo fica pronto? posso ver referências?", data:"datas como Casacor, Dia das Mães e fim de ano", numeros:"horas por projeto, valor médio e projetos em atraso", rede:"Instagram e Pinterest com portfólio", equipe:"projetistas e assistentes", orcamento:"uma proposta de projeto"},
+  alimentacao:{label:"Alimentação", negocio:"um restaurante, lanchonete ou delivery", area:"alimentação", persona:"consultor de food service com 15 anos de experiência", cliente:"clientes do salão e do delivery", oferta:"um prato ou combo", perguntas:"qual o cardápio de hoje? entrega no meu bairro? tem opção sem glúten?", data:"datas como Dia dos Pais, festas juninas e fim de ano", numeros:"custo por prato, desperdício e pedidos por dia", rede:"Instagram com foto de prato e stories do dia", equipe:"cozinha e atendimento", orcamento:"um orçamento de evento ou encomenda"},
+  agro:{label:"Agro e fazenda", negocio:"uma fazenda ou negócio rural", area:"agro", persona:"consultor de gestão rural com 15 anos de experiência", cliente:"compradores, cooperativas e fornecedores", oferta:"a produção da fazenda", perguntas:"qual o preço da saca? qual o prazo de entrega? tem nota fiscal?", data:"o calendário de plantio, colheita e entressafra", numeros:"custo por hectare, produtividade e preço de venda", rede:"WhatsApp com compradores e grupos do setor", equipe:"funcionários da fazenda", orcamento:"uma cotação de insumo ou proposta de venda"},
+  outro:{label:"Outro segmento", negocio:"uma empresa", area:"[sua área]", persona:"consultor de pequenas empresas com 15 anos de experiência", cliente:"clientes da empresa", oferta:"o produto ou serviço principal", perguntas:"quanto custa? qual o prazo? como funciona?", data:"as datas mais importantes do setor", numeros:"vendas, custos e margem", rede:"Instagram e WhatsApp", equipe:"equipe", orcamento:"um orçamento"}
+};
+const SIZE = {solo:"Só eu", p:"2 a 10", m:"11 a 50", g:"Mais de 50"};
+const SIZE_TXT = {solo:"trabalho sozinho(a)", p:"2 a 10 pessoas", m:"11 a 50 pessoas", g:"mais de 50 pessoas"};
+const PAINS_BIZ = {vendas:"Vendas e atendimento", mkt:"Marketing e redes sociais", org:"Organização e tempo", fin:"Financeiro e números", mercado:"Concorrência e novidades", equipe:"Equipe e pessoas"};
+const PAINS_FUNC = Object.assign({}, PAINS_BIZ, {equipe:"Meu dia a dia no trabalho"});
+const PAINS_AUT = Object.assign({}, PAINS_BIZ, {equipe:"Minha agenda e meu tempo"});
+const PAINS_PES = {org:"Organizar a rotina", fin:"Dinheiro e contas", seg:"Golpes e segurança", aprender:"Aprender coisas novas", escrita:"Escrever e se comunicar", tec:"Celular e tecnologia"};
+
+const st = {role:"dono", seg:"varejo", size:"p", pain:"vendas", what:""};
+const B = s => "[" + s + "]";
+const P = (persona, tarefa, contexto, formato) => [["persona",persona],["tarefa",tarefa],["contexto",contexto],["formato",formato]].filter(x=>x[1]);
+
+function painsFor(){ return st.role==="pessoal" ? PAINS_PES : st.role==="func" ? PAINS_FUNC : (st.role==="autonomo" || (st.role==="dono" && st.size==="solo")) ? PAINS_AUT : PAINS_BIZ; }
+function sizesFor(){ return (st.role==="gestor"||st.role==="func") ? {p:SIZE.p,m:SIZE.m,g:SIZE.g} : SIZE; }
+
+function ctxFor(c){
+  const neg = st.what || c.negocio;
+  const lugar = "em Uberlândia (MG)";
+  switch(st.role){
+    case "dono": return st.size==="solo" ? `Sou dono(a) de ${neg} ${lugar} e trabalho sozinho(a).` : `Sou dono(a) de ${neg} ${lugar}, com ${SIZE_TXT[st.size]} na equipe.`;
+    case "gestor": return `Sou gestor(a) em ${neg} ${lugar}, com ${SIZE_TXT[st.size]}. Respondo à direção e lidero uma equipe.`;
+    case "func": return `Trabalho em ${neg} ${lugar}, com ${SIZE_TXT[st.size]}. Minha função é ${B("sua função")}.`;
+    case "autonomo": return st.what ? `Sou profissional autônomo(a) ${lugar}: ${st.what}.` : `Sou profissional autônomo(a) na área de ${c.area}, ${lugar}.`;
+  }
+}
+
+function bizBlocks(c){
+  const ctx = ctxFor(c);
+  const neg = st.what || c.negocio;
+  const solo = st.role==="autonomo" || (st.role==="dono" && st.size==="solo");
+  const decide = st.role==="dono" || st.role==="autonomo";
+  const b6 =
+    st.role==="func" ? {key:"equipe", title:"Você no seu trabalho", items:[
+      {t:"Levar uma ideia para a liderança", parts:P(`Você é um consultor que ajuda funcionários a apresentar boas ideias para a chefia.`, `Transforme a minha ideia numa proposta curta e convincente para o meu gestor: ${B("descreva a ideia e o problema que ela resolve")}.`, `${ctx} Meu gestor costuma se preocupar com ${B("custo, prazo, cliente...")}.`, `Uma página com problema, proposta, custo estimado, primeiro passo e como medir. No fim, as 3 objeções que ele pode fazer e como responder.`)},
+      {t:"Relatório da semana em 5 minutos", parts:P(`Você é um assistente executivo muito organizado.`, `Transforme as minhas anotações soltas em um relatório semanal para o meu gestor: ${B("cole as anotações, sem dados de clientes")}.`, `${ctx} Use só o que está nas anotações. O que faltar, marque "não consta".`, `Três blocos curtos: o que foi feito, o que travou e o que vem na próxima semana.`)},
+      {t:"Preparar uma conversa com o chefe", parts:P(`Você é um mentor de carreira experiente e direto.`, `Me ajude a preparar uma conversa com o meu gestor sobre ${B("ex.: aumento, nova função, carga de trabalho")}.`, `${ctx} O que eu já entreguei de concreto: ${B("liste resultados")}.`, `Roteiro com abertura, argumentos com fatos, o pedido claro e 3 perguntas que ele pode fazer.`)}
+    ]}
+    : solo ? {key:"equipe", title:"Você e a sua agenda", items:[
+      {t:"O que eu poderia passar para frente", parts:P(`Você é um mentor de quem trabalha sozinho e quer crescer.`, `Separe as minhas tarefas em: só eu posso fazer, a IA pode adiantar e vale terceirizar. Numa semana normal eu faço: ${B("liste o que você faz e o tempo de cada coisa")}.`, `${ctx}`, `Três listas e, no fim, quantas horas por semana eu ganharia.`)},
+      {t:"Mensagem difícil para cliente ou fornecedor", parts:P(`Você é especialista em comunicação de negócios.`, `Escreva a mensagem para avisar ${B("cliente ou fornecedor")} que ${B("ex.: o preço vai subir ou o prazo vai atrasar")}, mantendo a relação.`, `${ctx}`, `Duas versões, uma mais formal e uma mais próxima, com até 6 linhas cada.`)},
+      {t:"Uma hora por semana para aprender IA", parts:P(`Você é professor de IA para quem está começando.`, `Monte um plano de 4 semanas para eu aprender a usar a IA no meu trabalho, com um exercício prático por semana usando tarefas reais.`, `${ctx} Tenho 1 hora por semana e uso o ChatGPT ${B("nunca, de vez em quando ou sempre")}.`, `Tabela com semana, objetivo, exercício e como saber que aprendi.`)}
+    ]}
+    : {key:"equipe", title:"Equipe e pessoas", items:[
+      {t:"Anúncio de vaga", parts:P(`Você é especialista em recrutamento para pequenas e médias empresas.`, `Escreva um anúncio de vaga claro e atraente para ${B("função")}, e 5 perguntas de entrevista que mostrem se a pessoa sabe mesmo fazer o trabalho.`, `${ctx} A pessoa vai ${B("o que ela vai fazer")}. Oferecemos ${B("salário, horário e benefícios")}.`, `Anúncio pronto para WhatsApp e Instagram, depois as perguntas numeradas.`)},
+      {t:"Treinamento de 30 minutos", parts:P(`Você é um instrutor de treinamentos curtos e práticos.`, `Monte um treinamento de 30 minutos sobre ${B("o tema, ex.: atendimento no WhatsApp")} para os ${c.equipe}, com um exemplo, uma prática em dupla e um combinado para a semana.`, `${ctx} O erro que mais acontece hoje é ${B("o erro")}.`, `Roteiro com horário, o que falar e o que a equipe faz.`)},
+      {t:"Feedback difícil", parts:P(`Você é um ${st.role==="gestor"?"gestor":"líder"} experiente e respeitoso.`, `Monte a conversa para dar um feedback sobre ${B("a situação, sem o nome da pessoa")}: como abrir, o fato, o impacto, o pedido e como fechar com um combinado.`, `${ctx} Quero corrigir sem desmotivar.`, `Roteiro em tópicos e 2 frases que eu devo evitar.`)}
+    ]};
+
+  return [
+   {key:"vendas", title:"Atendimento e vendas", items:[
+    {t:"Respostas prontas para o WhatsApp", parts:P(`Você é ${c.persona}.`, `Escreva 8 respostas prontas, curtas e simpáticas, para as perguntas que os ${c.cliente} mais fazem, como: ${c.perguntas}`, `${ctx} Use só as informações que eu colar aqui: ${B("preços, prazos, horário e regras")}. O que não estiver aqui, marque [completar], não invente.`, `Pergunta em negrito e resposta embaixo, no tom de conversa de WhatsApp.`)},
+    {t:"Responder o \"tá caro\"", parts:P(`Você é ${c.persona}.`, `Me dê 3 formas diferentes de responder ao cliente que diz "tá caro" depois de receber ${c.orcamento}, sem dar desconto logo de cara e sem pressionar.`, `${ctx} O nosso diferencial é ${B("o que faz valer o preço")}.`, `Cada resposta com até 4 linhas e, embaixo, quando usar cada uma.`)},
+    {t:"Retomar orçamento sem resposta", parts:P(`Você é ${c.persona}.`, `Escreva uma sequência de 3 mensagens de acompanhamento (dia 2, dia 5 e dia 10), cada uma com um motivo novo para o cliente responder, sem parecer cobrança.`, `${ctx} Mandamos ${c.orcamento} há ${B("quantos dias")} e o cliente sumiu. O pedido era ${B("o que ele pediu, sem nome nem telefone")}.`, `Mensagens prontas para WhatsApp, até 3 linhas cada.`)}
+   ]},
+   {key:"mkt", title:"Marketing e redes sociais", items:[
+    {t:"Calendário de posts de 2 semanas", parts:P(`Você é um estrategista de conteúdo para pequenos negócios.`, `Monte um calendário de 10 posts para as próximas 2 semanas, misturando dica útil, bastidor, prova social e oferta.`, `${ctx} Usamos ${c.rede}. O público são ${c.cliente}. Fique atento a ${c.data}.`, `Tabela com dia, tema, ideia de imagem e primeira frase da legenda.`)},
+    {t:"Legenda a partir de uma foto", parts:P(`Você é redator de Instagram para ${neg}.`, `Escreva 3 opções de legenda para esta foto: ${B("descreva a foto ou anexe a imagem")}. Uma curta, uma que conta uma história e uma com pergunta para gerar comentário.`, `O objetivo do post é ${B("vender, informar ou engajar")}. ${ctx}`, `As 3 opções separadas, cada uma terminando com um convite claro e no máximo 5 hashtags locais de Uberlândia.`)},
+    {t:"Responder avaliação negativa", parts:P(`Você é especialista em atendimento e reputação.`, `Escreva uma resposta pública educada para esta avaliação do Google: ${B("cole a avaliação, sem o nome da pessoa")}. Reconheça o problema, explique sem brigar e convide para resolver no privado.`, `${ctx} O que de fato aconteceu foi ${B("a sua versão, em uma frase")}.`, `Até 6 linhas, sem desculpas genéricas.`)}
+   ]},
+   {key:"org", title:"Organização e tempo", items:[
+    {t:"Organizar a semana", parts:P(`Você é um consultor de produtividade para ${decide?"donos de pequenas empresas":"profissionais ocupados"}.`, `Organize a minha lista de pendências em: fazer hoje, fazer esta semana, delegar ou automatizar, e cortar. Explique em uma linha por que cada item foi para onde foi.`, `${ctx} A lista, do jeito que está na minha cabeça: ${B("despeje tudo, sem ordem")}.`, `Quatro listas curtas e, no fim, a única tarefa que eu deveria fazer amanhã às 9h.`)},
+    {t:"Passo a passo de uma tarefa repetida", parts:P(`Você é especialista em processos de pequenas empresas.`, `Transforme esta tarefa num passo a passo que ${solo?"eu consiga seguir sem esquecer nada":"qualquer pessoa da equipe consiga seguir"}, apontando onde costuma dar erro: ${B("descreva a tarefa e como é feita hoje")}.`, `${ctx}`, `Checklist numerado com no máximo 10 passos e um quadro "cuidado aqui" no fim.`)},
+    {t:"Resumo de reunião ou áudio", parts:P(`Você é um secretário executivo muito organizado.`, `Resuma esta transcrição de reunião ou áudio em decisões tomadas, tarefas com responsável e prazo, e dúvidas em aberto: ${B("cole o texto, sem dados pessoais de clientes")}.`, `Use só o que está no texto. O que não estiver, marque "não consta".`, `Três listas curtas, sem introdução.`)}
+   ]},
+   {key:"fin", title:"Financeiro e números", items:[
+    {t:"Ler os números do mês", parts:P(`Você é um analista financeiro de pequenas empresas.`, `Aponte 3 coisas que melhoraram, 3 alertas e 1 pergunta que eu deveria investigar nestes números: ${B("cole a tabela, sem nome de cliente")}.`, `${ctx} Os números que acompanhamos são ${c.numeros}. Não calcule nada que não esteja nos dados.`, `Três blocos curtos e, no fim, os cálculos que você fez, para eu conferir.`)},
+    {t:"A fórmula da planilha", parts:P(`Você é professor de Excel e Google Planilhas para iniciantes.`, `Me dê a fórmula pronta para ${B("ex.: somar as vendas por mês")} e explique como se eu nunca tivesse usado fórmula, dizendo em qual célula colar.`, `Minha planilha tem as colunas ${B("ex.: data, produto, quantidade, valor")}.`, `A fórmula em destaque e depois o passo a passo em até 5 linhas.`)},
+    {t:"Preço e margem, com a conta à mostra", parts:P(`Você é consultor de precificação para pequenos negócios.`, `Calcule o preço mínimo e um preço sugerido para ${c.oferta}, mostrando cada conta passo a passo, e diga quais custos parecem estar faltando.`, `${ctx} Os custos são ${B("custos diretos e indiretos")} e a margem desejada é ${B("margem")}. Use só esses números.`, `A conta em linhas numeradas e o resultado em destaque no fim.`)}
+   ]},
+   {key:"mercado", title:"Concorrência e novidades", items:[
+    {t:"Pesquisa com fonte (ligue a busca)", parts:P(`Você é um pesquisador de mercado. Use a busca na web.`, `Pesquise as 5 principais tendências de 2026 no Brasil para ${neg}, com a fonte (link e data) de cada uma, separando o que é dado do que é opinião.`, `${ctx}`, `Tabela com tendência, o que significa para um negócio do nosso tamanho, fonte e data. No fim, o que você não conseguiu confirmar.`)},
+    {t:"Olhar a concorrência", parts:P(`Você é consultor de estratégia para pequenos negócios.`, `Compare como estes concorrentes se posicionam (preço, atendimento, canal e diferencial) e sugira 3 espaços que nenhum deles ocupa bem.`, `${ctx} Os concorrentes diretos são ${B("nomes e o que você sabe deles, só informação pública")}.`, `Tabela comparativa e, embaixo, as 3 oportunidades em uma linha cada.`)},
+    {t:"Ideia nova para testar em 30 dias", parts:P(`Você é especialista em inovação para pequenas empresas.`, `Sugira 5 ideias de produto, serviço ou ajuste que dê para testar em até 30 dias gastando pouco, e como saber se cada uma deu certo.`, `${ctx} Os ${c.cliente} vivem reclamando de ${B("uma reclamação ou pedido frequente")}.${decide?"":" Preciso de algo que eu consiga levar para a liderança aprovar."}`, `Lista numerada com ideia, custo aproximado (baixo, médio ou alto) e o sinal de sucesso.`)}
+   ]},
+   b6,
+   pensarBlock(neg)
+  ];
+}
+
+function pensarBlock(neg){
+  return {key:"pensar", title:"Pensar melhor com a IA", note:"Estes são prompts de continuação: entram no meio de uma conversa, que já tem a persona e o contexto. Por isso quase só têm a tarefa.", items:[
+    {t:"Antes de responder, pergunte", parts:[["tarefa",`Vou te pedir ajuda com ${B("o seu pedido")}. Antes de responder, me faça 5 perguntas sobre a minha situação e o que eu quero. Só depois que eu responder, faça a sua proposta.`]]},
+    {t:"Procurar o erro", parts:[["tarefa",`Sobre a resposta que você acabou de me dar: quais são os 3 motivos pelos quais ela pode estar errada${neg?" ou não servir para "+neg:""}? Para cada um, diga como eu confiro.`]]},
+    {t:"Advogado do diabo", parts:P(`Você é um sócio exigente que quer o meu sucesso.`, `Aponte os 3 pontos mais frágeis deste plano: ${B("descreva o plano")}. Não elogie: mostre o risco, a pergunta que eu não fiz e o que você faria diferente.`, null, `Três blocos curtos.`)}
+  ]};
+}
+
+function pesBlocks(){
+  return [
+   {key:"org", title:"Organizar a rotina", items:[
+    {t:"Minha semana em ordem", parts:P(`Você é um organizador pessoal paciente e prático.`, `Organize a minha semana por dia, deixando folga entre as coisas, e me lembre do que preparar antes.`, `Esta semana eu preciso: ${B("compromissos, consultas, contas e vontades")}.`, `Lista por dia da semana, com frases curtas.`)},
+    {t:"Cardápio com o que tenho", parts:P(`Você é um cozinheiro de casa, prático e econômico.`, `Sugira 5 refeições simples para a semana e a lista do que falta comprar.`, `Na geladeira e na despensa tem: ${B("ingredientes")}. Cozinho para ${B("quantas pessoas")} e evito ${B("restrições")}.`, `Refeição, tempo de preparo e modo de fazer em até 5 passos.`)},
+    {t:"Viagem sem estresse", parts:P(`Você é um agente de viagens experiente.`, `Monte um roteiro dia a dia com ritmo tranquilo e uma lista do que levar. Confirme comigo antes de sugerir hospedagem.`, `Quero ir para ${B("destino")} por ${B("quantos dias")}, com ${B("quem")} e orçamento de ${B("valor")}.`, `Tabela com dia, manhã, tarde e noite.`)}
+   ]},
+   {key:"fin", title:"Dinheiro e contas", items:[
+    {t:"Orçamento da casa", parts:P(`Você é um educador financeiro que fala de forma simples.`, `Monte um orçamento simples e mostre onde dá para economizar sem perder qualidade de vida, mostrando todas as contas.`, `Minha renda mensal é ${B("valor")} e os gastos fixos são ${B("liste, sem dados bancários")}.`, `Tabela e, no fim, 3 ações para este mês.`)},
+    {t:"Comparar duas ofertas", parts:P(`Você é um consultor de consumo imparcial.`, `Compare ${B("opção A")} e ${B("opção B")} e diga o que eu deveria perguntar ao vendedor antes de decidir.`, `O que mais importa para mim é ${B("preço, qualidade, atendimento")}.`, `Tabela de prós e contras e 5 perguntas.`)},
+    {t:"Entender um contrato", parts:P(`Você é especialista em explicar documentos em linguagem simples.`, `Explique o que este trecho de contrato diz, quais pontos merecem atenção e o que eu deveria perguntar: ${B("cole o trecho, sem nomes, CPF ou contas")}.`, `Lembre que isso não substitui um advogado.`, `Explicação em tópicos curtos.`)}
+   ]},
+   {key:"seg", title:"Golpes e segurança", items:[
+    {t:"Isso é golpe?", parts:P(`Você é um especialista em segurança digital que explica para leigos.`, `Diga se esta mensagem tem sinais de golpe, quais são e o que eu faço agora: ${B("cole a mensagem, apagando seus dados")}.`, `Nunca me peça senha ou código.`, `Veredito em uma linha e depois os sinais em tópicos.`)},
+    {t:"Combinado da família contra golpe", parts:P(`Você é especialista em prevenção de golpes por telefone e WhatsApp.`, `Monte um combinado familiar simples: a palavra-senha, o que fazer quando alguém pede dinheiro com urgência e para quem ligar.`, `Quero proteger a família do golpe da voz clonada e do "filho pedindo dinheiro".`, `5 regras curtas para mandar no grupo da família.`)},
+    {t:"Notícia verdadeira ou falsa?", parts:P(`Você é um checador de fatos. Use a busca na web.`, `Verifique se esta notícia é verdadeira, trazendo as fontes com link e data: ${B("cole o texto ou o link")}.`, `Se não encontrar confirmação, diga claramente.`, `Veredito, fontes e o que ainda não dá para confirmar.`)}
+   ]},
+   {key:"aprender", title:"Aprender coisas novas", items:[
+    {t:"Aprender um tema em 7 dias", parts:P(`Você é um professor paciente que adora ensinar adultos.`, `Monte um plano de 7 dias para eu aprender ${B("tema")}, com uma explicação curta e um exercício por dia, e uma pergunta no fim de cada dia para ver se aprendi.`, `Tenho ${B("minutos")} por dia.`, `Dia, o que aprender e exercício.`)},
+    {t:"Explicar como se eu fosse iniciante", parts:P(null, `Me explique ${B("o assunto")} como se eu nunca tivesse ouvido falar disso, com um exemplo do dia a dia e sem termos técnicos.`, null, `No fim, me faça uma pergunta para saber se eu entendi.`)},
+    {t:"Preparar uma consulta médica", parts:P(`Você é um assistente que ajuda pacientes a se organizarem, sem dar diagnóstico.`, `Monte a lista do que contar ao médico e 5 perguntas para eu fazer na consulta.`, `Vou a uma consulta com ${B("especialidade")} por causa de ${B("o que estou sentindo, sem dados pessoais")}. Quem decide o tratamento é o médico.`, `Duas listas curtas.`)}
+   ]},
+   {key:"escrita", title:"Escrever e se comunicar", items:[
+    {t:"Mensagem especial", parts:P(`Você é um escritor sensível.`, `Escreva 3 versões de uma mensagem para ${B("pessoa e ocasião")}: uma curta, uma emocionante e uma divertida.`, `Uma lembrança nossa: ${B("história")}.`, `As 3 versões separadas, até 6 linhas cada.`)},
+    {t:"Reclamação que resolve", parts:P(`Você é especialista em direitos do consumidor e comunicação firme.`, `Escreva uma reclamação educada e firme, dizendo o que eu quero como solução e o prazo.`, `Tive este problema com ${B("empresa")}: ${B("o que aconteceu, sem dados pessoais")}.`, `Texto pronto para e-mail ou site de reclamação.`)},
+    {t:"Revisar meu texto", parts:P(`Você é um revisor cuidadoso.`, `Corrija os erros, deixe mais claro e mantenha o meu jeito de falar: ${B("cole o texto")}.`, null, `Texto revisado e, embaixo, a lista das mudanças.`)}
+   ]},
+   {key:"tec", title:"Celular e tecnologia", items:[
+    {t:"Passo a passo no celular", parts:P(`Você é um professor de tecnologia paciente, para quem está começando.`, `Me explique passo a passo como ${B("o que quer fazer, ex.: aumentar a letra")}, um toque de cada vez, com o nome exato de cada botão.`, `Meu celular é ${B("modelo, ex.: iPhone ou Samsung")}.`, `Lista numerada, uma ação por linha.`)},
+    {t:"Conversar com a IA por voz", parts:P(null, `Vou conversar com você por voz, pelo microfone do ChatGPT. O assunto de hoje é ${B("o assunto")}.`, null, `Fale em frases curtas e calmas, uma ideia de cada vez, e no fim de cada resposta me pergunte se quero continuar.`)},
+    {t:"Legenda para o álbum da família", parts:P(`Você é um contador de histórias de família.`, `Escreva uma legenda curta e afetiva para cada foto e uma introdução para o álbum.`, `As fotos: ${B("quem aparece, o ano e o lugar")}.`, `Uma legenda por foto, até 3 linhas cada.`)}
+   ]},
+   pensarBlock("")
+  ];
+}
+
+/* ---------- render ---------- */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const mark = s => esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+const LBL = {persona:"persona", tarefa:"tarefa", contexto:"contexto", formato:"formato"};
+
+function chips(el, map, name, cur){
+  el.innerHTML = Object.entries(map).map(([k,v])=>`<label class="chip"><input type="radio" name="${name}" id="${name}-${k}" value="${k}" ${k===cur?"checked":""}><span>${esc(v)}</span></label>`).join("");
+}
+
+let flat = [], anatAll = false;
+function renderForm(){
+  const isPes = st.role==="pessoal";
+  document.getElementById("fs-seg").hidden = isPes;
+  document.getElementById("whatWrap").hidden = isPes;
+  const showSize = !isPes && st.role!=="autonomo";
+  document.getElementById("fs-size").hidden = !showSize;
+  document.getElementById("sizeQ").textContent = st.role==="dono" ? "Quantas pessoas trabalham com você?" : "Quantas pessoas trabalham na empresa?";
+  const sizes = sizesFor(); if(!(st.size in sizes)) st.size = "p";
+  chips(document.getElementById("size"), sizes, "size", st.size);
+  const pains = painsFor(); if(!(st.pain in pains)) st.pain = Object.keys(pains)[0];
+  chips(document.getElementById("pain"), pains, "pain", st.pain);
+  let k = 1; document.querySelectorAll("#quiz fieldset").forEach(fs=>{ if(!fs.hidden){ fs.querySelector("[data-step]").textContent = "pergunta " + (k++); } });
+  const total = k-1; document.querySelectorAll("#quiz fieldset [data-step]").forEach(s=>{ if(!s.closest("fieldset").hidden) s.textContent += " de " + total; });
+}
+
+function render(){
+  renderForm();
+  const isPes = st.role==="pessoal";
+  const pains = painsFor();
+  let blocks = isPes ? pesBlocks() : bizBlocks(SEG[st.seg]);
+  const first = blocks.find(b=>b.key===st.pain) || blocks[0];
+  blocks = [first, ...blocks.filter(b=>b!==first)];
+
+  const sum = [ROLE[st.role], isPes?null:SEG[st.seg].label, (isPes||st.role==="autonomo")?null:SIZE_TXT[st.size], pains[st.pain]].filter(Boolean);
+  document.getElementById("summary").textContent = sum.join(" · ");
+  document.getElementById("resTitle").textContent = "seus 21 prompts, começando por " + pains[st.pain].toLowerCase() + ".";
+
+  let n = 0; flat = [];
+  document.getElementById("list").innerHTML = blocks.map((b,bi)=>`
+    <section class="block">
+      <div class="block-head"><h2>${esc(b.title)}</h2>${bi===0?'<span class="badge">A sua dor</span>':''}</div>
+      <div class="block-items">
+      ${b.items.map(it=>{ n++; const plain = it.parts.map(p=>p[1]).join("\n"); flat.push({t:it.t, p:plain});
+        const missing = ["persona","tarefa","contexto","formato"].filter(x=>!it.parts.some(p=>p[0]===x));
+        const note = b.note ? b.note : (missing.length ? "Sem " + missing.join(" e ") + " aqui: este pedido é simples o bastante para funcionar sem." : "");
+        return `
+      <article class="prompt${anatAll?" anat":""}" data-i="${n-1}">
+        <div class="prompt-top"><h3>${esc(it.t)}</h3><span class="num">prompt ${n} de 21</span></div>
+        <div class="ptext">${it.parts.map(p=>`<span class="part part--${p[0]}"><span class="lbl">${LBL[p[0]]}</span>${mark(p[1])}</span>`).join("")}</div>
+        ${note?`<p class="anat-note">${esc(note)}</p>`:""}
+        <div class="row-btns">
+          <button type="button" class="mini" data-act="anat" aria-pressed="${anatAll}">${anatAll?"esconder a anatomia":"ver a anatomia"}</button>
+          <button type="button" class="copy" data-act="copy" aria-label="copiar prompt ${n}">copiar</button>
+        </div>
+      </article>`}).join("")}
+      </div>
+    </section>`).join("");
+  updateWa();
+}
+
+async function copyText(text, btn){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch(e) {}
+  if (!ok) { try { const ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch(e) {} }
+  const o = btn.dataset.label || btn.textContent; btn.dataset.label = o;
+  if (ok) { btn.classList.add("ok"); btn.textContent = "copiado"; setTimeout(()=>{ btn.classList.remove("ok"); btn.textContent = o; }, 1600); }
+  else { const box = btn.closest(".prompt")?.querySelector(".ptext"); if(box){ const r=document.createRange(); r.selectNodeContents(box); const s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent = "selecionado, copie"; }
+}
+
+function waText(){
+  const isPes = st.role==="pessoal";
+  const nm = document.getElementById("nm").value.trim();
+  const tk = tasks();
+  const parts = ["Oi Fred! Participei do workshop de IA no Uberlândia Clube."];
+  if (nm) parts.push("Sou " + nm + ".");
+  parts.push("Papel: " + ROLE[st.role] + ".");
+  if (!isPes) parts.push("Segmento: " + SEG[st.seg].label + (st.role==="autonomo" ? "" : " (" + SIZE_TXT[st.size] + ")") + (st.what ? ", " + st.what : "") + ".");
+  parts.push("Onde mais aperta: " + painsFor()[st.pain] + ".");
+  const chosen = tk.choice===2 ? tk.t2 : tk.t1;
+  const tipo = tk.choice===2 ? "difícil, feita sem tempo" : "repetitiva e chata";
+  parts.push("A tarefa que eu tiraria da minha mesa amanhã (" + tipo + "): " + (chosen || "[escrever aqui]"));
+  return parts.join("\n");
+}
+function tasks(){
+  const t1 = document.getElementById("t1").value.trim(), t2 = document.getElementById("t2").value.trim();
+  const sel = document.querySelector('input[name="choice"]:checked');
+  let choice = sel ? +sel.value : (t1 ? 1 : t2 ? 2 : 0);
+  return {t1, t2, choice};
+}
+function syncChoice(){
+  const c = tasks().choice;
+  document.getElementById("tc1").classList.toggle("on", c===1);
+  document.getElementById("tc2").classList.toggle("on", c===2);
+}
+function updateWa(){ syncChoice(); document.getElementById("wa").href = "https://wa.me/5534991775536?text=" + encodeURIComponent(waText()); }
+
+/* ---------- eventos ---------- */
+chips(document.getElementById("role"), ROLE, "role", st.role);
+chips(document.getElementById("seg"), Object.fromEntries(Object.entries(SEG).map(([k,v])=>[k,v.label])), "seg", st.seg);
+document.getElementById("quiz").addEventListener("change", e=>{
+  const t = e.target;
+  if (["role","seg","size","pain"].includes(t.name)) { st[t.name] = t.value; render(); }
+});
+document.getElementById("quiz").addEventListener("submit", e=>e.preventDefault());
+document.getElementById("what").addEventListener("input", e=>{ st.what = e.target.value.trim(); clearTimeout(window.__t); window.__t = setTimeout(render, 400); });
+document.getElementById("go").addEventListener("click", ()=>{ render(); log("ver_prompts"); document.getElementById("prompts").scrollIntoView({behavior:"smooth", block:"start"}); });
+document.getElementById("nm").addEventListener("input", updateWa);
+document.getElementById("t1").addEventListener("input", updateWa);
+document.getElementById("t2").addEventListener("input", updateWa);
+document.querySelectorAll('input[name="choice"]').forEach(r=>r.addEventListener("change", updateWa));
+/* salva as duas tarefas (e a escolhida) mesmo que a pessoa não mande o WhatsApp */
+let lastTasks = "";
+function logTasks(){
+  const tk = tasks(); const nome = document.getElementById("nm").value.trim();
+  const sig = [tk.t1, tk.t2, tk.choice, nome].join("|");
+  if (sig === lastTasks || (!tk.t1 && !tk.t2 && !nome)) return;
+  lastTasks = sig;
+  log("tarefas", {nome, tarefa1: tk.t1, tarefa2: tk.t2, escolhida: tk.choice===2 ? "02 · difícil" : tk.choice===1 ? "01 · repetitiva" : ""});
+}
+["t1","t2","nm"].forEach(id=>document.getElementById(id).addEventListener("change", logTasks));
+document.querySelectorAll('input[name="choice"]').forEach(r=>r.addEventListener("change", logTasks));
+["tc1","tc2"].forEach((id,i)=>document.getElementById(id).addEventListener("click", e=>{ if(e.target.closest("textarea,label.pick")) return; const r=document.getElementById("choice-"+(i+1)); r.checked=true; updateWa(); }));
+document.getElementById("list").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const card = b.closest(".prompt"); const i = +card.dataset.i;
+  if (b.dataset.act==="copy") { copyText(flat[i].p, b); log("copiou", {prompt: String(i+1).padStart(2,"0") + " · " + flat[i].t}); }
+  if (b.dataset.act==="anat") { const on = !card.classList.contains("anat"); card.classList.toggle("anat", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "esconder a anatomia" : "ver a anatomia"; if(on) log("anatomia", {prompt: String(i+1).padStart(2,"0") + " · " + flat[i].t}); }
+});
+document.getElementById("anatAll").addEventListener("click", e=>{
+  anatAll = !anatAll; e.currentTarget.setAttribute("aria-pressed", anatAll);
+  document.querySelectorAll(".prompt").forEach(c=>{ c.classList.toggle("anat", anatAll); const bb = c.querySelector('[data-act="anat"]'); bb.setAttribute("aria-pressed", anatAll); bb.textContent = anatAll ? "esconder a anatomia" : "ver a anatomia"; });
+  if (anatAll) log("anatomia", {prompt: "todos"});
+});
+document.getElementById("copyAll").addEventListener("click", e=>{ copyText(flat.map((x,i)=>(i+1)+". "+x.t+"\n"+x.p).join("\n\n"), e.currentTarget); log("copiou_todos"); });
+document.getElementById("wa").addEventListener("click", ()=>{ updateWa(); const tk = tasks(); lastTasks = [tk.t1, tk.t2, tk.choice, document.getElementById("nm").value.trim()].join("|"); log("whatsapp", {nome: document.getElementById("nm").value.trim(), tarefa1: tk.t1, tarefa2: tk.t2, escolhida: tk.choice===2 ? "02 · difícil" : tk.choice===1 ? "01 · repetitiva" : ""}); });
+function saveFile(name, text, type){
+  try {
+    const blob = new Blob([text], {type});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    return true;
+  } catch(e) { return false; }
+}
+document.getElementById("dlTxt").addEventListener("click", e=>{
+  const head = ["PROMPTS DE BOLSO · Copiloto CrIAtivo · Fred Parreira", document.getElementById("summary").textContent.replace(/^\/\/ /,""), "Troque o que está entre [colchetes] pelo seu caso. Antes de colar: nada de CPF, senha ou dado de cliente.", ""].join("\n");
+  const body = flat.map((x,i)=>String(i+1).padStart(2,"0")+". "+x.t+"\n"+x.p).join("\n\n");
+  const ok = saveFile("prompts-de-bolso.txt", head + "\n" + body + "\n\nwww.fredparreira.me · WhatsApp (34) 99177-5536\n", "text/plain;charset=utf-8");
+  if (!ok) copyText(head + "\n" + body, e.currentTarget);
+  log("baixou_prompts");
+});
+document.getElementById("dlPage").addEventListener("click", ()=>{
+  saveFile("prompts-de-bolso.html", "<!doctype html>\n" + document.documentElement.outerHTML, "text/html;charset=utf-8");
+  log("baixou_pagina");
+});
+document.getElementById("talk").addEventListener("click", ()=>log("clicou_conversar"));
+document.getElementById("site").addEventListener("click", ()=>log("clicou_site"));
+render();
+if (REMOTE) log("abriu");
+})();
+</script>
+<script>
+/* entrada por partes: a página fica completa sem script e com movimento reduzido */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } }),{rootMargin:"0px 0px 12% 0px"});
+  const watch=()=>document.querySelectorAll(".rv:not(.on), .prompt:not(.on)").forEach(el=>{ if(el.getBoundingClientRect().top>innerHeight) io.observe(el); });
+  watch();
+  /* os prompts são redesenhados pelo script a cada resposta: observa os novos */
+  new MutationObserver(watch).observe(document.getElementById("list"),{childList:true});
+})();
+</script>
+<script src="/assets/cc/site.js" defer></script>
+</body>
+</html>

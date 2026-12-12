@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Entregas dos grupos · Aroeira</title>
+<link rel="icon" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/guia-aroeira/app.css">
+<style>
+.hide{display:none!important}
+#login{max-width:520px}
+#lista{padding:4px 20px}
+.erow{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.erow:first-child{border-top:0}
+.erow h2{font-family:var(--f-display);font-weight:700;font-size:18px;margin:0;overflow-wrap:anywhere}
+.erow .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--muted);min-width:0}
+.erow .acts{display:flex;gap:8px}
+.erow pre{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ground);border:1px solid var(--border);border-radius:var(--r-ctl);padding:14px 16px;margin:4px 0 0;font-family:var(--f-body);font-size:14px;line-height:1.55;color:var(--text);max-height:420px;overflow:auto}
+.vers{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.vers button{background:none;border:0;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;padding:10px 2px;min-height:44px}
+@media (max-width:640px){.erow{grid-template-columns:minmax(0,1fr) auto}.erow .meta{grid-column:1/-1;grid-row:2}.erow .acts{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/guia-aroeira/controle.html" aria-label="Copiloto crIAtivo, controle do Hands-On"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="156" height="34" alt="Copiloto crIAtivo"></a>
+  <p class="scope">Hands-On de IA · Bioenergética Aroeira</p>
+</header>
+<main class="page">
+  <div class="title-row"><div><h1 class="app">Entregas dos grupos</h1><p class="sub">O arquivo .md que cada grupo exportou no fim do dia, com as versões anteriores.</p></div></div>
+
+  <section class="panel" id="login">
+    <label for="chave">Chave do controle<input id="chave" type="password" autocomplete="off" placeholder="A mesma chave do controle do Pitch Battle"></label>
+    <div class="row"><button class="btn primary" id="entrar">Ver entregas</button></div>
+    <p class="msg err" id="err" role="status"></p>
+  </section>
+
+  <div id="painel" class="hide" style="display:flex;flex-direction:column;gap:16px">
+    <div class="row" style="justify-content:space-between">
+      <p class="stamp" id="hora"></p>
+      <div class="row">
+        <button class="btn" id="atualizar">Atualizar</button>
+        <button class="btn primary" id="todos">Baixar todos (.md)</button>
+        <button class="btn" id="sair">Sair</button>
+      </div>
+    </div>
+    <section class="panel" id="lista" aria-label="Grupos"></section>
+  </div>
+</main>
+<footer class="appfoot"><p class="credit">Copiloto crIAtivo, um produto de Fred Parreira</p><p class="dbl">Created By DBL Labs</p></footer>
+<script>
+(function () {
+  var API = '/api/guia-aroeira/entregas';
+  var GRUPOS = 6;
+  var $ = function (id) { return document.getElementById(id); };
+  var itens = [];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function chave() { try { return sessionStorage.getItem('entregas-chave') || ''; } catch (e) { return ''; } }
+  function guardar(k) { try { k ? sessionStorage.setItem('entregas-chave', k) : sessionStorage.removeItem('entregas-chave'); } catch (e) {} }
+  /* criado_em vem em UTC ("AAAA-MM-DD HH:MM:SS"); mostra no horário do aparelho */
+  function hora(s) { var d = new Date(String(s).replace(' ', 'T') + 'Z'); return isNaN(d) ? s : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+  function baixar(nome, txt) {
+    var url = URL.createObjectURL(new Blob([txt], { type: 'text/markdown;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function nomeDe(it) { return 'aroeira-' + (it.grupo ? 'grupo-' + it.grupo : 'sem-grupo-' + String(it.aparelho).slice(0, 6)) + '-v' + it.id + '.md'; }
+
+  function carregar(k) {
+    $('err').textContent = '';
+    return fetch(API + '?chave=' + encodeURIComponent(k), { cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) throw new Error('Chave inválida');
+      if (!r.ok) throw new Error('Erro ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      guardar(k); itens = d.itens || []; mostrar();
+      $('login').classList.add('hide'); $('painel').classList.remove('hide');
+    }).catch(function (e) {
+      guardar(''); $('painel').classList.add('hide'); $('login').classList.remove('hide');
+      $('err').textContent = e.message;
+    });
+  }
+
+  /* um card por grupo (1 a 6) + um por aparelho sem grupo; a versão mais nova primeiro */
+  function blocos() {
+    var por = {}, ordem = [];
+    for (var g = 1; g <= GRUPOS; g++) { por['g' + g] = { titulo: 'Grupo ' + g, v: [] }; ordem.push('g' + g); }
+    itens.forEach(function (it) {
+      var k = it.grupo ? 'g' + it.grupo : 'a' + it.aparelho;
+      if (!por[k]) { por[k] = { titulo: it.grupo ? 'Grupo ' + it.grupo : 'Sem grupo · aparelho ' + String(it.aparelho).slice(0, 6), v: [] }; ordem.push(k); }
+      por[k].v.push(it);
+    });
+    return ordem.map(function (k) { return por[k]; });
+  }
+
+  function mostrar() {
+    var bs = blocos(), com = bs.filter(function (b) { return b.v.length; }).length;
+    $('lista').innerHTML = bs.map(function (b, i) {
+      var u = b.v[0];
+      if (!u) return '<div class="erow"><h2>' + esc(b.titulo) + '</h2><div class="meta"><span class="pill">Ainda não exportou</span></div><div class="acts"></div></div>';
+      return '<div class="erow"><h2>' + esc(b.titulo) + '</h2><div class="meta"><span class="pill on">Recebido</span><span class="tab">' + esc(hora(u.criado_em)) + '</span>' + (u.lider ? '<span>Líder ' + esc(u.lider) + '</span>' : '') + '</div>' +
+        '<div class="acts"><button class="btn" data-ver="' + i + '">Ver</button><button class="btn ink" data-baixar="' + u.id + '">Baixar .md</button></div>' +
+        '<pre class="hide" id="pv-' + i + '">' + esc(u.md) + '</pre>' +
+        (b.v.length > 1 ? '<p class="vers">Versões anteriores: ' + b.v.slice(1).map(function (x) { return '<button data-baixar="' + x.id + '">' + esc(hora(x.criado_em)) + '</button>'; }).join(' · ') + '</p>' : '') +
+        '</div>';
+    }).join('');
+    $('todos').disabled = !itens.length;
+    $('hora').textContent = com + ' de ' + GRUPOS + ' grupos exportaram · ' + itens.length + ' envio(s) · atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+  }
+
+  $('lista').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-baixar]');
+    if (b) { var it = itens.filter(function (x) { return String(x.id) === b.dataset.baixar; })[0]; if (it) baixar(nomeDe(it), it.md); return; }
+    var v = e.target.closest('[data-ver]');
+    if (v) { var pv = $('pv-' + v.dataset.ver); var on = pv.classList.toggle('hide'); v.textContent = on ? 'Ver' : 'Esconder'; }
+  });
+  $('todos').addEventListener('click', function () {
+    var ult = blocos().filter(function (b) { return b.v.length; }).map(function (b) { return b.v[0].md; });
+    var d = new Date();
+    baixar('aroeira-entregas-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.md', ult.join('\n\n---\n\n'));
+  });
+  $('entrar').addEventListener('click', function () { carregar($('chave').value.trim()); });
+  $('chave').addEventListener('keydown', function (e) { if (e.key === 'Enter') carregar($('chave').value.trim()); });
+  $('atualizar').addEventListener('click', function () { carregar(chave()); });
+  $('sair').addEventListener('click', function () { guardar(''); itens = []; $('painel').classList.add('hide'); $('login').classList.remove('hide'); $('chave').value = ''; });
+  if (chave()) carregar(chave());
+})();
+</script>
+</body>
+</html>

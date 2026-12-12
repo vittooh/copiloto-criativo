@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Certificado Trilha de IA</title>
+<link rel="icon" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/guia-aroeira/app.css">
+<style>
+/* Certificado: avaliação (NPS) e depois o gerador. A página segue o app escuro;
+   a peça impressa (canvas A4 paisagem) é branca, com um único destaque lime sob o nome. */
+.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.nps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.nps button{font-family:var(--f-display);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;border:1px solid var(--control);background:var(--raised);color:var(--text);border-radius:var(--r-ctl);min-height:48px;cursor:pointer}
+.nps button:hover{border-color:var(--muted)}
+.nps button[aria-pressed="true"]{background:var(--text);color:#000;border-color:var(--text)}
+.leg{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-top:-6px}
+.q{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+.prev{border-radius:8px;overflow:hidden;background:#fff;line-height:0}
+.prev canvas{width:100%;height:auto;display:block}
+.note{font-size:15px;color:var(--muted);margin:0}
+#certArea{display:flex;flex-direction:column;gap:16px}
+.cert-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.cert-grid{grid-template-columns:1fr}}
+.acoes{display:flex;flex-direction:column;gap:8px}
+.acoes .btn{width:100%}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .topbar,.title-row,#aval,.cert-grid>.panel,.note,.appfoot{display:none!important}
+  .page{padding:0;max-width:none}
+  .cert-grid{display:block}
+  .prev{border-radius:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="logo"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="156" height="34" alt="Copiloto crIAtivo"></span>
+  <p class="scope">Trilha de IA · Bioenergética Aroeira</p>
+</header>
+<main class="page">
+  <div class="title-row"><div><h1 class="app">Seu certificado</h1>
+    <p class="sub" id="lede1">Antes do certificado, três perguntas rápidas sobre a trilha. Leva um minuto e ajuda a gente a melhorar as próximas turmas.</p>
+    <p class="sub" id="lede2" hidden>Digite seu nome completo do jeito que deve aparecer no certificado. A prévia atualiza na hora. Depois é só baixar em PDF ou em imagem.</p></div></div>
+
+  <section class="panel" id="aval">
+    <h2>Avaliação da trilha</h2>
+    <p class="q">De 0 a 10, o quanto você recomendaria a Trilha de IA do Copiloto CrIAtivo a um colega?</p>
+    <div class="nps" role="group" aria-label="Nota de 0 a 10" id="nps"></div>
+    <div class="leg"><span>0 · nada provável</span><span>10 · com certeza</span></div>
+    <label for="gostou">O que você mais gostou?<textarea id="gostou" maxlength="1500" rows="3"></textarea></label>
+    <label for="melhor">O que poderia ser melhor?<textarea id="melhor" maxlength="1500" rows="3"></textarea></label>
+    <div class="row"><button class="btn primary" type="button" id="enviar" disabled>Enviar e gerar meu certificado</button></div>
+    <p class="msg" id="amsg" role="status"></p>
+  </section>
+
+  <div id="certArea" hidden>
+    <div class="cert-grid">
+      <section class="panel">
+        <h2>Seu nome</h2>
+        <label for="nome">Nome completo<input id="nome" maxlength="70" autocomplete="name" placeholder="Ex.: Maria Aparecida Souza"></label>
+        <div class="acoes">
+          <button class="btn primary" type="button" id="pdf" disabled>Baixar PDF</button>
+          <button class="btn" type="button" id="png" disabled>Baixar imagem</button>
+          <button class="btn" type="button" id="lin" disabled>Compartilhar no LinkedIn</button>
+          <button class="btn" type="button" id="linperfil" disabled>Adicionar ao perfil</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="note">Confira acentos e sobrenomes antes de baixar. O certificado sai em A4 paisagem, pronto para imprimir.</p>
+      </section>
+      <div class="prev"><canvas id="cv" width="3508" height="2480" aria-label="Prévia do certificado"></canvas></div>
+    </div>
+  </div>
+</main>
+<footer class="appfoot"><p class="credit">Copiloto crIAtivo, um produto de Fred Parreira</p><p class="dbl">Created By DBL Labs</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  /* ===== Dados do certificado: edite aqui ===== */
+  var CFG = {
+    evento: 'Trilha de IA do Copiloto CrIAtivo',
+    cliente: 'Bioenergética Aroeira',
+    dataExtenso: '13 de novembro de 2026',
+    dataCurta: '13/11/2026',
+    carga: '12 horas',
+    formato: 'Remoto + presencial',
+    frase: 'A IA acelera. Quem pilota é a gente.',
+    avaliacaoApi: '/api/guia-aroeira/votacao/nps',
+    assinaturas: [['Fred Parreira', 'Facilitador · Copiloto CrIAtivo']]
+  };
+  var LOGO = 'data:image/png;base64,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';
+
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var W = cv.width, H = cv.height, MM = W / 297;
+  var inp = document.getElementById('nome'), msg = document.getElementById('msg');
+  var bPdf = document.getElementById('pdf'), bPng = document.getElementById('png');
+  var bLin = document.getElementById('lin'), bLinP = document.getElementById('linperfil');
+  var logo = new Image(), ready = false;
+  function mm(v) { return v * MM; }
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function codigo(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'AR-' + (h >>> 0).toString(36).toUpperCase().padStart(7, '0').slice(0, 7); }
+  function font(w, size, fam) { ctx.font = w + ' ' + mm(size) + 'px ' + fam; }
+  var EXO = '"Exo 2", system-ui, sans-serif', INTER = 'Inter, system-ui, sans-serif';
+  function spaced(t, x, y, sp) { for (var i = 0; i < t.length; i++) { ctx.fillText(t[i], x, y); x += ctx.measureText(t[i]).width + mm(sp); } return x; }
+  function spacedW(t, sp) { var w = 0; for (var i = 0; i < t.length; i++) w += ctx.measureText(t[i]).width + mm(sp); return w; }
+  function wrap(t, x, y, maxW, lh) { var words = t.split(' '), line = ''; for (var i = 0; i < words.length; i++) { var test = line ? line + ' ' + words[i] : words[i]; if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); line = words[i]; y += lh; } else line = test; } if (line) ctx.fillText(line, x, y); return y; }
+
+  /* logo do Copiloto crIAtivo (PNG oficial do DS, versão para fundo branco) */
+  var marca = new Image(), marcaOk = false;
+  marca.onload = function () { marcaOk = true; draw(clean(inp.value)); };
+  marca.src = '/assets/brand/copiloto-criativo-horizontal-fundo-branco.png';
+
+  /* Peça A4 paisagem (297 x 210 mm), branca. Margem de 24 mm. Um destaque lime só: o marca-texto sob o nome. */
+  function draw(nome) {
+    var INK = '#0B0B0A', GREY = '#595959';
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+    // cabeçalho: marca à esquerda, cliente à direita
+    if (marcaOk) { var mh = mm(15), mw = mh * marca.width / marca.height; ctx.drawImage(marca, mm(21.4), mm(20), mw, mh); }
+    if (ready) { var lh = mm(28), lw = lh * logo.width / logo.height; ctx.drawImage(logo, mm(273) - lw, mm(18), lw, lh); }
+    // título
+    ctx.fillStyle = INK; font(900, 15, EXO); ctx.fillText('Certificado de conclusão', mm(24), mm(76));
+    ctx.fillStyle = GREY; font(400, 6, INTER); ctx.fillText('Certificamos que', mm(24), mm(94));
+    // nome
+    var n = nome || 'Seu nome aqui', size = 19;
+    font(900, size, EXO); while (ctx.measureText(n).width > mm(249) && size > 5) { size -= 0.25; font(900, size, EXO); }
+    var nw = ctx.measureText(n).width;
+    if (nome) { ctx.fillStyle = '#DCFF00'; ctx.fillRect(mm(23), mm(117) - mm(size) * 0.3, nw + mm(2), mm(size) * 0.36); }
+    ctx.fillStyle = nome ? INK : '#A8A8A8'; ctx.fillText(n, mm(24), mm(117));
+    // texto
+    ctx.fillStyle = INK; font(400, 5.6, INTER);
+    var y = wrap('concluiu a ' + CFG.evento + ' na ' + CFG.cliente + ', com ' + CFG.carga + ' de treinamento, em ' + CFG.dataExtenso + '.', mm(24), mm(134), mm(230), mm(8.4));
+    font(700, 7.5, EXO); ctx.fillText(CFG.frase, mm(24), y + mm(15));
+    // dados
+    var meta = [['Carga horária', CFG.carga], ['Data', CFG.dataCurta], ['Formato', CFG.formato]], mx = mm(24);
+    meta.forEach(function (m, i) {
+      ctx.fillStyle = GREY; font(500, 3.8, INTER); ctx.fillText(m[0], mx, mm(176));
+      ctx.fillStyle = INK; font(700, 5.6, EXO); ctx.fillText(m[1], mx, mm(184));
+      mx += mm(i === 1 ? 40 : 46);
+    });
+    ctx.fillStyle = GREY; font(400, 3.4, INTER); ctx.fillText('Código ' + codigo((nome || '') + '|' + CFG.dataCurta), mm(24), mm(194));
+    // assinaturas, alinhadas à direita
+    CFG.assinaturas.forEach(function (s, i) {
+      var sx = mm(197 - i * 86); ctx.fillStyle = INK; ctx.fillRect(sx, mm(178), mm(76), mm(0.35));
+      font(700, 5, EXO); ctx.fillText(s[0], sx, mm(185.5)); ctx.fillStyle = GREY; font(400, 3.6, INTER); ctx.fillText(s[1], sx, mm(191));
+    });
+  }
+
+  function nomeArquivo(ext) { var n = clean(inp.value).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().replace(/ +/g, '-'); return 'Certificado-Trilha-IA-Copiloto-CrIAtivo-' + (n || 'participante') + '.' + ext; }
+  function blobDe(canvas, type, q) { return new Promise(function (ok) { canvas.toBlob(ok, type, q); }); }
+  var dlP = null;
+  function downloads() { if (!dlP) dlP = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('downloads').catch(function () { return null; }) : Promise.resolve(null); return dlP; }
+  function salvar(filename, blob) {
+    return downloads().then(function (d) {
+      if (d) return d.save({ filename: filename, data: blob }).then(function () { return 'ok'; }, function (e) { if (e && e.code === 'declined') return 'declined'; throw e; });
+      var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000); return 'ok';
+    });
+  }
+  function busy(on) { bPdf.disabled = bPng.disabled = bLin.disabled = bLinP.disabled = on || !clean(inp.value); }
+  function feito(r) { busy(false); msg.className = 'msg'; msg.textContent = r === 'declined' ? 'Download cancelado.' : 'Pronto. Confira a pasta de downloads.'; }
+  function falhou() { busy(false); msg.className = 'msg err'; msg.textContent = 'Não foi possível baixar aqui. Tente em outro navegador.'; }
+
+  bPng.onclick = function () { busy(true); draw(clean(inp.value)); blobDe(cv, 'image/png').then(function (b) { return salvar(nomeArquivo('png'), b); }).then(feito, falhou); };
+  bPdf.onclick = function () {
+    if (!window.jspdf) { msg.className = 'msg err'; msg.textContent = 'O gerador de PDF não carregou. Baixe a imagem ou recarregue a página.'; return; }
+    busy(true); draw(clean(inp.value));
+    var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    doc.setProperties({ title: 'Certificado · ' + CFG.evento, author: 'Copiloto CrIAtivo · Fred Parreira' });
+    doc.addImage(cv.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 297, 210);
+    salvar(nomeArquivo('pdf'), doc.output('blob')).then(feito, falhou);
+  };
+
+  // 16/11/2026 · LinkedIn. O LinkedIn não aceita imagem por link: no celular abre o menu de compartilhar com a imagem
+  // anexada (escolher LinkedIn); no computador baixa a imagem, copia o texto e abre o post para colar e anexar.
+  var CERT_URL = 'https://fredparreira.me/guia-aroeira/certificado.html';
+  var POST = 'Concluí a ' + CFG.evento + ' na ' + CFG.cliente + ': ' + CFG.carga + ' aprendendo a usar IA no trabalho, com Fred Parreira. ' + CFG.frase + ' #InteligenciaArtificial #CopilotoCrIAtivo';
+  function copiar(t) { try { return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) { return Promise.resolve(false); } }
+  bLin.onclick = function () {
+    busy(true); draw(clean(inp.value));
+    blobDe(cv, 'image/png').then(function (b) {
+      var file = new File([b], nomeArquivo('png'), { type: 'image/png' });
+      var toque = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+      if (toque && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return copiar(POST).then(function () { return navigator.share({ files: [file], text: POST }); }).then(function () {
+          busy(false); msg.className = 'msg'; msg.textContent = 'Escolha o LinkedIn. Se o texto não aparecer no post, é só colar: ele já está copiado.';
+        }, function (e) { busy(false); if (!e || e.name !== 'AbortError') { msg.className = 'msg err'; msg.textContent = 'Não deu para abrir o compartilhamento. Baixe a imagem e publique pelo app.'; } });
+      }
+      return salvar(nomeArquivo('png'), b).then(function () { return copiar(POST); }).then(function (ok) {
+        window.open('https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(POST), '_blank', 'noopener');
+        busy(false); msg.className = 'msg';
+        msg.textContent = 'A imagem foi baixada' + (ok ? ' e o texto copiado' : '') + '. No LinkedIn, anexe a imagem ao post e publique.';
+      });
+    }).catch(falhou);
+  };
+  bLinP.onclick = function () {
+    var nome = clean(inp.value); if (!nome) return;
+    var p = { startTask: 'CERTIFICATION_NAME', name: CFG.evento + ' · ' + CFG.cliente, organizationName: 'Copiloto CrIAtivo',
+      issueYear: CFG.dataCurta.slice(6, 10), issueMonth: String(+CFG.dataCurta.slice(3, 5)), certId: codigo(nome + '|' + CFG.dataCurta), certUrl: CERT_URL };
+    window.open('https://www.linkedin.com/profile/add?' + new URLSearchParams(p).toString(), '_blank', 'noopener');
+  };
+  inp.addEventListener('input', function () { draw(clean(inp.value)); busy(false); msg.textContent = ''; });
+
+  logo.onload = function () { ready = true; draw(clean(inp.value)); };
+  logo.src = LOGO;
+  var fonts = document.fonts ? Promise.all([document.fonts.load('900 40px "Exo 2"'), document.fonts.load('700 40px "Exo 2"'), document.fonts.load('400 40px Inter'), document.fonts.load('500 40px Inter')]).catch(function () {}) : Promise.resolve();
+  /* ===== Avaliação (NPS) antes do certificado ===== */
+  var SK = 'aroeira-cert-v1', st = {};
+  try { st = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { st = {}; }
+  function sv() { try { localStorage.setItem(SK, JSON.stringify(st)); } catch (e) {} }
+  if (!st.id) { st.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sv(); }
+  var nota = null, gost = document.getElementById('gostou'), melh = document.getElementById('melhor'), env = document.getElementById('enviar'), amsg = document.getElementById('amsg');
+  var npsBox = document.getElementById('nps');
+  for (var i = 0; i <= 10; i++) { var b = document.createElement('button'); b.type = 'button'; b.textContent = i; b.dataset.n = i; b.setAttribute('aria-pressed', 'false'); npsBox.appendChild(b); }
+  npsBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; nota = +b.dataset.n; npsBox.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); chk(); });
+  function chk() { env.disabled = !(nota !== null && gost.value.trim().length >= 3 && melh.value.trim().length >= 3); }
+  gost.oninput = chk; melh.oninput = chk;
+  function enviarAval(p) {
+    return fetch(CFG.avaliacaoApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
+  }
+  function liberar() {
+    document.getElementById('aval').hidden = true; document.getElementById('lede1').hidden = true;
+    document.getElementById('lede2').hidden = false; var ca = document.getElementById('certArea'); ca.hidden = false;
+    setTimeout(function () { inp.focus(); }, 50);
+  }
+  env.onclick = function () {
+    env.disabled = true; env.textContent = 'Enviando...';
+    var p = { id: st.id, nota: nota, gostou: gost.value.trim(), melhorar: melh.value.trim() };
+    enviarAval(p).then(function () { st.feito = true; st.pendente = null; sv(); liberar(); },
+      function () { st.feito = true; st.pendente = p; sv(); liberar(); }); // sem conexão: guarda e reenvia na próxima visita
+  };
+  if (st.pendente) enviarAval(st.pendente).then(function () { st.pendente = null; sv(); }, function () {});
+  if (st.feito) liberar();
+
+  draw('');
+  fonts.then(function () { draw(clean(inp.value)); });
+})();
+</script>
+
+</body>
+</html>

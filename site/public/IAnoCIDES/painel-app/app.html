@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel · IA no CIDES</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<style>
+/* Painel de inscritos do IA no CIDES. Folha de app (Achromatic ledger, seed 1122342042: plano aberto,
+   cromo sem cor, raio 8/6) com o ajuste de marca do BRIEF: escala escura do DS e o lime como UNICA cor,
+   na acao principal (Baixar CSV) e no dado principal (confirmadas e a ocupacao de cada municipio).
+   Os feedbacks do DS aparecem so como sinal de estado, sempre com texto.
+   Grade: barra lateral 240 + canvas fluido com 32 de margem; tudo no mesmo gap de 16. */
+:root{
+  --ground:var(--cc-color-surface-0);--surface:var(--cc-color-surface-1);--raised:var(--cc-color-surface-2);--active:#1f1f1f;
+  --border:var(--cc-color-surface-border);--rule:#1c1c1c;--control:#3a3a3a;
+  --text:var(--cc-color-text-1);--muted:var(--cc-color-text-2);--faint:#9a9a9a;
+  --lime:var(--cc-color-brand-lime);--ok:var(--cc-color-feedback-success);--err:var(--cc-color-feedback-error);--mac:var(--cc-color-feedback-machine);
+  --font:var(--cc-font-family-body);--disp:var(--cc-font-family-display);
+  --r-card:8px;--r-ctl:6px;--gap:16px;--pad:20px;--ctl:36px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ground);color:var(--text)}
+body{font:400 14px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.num,td.n{font-variant-numeric:tabular-nums}
+
+/* ---------- shell: plano aberto ---------- */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px;padding:22px 12px 16px;border-right:1px solid var(--border)}
+.brand{display:flex;flex-direction:column;gap:6px;padding:0 10px}
+.brand img{width:150px;height:auto}
+.brand span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;padding:0 10px;border:0;border-radius:var(--r-ctl);background:none;color:var(--muted);font-size:14px;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.tabs button:hover{background:#141414;color:var(--text)}
+.tabs button[aria-selected="true"]{background:var(--active);color:var(--text);font-weight:600}
+.tabs .count{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 10px}
+.side-foot p{font-size:13px;color:var(--muted)}
+.side-foot .btn{align-self:flex-start;margin-left:-8px}
+.side-foot .dbl{font-size:12px;color:var(--faint)}
+
+.main{padding:32px 32px 48px;display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.head h1{font:700 24px/1.2 var(--font);letter-spacing:-.01em}
+.head p{margin-top:4px;color:var(--muted);font-size:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ---------- controles ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--ctl);padding:0 14px;border:1px solid var(--control);border-radius:var(--r-ctl);background:none;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover:not([disabled]){background:#161616;border-color:#555}
+.btn--primary{background:var(--lime);border-color:var(--lime);color:#000}
+.btn--primary:hover:not([disabled]){background:var(--cc-color-brand-lime-light);border-color:var(--cc-color-brand-lime-light)}
+.btn--text{border-color:transparent;padding:0 8px;color:var(--muted)}
+.btn--text:hover:not([disabled]){background:#161616;color:var(--text);border-color:transparent}
+.btn--sm{min-height:32px;padding:0 10px;font-size:13px}
+.btn[disabled]{opacity:.55;cursor:wait}
+input[type=text],input[type=number],select{min-height:var(--ctl);background:var(--raised);border:1px solid var(--control);border-radius:var(--r-ctl);padding:6px 10px;font-size:14px;color:var(--text)}
+input[type=text]::placeholder{color:#8f8f8f;opacity:1}
+input:focus,select:focus{border-color:var(--text);outline:none}
+input:disabled,select:disabled{color:var(--muted);background:#121212;border-color:#262626}
+input[type=checkbox]{accent-color:#e6e6e6;width:16px;height:16px}
+.toolbar select,.toolbar input[type=text]{min-width:190px}
+
+/* ---------- mensagens ---------- */
+.form-alert{background:var(--cc-color-feedback-error-tint);border:1px solid #4a0b42;border-radius:var(--r-card);padding:10px 14px;font-size:14px}
+.form-alert::before{content:"Erro: ";font-weight:700}
+.notice{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:10px 14px;font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#000;padding:10px 16px;border-radius:var(--r-ctl);font-weight:600;font-size:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 2px 8px rgba(0,0,0,.4)} /* taste-skill-ignore: o aviso flutua */
+
+/* ---------- numeros: uma faixa dividida ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
+.kpi{padding:16px var(--pad);display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--border)}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi strong{font:400 28px/1.1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi.main strong{color:var(--lime);font-size:36px;font-weight:600}
+.kpi small{font-size:16px;color:var(--muted)}
+
+/* ---------- tabela ---------- */
+#tab-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+#tab-body>.toolbar{margin-bottom:0!important}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td{white-space:nowrap}
+td.long{white-space:normal}
+th{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;padding-block:10px;border-bottom-color:var(--border);position:sticky;top:0;background:var(--surface)}
+th::first-letter{text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#111}
+td.n{white-space:nowrap;color:var(--muted)}
+td strong{font-weight:600}
+td input,td select{min-height:32px;padding:4px 8px;font-size:14px}
+td input[type=number]{width:72px;text-align:right;font-variant-numeric:tabular-nums}
+.long{max-width:320px;min-width:220px;color:var(--muted)}
+.row-actions{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-end}
+td:last-child{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500;line-height:18px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge--ok{background:var(--cc-color-feedback-success-tint);color:var(--ok)}
+.badge--wait{background:#0b1d21;color:var(--mac)}
+.badge--off{background:var(--raised);color:var(--muted)}
+.bar{height:8px;background:var(--raised);min-width:96px;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--lime);border-radius:999px}
+.bar.full span{background:var(--text)}
+.muted{color:var(--muted)}
+.consent{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;min-height:32px}
+
+/* ---------- configuracao ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--pad);max-width:960px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:14px;font-weight:500}
+.field input[type=text]{width:100%;min-height:40px}
+
+/* ---------- tablet e celular: a lateral vira barra no topo ---------- */
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--border);background:var(--ground)}
+  .brand{padding:0;flex-direction:row;align-items:center;gap:10px}
+  .brand img{width:120px}
+  .brand span{display:none}
+  .side-foot{margin:0 0 0 auto;padding:0;flex-direction:row;align-items:center}
+  .side-foot p{display:none}
+  .tabs{order:3;flex:1 0 100%;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{width:auto;flex:none;min-height:40px;gap:6px}
+  .main{padding:20px 16px 40px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--border)}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .toolbar select,.toolbar input[type=text]{min-width:0;flex:1 1 160px}
+}
+@media (max-width:640px){
+  .head .toolbar{width:100%}
+  .head .toolbar .btn{flex:1 1 auto;min-height:44px}
+  .kpi.main strong{font-size:30px}
+  .kpi strong{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Painel">
+    <div class="brand"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="2776" height="606" alt="Copiloto crIAtivo"><span>IA no CIDES · painel interno</span></div>
+    <nav class="tabs" role="tablist" aria-label="Áreas do painel">
+      <button role="tab" type="button" data-tab="ins" aria-selected="true">Inscrições<span class="count" id="c-ins"></span></button>
+      <button role="tab" type="button" data-tab="cid" aria-selected="false">Cidades e vagas<span class="count" id="c-cid"></span></button>
+      <button role="tab" type="button" data-tab="per" aria-selected="false">Perguntas<span class="count" id="c-per"></span></button>
+      <button role="tab" type="button" data-tab="cfg" aria-selected="false">Configuração</button>
+    </nav>
+    <div class="side-foot">
+      <p>Treinamento IA na gestão pública, com o CIDES.</p>
+      <button class="btn btn--text btn--sm" id="sair" type="button">Sair</button>
+      <p class="dbl">Created By DBL Labs</p>
+    </div>
+  </aside>
+
+  <main class="main" id="admin" aria-labelledby="t-admin">
+    <div class="head">
+      <div><h1 id="t-admin">Inscrições do treinamento</h1><p>Confirmadas, vagas e lista de espera por município do CIDES.</p></div>
+      <div class="toolbar">
+        <button class="btn" id="copy-tsv" type="button">Copiar para a planilha</button>
+        <button class="btn btn--primary" id="csv" type="button">Baixar CSV</button>
+      </div>
+    </div>
+    <div id="msg-erro" class="form-alert" role="alert" hidden></div>
+    <div id="planilha" class="notice" hidden><span id="planilha-txt"></span><button class="btn btn--sm" id="planilha-btn" type="button" hidden>Reenviar pendentes</button></div>
+    <div class="kpis" id="kpis"></div>
+    <div id="tab-body"><p class="muted">Carregando…</p></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/IAnoCIDES/painel-app/painel.js"></script>
+</body>
+</html>

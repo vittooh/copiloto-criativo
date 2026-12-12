@@ -1,0 +1,87 @@
+{
+  "peca": "chat-ia",
+  "nome": "Chat de IA com arquivo",
+  "secao": "3.1",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 60,
+  "duracao_s": 2,
+  "quadro_png": 45,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "arquivo": "vendas-outubro.xlsx",
+    "cabecalho": "Sua IA · nova conversa",
+    "campo": "Escreva uma mensagem…"
+  },
+  "faixas": [
+    {
+      "elemento": "chat",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "chat",
+      "propriedade": "y",
+      "quadro_entrada": 0,
+      "duracao_quadros": 10,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "chip",
+      "propriedade": "o",
+      "quadro_entrada": 14,
+      "duracao_quadros": 1,
+      "quadro_saida": 15,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "chip",
+      "propriedade": "y",
+      "quadro_entrada": 14,
+      "duracao_quadros": 10,
+      "quadro_saida": 24,
+      "easing": "saida",
+      "de": -140,
+      "para": 0,
+      "nota": "o arquivo cai no chat"
+    },
+    {
+      "elemento": "enviar",
+      "propriedade": "x",
+      "quadro_entrada": 28,
+      "duracao_quadros": 4,
+      "quadro_saida": 32,
+      "easing": "passos",
+      "de": -4,
+      "para": 0,
+      "nota": "adaptado: carimbo no lugar do pulso"
+    },
+    {
+      "elemento": "enviar",
+      "propriedade": "y",
+      "quadro_entrada": 28,
+      "duracao_quadros": 4,
+      "quadro_saida": 32,
+      "easing": "passos",
+      "de": -4,
+      "para": 0
+    }
+  ]
+}

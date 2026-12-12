@@ -1,0 +1,136 @@
+{
+  "peca": "etiqueta-passo",
+  "nome": "Etiqueta de passo",
+  "secao": "2.2",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 70,
+  "duracao_s": 2.33,
+  "quadro_png": 60,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "rotulo": "Passo",
+    "n": 3,
+    "passo": 22
+  },
+  "faixas": [
+    {
+      "elemento": "e1",
+      "propriedade": "o",
+      "quadro_entrada": 4,
+      "duracao_quadros": 1,
+      "quadro_saida": 5,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "e1",
+      "propriedade": "x",
+      "quadro_entrada": 4,
+      "duracao_quadros": 4,
+      "quadro_saida": 8,
+      "easing": "passos",
+      "de": -8,
+      "para": 0,
+      "nota": "carimbo na altura dos olhos"
+    },
+    {
+      "elemento": "e1",
+      "propriedade": "y",
+      "quadro_entrada": 4,
+      "duracao_quadros": 4,
+      "quadro_saida": 8,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "e1",
+      "propriedade": "o",
+      "quadro_entrada": 26,
+      "duracao_quadros": 1,
+      "quadro_saida": 27,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "e2",
+      "propriedade": "o",
+      "quadro_entrada": 26,
+      "duracao_quadros": 1,
+      "quadro_saida": 27,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "e2",
+      "propriedade": "x",
+      "quadro_entrada": 26,
+      "duracao_quadros": 4,
+      "quadro_saida": 30,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "e2",
+      "propriedade": "y",
+      "quadro_entrada": 26,
+      "duracao_quadros": 4,
+      "quadro_saida": 30,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "e2",
+      "propriedade": "o",
+      "quadro_entrada": 48,
+      "duracao_quadros": 1,
+      "quadro_saida": 49,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "e3",
+      "propriedade": "o",
+      "quadro_entrada": 48,
+      "duracao_quadros": 1,
+      "quadro_saida": 49,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "e3",
+      "propriedade": "x",
+      "quadro_entrada": 48,
+      "duracao_quadros": 4,
+      "quadro_saida": 52,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "e3",
+      "propriedade": "y",
+      "quadro_entrada": 48,
+      "duracao_quadros": 4,
+      "quadro_saida": 52,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    }
+  ]
+}

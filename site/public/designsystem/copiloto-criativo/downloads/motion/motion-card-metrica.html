@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card de métrica · kit de motion</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<!-- Template da peça "Card de métrica" (3.4) do kit de motion · copiloto crIAtivo.
+     Troque os textos no bloco JSON abaixo e recarregue. Parâmetros de URL:
+       ?f=QUADRO    congela num quadro (30 por segundo)
+       ?fundo=transparente|escuro|claro|cena
+       ?guias=1     mostra a zona útil (y 220 a 1420, margem de 60 px) -->
+<script type="application/json" id="mk-vars">
+{
+  "rotulo": "Dado de exemplo",
+  "numero": 42,
+  "prefixo": "",
+  "sufixo": "%",
+  "icone": "seta-alta"
+}
+</script>
+<script src="ficha.js"></script>
+<script src="kit.js"></script>
+<script>MK.pagina('card-metrica');</script>
+</body>
+</html>

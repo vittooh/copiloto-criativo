@@ -1,0 +1,66 @@
+{
+  "peca": "aviso-pronto",
+  "nome": "Aviso \"pronto\"",
+  "secao": "2.4",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 72,
+  "duracao_s": 2.4,
+  "quadro_png": 30,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "titulo": "Projeto salvo",
+    "status": "Pronto"
+  },
+  "faixas": [
+    {
+      "elemento": "toast",
+      "propriedade": "o",
+      "quadro_entrada": 4,
+      "duracao_quadros": 1,
+      "quadro_saida": 5,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "toast",
+      "propriedade": "y",
+      "quadro_entrada": 4,
+      "duracao_quadros": 10,
+      "quadro_saida": 14,
+      "easing": "saida",
+      "de": 24,
+      "para": 0,
+      "nota": "sobe 24 px em 10 quadros"
+    },
+    {
+      "elemento": "toast",
+      "propriedade": "o",
+      "quadro_entrada": 59,
+      "duracao_quadros": 6,
+      "quadro_saida": 65,
+      "easing": "entrada",
+      "de": 1,
+      "para": 0,
+      "nota": "fica 1,5 s e sai"
+    },
+    {
+      "elemento": "toast",
+      "propriedade": "y",
+      "quadro_entrada": 59,
+      "duracao_quadros": 6,
+      "quadro_saida": 65,
+      "easing": "entrada",
+      "de": 0,
+      "para": 12
+    }
+  ]
+}

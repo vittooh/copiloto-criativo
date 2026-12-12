@@ -1,0 +1,65 @@
+{
+  "peca": "rotulo-titulo",
+  "nome": "Rótulo de seção e título",
+  "secao": "1.4",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 40,
+  "duracao_s": 1.33,
+  "quadro_png": 30,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "rotulo": "Trilha de IA",
+    "titulo": "Do problema ao *protótipo*."
+  },
+  "faixas": [
+    {
+      "elemento": "rot",
+      "propriedade": "o",
+      "quadro_entrada": 2,
+      "duracao_quadros": 1,
+      "quadro_saida": 3,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "rot",
+      "propriedade": "y",
+      "quadro_entrada": 2,
+      "duracao_quadros": 12,
+      "quadro_saida": 14,
+      "easing": "saida",
+      "de": 24,
+      "para": 0,
+      "nota": "sobe 24 px em 12 quadros"
+    },
+    {
+      "elemento": "tit",
+      "propriedade": "o",
+      "quadro_entrada": 6,
+      "duracao_quadros": 1,
+      "quadro_saida": 7,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "tit",
+      "propriedade": "y",
+      "quadro_entrada": 6,
+      "duracao_quadros": 12,
+      "quadro_saida": 18,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    }
+  ]
+}

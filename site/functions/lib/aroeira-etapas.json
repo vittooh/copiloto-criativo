@@ -1,0 +1,630 @@
+[
+ {
+  "key": "canvas01",
+  "title": "Canvas 1 · Mapa de valor do seu trabalho",
+  "badge": "01",
+  "eyebrow": "Encontro 1 · O seu trabalho · [3 de novembro, slide 29]",
+  "h1": "Canvas 1: <em>Mapa de valor do seu trabalho</em>",
+  "lead": "Escreva uma tarefa real do seu mês em cada coluna. No fim, escolha uma das duas primeiras para descer até a causa.",
+  "tempo": "3 min · individual",
+  "quando": "3/11",
+  "fase": "Encontro 1",
+  "vivo": "encontro1",
+  "foot": "Canvas 1 · Encontro 1 · Trilha IA Aroeira",
+  "regra": "01 é onde a IA RESOLVE · 02 é onde ela te AUMENTA · 03 é o seu lugar, e ficou mais valioso, não menos",
+  "saida": "o mapa do seu trabalho e a tarefa que você vai descer até a causa.",
+  "proximo_txt": "Canvas 2: descer a tarefa escolhida até a causa",
+  "proximo_quando": "3 de novembro",
+  "obrig": [
+   "rep",
+   "dif",
+   "escolha"
+  ],
+  "obrig_msg": "Escreva as tarefas das colunas 01 e 02 e escolha a que vai para o Iceberg",
+  "blocks": [
+   {
+    "n": "1",
+    "title": "Repetitiva e chata",
+    "tag": "01 · a IA resolve",
+    "size": "third",
+    "hint": "A tarefa que você faz toda semana e que, se sumisse amanhã, você não sentiria falta.",
+    "fields": [
+     {
+      "id": "rep",
+      "type": "textarea",
+      "max": 500,
+      "label": "Tarefa",
+      "ph": "Ex.: juntar o boletim de moagem para a reunião diária",
+      "minh": 110
+     }
+    ]
+   },
+   {
+    "n": "2",
+    "title": "Difícil, feita sem tempo",
+    "tag": "02 · a IA te aumenta",
+    "size": "third",
+    "hi": true,
+    "hint": "Aquela que você sabe fazer bem, mas entrega incompleta porque o dia não cabe.",
+    "fields": [
+     {
+      "id": "dif",
+      "type": "textarea",
+      "max": 500,
+      "label": "Tarefa",
+      "ph": "Ex.: entender por que o tempo perdido subiu na semana",
+      "minh": 110
+     }
+    ]
+   },
+   {
+    "n": "3",
+    "title": "Só você consegue fazer",
+    "tag": "03 · o seu lugar",
+    "size": "third",
+    "hint": "Depende de julgamento, de relação com alguém ou de responsabilidade que é sua.",
+    "fields": [
+     {
+      "id": "so",
+      "type": "textarea",
+      "max": 500,
+      "label": "Tarefa",
+      "ph": "Ex.: decidir com Agrícola e Manutenção o que muda no plano",
+      "minh": 110
+     }
+    ]
+   },
+   {
+    "n": "4",
+    "title": "A tarefa que vai para o Iceberg",
+    "tag": "escolha",
+    "size": "full",
+    "hint": "De preferência uma da coluna 02: é onde está o ganho grande. As tarefas da coluna 03 ficam de fora: é o lugar onde a IA não entra.",
+    "fields": [
+     {
+      "id": "escolha",
+      "type": "pick",
+      "label": "Escolha uma das duas",
+      "colid": "escolha_coluna",
+      "src": [
+       [
+        "rep",
+        "01"
+       ],
+       [
+        "dif",
+        "02"
+       ]
+      ],
+      "vazio": "Escreva as suas tarefas nas colunas 01 e 02: elas aparecem aqui para você escolher.",
+      "notes": {
+       "rep": "Tarefa repetitiva costuma ir direto para o prompt. Se quiser descer até a causa, prefira uma da 02."
+      },
+      "semOutra": true
+     }
+    ]
+   }
+  ],
+  "exemplo": {
+   "rep": "Toda manhã eu junto o boletim de moagem, o apontamento de paradas da indústria e o relatório do CCT para montar o resumo da reunião diária.",
+   "dif": "Entender por que o tempo perdido subiu na semana. Quase sempre eu levo só o número, sem a explicação.",
+   "so": "Decidir com a Agrícola e a Manutenção o que muda no plano da semana e responder por essa decisão.",
+   "escolha": "Entender por que o tempo perdido subiu na semana. Quase sempre eu levo só o número, sem a explicação."
+  }
+ },
+ {
+  "key": "canvas02",
+  "title": "Canvas 2 · Iceberg",
+  "badge": "02",
+  "eyebrow": "Encontro 1 · Do sintoma à causa · [3 de novembro, slide 38]",
+  "h1": "Canvas 2: <em>Iceberg</em>",
+  "lead": "Pegue a tarefa que você escolheu na Matriz e desça do que se vê até o que está por trás. Uma frase por nível. No fim, a página monta o prompt de análise para colar no Copilot.",
+  "tempo": "6 min · individual",
+  "quando": "3/11",
+  "fase": "Encontro 1",
+  "vivo": "encontro1",
+  "foot": "Canvas 2 · Encontro 1 · Trilha IA Aroeira",
+  "saida": "a sua tarefa descida até a causa, pronta para a IA analisar.",
+  "proximo_txt": "Canvas 3: escrever o seu PACTO a partir da causa",
+  "proximo_quando": "3 de novembro",
+  "obrig": [
+   "tarefa",
+   "ve",
+   "pedido",
+   "portras"
+  ],
+  "obrig_msg": "Preencha a tarefa e os três níveis do iceberg para concluir",
+  "blocks": [
+   {
+    "n": "1",
+    "title": "A tarefa",
+    "tag": "1 texto",
+    "size": "full",
+    "hint": "Vem da tarefa que você escolheu no Canvas 1. Ajuste a frase se quiser.",
+    "fields": [
+     {
+      "id": "tarefa",
+      "type": "textarea",
+      "label": "A tarefa ou o problema em uma frase",
+      "ph": "Do jeito que se fala na reunião",
+      "from": "canvas01.escolha",
+      "segue": true,
+      "refill": "Trazer a tarefa do Canvas 1 de novo"
+     }
+    ]
+   },
+   {
+    "n": "2",
+    "title": "O iceberg",
+    "tag": "3 textos",
+    "size": "full",
+    "hi": true,
+    "hint": "Desça um nível por vez. Sem culpado com nome.",
+    "fields": [
+     {
+      "id": "ve",
+      "type": "textarea",
+      "label": "01 · O que se vê",
+      "ph": "O sintoma, do jeito que todo mundo percebe: na reunião, no número, na reclamação"
+     },
+     {
+      "id": "pedido",
+      "type": "textarea",
+      "label": "02 · O que chega pedido",
+      "ph": "O que as pessoas pedem para você resolver. Quase sempre é a solução do sintoma"
+     },
+     {
+      "id": "portras",
+      "type": "textarea",
+      "label": "03 · O que está por trás",
+      "ph": "Processo, critério, dado ou decisão. Nunca o nome de alguém"
+     }
+    ],
+    "notas": [
+     [
+      "Os três sinais",
+      "Se o 03 tem nome de pessoa, é falta de tempo ou é a ferramenta, ainda é sintoma. Desça mais um degrau."
+     ],
+     [
+      "O teste da causa",
+      "Se a gente resolver o 03, o 01 some? Se não some, desça mais um degrau."
+     ]
+    ]
+   },
+   {
+    "n": "3",
+    "title": "Quem a IA vai ser",
+    "tag": "persona",
+    "size": "full",
+    "hint": "Escolha a área mais perto do seu problema, ou Outra para escrever do seu jeito. A persona entra no prompt e você pode ajustar a frase.",
+    "fields": [
+     {
+      "id": "area",
+      "type": "radio",
+      "label": "Área",
+      "options": [
+       "Indústria",
+       "Agrícola",
+       "Manutenção",
+       "Qualidade e SSMA",
+       "Suprimentos e logística",
+       "Financeiro e custos",
+       "Pessoas (RH)",
+       "Administrativo e TI",
+       "Outra"
+      ],
+      "fromArea": true,
+      "onpick": {
+       "target": "persona",
+       "force": true,
+       "map": {
+        "Indústria": "=consultor de processos industriais com experiência em usinas de cana",
+        "Agrícola": "=consultor de operações agrícolas com experiência em usinas de cana (plantio, colheita e CCT)",
+        "Manutenção": "=engenheiro de manutenção e confiabilidade com experiência em usinas de cana",
+        "Qualidade e SSMA": "=especialista em qualidade, segurança e meio ambiente com experiência em usinas de cana",
+        "Suprimentos e logística": "=especialista em suprimentos e logística com experiência no agronegócio",
+        "Financeiro e custos": "=analista de custos e controladoria com experiência em usinas de cana",
+        "Pessoas (RH)": "=consultor de gestão de pessoas com experiência em empresas do agronegócio",
+        "Administrativo e TI": "=consultor de processos administrativos com experiência em empresas do agronegócio",
+        "Outra": "="
+       }
+      },
+      "focusOn": {
+       "Outra": "persona"
+      },
+      "notes": {
+       "Outra": "Escreva no campo abaixo quem a IA deve ser."
+      }
+     },
+     {
+      "id": "persona",
+      "type": "text",
+      "label": "A persona",
+      "ph": "Ex.: consultor de processos industriais com experiência em usinas de cana",
+      "default": "consultor de processos industriais com experiência em usinas de cana"
+     }
+    ]
+   },
+   {
+    "n": "4",
+    "title": "Depois da resposta da IA",
+    "tag": "registro",
+    "size": "full",
+    "hint": "Leia a análise que o Copilot devolveu e registre o que ficou de pé.",
+    "fields": [
+     {
+      "id": "veredito",
+      "type": "radio",
+      "label": "O que a IA disse sobre o seu 03?",
+      "options": [
+       "É causa",
+       "Ainda é sintoma",
+       "Ficou na dúvida"
+      ]
+     },
+     {
+      "id": "causa_final",
+      "type": "textarea",
+      "label": "A causa que ficou de pé, com as suas palavras",
+      "mirror": "portras",
+      "note": "Começa igual ao seu 03. Ajuste com o que a análise trouxe: é essa frase que vai para o Canvas 3 e para o Encontro 2."
+     }
+    ]
+   }
+  ],
+  "prompts": [
+   {
+    "after": "3",
+    "when": "Prompt de análise · cole no Copilot (atividade 3, slide 40)",
+    "title": "A IA <em>analisa</em>. Ela não resolve.",
+    "req": [
+     "tarefa",
+     "ve",
+     "pedido",
+     "portras",
+     "persona"
+    ],
+    "tpl": "{{persona_full}}\nSua tarefa: analisar o problema da minha área abaixo. Quero uma análise, não uma solução.\n\nProblema: {{tarefa}}\nO que se vê: {{ve}}\nO que chega pedido: {{pedido}}\nO que está por trás: {{portras}}\n\nResponda em quatro tópicos curtos:\n1. Isso é causa ou ainda é sintoma? Por quê?\n2. Que outras causas eu não considerei?\n3. Onde eu tenho mais alavanca para agir?\n4. Que 3 perguntas eu faço na usina para confirmar?\n\nNão proponha solução e não invente números.",
+    "teams": "Você é um [quem a IA deve ser, da sua área].\nSua tarefa: analisar o problema da minha área abaixo. Quero uma análise, não uma solução.\n\nProblema: [a tarefa do seu canvas]\nO que se vê: [...]\nO que chega pedido: [...]\nO que está por trás: [...]\n\nResponda em quatro tópicos curtos:\n1. Isso é causa ou ainda é sintoma? Por quê?\n2. Que outras causas eu não considerei?\n3. Onde eu tenho mais alavanca para agir?\n4. Que 3 perguntas eu faço na usina para confirmar?\n\nNão proponha solução e não invente números.",
+    "follow": [
+     "Quais são os 3 motivos pelos quais esta análise pode estar errada?",
+     "Se o que eu escrevi como causa ainda for sintoma, qual seria o próximo degrau para baixo?"
+    ]
+   }
+  ],
+  "exemplo": {
+   "tarefa": "As horas paradas da moenda nunca batem na reunião diária.",
+   "ve": "Cada área chega à reunião diária com um número diferente de horas paradas. A reunião vira discussão sobre o número.",
+   "pedido": "\"Faz o boletim sair mais rápido.\" O pedido mira o boletim, não o número que não bate.",
+   "portras": "Indústria, Agrícola e Manutenção classificam a mesma parada de jeitos diferentes. Não existe critério escrito.",
+   "area": "Indústria",
+   "persona": "consultor de processos industriais com experiência em usinas de cana",
+   "veredito": "É causa",
+   "causa_final": "Indústria, Agrícola e Manutenção classificam a mesma parada de jeitos diferentes. Não existe critério escrito."
+  }
+ },
+ {
+  "key": "canvas03",
+  "title": "Canvas 3 · PACTO",
+  "badge": "03",
+  "eyebrow": "Encontro 1 · O prompt certo · [3 de novembro, slide 49]",
+  "h1": "Canvas 3: <em>PACTO</em>",
+  "lead": "Escreva o seu PACTO a partir da causa do Canvas do Iceberg. Uma ou duas frases por letra. No fim, a página monta o prompt para colar no Copilot.",
+  "tempo": "8 min · 4 para preencher, 4 para rodar no Copilot",
+  "quando": "3/11",
+  "fase": "Encontro 1",
+  "vivo": "encontro1",
+  "aula": "encontro1",
+  "foot": "Canvas 3 · Encontro 1 · Trilha IA Aroeira",
+  "regra": "SEM O C, VIRA PATO · A Ação nasce da causa · O Contexto nasce do iceberg",
+  "saida": "o seu prompt no formato PACTO, testado no Copilot e salvo para o Encontro 2.",
+  "proximo_txt": "Tarefa 1: o seu PACTO passa por três casos reais",
+  "proximo_quando": "até 10 de novembro, 14h",
+  "obrig": [
+   "p",
+   "a",
+   "c",
+   "o_formato"
+  ],
+  "obrig_msg": "Preencha P, A, C e o formato do O para concluir",
+  "blocks": [
+   {
+    "n": "P",
+    "letra": "P",
+    "title": "Persona · Quem a IA deve ser?",
+    "tag": "1 linha",
+    "size": "full",
+    "fields": [
+     {
+      "id": "p",
+      "type": "text",
+      "ph": "Um especialista que resolveria isso bem. Ex.: analista de PCP de uma usina de cana",
+      "atalhos": [
+       "analista de PCP",
+       "engenheiro de manutenção",
+       "analista de custos agrícolas",
+       "comprador",
+       "analista de qualidade"
+      ],
+      "fromPersona": "canvas02.persona",
+      "note": "Vem da persona que você escolheu no Canvas 2. Ajuste se quiser.",
+      "segue": true,
+      "refill": "Trazer a persona do Canvas 2 de novo"
+     }
+    ]
+   },
+   {
+    "n": "A",
+    "letra": "A",
+    "title": "Ação · O que ela deve fazer?",
+    "tag": "1 a 2 frases",
+    "size": "full",
+    "fields": [
+     {
+      "id": "a",
+      "type": "textarea",
+      "lembrete": "canvas02.causa_final|canvas02.portras",
+      "verbo": true,
+      "ph": "Comece com um verbo, a partir da causa. Ex.: proponha, compare, resuma, organize"
+     }
+    ]
+   },
+   {
+    "n": "C",
+    "letra": "C",
+    "title": "Contexto · O que ela precisa saber?",
+    "tag": "o seu iceberg",
+    "size": "full",
+    "hi": true,
+    "pato": true,
+    "fields": [
+     {
+      "id": "c",
+      "type": "textarea",
+      "fromtpl": "{{canvas02.ve}}\n{{canvas02.portras}}",
+      "refill": "Trazer o meu iceberg de novo",
+      "ph": "O que se vê e o que está por trás. Sem o C, a IA chuta"
+     }
+    ]
+   },
+   {
+    "n": "T",
+    "letra": "T",
+    "title": "Travas · O que ela não pode fazer?",
+    "tag": "marque várias",
+    "fields": [
+     {
+      "id": "t_marcas",
+      "type": "checks",
+      "defaultChecks": [
+       0,
+       1
+      ],
+      "options": [
+       "Não invente números",
+       "Não use nome, CPF ou matrícula",
+       "Não proponha solução ainda",
+       "Se faltar dado, pergunte antes de responder"
+      ]
+     },
+     {
+      "id": "t_livre",
+      "type": "text",
+      "label": "Outra trava, se quiser",
+      "ph": "Ex.: não cite fornecedores"
+     }
+    ]
+   },
+   {
+    "n": "O",
+    "letra": "O",
+    "title": "Output · Como você quer a entrega?",
+    "tag": "formato",
+    "fields": [
+     {
+      "id": "o_formato",
+      "type": "radio",
+      "options": [
+       "Tabela",
+       "Lista",
+       "E-mail",
+       "Passo a passo"
+      ]
+     },
+     {
+      "id": "o_detalhe",
+      "type": "text",
+      "label": "Tamanho e tom",
+      "ph": "Ex.: no máximo 8 linhas, linguagem direta"
+     }
+    ]
+   },
+   {
+    "n": "6",
+    "title": "Depois de rodar no Copilot",
+    "tag": "registro",
+    "size": "full",
+    "hint": "Rode o prompt, faça as duas perguntas de acompanhamento e guarde a versão que funcionou.",
+    "fields": [
+     {
+      "id": "faltou",
+      "type": "text",
+      "label": "O que a IA disse que faltou no seu pedido?"
+     },
+     {
+      "id": "pacto_final",
+      "type": "textarea",
+      "label": "O PACTO que funcionou",
+      "mirrorPrompt": 0,
+      "max": 3000,
+      "minh": 220,
+      "note": "Começa com o prompt montado acima. Ajuste com o que funcionou: é ele que vai para o Encontro 2."
+     },
+     {
+      "id": "salvo",
+      "type": "checks",
+      "options": [
+       "Salvei o meu PACTO"
+      ],
+      "download": "Baixar o meu PACTO"
+     }
+    ]
+   }
+  ],
+  "prompts": [
+   {
+    "after": "O",
+    "when": "O seu PACTO · cole no Copilot (atividade 4)",
+    "title": "Não mande um prompt pato. Faça um <em>PACTO</em>.",
+    "req": [
+     "p",
+     "a",
+     "c",
+     "o_formato"
+    ],
+    "letras": true,
+    "tpl": "[P]{{p_full}}\n\n[A]Sua tarefa: {{a}}\n\n[C]Contexto: {{c}}\n\n#[T]Regras:\n?{{t_marcas}}\n?- {{t_livre}}\n\n[O]Entregue em {{o_fmt}}. {{o_detalhe}}\nAntes de responder, me faça até 3 perguntas sobre o que estiver faltando.",
+    "teams": "P · Você é [quem a IA deve ser].\nA · Sua tarefa é [verbo + resultado, a partir da causa que você encontrou].\nC · Contexto: [o seu iceberg e o que já foi tentado].\nT · Regras: [não invente números] [não use nome nem CPF] [o que mais ela não pode fazer].\nO · Entregue em [tabela, lista ou e-mail], com no máximo [tamanho]. Antes de responder, me faça até 3 perguntas sobre o que faltar.",
+    "follow": [
+     "Quais são os 3 motivos pelos quais esta resposta pode estar errada?",
+     "O que faltou no meu pedido para você acertar de primeira?"
+    ]
+   }
+  ],
+  "exemplo": {
+   "p": "Você é analista de PCP de uma usina de cana, com experiência em indicadores de moagem.",
+   "a": "Proponha um critério único para classificar as paradas da moenda, que as três áreas possam usar do mesmo jeito.",
+   "c": "Hoje cada área classifica a mesma parada do seu jeito e as horas nunca batem na reunião diária.",
+   "t_marcas": [
+    "Não invente números",
+    "Não use nome, CPF ou matrícula",
+    "Se faltar dado, pergunte antes de responder"
+   ],
+   "t_livre": "",
+   "o_formato": "Tabela",
+   "o_detalhe": "Com categoria, definição em uma linha e um exemplo, no máximo 8 categorias."
+  }
+ },
+ {
+  "key": "tarefa1",
+  "title": "Tarefa 1 · O PACTO num caso real",
+  "badge": "T1",
+  "eyebrow": "Entre os encontros · [até 10 de novembro, 14h]",
+  "h1": "Tarefa 1: <em>O PACTO num caso real</em>",
+  "lead": "Use o seu PACTO numa situação da semana, com dados fictícios ou autorizados. Anote o que a IA acertou e o que você corrigiu. No Encontro 2, o PACTO vira agente.",
+  "tempo": "10 min ao longo da semana",
+  "quando": "até 10/11",
+  "fase": "Entre 1 e 2",
+  "foot": "Tarefa 1 · Entre os encontros · Trilha IA Aroeira",
+  "saida": "o PACTO testado num caso real, pronto para virar agente.",
+  "proximo_txt": "Encontro 2: a causa vira \"Como poderíamos\" e o PACTO vira agente",
+  "proximo_quando": "10 de novembro, 14h",
+  "obrig": [
+   "caso_1",
+   "acertou_1",
+   "corrigiu_1"
+  ],
+  "obrig_msg": "Responda as três perguntas do caso para concluir",
+  "blocks": [
+   {
+    "n": "1",
+    "title": "O compromisso das 9h",
+    "tag": "slide 52",
+    "size": "full",
+    "fields": [
+     {
+      "id": "compromisso",
+      "type": "text",
+      "label": "Amanhã, às 9h, eu uso o meu PACTO para..."
+     }
+    ]
+   },
+   {
+    "n": "2",
+    "title": "O PACTO desta semana",
+    "tag": "do Canvas 3",
+    "size": "full",
+    "fields": [
+     {
+      "id": "pacto",
+      "type": "readref",
+      "src": "canvas03.pacto_final",
+      "vazio": "canvas03"
+     }
+    ]
+   },
+   {
+    "n": "3",
+    "title": "O caso",
+    "tag": "3 perguntas",
+    "size": "full",
+    "hi": true,
+    "fields": [
+     {
+      "id": "caso_1",
+      "type": "textarea",
+      "label": "Em que situação você usou"
+     },
+     {
+      "id": "acertou_1",
+      "type": "textarea",
+      "label": "O que a IA acertou"
+     },
+     {
+      "id": "corrigiu_1",
+      "type": "textarea",
+      "label": "O que você corrigiu ou faltou no pedido"
+     }
+    ]
+   }
+  ],
+  "exemplo": {
+   "compromisso": "Amanhã, às 9h, eu uso o meu PACTO para propor o critério de paradas antes da reunião diária.",
+   "caso_1": "Reunião de segunda",
+   "acertou_1": "Separou bem as categorias",
+   "corrigiu_1": "Misturou embuchamento com quebra; acrescentei a definição de cada uma no Contexto"
+  }
+ },
+ {
+  "key": "canvas04",
+  "title": "Canvas 4 · Como poderíamos",
+  "badge": "04",
+  "eyebrow": "Encontro 2 · [10 de novembro]",
+  "h1": "Canvas 4: <em>Como poderíamos</em>",
+  "lead": "A causa que você trouxe da Tarefa 1 vira um \"Como poderíamos\". O conteúdo desta página entra antes do Encontro 2.",
+  "quando": "10/11",
+  "fase": "Encontro 2",
+  "vivo": "encontro2",
+  "foot": "Canvas 4 · Como poderíamos · Encontro 2 · Trilha IA Aroeira",
+  "saida": "",
+  "blocks": []
+ },
+ {
+  "key": "canvas05",
+  "title": "Canvas 5 · Canvas do Agente",
+  "badge": "05",
+  "eyebrow": "Encontro 2 · [10 de novembro]",
+  "h1": "Canvas 5: <em>Canvas do Agente</em>",
+  "lead": "O PACTO que funcionou é o ponto de partida das cinco letras do agente. O conteúdo desta página entra antes do Encontro 2.",
+  "quando": "10/11",
+  "fase": "Encontro 2",
+  "vivo": "encontro2",
+  "foot": "Canvas 5 · O Canvas do Agente · Encontro 2 · Trilha IA Aroeira",
+  "saida": "",
+  "blocks": [],
+  "aula": "encontro2"
+ },
+ {
+  "key": "certificado",
+  "title": "Certificado final",
+  "badge": "★",
+  "eyebrow": "Etapa final · Certificado",
+  "h1": "Certificado <em>final</em>",
+  "lead": "Baixe o seu certificado em imagem e PDF.",
+  "blocks": [],
+  "saida": "o certificado da trilha, em imagem e PDF.",
+  "foot": "Certificado final · depois do Encontro 2",
+  "fase": "Depois",
+  "quando": "ao concluir o Encontro 2"
+ }
+]

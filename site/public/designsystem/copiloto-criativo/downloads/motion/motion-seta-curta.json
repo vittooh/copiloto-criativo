@@ -1,0 +1,45 @@
+{
+  "peca": "seta",
+  "nome": "Seta à mão",
+  "secao": "4.4",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 30,
+  "duracao_s": 1,
+  "quadro_png": 20,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "forma": "curta"
+  },
+  "faixas": [
+    {
+      "elemento": "seta-0",
+      "propriedade": "draw",
+      "quadro_entrada": 2,
+      "duracao_quadros": 8,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "o traço se desenha em 8 quadros"
+    },
+    {
+      "elemento": "seta-1",
+      "propriedade": "draw",
+      "quadro_entrada": 9,
+      "duracao_quadros": 4,
+      "quadro_saida": 13,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "ponta"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "arquivo": "whoosh.wav",
+    "acao": "Troca de cena",
+    "volume": "-8 dB",
+    "licenca": "Gerado por código no kit (uso livre)"
+  },
+  {
+    "arquivo": "pop.wav",
+    "acao": "Entrada de elemento",
+    "volume": "-8 dB",
+    "licenca": "Gerado por código no kit (uso livre)"
+  },
+  {
+    "arquivo": "ding.wav",
+    "acao": "Conclusão",
+    "volume": "-8 dB",
+    "licenca": "Gerado por código no kit (uso livre)"
+  },
+  {
+    "arquivo": "digitacao.wav",
+    "acao": "Chat e cartão de pedido",
+    "volume": "-12 dB",
+    "licenca": "Gerado por código no kit (uso livre)"
+  },
+  {
+    "arquivo": "assinatura.wav",
+    "acao": "Cartela final (0,8 s)",
+    "volume": "-6 dB",
+    "licenca": "Reservado: própria da marca, ainda a definir"
+  },
+  {
+    "arquivo": "trilha-clara.wav",
+    "acao": "Trilha, atos claros (65 a 75 BPM)",
+    "volume": "-11 dB com ducking",
+    "licenca": "Reservado: licenciar"
+  },
+  {
+    "arquivo": "trilha-escura.wav",
+    "acao": "Trilha, atos escuros (65 a 75 BPM)",
+    "volume": "-11 dB com ducking",
+    "licenca": "Reservado: licenciar"
+  }
+]

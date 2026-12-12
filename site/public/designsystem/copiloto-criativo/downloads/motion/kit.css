@@ -1,0 +1,86 @@
+/* Kit de motion para vídeo · motor compartilhado entre os design systems.
+   Não tem cor nem fonte de marca: tudo vem de ficha.js, que preenche as variáveis --mk-*.
+   O palco tem sempre 1080 × 1920 px; a página escala o palco para caber na janela. */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&family=Inter:wght@400;600;700&display=swap');
+
+.mk-host { position: relative; overflow: hidden; }
+.mk-stage {
+  position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+  transform-origin: 0 0; font-family: var(--mk-fonte-interface); color: var(--mk-texto-escuro);
+  -webkit-font-smoothing: antialiased;
+}
+.mk-stage * { box-sizing: border-box; }
+.mk-stage.fundo-escuro { background: var(--mk-fundo-escuro); }
+.mk-stage.fundo-claro { background: var(--mk-fundo-claro); }
+.mk-stage.fundo-cena { background: repeating-linear-gradient(135deg, #2a2a2a 0 48px, #202020 48px 96px); }
+.mk-stage.fundo-cena::before { content: 'cena gravada'; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font: 400 30px var(--mk-fonte-mono); color: #7d7d7d; letter-spacing: 2px; }
+.mk-stage.fundo-transparente { background: transparent; }
+.mk-stage.guias::after { content: ''; position: absolute; left: var(--mk-safe-side); right: var(--mk-safe-side); top: var(--mk-safe-top); height: calc(var(--mk-safe-bottom) - var(--mk-safe-top)); border: 3px dashed #11BBD4; z-index: 50; pointer-events: none; }
+
+.mk-abs { position: absolute; }
+.mk-o0 { opacity: 0; }
+
+/* 1. texto */
+.mk-leg { position: absolute; left: var(--mk-safe-side); right: var(--mk-safe-side); text-align: center; font: var(--mk-peso-legenda) var(--mk-leg-size)/1.12 var(--mk-fonte-legenda); }
+.mk-leg.estilo-a { color: var(--mk-texto-escuro); -webkit-text-stroke: var(--mk-leg-stroke) var(--mk-contorno); paint-order: stroke fill; text-shadow: 0 var(--mk-leg-shadow) var(--mk-leg-shadow) rgba(0,0,0,.6); }
+.mk-leg.estilo-b span.mk-cx { background: var(--mk-fundo-escuro); color: var(--mk-texto-escuro); padding: 4px 18px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mk-hl { position: relative; display: inline-block; padding: 0 10px; margin: 0 -2px; }
+.mk-hl > .mk-hl-base { position: relative; }
+.mk-hl > .mk-hl-box { position: absolute; inset: 0; background: var(--mk-destaque); color: var(--mk-sobre-destaque); padding: 0 10px; -webkit-text-stroke: 0; text-shadow: none; white-space: nowrap; overflow: hidden; border-radius: var(--mk-raio-hl); }
+.mk-kw { position: absolute; left: 0; right: 0; text-align: center; font: var(--mk-peso-impacto) var(--mk-kw-size)/1 var(--mk-fonte-impacto); color: var(--mk-texto-escuro); letter-spacing: -0.02em; }
+.mk-kw .mk-letra { display: inline-block; }
+.mk-sel { position: absolute; border: 4px solid var(--mk-destaque); }
+.mk-sel i { position: absolute; width: 18px; height: 18px; background: var(--mk-fundo-escuro); border: 4px solid var(--mk-destaque); }
+.mk-rotulo { font: var(--mk-peso-rotulo) var(--mk-label-size)/1.2 var(--mk-fonte-rotulo); letter-spacing: var(--mk-label-track); }
+.mk-titulo { font: var(--mk-peso-impacto) 64px/1.08 var(--mk-fonte-impacto); letter-spacing: -0.01em; }
+
+/* 2. etiquetas */
+.mk-pill { position: absolute; height: var(--mk-pill-h); border-radius: var(--mk-pill-r); background: color-mix(in srgb, var(--mk-fundo-escuro) 80%, transparent); border: 1px solid color-mix(in srgb, var(--mk-destaque) 40%, transparent); display: flex; align-items: center; gap: 12px; padding: 0 22px; font: 700 24px/1 var(--mk-fonte-interface); color: var(--mk-texto-escuro); letter-spacing: 1px; white-space: nowrap; }
+.mk-pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--mk-destaque); flex: none; }
+.mk-passo { position: absolute; background: var(--mk-destaque); color: var(--mk-sobre-destaque); font: var(--mk-peso-impacto) 36px/1 var(--mk-fonte-impacto); padding: 14px 22px; }
+.mk-rec { position: absolute; background: rgba(0,0,0,.6); color: #fff; font: 600 22px/1 var(--mk-fonte-interface); padding: 12px 18px; display: flex; align-items: center; gap: 12px; letter-spacing: 1px; }
+.mk-rec i { width: 14px; height: 14px; border-radius: 50%; background: var(--mk-rec); }
+.mk-toast { position: absolute; background: #fff; color: #000; border-radius: var(--mk-raio); display: flex; align-items: center; gap: 20px; padding: 22px 26px; box-shadow: var(--mk-sombra-card); border: var(--mk-borda-card); }
+.mk-toast b { font: 700 24px/1.2 var(--mk-fonte-interface); display: block; }
+.mk-toast .mk-ok { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; background: var(--mk-sucesso); color: var(--mk-sobre-destaque); font: 700 20px/1 var(--mk-fonte-interface); padding: 6px 10px; border-radius: 6px; }
+.mk-ilus { position: absolute; right: var(--mk-safe-side); top: 240px; font: 600 18px/1 var(--mk-fonte-interface); color: #fff; opacity: .7; letter-spacing: 1px; }
+
+/* 3. interface */
+.mk-card { position: absolute; background: #fff; color: #000; border-radius: var(--mk-raio); border: var(--mk-borda-card); box-shadow: var(--mk-sombra-card); }
+.mk-chat-head { font: 700 26px/1 var(--mk-fonte-interface); padding: 28px 32px 0; }
+.mk-chip { position: absolute; display: flex; align-items: center; gap: 12px; background: #F1F1F1; border: 1px solid #DADADA; border-radius: 12px; padding: 14px 18px; font: 600 22px/1 var(--mk-fonte-interface); }
+.mk-campo { position: absolute; left: 32px; right: 32px; bottom: 32px; height: 84px; border: 2px solid #E2E2E2; border-radius: 16px; display: flex; align-items: center; padding: 0 24px; font: 400 24px/1 var(--mk-fonte-interface); color: #8A8A8A; }
+.mk-enviar { position: absolute; right: 44px; bottom: 44px; width: 60px; height: 60px; border-radius: 50%; background: var(--mk-destaque); display: grid; place-items: center; color: var(--mk-sobre-destaque); }
+.mk-pedido { position: absolute; background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.18); border-radius: var(--mk-raio); color: #fff; display: flex; align-items: center; gap: 22px; padding: 0 30px; }
+.mk-pedido .mk-tempo { font: 400 20px/1 var(--mk-fonte-mono); color: var(--mk-destaque); white-space: nowrap; }
+.mk-pedido .mk-txt { font: 600 28px/1.2 var(--mk-fonte-interface); white-space: nowrap; overflow: hidden; }
+.mk-cursor { display: inline-block; width: 3px; height: 30px; background: #fff; margin-left: 2px; vertical-align: -5px; }
+.mk-num { font: var(--mk-peso-impacto) 260px/1 var(--mk-fonte-impacto); color: var(--mk-destaque); letter-spacing: -0.03em; }
+.mk-metrica { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 0 26px; }
+.mk-metrica small { display: block; font: 600 20px/1.1 var(--mk-fonte-interface); color: #666; }
+.mk-metrica b { display: block; font: var(--mk-peso-impacto) 56px/1 var(--mk-fonte-impacto); }
+.mk-sw { position: absolute; width: 132px; height: 72px; border-radius: 36px; background: #3a3a3a; }
+.mk-sw-trilho { position: absolute; inset: 0; border-radius: 36px; background: var(--mk-destaque); }
+.mk-sw i { position: absolute; left: 6px; top: 6px; width: 60px; height: 60px; border-radius: 50%; background: #fff; }
+.mk-btn { position: absolute; background: var(--mk-destaque); color: var(--mk-sobre-destaque); font: var(--mk-peso-impacto) 40px/1 var(--mk-fonte-impacto); border-radius: var(--mk-raio-btn); padding: 34px 56px; box-shadow: var(--mk-sombra-btn); white-space: nowrap; letter-spacing: var(--mk-cta-track); text-transform: var(--mk-cta-caixa); }
+
+/* 4. desenho */
+.mk-svg path, .mk-svg line, .mk-svg circle, .mk-svg rect, .mk-svg polyline { vector-effect: non-scaling-stroke; }
+.mk-lbl { position: absolute; font: 700 28px/1.2 var(--mk-fonte-interface); color: var(--mk-texto-escuro); text-align: center; }
+.mk-pub { position: absolute; width: 150px; height: 190px; background: var(--mk-fundo-claro); color: var(--mk-texto-claro); border-radius: var(--mk-raio); border: var(--mk-borda-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 700 20px/1.15 var(--mk-fonte-interface); text-align: center; padding: 0 8px; }
+.mk-pub svg { width: 64px; height: 64px; }
+
+/* 5. estrutura */
+.mk-pessoa { position: absolute; overflow: hidden; background: repeating-linear-gradient(135deg, #2f2f2f 0 40px, #262626 40px 80px); }
+.mk-pessoa::after { content: 'pessoa'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 400 30px var(--mk-fonte-mono); color: #8a8a8a; letter-spacing: 2px; }
+.mk-produto { position: absolute; overflow: hidden; background: repeating-linear-gradient(45deg, #e9e9e9 0 40px, #dedede 40px 80px); }
+.mk-produto::after { content: 'produto ou print'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 400 30px var(--mk-fonte-mono); color: #777; letter-spacing: 2px; white-space: nowrap; }
+
+/* 6. cartela */
+.mk-logo { position: absolute; display: block; }
+.mk-cta { position: absolute; left: 0; right: 0; text-align: center; font: var(--mk-peso-impacto) 64px/1.1 var(--mk-fonte-impacto); color: var(--mk-texto-escuro); letter-spacing: var(--mk-cta-track); text-transform: var(--mk-cta-caixa); }
+.mk-tela { position: absolute; inset: 0; }
+
+/* página de template e galeria */
+body.mk-page { margin: 0; background: #111; display: grid; place-items: center; min-height: 100vh; font-family: Inter, system-ui, sans-serif; }
+body.mk-export { margin: 0; background: transparent; overflow: hidden; }

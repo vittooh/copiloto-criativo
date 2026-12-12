@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Paginas internas ficam acessiveis e saem do Google pelo cabecalho X-Robots-Tag (ver _headers).
+# Dominio ainda indefinido: troque o placeholder abaixo pelo dominio final.
+Sitemap: https://copilotocriativo.example/sitemap.xml

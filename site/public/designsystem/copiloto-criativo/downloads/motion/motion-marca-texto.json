@@ -1,0 +1,34 @@
+{
+  "peca": "marca-texto",
+  "nome": "Marca-texto da palavra-chave",
+  "secao": "1.2",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 40,
+  "duracao_s": 1.33,
+  "quadro_png": 30,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "texto": "A gente *testa* e cria."
+  },
+  "faixas": [
+    {
+      "elemento": "hl-box",
+      "propriedade": "clip",
+      "quadro_entrada": 6,
+      "duracao_quadros": 8,
+      "quadro_saida": 14,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "varredura da esquerda para a direita; o texto troca de cor quando a caixa passa"
+    }
+  ]
+}
