@@ -1,6 +1,6 @@
 // API do pipeline de vendas do Copiloto crIAtivo. Uma rota so: /pipeline/api/<qualquer coisa>.
 // Banco D1 proprio (binding PIPELINE). Uso interno; sem login por enquanto (vira um _middleware.js em /pipeline depois).
-import { TIPOS, ETAPAS, SITUACOES, Erro, json, lerCorpo, txt, agora, validarNegocio } from "../../lib/pipeline.js";
+import { TIPOS, ETAPAS, SITUACOES, CATEGORIAS, Erro, json, lerCorpo, txt, agora, validarNegocio, validarModulos, validarMaterial } from "../../lib/pipeline.js";
 
 const id = (s) => (/^\d{1,9}$/.test(s) ? Number(s) : null);
 const opcional = (v, max) => { const t = txt(v, max); return t === "" ? null : t; };
@@ -43,8 +43,8 @@ async function criarCliente(db, b) {
 async function verCliente(db, cid) {
   const c = await cliente(db, cid);
   const contatos = (await db.prepare("SELECT * FROM contatos WHERE cliente_id = ?1 ORDER BY principal DESC, nome").bind(cid).all()).results;
-  const negocios = (await db.prepare("SELECT * FROM negocios WHERE cliente_id = ?1 ORDER BY atualizado_em DESC").bind(cid).all()).results;
-  return { cliente: c, contatos, negocios };
+  const negocios = (await db.prepare("SELECT * FROM negocios WHERE cliente_id = ?1 ORDER BY atualizado_em DESC").bind(cid).all()).results.map(comModulos);
+  return { cliente: c, contatos, negocios, materiais: await listarMateriais(db, "cliente_id", cid) };
 }
 
 // UPDATE so dos campos em d (nomes de coluna vem das listas fixas de campos, nunca do cliente HTTP).
@@ -66,6 +66,7 @@ async function excluirCliente(db, cid) {
   const n = await db.prepare("SELECT COUNT(*) AS n FROM negocios WHERE cliente_id = ?1").bind(cid).first();
   if (n.n > 0) throw new Erro(409, "Cliente tem negócios. Marque-os como perdidos ou encerrados.");
   await db.batch([
+    db.prepare("DELETE FROM materiais WHERE cliente_id = ?1").bind(cid),
     db.prepare("DELETE FROM contatos WHERE cliente_id = ?1").bind(cid),
     db.prepare("DELETE FROM clientes WHERE id = ?1").bind(cid),
   ]);
@@ -102,10 +103,34 @@ const ABERTOS = ["andamento", "pausado"];
 const hist = (db, nid, tipo, de, para, texto, quando) =>
   db.prepare("INSERT INTO historico (negocio_id, quando, tipo, de, para, texto) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(nid, quando, tipo, de, para, texto);
 
+// A coluna modulos guarda um array JSON; nas respostas ela sai como array.
+function comModulos(n) {
+  let m = [];
+  try { m = JSON.parse(n.modulos || "[]"); } catch { /* valor antigo invalido vira lista vazia */ }
+  return { ...n, modulos: Array.isArray(m) ? m : [] };
+}
+
 async function negocio(db, nid) {
   const n = await db.prepare("SELECT * FROM negocios WHERE id = ?1").bind(nid).first();
   if (!n) throw new Erro(404, "Negócio não encontrado.");
-  return n;
+  return comModulos(n);
+}
+
+// Troca cada nome pelo nome já cadastrado (sem diferenciar maiúsculas) e cadastra os novos.
+async function registrarModulos(db, tipo, nomes) {
+  const out = [];
+  for (const nome of nomes) {
+    const ja = await db.prepare("SELECT nome FROM modulos WHERE tipo = ?1 AND nome = ?2 COLLATE NOCASE").bind(tipo, nome).first();
+    if (ja) { if (!out.includes(ja.nome)) out.push(ja.nome); continue; }
+    await db.prepare("INSERT INTO modulos (tipo, nome, fixo, ordem, criado_em) VALUES (?1, ?2, 0, 0, ?3)").bind(tipo, nome, agora()).run();
+    out.push(nome);
+  }
+  return out;
+}
+
+async function modulosDoNegocio(db, tipo, valor) {
+  if (tipo !== "treinamento") return "[]";
+  return JSON.stringify(await registrarModulos(db, tipo, validarModulos(valor)));
 }
 
 function filtroDe(v, lista, nome) {
@@ -130,13 +155,14 @@ async function listarNegocios(db, sp) {
       ${where.length ? "WHERE " + where.join(" AND ") : ""}
       ORDER BY n.proximo_passo_data IS NULL, n.proximo_passo_data, n.atualizado_em DESC, n.id DESC`
   ).bind(...args).all();
-  return { negocios: results };
+  return { negocios: results.map(comModulos) };
 }
 
 async function criarNegocio(db, b) {
   const d = validarNegocio(b, false);
   const cid = Number.isInteger(b.cliente_id) ? b.cliente_id : id(String(b.cliente_id ?? ""));
   if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Cliente inválido.");
+  d.modulos = await modulosDoNegocio(db, d.tipo, b.modulos);
   const t = agora();
   const cols = ["cliente_id", ...Object.keys(d), "criado_em", "atualizado_em"];
   const vals = [cid, ...Object.values(d), t, t];
@@ -151,13 +177,15 @@ async function verNegocio(db, nid) {
   const cliente = await db.prepare("SELECT id, nome FROM clientes WHERE id = ?1").bind(n.cliente_id).first();
   const historico = (await db.prepare("SELECT * FROM historico WHERE negocio_id = ?1 ORDER BY quando DESC, id DESC").bind(nid).all()).results;
   const oportunidades = (await db.prepare("SELECT * FROM oportunidades WHERE tipo = ?1 AND etapa = ?2 ORDER BY ordem, id").bind(n.tipo, n.etapa).all()).results;
-  return { negocio: n, cliente, historico, oportunidades };
+  return { negocio: n, cliente, historico, oportunidades, materiais: await listarMateriais(db, "negocio_id", nid) };
 }
 
 async function alterarNegocio(db, nid, b) {
   const atual = await negocio(db, nid);
   const d = validarNegocio(b, true);
   if (d.situacao === undefined && "motivo_perda" in d && atual.situacao !== "perdido") delete d.motivo_perda;
+  const tipoFinal = d.tipo || atual.tipo;
+  if ("modulos" in b || (d.tipo && d.tipo !== atual.tipo)) d.modulos = await modulosDoNegocio(db, tipoFinal, "modulos" in b ? b.modulos : atual.modulos);
   const t = agora();
   const stmts = [];
   const up = stmtAtualizar(db, "negocios", nid, d);
@@ -190,10 +218,45 @@ async function oportunidades(db, sp) {
   return { oportunidades: results };
 }
 
+// ---------- materiais (links) ----------
+async function listarMateriais(db, coluna, id) {
+  return (await db.prepare(`SELECT * FROM materiais WHERE ${coluna} = ?1 ORDER BY categoria, nome COLLATE NOCASE, id`).bind(id).all()).results;
+}
+
+async function material(db, mid) {
+  const m = await db.prepare("SELECT * FROM materiais WHERE id = ?1").bind(mid).first();
+  if (!m) throw new Erro(404, "Material não encontrado.");
+  return m;
+}
+
+async function criarMaterial(db, coluna, dono, b) {
+  const d = validarMaterial(b, false);
+  const r = await db.prepare(`INSERT INTO materiais (${coluna}, categoria, nome, url, criado_em) VALUES (?1, ?2, ?3, ?4, ?5)`)
+    .bind(dono, d.categoria, d.nome, d.url, agora()).run();
+  return { material: await material(db, r.meta.last_row_id) };
+}
+
 // ---------- roteador ----------
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
-  ["GET", "meta", () => ({ tipos: TIPOS, etapas: ETAPAS, situacoes: SITUACOES })],
+  ["GET", "meta", () => ({ tipos: TIPOS, etapas: ETAPAS, situacoes: SITUACOES, categorias: CATEGORIAS })],
+  ["GET", "modulos", async (db, p, req, url) => {
+    const tipo = url.searchParams.get("tipo") || "treinamento";
+    const { results } = await db.prepare("SELECT id, nome, fixo FROM modulos WHERE tipo = ?1 ORDER BY fixo DESC, CASE WHEN fixo = 1 THEN ordem END, nome COLLATE NOCASE").bind(tipo).all();
+    return { modulos: results };
+  }],
+  ["POST", "negocios/:id/materiais", async (db, p, req) => { await negocio(db, p.id); return [201, await criarMaterial(db, "negocio_id", p.id, await lerCorpo(req))]; }],
+  ["POST", "clientes/:id/materiais", async (db, p, req) => { await cliente(db, p.id); return [201, await criarMaterial(db, "cliente_id", p.id, await lerCorpo(req))]; }],
+  ["PATCH", "materiais/:id", async (db, p, req) => {
+    await material(db, p.id);
+    await atualizar(db, "materiais", p.id, validarMaterial(await lerCorpo(req), true), false);
+    return { material: await material(db, p.id) };
+  }],
+  ["DELETE", "materiais/:id", async (db, p) => {
+    await material(db, p.id);
+    await db.prepare("DELETE FROM materiais WHERE id = ?1").bind(p.id).run();
+    return [204, null];
+  }],
   ["GET", "clientes", (db) => listarClientes(db)],
   ["POST", "clientes", async (db, p, req) => [201, await criarCliente(db, await lerCorpo(req))]],
   ["GET", "clientes/:id", (db, p) => verCliente(db, p.id)],
@@ -224,6 +287,7 @@ const ROTAS = [
     await negocio(db, p.id);
     await db.batch([
       db.prepare("DELETE FROM historico WHERE negocio_id = ?1").bind(p.id),
+      db.prepare("DELETE FROM materiais WHERE negocio_id = ?1").bind(p.id),
       db.prepare("DELETE FROM negocios WHERE id = ?1").bind(p.id),
     ]);
     return [204, null];

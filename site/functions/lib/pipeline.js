@@ -80,3 +80,43 @@ export function validarNegocio(dados, parcial = false) {
   if (out.situacao && out.situacao !== "perdido") out.motivo_perda = null;
   return out;
 }
+
+export const CATEGORIAS = [
+  { chave: "material", nome: "Materiais" },
+  { chave: "contrato", nome: "Contrato" },
+  { chave: "pauta", nome: "Pauta e agenda" },
+  { chave: "outro", nome: "Outros" },
+];
+
+// Lista de nomes de módulos: apara, corta em 80, tira vazios e repetidos (sem diferenciar maiúsculas). Máximo 20.
+export function validarModulos(v) {
+  if (v == null) return [];
+  if (!Array.isArray(v) || v.some((x) => typeof x !== "string")) throw new Erro(400, "Módulos devem ser uma lista de nomes.");
+  const out = [];
+  for (const x of v) {
+    const t = txt(x, 80);
+    if (t && !out.some((o) => o.toLowerCase() === t.toLowerCase())) out.push(t);
+  }
+  if (out.length > 20) throw new Erro(400, "No máximo 20 módulos por negócio.");
+  return out;
+}
+
+// Material por link. Só http/https (nunca javascript:, data: etc.). Sem nome, usa o domínio.
+export function validarMaterial(b, parcial = false) {
+  const tem = (k) => !parcial || k in b;
+  const out = {};
+  if (tem("categoria")) {
+    if (!CATEGORIAS.some((c) => c.chave === b.categoria)) throw new Erro(400, "Categoria inválida.");
+    out.categoria = b.categoria;
+  }
+  if (tem("url")) {
+    let u;
+    try { u = new URL(txt(b.url, 2000)); } catch { throw new Erro(400, "Link inválido. Use um endereço que comece com https://"); }
+    if (u.protocol !== "https:" && u.protocol !== "http:") throw new Erro(400, "Link inválido. Use um endereço que comece com https://");
+    out.url = u.href;
+    if (!parcial && !txt(b.nome, 160)) out.nome = u.hostname;
+  }
+  if (tem("nome") && txt(b.nome, 160)) out.nome = txt(b.nome, 160);
+  if (parcial && "nome" in b && !txt(b.nome, 160)) throw new Erro(400, "Informe o nome do material.");
+  return out;
+}
