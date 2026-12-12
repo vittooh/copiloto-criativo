@@ -505,6 +505,104 @@ async function oportunidade(db, oid) {
   return o;
 }
 
+// ---------- leads ----------
+const SITUACOES_LEAD = ["aberto", "convertido", "descartado"];
+const DIA = /^\d{4}-\d{2}-\d{2}$/;
+const SQL_LEAD = `SELECT l.*, c.nome AS cliente_nome, o.nome AS origem_nome, k.nome AS contato_nome, p.nome AS pessoa_nome
+  FROM leads l JOIN clientes c ON c.id = l.cliente_id JOIN origens o ON o.id = l.origem_id
+  LEFT JOIN contatos k ON k.id = l.contato_id LEFT JOIN pessoas p ON p.id = l.pessoa_id`;
+
+async function comNegocios(db, leads) {
+  if (!leads.length) return leads;
+  const ids = leads.map((l) => l.id);
+  const { results } = await db.prepare(`SELECT id, titulo, lead_id FROM negocios WHERE lead_id IN (${ids.map((_, i) => "?" + (i + 1)).join(", ")}) ORDER BY id`).bind(...ids).all();
+  return leads.map((l) => ({ ...l, negocios: results.filter((n) => n.lead_id === l.id).map(({ id, titulo }) => ({ id, titulo })) }));
+}
+
+async function lead(db, lid) {
+  const l = await db.prepare(`${SQL_LEAD} WHERE l.id = ?1`).bind(lid).first();
+  if (!l) throw new Erro(404, "Lead não encontrado.");
+  return (await comNegocios(db, [l]))[0];
+}
+
+const inteiro = (v) => (Number.isInteger(v) ? v : id(String(v ?? "")));
+
+// atual = linha do lead (PATCH) ou null (POST). Devolve so as colunas a gravar.
+async function dadosLead(db, b, atual) {
+  const tem = (k) => !atual || k in b;
+  const d = {};
+  if (tem("cliente_id")) {
+    const cid = inteiro(b.cliente_id);
+    if (!cid || !(await db.prepare("SELECT 1 AS ok FROM clientes WHERE id = ?1").bind(cid).first())) throw new Erro(400, "Escolha a empresa.");
+    d.cliente_id = cid;
+  }
+  if (tem("origem_id")) {
+    const oid = inteiro(b.origem_id);
+    const o = oid && (await db.prepare("SELECT ativo FROM origens WHERE id = ?1").bind(oid).first());
+    if (!o || (!o.ativo && oid !== atual?.origem_id)) throw new Erro(400, "Escolha a origem.");
+    d.origem_id = oid;
+  }
+  if (tem("data_contato")) {
+    const v = b.data_contato;
+    if (!atual && (v == null || v === "")) d.data_contato = agora().slice(0, 10);
+    else if (typeof v === "string" && DIA.test(v) && !isNaN(Date.parse(v))) d.data_contato = v;
+    else throw new Erro(400, "Data do contato inválida.");
+  }
+  const cliente = d.cliente_id ?? atual?.cliente_id;
+  if ("contato_id" in b) {
+    const kid = b.contato_id == null || b.contato_id === "" ? null : inteiro(b.contato_id);
+    if (kid !== null && !(await db.prepare("SELECT 1 AS ok FROM contatos WHERE id = ?1 AND cliente_id = ?2").bind(kid, cliente).first()))
+      throw new Erro(400, "Esse contato não é dessa empresa.");
+    d.contato_id = kid;
+  } else if (atual && d.cliente_id && d.cliente_id !== atual.cliente_id) d.contato_id = null;
+  if ("pessoa_id" in b) {
+    const pid = b.pessoa_id == null || b.pessoa_id === "" ? null : inteiro(b.pessoa_id);
+    if (pid !== null && !(await db.prepare("SELECT 1 AS ok FROM pessoas WHERE id = ?1").bind(pid).first())) throw new Erro(400, "Pessoa da equipe inválida.");
+    d.pessoa_id = pid;
+  }
+  if ("observacao" in b) d.observacao = opcional(b.observacao, 4000);
+  if ("motivo_descarte" in b) d.motivo_descarte = opcional(b.motivo_descarte, 500);
+  if ("situacao" in b) {
+    if (!SITUACOES_LEAD.includes(b.situacao)) throw new Erro(400, "Situação do lead inválida.");
+    d.situacao = b.situacao;
+    if (b.situacao !== "descartado") d.motivo_descarte = null;
+  }
+  return d;
+}
+
+async function listarLeads(db, sp) {
+  const conds = [], args = [];
+  const origemId = sp.get("origem");
+  if (origemId) { conds.push(`l.origem_id = ?${args.length + 1}`); args.push(id(origemId) ?? 0); }
+  const q = txt(sp.get("q"), 100);
+  if (q) { conds.push(`c.nome LIKE ?${args.length + 1}`); args.push(`%${q}%`); }
+  const filtro = conds.length ? " WHERE " + conds.join(" AND ") : "";
+  const { results: grupos } = await db.prepare(`SELECT l.situacao, COUNT(*) AS n FROM leads l JOIN clientes c ON c.id = l.cliente_id${filtro} GROUP BY l.situacao`).bind(...args).all();
+  const contagem = Object.fromEntries(SITUACOES_LEAD.map((s) => [s, grupos.find((g) => g.situacao === s)?.n ?? 0]));
+  const sit = sp.get("situacao");
+  if (sit) {
+    if (!SITUACOES_LEAD.includes(sit)) throw new Erro(400, "Situação do lead inválida.");
+    conds.push(`l.situacao = ?${args.length + 1}`); args.push(sit);
+  }
+  const where = conds.length ? " WHERE " + conds.join(" AND ") : "";
+  const { results } = await db.prepare(`${SQL_LEAD}${where} ORDER BY l.data_contato DESC, l.id DESC`).bind(...args).all();
+  return { leads: await comNegocios(db, results), contagem };
+}
+
+async function criarLead(db, b) {
+  const d = await dadosLead(db, b, null);
+  const t = agora();
+  const cols = [...Object.keys(d), "criado_em", "atualizado_em"];
+  const r = await db.prepare(`INSERT INTO leads (${cols.join(", ")}) VALUES (${cols.map((_, i) => "?" + (i + 1)).join(", ")})`).bind(...Object.values(d), t, t).run();
+  return { lead: await lead(db, r.meta.last_row_id) };
+}
+
+async function alterarLead(db, lid, b) {
+  const atual = await lead(db, lid);
+  await atualizar(db, "leads", lid, await dadosLead(db, b, atual));
+  return { lead: await lead(db, lid) };
+}
+
 // ---------- origens dos leads ----------
 const ORDEM_ORIGENS = "SELECT id, nome, ordem, ativo FROM origens ORDER BY ordem, id";
 const origens = async (db) => (await db.prepare(ORDEM_ORIGENS).all()).results;
@@ -602,6 +700,16 @@ const ROTAS = [
     if (n.n) throw new Erro(409, `Há ${n.n} ${n.n === 1 ? "ideia" : "ideias"} nessa etapa. Mova antes de apagar.`);
     if ((await db.prepare("SELECT COUNT(*) AS n FROM ideia_etapas").first()).n <= 1) throw new Erro(400, "O quadro de ideias precisa de ao menos uma etapa.");
     await db.prepare("DELETE FROM ideia_etapas WHERE chave = ?1").bind(p.chave).run();
+    return [204, null];
+  }],
+  ["GET", "leads", (db, p, req, url) => listarLeads(db, url.searchParams)],
+  ["POST", "leads", async (db, p, req) => [201, await criarLead(db, await lerCorpo(req))]],
+  ["GET", "leads/:id", async (db, p) => ({ lead: await lead(db, p.id) })],
+  ["PATCH", "leads/:id", async (db, p, req) => alterarLead(db, p.id, await lerCorpo(req))],
+  ["DELETE", "leads/:id", async (db, p) => {
+    const l = await lead(db, p.id);
+    if (l.negocios.length) throw new Erro(409, "Esse lead já virou negócio. Descarte em vez de apagar.");
+    await db.prepare("DELETE FROM leads WHERE id = ?1").bind(p.id).run();
     return [204, null];
   }],
   ["POST", "origens", async (db, p, req) => [201, await salvarOrigem(db, null, await lerCorpo(req))]],
