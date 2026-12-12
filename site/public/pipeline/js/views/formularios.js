@@ -5,6 +5,7 @@ import { esc, parseMoeda, moeda } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
 import { montarEtiquetas } from "../etiquetas.js";
+import { montarResponsaveis } from "./responsaveis.js";
 
 const campo = (id, rotulo, html, { largo = false, ajuda = "" } = {}) =>
   `<div class="pl-campo${largo ? " pl-campo--largo" : ""}"><label for="${id}">${rotulo}</label>${html}${ajuda ? `<small id="${id}-ajuda">${ajuda}</small>` : ""}</div>`;
@@ -69,7 +70,7 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
     `<div class="pl-campo pl-campo--largo" id="n-oferta-bloco"${n.tipo === "treinamento" ? " hidden" : ""}><label for="n-oferta">O que está sendo oferecido</label>${texto("n-oferta", "oferta", n.oferta, 'maxlength="400"')}</div>` +
     campo("n-valor", "Valor (R$)", texto("n-valor", "valor", valorEmTexto(n.valor_centavos), 'inputmode="decimal" data-mascara="moeda" placeholder="Ex.: 48.000,00" aria-describedby="n-valor-ajuda"'), { ajuda: "Deixe em branco se ainda não tem valor." }) +
     (mostrarEtapa ? campo("n-etapa", "Etapa", `<select id="n-etapa" name="etapa">${etapas}</select>`) : "") +
-    campo("n-resp", "Responsável", texto("n-resp", "responsavel", n.responsavel, 'maxlength="80"')) +
+    `<div class="pl-campo--largo" id="n-resp"></div>` +
     campo("n-origem", "Origem do contato", texto("n-origem", "origem", n.origem, 'maxlength="120" placeholder="Ex.: indicação, evento"')) +
     campo("n-passo", "Próximo passo", texto("n-passo", "proximo_passo", n.proximo_passo, 'maxlength="300"'), { largo: true }) +
     campo("n-passo-data", "Data do próximo passo", texto("n-passo-data", "proximo_passo_data", n.proximo_passo_data, 'type="date"')) +
@@ -81,7 +82,8 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
 // Devolve o controle usado por lerNegocio.
 export async function ligarNegocio(form, n = {}) {
   ligarMascaras(form);
-  const { modulos } = await api("modulos?tipo=treinamento");
+  const [{ modulos }, { pessoas }] = await Promise.all([api("modulos?tipo=treinamento"), api("pessoas")]);
+  const resp = montarResponsaveis(form.querySelector("#n-resp"), { pessoas, marcados: (n.responsaveis || []).map((p) => p.id) });
   const etiquetas = montarEtiquetas(form.querySelector("#n-modulos"), {
     opcoes: modulos.map((m) => m.nome), marcadas: n.modulos || [], rotulo: "Módulos oferecidos", id: "n-mod",
   });
@@ -92,21 +94,24 @@ export async function ligarNegocio(form, n = {}) {
   };
   form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", alternar));
   alternar();
-  return { modulos: () => etiquetas.valores() };
+  return { modulos: () => etiquetas.valores(), responsaveis: () => resp.valores() };
 }
 
 // Lê o formulário de negócio. Lança Error com mensagem amigável se o valor não for entendido.
 export function lerNegocio(form, ctl) {
   const f = new FormData(form);
   const out = {};
-  for (const k of ["tipo", "titulo", "oferta", "etapa", "responsavel", "origem", "proximo_passo", "proximo_passo_data", "previsao_fechamento"])
+  for (const k of ["tipo", "titulo", "oferta", "etapa", "origem", "proximo_passo", "proximo_passo_data", "previsao_fechamento"])
     if (f.has(k)) out[k] = f.get(k) || "";
   if (f.has("cliente_id")) out.cliente_id = Number(f.get("cliente_id")) || null;
   const v = String(f.get("valor") || "").trim();
   out.valor_centavos = v === "" ? null : parseMoeda(v);
   if (out.valor_centavos === null && v !== "") throw new Error(`Não entendi o valor "${v}". Use, por exemplo, 48.000,00.`);
   if (!out.tipo) throw new Error("Escolha o tipo de negócio.");
-  if (ctl) out.modulos = out.tipo === "treinamento" ? ctl.modulos() : [];
+  if (ctl) {
+    out.modulos = out.tipo === "treinamento" ? ctl.modulos() : [];
+    out.responsaveis = ctl.responsaveis();
+  }
   return out;
 }
 

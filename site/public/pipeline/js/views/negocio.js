@@ -22,6 +22,7 @@ export async function renderNegocio(el, id) {
       <p><a href="#/cliente/${cliente.id}">${esc(cliente.nome)}</a> · ${esc(nomeTipo(n.tipo))}</p>
       <h1>${esc(n.titulo)}</h1>
       <p class="num">${moeda(n.valor_centavos)} · ${esc(nomeSituacao(n.situacao))}${n.motivo_perda ? ` (${esc(n.motivo_perda)})` : ""}</p>
+      ${n.responsaveis.length ? `<p>Responsáveis: ${n.responsaveis.map((p) => esc(p.nome) + (p.email ? ` (<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>)` : "")).join(", ")}</p>` : ""}
       ${n.modulos.length ? `<ul class="pl-tags" aria-label="Módulos">${n.modulos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
     </div></div>
     <div class="pl-detalhe">

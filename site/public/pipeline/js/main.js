@@ -7,6 +7,7 @@ import { renderLista } from "./views/lista.js";
 import { renderNegocio } from "./views/negocio.js";
 import { renderCliente } from "./views/cliente.js";
 import { renderClientes } from "./views/clientes.js";
+import { renderEquipe } from "./views/equipe.js";
 import { renderNovoCliente, renderNovoNegocio } from "./views/formularios.js";
 
 const main = document.getElementById("conteudo");
@@ -26,6 +27,7 @@ async function render({ foco = true } = {}) {
   try {
     if (visao === "lista") await renderLista(main);
     else if (visao === "clientes") await renderClientes(main);
+    else if (visao === "equipe") await renderEquipe(main);
     else if (visao === "negocio" && /^\d+$/.test(p[1] || "")) await renderNegocio(main, Number(p[1]));
     else if (visao === "cliente" && /^\d+$/.test(p[1] || "")) await renderCliente(main, Number(p[1]));
     else if (visao === "novo-negocio") await renderNovoNegocio(main, Number(qs.get("cliente")) || null);

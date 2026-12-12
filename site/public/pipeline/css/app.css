@@ -240,3 +240,13 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 /* voltar para a listagem */
 .pl-voltar { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; color: var(--pl-muted); font-size: 15px; font-weight: 500; text-decoration: none; }
 .pl-voltar:hover { color: var(--pl-text); text-decoration: underline; }
+
+/* responsáveis e equipe */
+.pl-opcoes label .pl-sub { margin-left: 4px; }
+.pl-resp__titulo { margin: 0; color: var(--pl-muted); font-size: 14px; font-weight: 500; }
+.pl-resp__linha, .pl-equipe__linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 12px; align-items: end; }
+.pl-equipe__linha .pl-erro { grid-column: 1 / -1; }
+.pl-equipe { list-style: none; margin: 0 0 16px; padding: 0; max-width: 900px; }
+.pl-equipe > li { padding: 12px 0; border-bottom: 1px solid var(--pl-border); }
+#f-pessoa { max-width: 900px; }
+@media (max-width: 900px) { .pl-resp__linha, .pl-equipe__linha { grid-template-columns: minmax(0, 1fr); } }
