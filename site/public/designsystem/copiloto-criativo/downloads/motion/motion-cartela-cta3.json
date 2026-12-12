@@ -1,0 +1,159 @@
+{
+  "peca": "cartela",
+  "nome": "Cartela final",
+  "secao": "6.2",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 100,
+  "duracao_s": 3.33,
+  "quadro_png": 96,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "cta": "Bora começar?"
+  },
+  "faixas": [
+    {
+      "elemento": "simb",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "left",
+      "quadro_entrada": 0,
+      "duracao_quadros": 6,
+      "quadro_saida": 6,
+      "easing": "passos",
+      "de": 389,
+      "para": 397,
+      "nota": "o símbolo assenta (carimbo)"
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "top",
+      "quadro_entrada": 0,
+      "duracao_quadros": 6,
+      "quadro_saida": 6,
+      "easing": "passos",
+      "de": 635,
+      "para": 643
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "left",
+      "quadro_entrada": 10,
+      "duracao_quadros": 10,
+      "quadro_saida": 20,
+      "easing": "saida",
+      "de": 397,
+      "para": 613,
+      "nota": "desliza até o lugar do balão no lockup"
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "top",
+      "quadro_entrada": 10,
+      "duracao_quadros": 10,
+      "quadro_saida": 20,
+      "easing": "saida",
+      "de": 643,
+      "para": 721
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "w",
+      "quadro_entrada": 10,
+      "duracao_quadros": 10,
+      "quadro_saida": 20,
+      "easing": "saida",
+      "de": 285,
+      "para": 148
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "h",
+      "quadro_entrada": 10,
+      "duracao_quadros": 10,
+      "quadro_saida": 20,
+      "easing": "saida",
+      "de": 300,
+      "para": 156
+    },
+    {
+      "elemento": "lockup",
+      "propriedade": "clip",
+      "quadro_entrada": 20,
+      "duracao_quadros": 10,
+      "quadro_saida": 30,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "o lockup se forma"
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "o",
+      "quadro_entrada": 30,
+      "duracao_quadros": 1,
+      "quadro_saida": 31,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "graf",
+      "propriedade": "clip",
+      "quadro_entrada": 30,
+      "duracao_quadros": 12,
+      "quadro_saida": 42,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "o grafismo entra varrendo"
+    },
+    {
+      "elemento": "cta",
+      "propriedade": "o",
+      "quadro_entrada": 42,
+      "duracao_quadros": 1,
+      "quadro_saida": 43,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "cta",
+      "propriedade": "y",
+      "quadro_entrada": 42,
+      "duracao_quadros": 12,
+      "quadro_saida": 54,
+      "easing": "saida",
+      "de": 24,
+      "para": 0,
+      "nota": "o CTA sobe"
+    },
+    {
+      "elemento": "hl-box",
+      "propriedade": "clip",
+      "quadro_entrada": 50,
+      "duracao_quadros": 8,
+      "quadro_saida": 58,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "marca-texto no CTA"
+    }
+  ]
+}

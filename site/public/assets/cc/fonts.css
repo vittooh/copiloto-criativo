@@ -1,0 +1,4 @@
+/* Fontes locais do Copiloto crIAtivo (Exo 2 e Inter, variaveis, subset latin). */
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/exo2-latin.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:italic;font-weight:400 900;font-display:swap;src:url(/assets/fonts/exo2-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}

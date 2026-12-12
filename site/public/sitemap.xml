@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dominio ainda indefinido: troque https://copilotocriativo.example pelo dominio final antes de publicar. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://copilotocriativo.example/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://copilotocriativo.example/entrar/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://copilotocriativo.example/case-unimed/</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://copilotocriativo.example/ai-foundations/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://copilotocriativo.example/IAnoCIDES/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+</urlset>

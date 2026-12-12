@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de motion para vídeo</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  body { margin: 0; background: #0b0b0b; color: #f2f2f2; font-family: Inter, system-ui, sans-serif; }
+  header { padding: 28px 24px 8px; max-width: 1400px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font: 900 28px/1.1 'Exo 2', system-ui, sans-serif; }
+  header p { margin: 0; color: #a8a8a8; font-size: 14px; line-height: 1.5; max-width: 80ch; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+  .barra button, .barra a { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #333; background: #1b1b1b; color: #fff; font: 700 13px Inter, sans-serif; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .barra button.on { border-color: #DCFF00; color: #DCFF00; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px; padding: 20px 24px 60px; max-width: 1400px; margin: 0 auto; }
+  figure { margin: 0; }
+  .tela { width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid #2a2a2a; background: #000; }
+  figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; }
+  figcaption b { display: block; font-weight: 700; }
+  figcaption code { color: #8a8a8a; font-size: 11px; }
+  figcaption a { color: #DCFF00; font-size: 12px; margin-right: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-marca>Kit de motion para vídeo</h1>
+  <p>Todas as peças do kit animando em loop, no tamanho real reduzido (1080 × 1920, 30 fps). Clique em "abrir" para ver uma peça em tela cheia e editar os textos no próprio arquivo.</p>
+  <div class="barra"><button type="button" id="b-play" class="on">Animando</button><button type="button" id="b-chave">Quadro-chave</button><button type="button" id="b-guias">Zona útil</button><a href="kit-motion.zip" download>Baixar o kit (.zip)</a></div>
+</header>
+<main id="grade"></main>
+<script src="ficha.js"></script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  var F = MK.ficha, grade = document.getElementById('grade'), ctls = [], guias = false;
+  document.querySelector('[data-marca]').textContent = 'Kit de motion para vídeo · ' + F.marca;
+  function monta() {
+    grade.textContent = ''; ctls = [];
+    MK.ordem.forEach(function (id) {
+      var p = MK.pieces[id], vars = p.variacoes ? p.variacoes : [null];
+      vars.forEach(function (vv) {
+        var fig = document.createElement('figure'), tela = document.createElement('div'); tela.className = 'tela'; fig.appendChild(tela);
+        var nomeArq = 'motion-' + id + (vv ? '-' + vv.nome : '');
+        var cap = document.createElement('figcaption');
+        cap.innerHTML = '<b>' + p.secao + ' · ' + p.nome + (vv ? ' · ' + vv.nome : '') + '</b><code>' + nomeArq + '</code><br>' +
+          '<a href="' + nomeArq + '.html">abrir</a><a href="' + nomeArq + '.png" download>PNG</a>' + (p.vetor ? '<a href="' + nomeArq + '.svg" download>SVG</a>' : '') + '<a href="' + nomeArq + '.json" download>JSON</a>';
+        fig.appendChild(cap); grade.appendChild(fig);
+        ctls.push(MK.mount(tela, id, { vars: vv ? vv.vars : {}, guias: guias }));
+      });
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(monta);
+  document.getElementById('b-play').onclick = function () { this.classList.add('on'); document.getElementById('b-chave').classList.remove('on'); ctls.forEach(function (c) { c.play(); }); };
+  document.getElementById('b-chave').onclick = function () { this.classList.add('on'); document.getElementById('b-play').classList.remove('on'); ctls.forEach(function (c) { c.stop(); c.seek(c.peca.chave); }); };
+  document.getElementById('b-guias').onclick = function () { guias = !guias; this.classList.toggle('on', guias); monta(); };
+})();
+</script>
+</body>
+</html>

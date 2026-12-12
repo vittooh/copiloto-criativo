@@ -1,0 +1,136 @@
+{
+  "peca": "ponte",
+  "nome": "Ponte para a cartela",
+  "secao": "6.1",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 40,
+  "duracao_s": 1.33,
+  "quadro_png": 36,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "palavra": "resultado."
+  },
+  "faixas": [
+    {
+      "elemento": "box",
+      "propriedade": "left",
+      "quadro_entrada": 0,
+      "duracao_quadros": 9,
+      "quadro_saida": 9,
+      "easing": "saida",
+      "de": 300,
+      "para": 0,
+      "nota": "o marca-texto cresce até cobrir a tela em 300 ms"
+    },
+    {
+      "elemento": "box",
+      "propriedade": "top",
+      "quadro_entrada": 0,
+      "duracao_quadros": 9,
+      "quadro_saida": 9,
+      "easing": "saida",
+      "de": 1290,
+      "para": 0
+    },
+    {
+      "elemento": "box",
+      "propriedade": "w",
+      "quadro_entrada": 0,
+      "duracao_quadros": 9,
+      "quadro_saida": 9,
+      "easing": "saida",
+      "de": 480,
+      "para": 1080
+    },
+    {
+      "elemento": "box",
+      "propriedade": "h",
+      "quadro_entrada": 0,
+      "duracao_quadros": 9,
+      "quadro_saida": 9,
+      "easing": "saida",
+      "de": 104,
+      "para": 1920
+    },
+    {
+      "elemento": "leg",
+      "propriedade": "o",
+      "quadro_entrada": 9,
+      "duracao_quadros": 1,
+      "quadro_saida": 10,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "box",
+      "propriedade": "left",
+      "quadro_entrada": 12,
+      "duracao_quadros": 10,
+      "quadro_saida": 22,
+      "easing": "saida",
+      "de": 0,
+      "para": 397.5,
+      "nota": "a cor encolhe até virar o símbolo"
+    },
+    {
+      "elemento": "box",
+      "propriedade": "top",
+      "quadro_entrada": 12,
+      "duracao_quadros": 10,
+      "quadro_saida": 22,
+      "easing": "saida",
+      "de": 0,
+      "para": 810
+    },
+    {
+      "elemento": "box",
+      "propriedade": "w",
+      "quadro_entrada": 12,
+      "duracao_quadros": 10,
+      "quadro_saida": 22,
+      "easing": "saida",
+      "de": 1080,
+      "para": 285
+    },
+    {
+      "elemento": "box",
+      "propriedade": "h",
+      "quadro_entrada": 12,
+      "duracao_quadros": 10,
+      "quadro_saida": 22,
+      "easing": "saida",
+      "de": 1920,
+      "para": 300
+    },
+    {
+      "elemento": "simb",
+      "propriedade": "o",
+      "quadro_entrada": 22,
+      "duracao_quadros": 2,
+      "quadro_saida": 24,
+      "easing": "linear",
+      "de": 0,
+      "para": 1,
+      "nota": "o lime encolhe até o tamanho do balão do símbolo, que aparece no lugar"
+    },
+    {
+      "elemento": "box",
+      "propriedade": "o",
+      "quadro_entrada": 22,
+      "duracao_quadros": 2,
+      "quadro_saida": 24,
+      "easing": "linear",
+      "de": 1,
+      "para": 0
+    }
+  ]
+}

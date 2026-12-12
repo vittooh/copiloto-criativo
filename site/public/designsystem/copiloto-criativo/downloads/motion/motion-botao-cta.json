@@ -1,0 +1,66 @@
+{
+  "peca": "botao-cta",
+  "nome": "Botão de CTA com dedo",
+  "secao": "3.6",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 40,
+  "duracao_s": 1.33,
+  "quadro_png": 30,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "texto": "Bora começar?"
+  },
+  "faixas": [
+    {
+      "elemento": "dedo",
+      "propriedade": "x",
+      "quadro_entrada": 0,
+      "duracao_quadros": 10,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 160,
+      "para": 0,
+      "nota": "o dedo chega"
+    },
+    {
+      "elemento": "dedo",
+      "propriedade": "y",
+      "quadro_entrada": 0,
+      "duracao_quadros": 10,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 220,
+      "para": 0
+    },
+    {
+      "elemento": "btn",
+      "propriedade": "y",
+      "quadro_entrada": 12,
+      "duracao_quadros": 3,
+      "quadro_saida": 15,
+      "easing": "saida",
+      "de": 0,
+      "para": 4,
+      "nota": "toca: o botão afunda 4 px"
+    },
+    {
+      "elemento": "btn",
+      "propriedade": "y",
+      "quadro_entrada": 15,
+      "duracao_quadros": 3,
+      "quadro_saida": 18,
+      "easing": "saida",
+      "de": 4,
+      "para": 0,
+      "nota": "e volta"
+    }
+  ]
+}

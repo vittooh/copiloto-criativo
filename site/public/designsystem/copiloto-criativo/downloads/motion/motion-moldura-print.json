@@ -1,0 +1,41 @@
+{
+  "peca": "moldura-print",
+  "nome": "Moldura de print de celular",
+  "secao": "5.3",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 30,
+  "duracao_s": 1,
+  "quadro_png": 26,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {},
+  "faixas": [
+    {
+      "elemento": "print",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "print",
+      "propriedade": "y",
+      "quadro_entrada": 0,
+      "duracao_quadros": 12,
+      "quadro_saida": 12,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    }
+  ]
+}

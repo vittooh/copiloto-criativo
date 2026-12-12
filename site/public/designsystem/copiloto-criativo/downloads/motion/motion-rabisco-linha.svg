@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="mk-svg" data-mk-svg="rabisco" xmlns="http://www.w3.org/2000/svg" width="1080" height="1100" viewBox="0 0 1080 1100" fill="none" stroke="#DCFF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path data-mk="rabisco" pathLength="1" d="M120 520 C 220 380, 300 640, 380 480 S 520 360, 520 560 S 700 680, 720 470 S 860 380, 960 520"></path></svg>
+<svg class="mk-svg" data-mk-svg="linha" xmlns="http://www.w3.org/2000/svg" width="1080" height="1100" viewBox="0 0 1080 1100" fill="none" stroke="#DCFF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path data-mk="linha" pathLength="1" d="M140 1000 L 940 1000"></path></svg>
+<svg class="mk-svg" data-mk-svg="check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>

@@ -1,0 +1,89 @@
+{
+  "peca": "card-metrica",
+  "nome": "Card de métrica",
+  "secao": "3.4",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 50,
+  "duracao_s": 1.67,
+  "quadro_png": 45,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "rotulo": "Dado de exemplo",
+    "numero": 42,
+    "prefixo": "",
+    "sufixo": "%",
+    "icone": "seta-alta"
+  },
+  "faixas": [
+    {
+      "elemento": "card",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "card",
+      "propriedade": "y",
+      "quadro_entrada": 0,
+      "duracao_quadros": 10,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "num",
+      "propriedade": "num",
+      "quadro_entrada": 6,
+      "duracao_quadros": 27,
+      "quadro_saida": 33,
+      "easing": "cubica",
+      "de": 0,
+      "para": 42,
+      "nota": "o número conta"
+    },
+    {
+      "elemento": "seta",
+      "propriedade": "o",
+      "quadro_entrada": 34,
+      "duracao_quadros": 1,
+      "quadro_saida": 35,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "a seta entra no fim"
+    },
+    {
+      "elemento": "seta",
+      "propriedade": "x",
+      "quadro_entrada": 34,
+      "duracao_quadros": 4,
+      "quadro_saida": 38,
+      "easing": "passos",
+      "de": -4,
+      "para": 0
+    },
+    {
+      "elemento": "seta",
+      "propriedade": "y",
+      "quadro_entrada": 34,
+      "duracao_quadros": 4,
+      "quadro_saida": 38,
+      "easing": "passos",
+      "de": -4,
+      "para": 0
+    }
+  ]
+}

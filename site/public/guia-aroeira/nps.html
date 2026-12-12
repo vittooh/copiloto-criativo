@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>NPS da trilha · Aroeira</title>
+<link rel="icon" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/guia-aroeira/app.css">
+<style>
+.hide{display:none!important}
+#login{max-width:520px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--rule)}
+.item:first-child{border-top:0;padding-top:4px}
+.item .n{grid-row:span 3;font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.item .quando{font-size:13px;color:var(--muted)}
+.item p{margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.item p b{font-weight:600;color:var(--muted)}
+.vazio{margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/guia-aroeira/controle.html" aria-label="Copiloto crIAtivo, controle do Hands-On"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="156" height="34" alt="Copiloto crIAtivo"></a>
+  <p class="scope">Trilha de IA · Bioenergética Aroeira</p>
+</header>
+<main class="page">
+  <div class="title-row"><div><h1 class="app">NPS da trilha</h1><p class="sub">Respostas dadas antes de baixar o certificado.</p></div></div>
+
+  <section class="panel" id="login">
+    <label for="chave">Chave do controle<input id="chave" type="password" autocomplete="off" placeholder="A mesma chave do controle do Pitch Battle"></label>
+    <div class="row"><button class="btn primary" id="entrar">Ver respostas</button></div>
+    <p class="msg err" id="err" role="status"></p>
+  </section>
+
+  <div id="painel" class="hide" style="display:flex;flex-direction:column;gap:16px">
+    <div class="row" style="justify-content:space-between">
+      <p class="stamp" id="hora"></p>
+      <div class="row">
+        <button class="btn" id="atualizar">Atualizar</button>
+        <button class="btn" id="csv">Baixar CSV</button>
+        <button class="btn" id="sair">Sair</button>
+      </div>
+    </div>
+    <div class="strip" id="nums" style="--n:6"></div>
+    <section class="panel"><div class="phead"><h2>Comentários</h2></div><div id="lista"></div></section>
+  </div>
+</main>
+<footer class="appfoot"><p class="credit">Copiloto crIAtivo, um produto de Fred Parreira</p><p class="dbl">Created By DBL Labs</p></footer>
+<script>
+(function () {
+  var API = '/api/guia-aroeira/votacao/nps';
+  var $ = function (id) { return document.getElementById(id); };
+  var dados = null;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function chave() { try { return sessionStorage.getItem('nps-chave') || ''; } catch (e) { return ''; } }
+  function guardar(k) { try { k ? sessionStorage.setItem('nps-chave', k) : sessionStorage.removeItem('nps-chave'); } catch (e) {} }
+
+  function carregar(k) {
+    $('err').textContent = '';
+    return fetch(API + '?chave=' + encodeURIComponent(k), { cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) throw new Error('Chave inválida');
+      if (!r.ok) throw new Error('Erro ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      guardar(k); dados = d; mostrar(d);
+      $('login').classList.add('hide'); $('painel').classList.remove('hide');
+    }).catch(function (e) {
+      guardar(''); $('painel').classList.add('hide'); $('login').classList.remove('hide');
+      $('err').textContent = e.message;
+    });
+  }
+
+  function mostrar(d) {
+    var f = function (v) { return v == null ? '–' : String(v).replace('.', ','); };
+    $('nums').innerHTML =
+      '<div><span>NPS</span><b class="lead">' + f(d.nps) + '</b></div>' +
+      '<div><span>Respostas</span><b>' + d.total + '</b></div>' +
+      '<div><span>Nota média</span><b>' + f(d.media) + '</b></div>' +
+      '<div><span>Promotores (9 e 10)</span><b>' + d.promotores + '</b></div>' +
+      '<div><span>Neutros (7 e 8)</span><b>' + d.neutros + '</b></div>' +
+      '<div><span>Detratores (0 a 6)</span><b>' + d.detratores + '</b></div>';
+    $('lista').innerHTML = d.itens.length ? d.itens.map(function (r) {
+      return '<div class="item"><span class="n">' + r.nota + '</span><span class="quando">' + esc(r.criado_em) + ' UTC</span>' +
+        '<p><b>Gostou:</b> ' + esc(r.gostou) + '</p><p><b>Melhorar:</b> ' + esc(r.melhorar) + '</p></div>';
+    }).join('') : '<p class="vazio">Nenhuma resposta ainda.</p>';
+    $('hora').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+  }
+
+  function csv() {
+    if (!dados) return;
+    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var linhas = [['nota', 'gostou', 'melhorar', 'criado_em_utc'].join(';')].concat(dados.itens.map(function (r) {
+      return [r.nota, q(r.gostou), q(r.melhorar), q(r.criado_em)].join(';');
+    }));
+    var blob = new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nps-trilha-aroeira.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  $('entrar').onclick = function () { carregar($('chave').value.trim()); };
+  $('chave').onkeydown = function (e) { if (e.key === 'Enter') $('entrar').click(); };
+  $('atualizar').onclick = function () { carregar(chave()); };
+  $('csv').onclick = csv;
+  $('sair').onclick = function () { guardar(''); dados = null; $('painel').classList.add('hide'); $('login').classList.remove('hide'); $('chave').value = ''; };
+  if (chave()) carregar(chave());
+})();
+</script>
+</body>
+</html>

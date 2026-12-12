@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Painel IMIA ACIUB</title>
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<style>
+/* Painel do IMIA Executivo (ACIUB). Folha de app "Achromatic ledger" com o ajuste de marca do BRIEF:
+   escala escura do DS, cromo sem cor, lime só na ação principal (CSV sessões) e no dado principal (quem enviou).
+   Casca "sem barra lateral" (uma única tela): barra de 56px + tela fluida com gutter de 32px. */
+:root{
+  --ground:var(--cc-color-surface-0);--surface:var(--cc-color-surface-1);--raised:var(--cc-color-surface-2);
+  --border:var(--cc-color-surface-border);--rule:#1a1a1a;--control:#3a3a3a;--active:#262626;
+  --text:var(--cc-color-text-1);--muted:#b4b4b4;--faint:#949494;
+  --lime:var(--cc-color-brand-lime);--lime-hover:var(--cc-color-brand-lime-light);--on-lime:var(--cc-color-text-on-lime);--lime-tint:#1a1f00;
+  --negative:var(--cc-color-feedback-error);--negative-tint:var(--cc-color-feedback-error-tint);
+  --display:var(--cc-font-family-display);--body:var(--cc-font-family-body);
+  --r:8px;--rc:6px;--gap:16px;--pad:32px;--ctl:36px;
+}
+html,body{background:var(--ground);color:var(--text)}
+body{font:14px/1.45 var(--body);min-height:100vh;display:flex;flex-direction:column}
+/* códigos e datas: sem as alternativas contextuais da Inter (que viram "x" em "×" entre dígitos) */
+body,input,select,button{font-feature-settings:"calt" 0}
+a{color:inherit}
+
+/* barra */
+.top{display:flex;align-items:center;gap:16px;min-height:56px;padding:0 var(--pad);border-bottom:1px solid var(--border)}
+.top img{display:block;height:30px;width:auto;margin-left:-5px}
+.top .scope{font-size:14px;color:var(--muted);padding-left:16px;border-left:1px solid var(--border);line-height:24px}
+.top .sp{flex:1}
+
+/* tela: 1440 - 2x32 = 1376 de conteúdo; o funil reparte em 7 colunas iguais */
+.wrap{flex:1;width:100%;padding:28px var(--pad) 40px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+h1{font-family:var(--display);font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+#atual{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+
+button{min-height:var(--ctl);padding:0 14px;border:1px solid var(--control);border-radius:var(--rc);background:transparent;color:var(--text);font:500 14px/1 var(--body);cursor:pointer;transition:background var(--cc-motion-duration-fast) var(--cc-motion-easing-out),border-color var(--cc-motion-duration-fast) var(--cc-motion-easing-out)}
+button:hover{background:var(--raised);border-color:var(--faint)}
+button.pri{background:var(--lime);border-color:var(--lime);color:var(--on-lime);font-weight:600}
+button.pri:hover{background:var(--lime-hover);border-color:var(--lime-hover)}
+button.perigo{border-color:var(--negative);color:var(--negative)}
+button.perigo:hover{background:var(--negative-tint)}
+button.txt{border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+button.txt:hover{background:none;color:var(--text)}
+
+/* funil: uma caixa dividida; cada etapa com a parte de quem abriu, e "enviaram" no lime */
+.funil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--r);background:var(--surface);margin-bottom:20px}
+.k{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.k+.k{border-left:1px solid var(--border)}
+.k .kl{font-size:13px;color:var(--muted);line-height:18px;min-height:36px}
+.k b{font-family:var(--display);font-size:28px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.k .kp{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.k .kb{display:block;height:4px;background:var(--raised);margin-top:10px}
+.k .kb i{display:block;height:100%;background:var(--text)}
+.k.main b{color:var(--lime)}
+.k.main .kb i{background:var(--lime)}
+.k.leak .kb i{background:var(--faint)}
+
+#msg{color:var(--text);font-size:14px}
+#msg:not(:empty){margin:-8px 0 12px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--border);border-radius:var(--r)}
+.seg button{border-color:transparent;min-height:30px;color:var(--muted)}
+.seg button.on{background:var(--active);color:var(--text);font-weight:600}
+.seg button.on::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--text);display:inline-block;margin-right:7px;vertical-align:2px}
+input[type=search]{min-height:var(--ctl);flex:1;min-width:220px;max-width:420px;background:var(--raised);border:1px solid var(--control);border-radius:var(--rc);color:var(--text);padding:0 12px;font:14px var(--body)}
+input::placeholder{color:var(--faint);opacity:1}
+.selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;padding:8px 8px 8px 14px;background:var(--raised);border-radius:var(--r)}
+
+/* 02/12/2026 (Fred): abas Visitas | Relatório, papel "só visualização" e relatório vivo. Visual no DS. */
+:root{--warn:#FFB020}
+.mono,.meta{font-size:13px;color:var(--muted)}
+select{min-height:var(--ctl);background:var(--raised);border:1px solid var(--control);border-radius:var(--rc);color:var(--text);padding:0 10px;font:14px var(--body)}
+.abas{display:flex;gap:24px;margin-bottom:20px;border-bottom:1px solid var(--border)}
+.abas button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);min-height:44px;padding:0;margin-bottom:-1px;font:600 15px/1 var(--display)}
+.abas button:hover{background:none;color:var(--text)}
+.abas button.on{border-bottom-color:var(--text);color:var(--text)}
+.papel{display:inline-block;margin-left:10px;padding:3px 8px;border:1px solid var(--warn);border-radius:var(--rc);font:600 12px/1.2 var(--body);color:var(--warn);vertical-align:middle}
+body.leitura .ck,body.leitura #selbar,body.leitura #bApaga{display:none!important}
+.anon{color:var(--warn);font-size:13px;margin-bottom:8px}
+#tRel .rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.rs{border-top:1px solid var(--border);padding:28px 0}
+.rs h2{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:4px}
+.rs h3{font-size:15px;font-weight:600;margin:12px 0 6px}
+.rs .sub{color:var(--muted);font-size:14px;margin-bottom:16px;max-width:860px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--border);border-radius:var(--r);background:var(--surface)}
+.kpis .k{padding:16px 18px}
+.kpis .k span{font-size:13px;color:var(--muted)}
+.dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:12px}
+.dest div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;font-size:14px;color:var(--muted)}
+.dest b{display:block;font-family:var(--display);font-size:24px;color:var(--text);font-weight:700}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+svg.rg{width:100%;height:auto;font-family:var(--body)}
+svg.rd{width:100%;max-width:400px;height:auto;font-family:var(--body);display:block;margin:0 auto}
+.perfis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:12px}
+.pf{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.pf h3{margin:0}
+table.tr{min-width:0;margin-top:10px;font-size:14px}
+table.tr th,table.tr td{white-space:normal}
+table.tr tr.on td{color:var(--text);font-weight:700;background:var(--lime-tint)}
+table.tr td.baixo{color:var(--warn)}
+th.num{text-align:right}
+.aviso{border:1px solid var(--warn);color:var(--warn);border-radius:var(--r);padding:10px 12px;font-size:14px;margin:10px 0}
+.nota{color:var(--muted);font-size:14px;margin-top:10px}
+@media print{body{background:#fff;color:#000}.top,.head .acts,.abas,#tVis,#tRel .rbar,.dbl{display:none!important}.kpis,.dest div,.pf{background:#fff;border-color:#ccc}.kpis .k b,.dest b{color:#000}.rs{break-inside:avoid}}
+.selbar[hidden]{display:none}
+#selN{font-weight:600;margin-right:8px}
+
+/* tabela: fios e alinhamento; sem faixa no cabeçalho, números à direita */
+.tw{overflow:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);max-height:calc(100vh - 140px)}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:1180px}
+th,td{padding:0 12px;text-align:left;white-space:nowrap;vertical-align:middle;border-bottom:1px solid var(--rule)}
+td{height:46px;font-size:14px}
+th{height:40px;background:var(--surface);font-size:12px;color:var(--muted);font-weight:500;position:sticky;top:0;z-index:2;border-bottom:0}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.fil th{top:40px;height:44px;padding:0 6px 8px;border-bottom:1px solid var(--border)}
+tr.fil select{max-width:150px}
+tr.fil input,tr.fil select{width:100%;min-width:72px;min-height:30px;max-width:none;background:var(--raised);border:1px solid var(--control);border-radius:var(--rc);color:var(--text);padding:0 8px;font:12px var(--body)}
+tr.fil input:not(:placeholder-shown),tr.fil select.ativo{border-color:var(--text);outline:1px solid var(--text);outline-offset:-2px}
+tr.l{cursor:pointer}
+tr.l:hover td{background:#141414}
+tr.sel td{background:var(--active)}
+td:empty::after,td b:empty::after{content:'—';color:var(--faint);font-weight:400}
+td b{font-weight:600;font-variant-numeric:tabular-nums}
+th.ck,td.ck{width:44px;text-align:center;padding:0 6px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--lime);cursor:pointer;vertical-align:middle}
+.tag{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--raised);color:var(--muted)}
+.tag.enviado{background:var(--lime-tint);color:var(--lime)}
+.tag.parcial{background:transparent;color:var(--text);border:1px solid var(--text)}
+.tag.perguntas,.tag.resultado{color:var(--text)}
+.wa{color:var(--text);font-weight:600}
+.vazio{padding:28px 16px;text-align:left;color:var(--muted);height:auto}
+
+/* detalhe da visita */
+.det td{white-space:normal;padding:20px 16px 24px;background:var(--ground);cursor:default}
+.det:hover td{background:var(--ground)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.det h3{font-family:var(--display);font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:0}
+.det h3+.kv{margin-bottom:20px}
+.kv{display:flex;flex-direction:column}
+.kv div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.kv div.full{grid-template-columns:minmax(0,1fr)}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;word-break:break-word;font-variant-numeric:tabular-nums}
+.ev{display:grid;grid-template-columns:64px 128px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.ev .t{color:var(--faint);text-align:right;font-variant-numeric:tabular-nums}
+.ev .n{font-weight:600}
+.ev .d{color:var(--muted);word-break:break-word}
+.resp{font-size:13px;color:var(--muted)}
+
+.dbl{margin:0 var(--pad);padding:16px 0 20px;border-top:1px solid var(--border);text-align:center;font-size:13px;color:var(--faint)}
+
+@media (max-width:1100px){
+  .funil{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .k:nth-child(5){border-left:0}
+  .k:nth-child(n+5){border-top:1px solid var(--border)}
+}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+@media (max-width:640px){
+  :root{--pad:16px;--ctl:44px}
+  .top .scope{display:none}
+  .top img{height:26px}
+  .acts{width:100%}
+  .acts button{flex:1;white-space:nowrap;padding:0 8px}
+  /* funil no celular: lista dividida, rótulo e parte à esquerda, número à direita */
+  .funil{grid-template-columns:minmax(0,1fr)}
+  .k{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 16px;border-left:0!important;border-top:1px solid var(--border)!important}
+  .k:first-child{border-top:0!important}
+  .k .kl{min-height:0;grid-column:1;font-size:14px;color:var(--text)}
+  .k .kp{grid-column:1}
+  .k b{grid-column:2;grid-row:1/3;font-size:24px}
+  .k .kb{display:none}
+  .seg{width:100%}
+  .seg button{flex:1 1 auto;min-height:40px}
+  input[type=search]{max-width:none}
+  .tw{max-height:none}
+  .kv div{grid-template-columns:110px minmax(0,1fr)}
+  .ev{grid-template-columns:52px minmax(0,1fr)}
+  .ev .d{grid-column:2}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="2776" height="606" alt="copiloto crIAtivo">
+  <span class="scope">IMIA Executivo · ACIUB 17/11/2026</span>
+  <span class="sp"></span>
+  <button id="bSair" class="txt">Sair</button>
+</header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>Visitas do IMIA Executivo<span class="papel" id="papel" hidden>Só visualização</span></h1><span id="atual">Carregando…</span></div>
+    <div class="acts">
+      <button id="bAtualizar">Atualizar</button>
+      <button id="bCsvEv">CSV eventos</button>
+      <button class="pri" id="bCsv">CSV sessões</button>
+    </div>
+  </div>
+  <div class="abas" role="tablist"><button type="button" class="on" data-aba="tVis" role="tab">Visitas</button><button type="button" data-aba="tRel" role="tab">Relatório</button></div>
+  <div id="tRel" hidden>
+    <div class="rbar">
+      <select id="rRodada" aria-label="Rodada"><option value="">Todas as respostas</option><option value="coleta">Coleta do evento 17/11/2026</option><option value="continua">Rodada contínua</option><option value="outras">Fora das rodadas</option></select>
+      <select id="rPorte" aria-label="Porte"><option value="">Todos os portes</option></select>
+      <select id="rSetor" aria-label="Setor"><option value="">Todos os setores</option></select>
+      <button type="button" class="pri" id="rAtualizar">Atualizar relatório</button>
+      <button type="button" id="rImprimir">Imprimir ou salvar PDF</button>
+    </div>
+    <span class="meta" id="rQuando"></span>
+    <div id="rCorpo"></div>
+  </div>
+  <div id="tVis">
+  <section class="funil" id="funil" aria-label="Funil das visitas"></section>
+  <div id="msg" role="status"></div>
+  <div class="filtros">
+    <div class="seg" role="group" aria-label="Situação">
+      <button data-f="todos" class="on">Todos</button>
+      <button data-f="enviado">Enviaram</button>
+      <button data-f="parcial">Digitaram e não enviaram</button>
+      <button data-f="resultado">Viram resultado</button>
+      <button data-f="perguntas">Pararam nas perguntas</button>
+    </div>
+    <select id="rodada" aria-label="Rodada"><option value="">Todas as rodadas</option><option value="evento">Evento 17/11/2026</option><option value="continua">Rodada contínua</option></select>
+    <input type="search" id="busca" placeholder="Buscar nome, empresa, WhatsApp ou código" aria-label="Buscar">
+    <button id="bLimpaF" type="button" class="txt">Limpar filtros</button>
+  </div>
+  <div class="selbar" id="selbar" hidden>
+    <span id="selN"></span>
+    <button type="button" class="perigo" id="bApagaSel">Excluir selecionadas</button>
+    <button type="button" id="bDesmarca">Desmarcar</button>
+  </div>
+  <div class="tw"><table>
+    <thead>
+      <tr><th class="ck"><input type="checkbox" id="ckTodos" title="Marcar todas as visíveis" aria-label="Marcar todas as linhas visíveis"></th><th>Última atividade</th><th>Etapa</th><th>Nome</th><th>WhatsApp</th><th>Empresa</th><th>Código</th><th class="num">Índice</th><th>Nível</th><th class="num">Resp.</th><th>WA clicado</th><th>Aceites</th><th class="num">Eventos</th></tr>
+      <tr class="fil" id="fil"></tr>
+    </thead>
+    <tbody id="tb"><tr><td colspan="13" class="vazio">Carregando…</td></tr></tbody>
+  </table></div>
+  </div>
+</main>
+<footer class="dbl">Created By DBL Labs</footer>
+<script>
+var S = [], filtro = 'todos', aberto = null, cacheEv = {};
+var Q = ['Q16','Q15','Q17','Q18c','Q18a','Q18b','Q11','Q12','Q5','Q20'];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(b){return fetch('/api/aciub-ia/admin',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(r.status===401){location.reload();throw new Error('sessao')}return r.json()})}
+function hora(iso){if(!iso)return'';var d=new Date(iso);return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function fone(w){w=String(w||'');if(w.length<10)return w;return '('+w.slice(0,2)+') '+w.slice(2,w.length-4)+'-'+w.slice(-4)}
+function parcial(s){return !s.enviado && (s.nome||s.whatsapp||s.empresa)}
+function classe(s){return s.enviado?'enviado':(parcial(s)?'parcial':(s.etapa||'intro'))}
+function rotulo(s){return s.enviado?'enviado':(parcial(s)?'digitou, não enviou':(s.etapa==='resultado'?'viu resultado':(s.etapa==='perguntas'?'nas perguntas':'só abriu')))}
+// v3 (02/12/2026): rodada contínua. A v3 manda 12 respostas (P1 porte, P2 setor + as 10 perguntas) e evento "ACIUB rodada contínua · ...".
+// Registros antigos (10 respostas, evento "ACIUB 17/11/2026") seguem lidos como antes.
+var V3_DESDE='2026-12-02';
+function evtDe(s){if(s.evento)return s.evento;try{var r=JSON.parse(s.resultado);if(r&&r.evento)return r.evento}catch(e){}return ''}
+// sem evento (só abriu): 12 respostas ou política 2026-12-02 = v3; 10 respostas ou política 2026-11-15 = página antiga
+function rodada(s){var e=evtDe(s);if(e)return e.indexOf('ACIUB rodada contínua')===0?'continua':'evento';
+  var a=null;try{a=JSON.parse(s.respostas)}catch(x){}if(Array.isArray(a)&&a.length>=12)return 'continua';if(Array.isArray(a)&&a.length===10)return 'evento';
+  if(s.politica==='2026-11-15')return 'evento';if(s.politica==='2026-12-02')return 'continua';return String(s.criado||'')<V3_DESDE?'evento':'continua'}
+function origemLink(s){if(s.origem_link)return s.origem_link;try{var r=JSON.parse(s.resultado);if(r&&r.origem)return r.origem}catch(e){}return ''}
+// a página zera a lista depois do envio; "respondidas" guarda o máximo já visto (na v3 conta P1 e P2 junto)
+function nResp(s){var a=null;try{a=JSON.parse(s.respostas)}catch(e){}var m=s.respondidas||0;if(!Array.isArray(a))return Math.min(10,m);if(a.length>=12){a=a.slice(2);m=m-2}return Math.max(0,Math.min(10,Math.max(m,a.filter(function(x){return x!==null}).length)))}
+
+function carrega(){
+  $('msg').textContent='';
+  return api({acao:'lista'}).then(function(j){S=j.sessoes||[];var ex={};S.forEach(function(s){ex[s.sid]=1});for(var k in SEL)if(!ex[k])delete SEL[k];$('atual').textContent='Atualizado '+hora(j.agora)+' · '+S.length+(S.length===1?' visita':' visitas');funil();montaFiltros();lista()}).catch(function(e){if(e.message!=='sessao')$('msg').textContent='Não consegui carregar. Tente Atualizar.'});
+}
+function funil(){
+  var n={abriu:S.length,comecou:0,resultado:0,digitou:0,enviou:0,wa:0};
+  S.forEach(function(s){if(s.etapa&&s.etapa!=='intro')n.comecou++;if(s.codigo)n.resultado++;if(s.nome||s.whatsapp||s.empresa||s.enviado)n.digitou++;if(s.enviado)n.enviou++;if(s.wa_clique_em)n.wa++});
+  var it=[['Abriram',n.abriu],['Começaram',n.comecou],['Viram o índice',n.resultado],['Digitaram dados',n.digitou],['Enviaram',n.enviou],['Clicaram WhatsApp',n.wa],['Digitaram e não enviaram',n.digitou-n.enviou]];
+  // marcação: cada etapa mostra a parte de quem abriu; a última (vazamento) mostra a parte de quem digitou
+  $('funil').innerHTML=it.map(function(x,i){var leak=i===6,base=leak?n.digitou:n.abriu,p=base?Math.round(x[1]/base*100):null;
+    return '<div class="k'+(x[0]==='Enviaram'?' main':'')+(leak?' leak':'')+'"><span class="kl">'+x[0]+'</span><b>'+x[1]+'</b><span class="kp">'+(p==null?'—':p+'% '+(leak?'de quem digitou':'de quem abriu'))+'</span><i class="kb" aria-hidden="true"><i style="width:'+(p||0)+'%"></i></i></div>'}).join('');
+}
+function passa(s){
+  if(filtro==='enviado'&&!s.enviado)return false;
+  if(filtro==='parcial'&&!parcial(s))return false;
+  if(filtro==='resultado'&&!(s.codigo&&!s.enviado))return false;
+  if(filtro==='perguntas'&&s.etapa!=='perguntas')return false;
+  var rd=$('rodada').value;if(rd&&rodada(s)!==rd)return false;
+  var q=$('busca').value.trim().toLowerCase();
+  if(q){var h=[s.nome,s.empresa,s.whatsapp,s.codigo,s.sid].join(' ').toLowerCase();if(h.indexOf(q.replace(/[()\s-]/g,''))<0&&h.indexOf(q)<0)return false}
+  for(var k in F){var f=F[k];if(!f)continue;var c=COLS.find(function(x){return x.k===k});var t=String(c.v(s)).toLowerCase();
+    if(c.sel){if(t!==f)return false}else if(t.indexOf(f)<0&&t.replace(/[()\s.-]/g,'').indexOf(f.replace(/[()\s.-]/g,''))<0)return false}
+  return true;
+}
+// 20/11/2026: filtro por coluna (texto contém, ou lista nas colunas de poucos valores) + seleção para excluir várias visitas
+var F={}, SEL={};
+var COLS=[
+  {k:'atual',v:function(s){return hora(s.atualizado)}},
+  {k:'etapa',v:function(s){return rotulo(s)},sel:true},
+  {k:'nome',v:function(s){return s.nome||''}},
+  {k:'wa',v:function(s){return fone(s.whatsapp)+' '+(s.whatsapp||'')}},
+  {k:'emp',v:function(s){return s.empresa||''}},
+  {k:'cod',v:function(s){return s.codigo||''}},
+  {k:'ind',v:function(s){return s.indice==null?'':String(s.indice).replace('.',',')}},
+  {k:'nivel',v:function(s){return s.nivel||'(vazio)'},sel:true},
+  {k:'resp',v:function(s){return nResp(s)+'/10'},sel:true},
+  {k:'waclk',v:function(s){return s.wa_clique_em?'sim':'não'},sel:true},
+  {k:'aceites',v:function(s){return aceites(s)},sel:true},
+  {k:'evs',v:function(s){return String(s.n_eventos||0)}}
+];
+function montaFiltros(){
+  $('fil').innerHTML='<th class="ck"></th>'+COLS.map(function(c){
+    if(!c.sel)return '<th><input type="search" data-col="'+c.k+'" placeholder="filtrar" value="'+esc(F[c.k]||'')+'"></th>';
+    var vals={};S.forEach(function(s){vals[String(c.v(s)).toLowerCase()]=c.v(s)});
+    var op=Object.keys(vals).sort().map(function(x){return '<option value="'+esc(x)+'"'+(F[c.k]===x?' selected':'')+'>'+esc(vals[x])+'</option>'}).join('');
+    return '<th><select data-col="'+c.k+'"'+(F[c.k]?' class="ativo"':'')+'><option value="">todos</option>'+op+'</select></th>';
+  }).join('');
+}
+function nSel(){return Object.keys(SEL).length}
+function barra(){var n=nSel();$('selbar').hidden=!n;$('selN').textContent=n+(n===1?' visita selecionada':' visitas selecionadas');
+  var vis=S.filter(passa);$('ckTodos').checked=vis.length>0&&vis.every(function(s){return SEL[s.sid]});$('ckTodos').indeterminate=!$('ckTodos').checked&&vis.some(function(s){return SEL[s.sid]})}
+function lista(){
+  var v=S.filter(passa);
+  barra();
+  if(!v.length){$('tb').innerHTML='<tr><td colspan="13" class="vazio">Nada por aqui.</td></tr>';return}
+  $('tb').innerHTML=v.map(function(s){
+    var h='<tr class="l'+(SEL[s.sid]?' sel':'')+'" data-sid="'+esc(s.sid)+'"><td class="ck"><input type="checkbox" class="ckl"'+(SEL[s.sid]?' checked':'')+' aria-label="Selecionar visita"></td><td>'+hora(s.atualizado)+'</td><td><span class="tag '+classe(s)+'">'+esc(rotulo(s))+'</span></td><td>'+esc(s.nome)+'</td><td>'+esc(fone(s.whatsapp))+'</td><td>'+esc(s.empresa)+'</td><td><b>'+esc(s.codigo)+'</b>'+(rodada(s)==='continua'?'<br><span class="meta">contínua · '+esc(origemLink(s)||'—')+'</span>':'')+'</td><td class="num">'+(s.indice==null?'':String(s.indice).replace('.',','))+'</td><td>'+esc(s.nivel)+'</td><td class="num">'+nResp(s)+'/10</td><td>'+(s.wa_clique_em?'<span class="wa">sim</span>':'')+'</td><td>'+esc(aceites(s))+'</td><td class="num">'+(s.n_eventos||0)+'</td></tr>';
+    if(aberto===s.sid)h+='<tr class="det"><td colspan="13" id="det"></td></tr>';
+    return h;
+  }).join('');
+  if(aberto&&$('det'))detalhe(aberto);
+}
+function detalhe(sid){
+  var s=S.find(function(x){return x.sid===sid});if(!s)return;
+  var res=null;try{res=JSON.parse(s.resultado)}catch(e){}
+  var esq=(s.anonimo?'<p class="anon">Anônimo para este acesso: a pessoa respondeu antes da política de 02/12/2026, que inclui a ACIUB.</p>':'')+'<h3>Retrato da visita</h3>'+kv(['sessão: '+s.sid,'abriu: '+hora(s.criado),'enviou: '+(s.enviado_em?hora(s.enviado_em):'não'),'clicou WhatsApp: '+(s.wa_clique_em?hora(s.wa_clique_em):'não'),'local: '+[s.cidade,s.pais].filter(Boolean).join(', '),'privacidade: '+(s.cons_analise||'sem escolha')+(s.cons_analise_em?' em '+hora(s.cons_analise_em):''),'aceite de dados: '+(s.cons_dados?'sim, em '+hora(s.cons_dados_em):'não')+' · conteúdos: '+(s.cons_mkt?'sim':'não')+' · política '+(s.politica||'—'),'origem: '+(s.origem||''),'aparelho: '+(s.ua||''),'rodada: '+(rodada(s)==='continua'?'contínua · link '+(origemLink(s)||'—'):'evento 17/11/2026')+(s.porte?' · porte '+s.porte:'')+(s.setor?' · setor '+s.setor:'')])+'<button type="button" id="bApaga" class="perigo">Excluir dados desta visita</button>';
+  if(res){
+    esq+='<h3 style="margin-top:24px">Resultado</h3>'+kv(['índice: '+res.indice+' · '+res.nivel,'dimensões: alinhamento '+fx(res.alinhamento)+' · cultura '+fx(res.cultura)+' · dados '+fx(res.dados)+' · governança '+fx(res.governanca)+' · adoção '+fx(res.adocao),'mais baixo: '+res.baixo,'mais forte: '+res.forte,'não sei: '+res.naoSei,'itens: '+JSON.stringify(res.itens),'pré-análise: '+res.pre]);
+  }
+  $('det').innerHTML='<div class="grid2"><div>'+esq+'</div><div><h3>Linha do tempo</h3><div id="evs" class="resp">Carregando…</div></div></div>';
+  var pinta=function(evs){
+    var t0=evs.length?Date.parse(evs[0].ts):0;
+    $('evs').innerHTML=evs.map(function(e){var d=e.dados;try{d=JSON.parse(e.dados)}catch(x){}
+      return '<div class="ev"><span class="t">+'+seg(Date.parse(e.ts)-t0)+'</span><span class="n">'+esc(e.tipo)+'</span><span class="d">'+esc(resumo(e.tipo,d))+'</span></div>'}).join('')||'Sem eventos.';
+  };
+  $('bApaga').onclick=function(ev){ev.stopPropagation();apaga(sid)};
+  if(cacheEv[sid])pinta(cacheEv[sid]);
+  api({acao:'eventos',sid:sid}).then(function(j){cacheEv[sid]=j.eventos||[];if(aberto===sid&&$('evs'))pinta(cacheEv[sid])});
+}
+function aceites(s){var a=[];a.push(s.cons_analise==='aceito'?'análise aceita':(s.cons_analise==='essencial'?'só essencial':'sem escolha'));if(s.cons_dados)a.push('dados aceitos');if(s.cons_mkt)a.push('mkt aceito');return a.join(' · ')}
+function apaga(sid){if(!confirm('Excluir esta visita e todo o histórico dela? Não dá para desfazer.'))return;api({acao:'apagar',sid:sid}).then(function(j){if(j.ok){aberto=null;delete SEL[sid];S=S.filter(function(x){return x.sid!==sid});funil();montaFiltros();lista();$('msg').textContent='Visita excluída.'}else $('msg').textContent='Não consegui excluir.'})}
+// marcação do detalhe: linhas "rótulo: valor" viram pares de uma lista de definição
+function kv(l){return '<dl class="kv">'+l.filter(function(x){return x!==''}).map(function(x){var i=x.indexOf(': ');return i>0?'<div><dt>'+esc(x.slice(0,i))+'</dt><dd>'+esc(x.slice(i+2))+'</dd></div>':'<div class="full"><dd>'+esc(x)+'</dd></div>'}).join('')+'</dl>'}
+function fx(n){return n==null?'—':Number(n).toFixed(1).replace('.',',')}
+function seg(ms){if(!(ms>=0))return'0s';var s=Math.round(ms/1000);return s<60?s+'s':Math.floor(s/60)+'m'+('0'+s%60).slice(-2)}
+function resumo(t,d){
+  if(!d)return'';
+  if(t==='resposta')return 'P'+(d.i+1)+' '+d.k+': '+(d.texto==null?'(limpou)':d.texto)+(d.valor!=null?' ['+d.valor+']':'')+(d.anterior!=null?' · antes: '+d.anterior:'');
+  if(t==='pergunta')return 'viu P'+(d.i+1)+' ('+d.k+')';
+  if(t==='campo')return d.campo+' = "'+d.valor+'" ('+d.via+')';
+  if(t==='resultado')return d.codigo+' · índice '+d.indice+' · '+d.nivel;
+  if(t==='enviado')return d.codigo+' · '+d.nome+' · '+fone(d.whatsapp)+' · '+d.empresa;
+  if(t==='erro_validacao')return d.msg+' · '+JSON.stringify(d.form);
+  return JSON.stringify(d);
+}
+$('tb').addEventListener('click',function(e){var tr=e.target.closest('tr.l');if(!tr)return;var sid=tr.getAttribute('data-sid');
+  if(e.target.closest('td.ck')){if(e.target.type!=='checkbox'){var c=tr.querySelector('.ckl');c.checked=!c.checked}if(tr.querySelector('.ckl').checked)SEL[sid]=1;else delete SEL[sid];tr.classList.toggle('sel',!!SEL[sid]);barra();return}
+  aberto=aberto===sid?null:sid;lista()});
+$('fil').addEventListener('input',function(e){var k=e.target.getAttribute('data-col');if(!k)return;var v=e.target.value.trim().toLowerCase();if(v)F[k]=v;else delete F[k];if(e.target.tagName==='SELECT')e.target.classList.toggle('ativo',!!v);lista()});
+$('ckTodos').addEventListener('change',function(){var on=this.checked;S.filter(passa).forEach(function(s){if(on)SEL[s.sid]=1;else delete SEL[s.sid]});lista()});
+$('bDesmarca').onclick=function(){SEL={};lista()};
+$('rodada').onchange=function(){lista()};
+$('bLimpaF').onclick=function(){F={};$('busca').value='';$('rodada').value='';filtro='todos';document.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-f')==='todos')});montaFiltros();lista()};
+$('bApagaSel').onclick=function(){
+  var ids=Object.keys(SEL);if(!ids.length)return;
+  var nomes=S.filter(function(s){return SEL[s.sid]&&s.nome}).map(function(s){return s.nome});
+  if(!confirm('Excluir '+ids.length+(ids.length===1?' visita':' visitas')+' e todo o histórico delas do banco de dados?'+(nomes.length?'\n\nInclui dados de: '+nomes.slice(0,8).join(', ')+(nomes.length>8?' e mais '+(nomes.length-8):''):'')+'\n\nNão dá para desfazer.'))return;
+  $('msg').textContent='Excluindo…';
+  api({acao:'apagar_varios',sids:ids}).then(function(j){
+    if(!j.ok){$('msg').textContent='Não consegui excluir. Nada foi apagado.';return}
+    S=S.filter(function(s){return !SEL[s.sid]});if(aberto&&SEL[aberto])aberto=null;SEL={};funil();montaFiltros();lista();
+    $('atual').textContent=S.length+(S.length===1?' visita':' visitas');$('msg').textContent=j.apagadas+(j.apagadas===1?' visita excluída.':' visitas excluídas.');
+  }).catch(function(e){if(e.message!=='sessao')$('msg').textContent='Não consegui excluir. Tente de novo.'});
+};
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filtro=b.getAttribute('data-f');document.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b)});lista()})});
+$('busca').addEventListener('input',lista);
+$('bAtualizar').onclick=function(){cacheEv={};carrega()};
+$('bSair').onclick=function(){fetch('/api/aciub-ia/login',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({acao:'logout'})}).then(function(){location.reload()})};
+// 02/12/2026: abas e papel (admin ou só visualização)
+var ABA='tVis', relCarregado=false;
+document.querySelectorAll('[data-aba]').forEach(function(b){b.addEventListener('click',function(){ABA=b.getAttribute('data-aba');document.querySelectorAll('[data-aba]').forEach(function(x){x.classList.toggle('on',x===b)});$('tVis').hidden=ABA!=='tVis';$('tRel').hidden=ABA!=='tRel';if(ABA==='tRel'&&!relCarregado){relCarregado=true;Relatorio.carrega()}})});
+api({acao:'eu'}).then(function(j){if(j.papel==='leitura'){document.body.classList.add('leitura');$('papel').hidden=false}}).catch(function(){});
+
+function csvCel(v){v=v==null?'':String(v);return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function baixa(nome,linhas){var b=new Blob(['﻿'+linhas.map(function(l){return l.map(csvCel).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('bCsv').onclick=function(){
+  var cab=['sessao','abriu','ultima_atividade','situacao','nome','whatsapp','empresa','codigo','indice','nivel','alinhamento','cultura','dados','governanca','adocao','mais_baixo','mais_forte','nao_sei'].concat(Q).concat(['respondidas','enviado_em','whatsapp_clique_em','privacidade','privacidade_em','aceite_dados','aceite_dados_em','aceite_conteudos','politica','eventos','cidade','pais','origem','aparelho','pre_analise','rodada','evento','origem_link','porte','setor']);
+  var l=[cab];
+  S.forEach(function(s){var r={};try{r=JSON.parse(s.resultado)||{}}catch(e){}var it=r.itens||{};
+    l.push([s.sid,s.criado,s.atualizado,rotulo(s),s.nome,s.whatsapp,s.empresa,s.codigo,s.indice==null?'':String(s.indice).replace('.',','),s.nivel,fx(r.alinhamento),fx(r.cultura),fx(r.dados),fx(r.governanca),fx(r.adocao),r.baixo,r.forte,r.naoSei].concat(Q.map(function(k){return it[k]==null?'':String(it[k]).replace('.',',')})).concat([s.respondidas,s.enviado_em,s.wa_clique_em,s.cons_analise,s.cons_analise_em,s.cons_dados?'sim':'não',s.cons_dados_em,s.cons_mkt?'sim':'não',s.politica,s.n_eventos,s.cidade,s.pais,s.origem,s.ua,r.pre,rodada(s)==='continua'?'contínua':'evento 17/11',evtDe(s),origemLink(s),s.porte||r.porte||'',s.setor||r.setor||'']))});
+  baixa('imia-aciub-sessoes.csv',l);
+};
+$('bCsvEv').onclick=function(){
+  $('msg').textContent='Baixando eventos…';
+  api({acao:'todos_eventos'}).then(function(j){var l=[['id','sessao','hora_navegador','hora_servidor','tipo','resumo','dados']];
+    (j.eventos||[]).forEach(function(e){var d=e.dados;try{d=JSON.parse(e.dados)}catch(x){}l.push([e.id,e.sid,e.ts,e.recebido,e.tipo,resumo(e.tipo,d),e.dados])});
+    baixa('imia-aciub-eventos.csv',l);$('msg').textContent=''});
+};
+carrega();
+</script>
+<script src="/aciub-ia/painel-app/relatorio.js?v=2"></script>
+</body>
+</html>

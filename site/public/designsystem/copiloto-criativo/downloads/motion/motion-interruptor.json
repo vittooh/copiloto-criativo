@@ -1,0 +1,45 @@
+{
+  "peca": "interruptor",
+  "nome": "Interruptor de objeção",
+  "secao": "3.5",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 40,
+  "duracao_s": 1.33,
+  "quadro_png": 30,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "texto": "Precisa saber programar"
+  },
+  "faixas": [
+    {
+      "elemento": "bola",
+      "propriedade": "x",
+      "quadro_entrada": 10,
+      "duracao_quadros": 6,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 60,
+      "nota": "desliza em 6 quadros"
+    },
+    {
+      "elemento": "trilho",
+      "propriedade": "o",
+      "quadro_entrada": 10,
+      "duracao_quadros": 6,
+      "quadro_saida": 16,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "trilho fica na cor de destaque"
+    }
+  ]
+}

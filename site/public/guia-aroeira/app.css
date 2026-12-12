@@ -1,0 +1,107 @@
+/* Guia Aroeira · CSS dos apps do Hands-On (guia, controle, NPS, entregas, certificado).
+   Folha de app "Achromatic ledger" (seed 1122342042) com o ajuste de marca do BRIEF:
+   escala escura do DS (preto primeiro), cromo sem cor, lime só na ação principal e no dado principal.
+   Os tokens vêm de /assets/cc/copiloto-ds.css; aqui só se mapeiam para os papéis da folha. */
+:root{
+  --ground:var(--cc-color-surface-0,#000);
+  --surface:var(--cc-color-surface-1,#0D0D0D);
+  --raised:var(--cc-color-surface-2,#1A1A1A);
+  --active:#222222;
+  --border:var(--cc-color-surface-border,#262626);
+  --rule:#1F1F1F;
+  --control:#4A4A4A;
+  --text:var(--cc-color-text-1,#fff);
+  --muted:var(--cc-color-text-2,#B3B3B3);
+  --faint:var(--cc-color-text-3,#8C8C8C);
+  --lime:var(--cc-color-brand-lime,#DCFF00);
+  --lime-hover:var(--cc-color-brand-lime-light,#E8FF4D);
+  --on-lime:var(--cc-color-text-on-lime,#000);
+  --ok:var(--cc-color-feedback-success,#00FF84);
+  --err:var(--cc-color-feedback-error,#FF00E0);
+  --f-display:var(--cc-font-family-display,'Exo 2',system-ui,sans-serif);
+  --f-body:var(--cc-font-family-body,Inter,system-ui,sans-serif);
+  --r-card:16px;--r-ctl:8px;--r-chip:4px;
+  --gap:16px;--pad:20px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+.num,.tab{font-variant-numeric:tabular-nums}
+
+/* ---------- barra superior (apps sem sidebar) ---------- */
+.topbar{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px max(16px,calc((100% - 1100px) / 2 + 16px));border-bottom:1px solid var(--border)}
+.topbar .logo{display:block;flex:none;line-height:0}
+.topbar .logo img{height:34px;width:auto}
+.topbar .scope{margin:0;color:var(--muted);font-size:14px;padding-left:16px;border-left:1px solid var(--border)}
+.topbar .grow{flex:1}
+@media (max-width:640px){.topbar .scope{display:none}.topbar .logo img{height:30px}}
+
+/* ---------- coluna e título ---------- */
+.page{max-width:1100px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:var(--gap)}
+.page.narrow{max-width:920px}
+.title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.title-row h1,h1.app{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.sub{margin:4px 0 0;color:var(--muted);font-size:16px;max-width:68ch}
+.stamp{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:640px){.title-row h1,h1.app{font-size:24px}.page{padding-top:24px}}
+
+/* ---------- painéis ---------- */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--pad);display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2,.ptitle{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.25;margin:0}
+.panel .desc{margin:2px 0 0;color:var(--muted);font-size:15px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* ---------- controles ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--r-ctl);border:1px solid var(--control);background:transparent;color:var(--text);font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.1;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.btn:hover:not(:disabled){border-color:var(--muted);background:var(--raised)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.btn.primary:hover:not(:disabled){background:var(--lime-hover);border-color:var(--lime-hover)}
+.btn.ink{background:var(--text);border-color:var(--text);color:#000}
+.btn.ink:hover:not(:disabled){background:#E6E6E6;border-color:#E6E6E6}
+.btn.danger{color:var(--err);border-color:var(--border)}
+.btn:disabled{cursor:not-allowed;color:var(--faint);border-color:var(--border);background:transparent}
+.btn.primary:disabled,.btn.ink:disabled{background:var(--raised);border-color:var(--raised);color:var(--faint)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label,.lbl{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:var(--muted);min-width:0}
+input,textarea,select{font-family:var(--f-body);font-size:16px;font-weight:400;color:var(--text);background:var(--ground);border:1px solid var(--control);border-radius:var(--r-ctl);padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:88px;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+.msg{margin:0;font-size:15px;color:var(--muted);min-height:1.2em}
+.msg.err,.err{color:var(--err)}
+.msg.ok{color:var(--text)}
+
+/* ---------- números: uma faixa dividida ---------- */
+.strip{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
+.strip>div{padding:16px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.strip>div+div{border-left:1px solid var(--border)}
+.strip span{font-size:14px;color:var(--muted)}
+.strip b{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.strip b.lead{color:var(--lime);font-size:34px}
+.strip small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div+div{border-left:0}.strip>div:nth-child(even){border-left:1px solid var(--border)}.strip>div:nth-child(n+3){border-top:1px solid var(--border)}.strip>div:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ---------- tabelas ---------- */
+.tbl{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th{font-weight:400;font-size:13px;color:var(--muted);text-align:left;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+th.n,td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- pílulas de estado (sempre com texto) ---------- */
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--raised);color:var(--muted)}
+.pill.on{background:#1E2400;color:var(--lime)}
+.pill.on::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ---------- rodapé curto ---------- */
+.appfoot{max-width:1100px;margin:24px auto 0;padding:0 16px 24px;color:var(--muted);font-size:14px}
+.appfoot .credit{margin:0 0 20px}
+.plus{color:var(--lime)}
+.dbl{margin:0;padding-top:16px;border-top:1px solid var(--border);text-align:center;font-size:13px;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

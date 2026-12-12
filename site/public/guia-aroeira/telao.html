@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telão Pitch Battle Aroeira</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/guia-aroeira/app.css">
+<style>
+/* Telão projetado: fundo preto do DS, tipo grande para ler do fundo da sala.
+   Lime só no elemento principal de cada fase (timer no fim, contagem de votos, 1º lugar). */
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+.tl-top{display:flex;align-items:center;gap:clamp(16px,2vw,40px);padding:clamp(16px,2.4vh,36px) clamp(16px,4vw,80px) 0}
+.tl-top .cc{height:clamp(30px,4.4vh,56px);width:auto;display:block}
+.tl-top h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(18px,1.8vw,32px);line-height:1.1;padding-left:clamp(16px,2vw,40px);border-left:1px solid var(--border)}
+.tl-top h1 span{display:block;font-family:var(--f-body);font-weight:400;font-size:.6em;color:var(--muted);margin-top:4px}
+.tl-top .ar{margin-left:auto;height:clamp(48px,7vh,92px);width:auto;background:#fff;border-radius:8px;padding:clamp(4px,.6vh,8px) clamp(6px,.8vh,10px)}
+#t{flex:1;min-height:0;padding:3vh max(16px,4vw);display:flex}
+#t>.vstage{flex:1}
+#t .vmono{font-size:clamp(18px,1.6vw,30px)!important;color:var(--muted)}
+#t .vh{font-weight:800;letter-spacing:-.02em}
+#t .vrank .vname,#t .vrank .vpos,#t .vrank .vval{line-height:1.05;font-size:clamp(24px,3vw,60px)!important}
+#t .vrank .vrow.first .vname,#t .vrank .vrow.first .vval{font-size:clamp(28px,3.8vw,76px)!important}
+#t .vrank{width:min(1200px,100%)!important}
+#t .vrank .vval small{font-size:clamp(14px,1.1vw,22px)}
+#t .vbar{height:clamp(8px,1.2vh,16px)}
+.tl-foot{padding:0 clamp(16px,4vw,80px) clamp(12px,1.6vh,24px)}
+.tl-foot .dbl{padding-top:clamp(10px,1.2vh,16px)}
+</style>
+</head>
+<body>
+<header class="tl-top">
+  <img class="cc" src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="256" height="56" alt="Copiloto crIAtivo">
+  <h1>Pitch Battle<span>Hands-On de IA · Bioenergética Aroeira</span></h1>
+  <img class="ar" src="/guia-aroeira/img/aroeira.png" width="130" height="168" alt="Bioenergética Aroeira">
+</header>
+<main id="t" aria-live="polite"></main>
+<footer class="tl-foot"><p class="dbl">Created By DBL Labs</p></footer>
+<script src="/guia-aroeira/pitch.js?v=3"></script>
+<script>VOTO.mountTelao(document.getElementById('t'), VOTO.httpApi('/api/guia-aroeira/votacao'), { url: 'fredparreira.me/guia-aroeira#votacao' });</script>
+</body>
+</html>

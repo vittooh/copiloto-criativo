@@ -1,0 +1,1460 @@
+/*! Copiloto crIAtivo Design System v2.0.0
+ *  Gerado por scripts/build.mjs. Nao edite: edite src/ e rode "npm run build".
+ *  Fontes (Exo 2 e Inter) NAO estao incluidas: carregue pelo Google Fonts.
+ */
+
+/* >>> src/tokens.css */
+/* Copiloto crIAtivo Design System - tokens.css
+   Fonte de verdade dos tokens. dist/tokens.json e gerado a partir deste arquivo. */
+
+:root {
+  /* color */
+  --cc-color-brand-lime: #DCFF00; /* Eletric Lime. Acao, destaque, progresso. Unico destaque de marca. */
+  --cc-color-brand-lime-light: #E8FF4D; /* Hover de botao. */
+  --cc-color-brand-lime-dark: #B8D600; /* Pressed / bordas sobre lime. */
+  --cc-color-brand-black: #000000; /* Fundo-base do produto. */
+  --cc-color-brand-white: #FFFFFF; /* Texto sobre escuro e modo apostila. */
+  --cc-color-brand-warm: #E7DCC5; /* Off-white quente. E-book e impresso. */
+  --cc-color-surface-0: #000000; /* Pagina. */
+  --cc-color-surface-1: #0D0D0D; /* Card. */
+  --cc-color-surface-2: #1A1A1A; /* Campo, trilho. */
+  --cc-color-surface-border: #262626; /* Divisor. */
+  --cc-color-text-1: #FFFFFF; /* Texto principal no tema escuro. */
+  --cc-color-text-2: #B3B3B3; /* Texto de apoio. */
+  --cc-color-text-3: #8C8C8C; /* Metadado e legenda em fundo escuro. */
+  --cc-color-text-disabled: #595959; /* Desabilitado. */
+  --cc-color-text-on-lime: #000000; /* Texto sobre lime. Branco sobre lime e proibido. */
+  --cc-color-text-note: #E6E6E6; /* Texto dentro da nota do copiloto. */
+  --cc-color-feedback-success: #00FF84; /* Checkpoint correto, modulo concluido. */
+  --cc-color-feedback-error: #FF00E0; /* Resposta errada, campo invalido. */
+  --cc-color-feedback-machine: #11BBD4; /* Saida de IA, nota do copiloto. */
+  --cc-color-feedback-success-tint: #001A0D; /* Fundo de opcao correta. */
+  --cc-color-feedback-error-tint: #1A0016; /* Fundo de opcao errada. */
+
+  /* font */
+  --cc-font-family-display: 'Exo 2', system-ui, -apple-system, sans-serif;
+  --cc-font-family-body: Inter, system-ui, -apple-system, sans-serif;
+  --cc-font-family-mono: 'Courier New', 'Courier Prime', ui-monospace, monospace;
+  --cc-font-weight-black: 900;
+  --cc-font-weight-bold: 700;
+  --cc-font-weight-medium: 500;
+  --cc-font-weight-regular: 400;
+  --cc-font-weight-light: 300;
+
+  /* type */
+  --cc-type-display-size: 64px;
+  --cc-type-display-line: 64px;
+  --cc-type-display-weight: 900;
+  --cc-type-display-tracking: -0.01em;
+  --cc-type-h1-size: 44px;
+  --cc-type-h1-line: 48px;
+  --cc-type-h1-weight: 900;
+  --cc-type-h1-tracking: -0.01em;
+  --cc-type-h2-size: 32px;
+  --cc-type-h2-line: 38px;
+  --cc-type-h2-weight: 700;
+  --cc-type-h2-tracking: -0.005em;
+  --cc-type-h3-size: 22px;
+  --cc-type-h3-line: 29px;
+  --cc-type-h3-weight: 700;
+  --cc-type-h3-tracking: 0;
+  --cc-type-body-lg-size: 18px;
+  --cc-type-body-lg-line: 29px;
+  --cc-type-body-lg-weight: 400;
+  --cc-type-body-lg-tracking: 0;
+  --cc-type-body-size: 16px;
+  --cc-type-body-line: 26px;
+  --cc-type-body-weight: 400;
+  --cc-type-body-tracking: 0;
+  --cc-type-label-size: 15px;
+  --cc-type-label-line: 18px;
+  --cc-type-label-weight: 700;
+  --cc-type-label-tracking: 1.5px;
+  --cc-type-mono-size: 13px;
+  --cc-type-mono-line: 18px;
+  --cc-type-mono-weight: 400;
+  --cc-type-mono-tracking: 2px;
+  --cc-type-number-size: 76px;
+  --cc-type-number-line: 0.85;
+  --cc-type-number-weight: 900;
+  --cc-type-number-tracking: -0.03em;
+
+  /* space */
+  --cc-space-1: 8px; /* Dentro do componente. */
+  --cc-space-2: 16px; /* Entre elementos irmaos. */
+  --cc-space-3: 24px; /* Entre cards. */
+  --cc-space-4: 40px; /* Entre blocos. */
+  --cc-space-5: 64px; /* Entre secoes. */
+
+  /* radius */
+  --cc-radius-badge: 4px;
+  --cc-radius-button: 8px;
+  --cc-radius-card: 16px;
+  --cc-radius-pill: 999px;
+
+  /* grid */
+  --cc-grid-desktop-min: 1200px;
+  --cc-grid-tablet-min: 768px;
+  --cc-grid-gap-desktop: 24px;
+  --cc-grid-gap-compact: 16px;
+  --cc-grid-margin-desktop: 64px;
+  --cc-grid-margin-tablet: 40px;
+  --cc-grid-margin-mobile: 24px;
+  --cc-grid-reading-max: 720px; /* Largura maxima de leitura de aula. */
+
+  /* shadow */
+  --cc-shadow-stamp: 4px 4px 0 #000000; /* Unica sombra do sistema. So na CTA. */
+  --cc-shadow-stamp-hover: 6px 6px 0 #000000;
+
+  /* motion */
+  --cc-motion-duration-fast: 150ms;
+  --cc-motion-duration-base: 180ms; /* Transicao padrao. */
+  --cc-motion-duration-slow: 220ms;
+  --cc-motion-easing-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* a11y */
+  --cc-a11y-target-min: 44px; /* Alvo minimo de toque em qualquer controle. */
+  --cc-a11y-body-min: 16px; /* Corpo minimo em tela. */
+  --cc-a11y-focus-width: 3px;
+  --cc-a11y-focus-offset: 3px;
+
+  /* brand */
+  --cc-brand-lockup-min-stack: 240px; /* Largura minima da assinatura empilhada. Abaixo disso, use a reduzida ou o simbolo. */
+  --cc-brand-lockup-min-inline: 200px; /* Largura minima da assinatura horizontal. Abaixo disso, use a reduzida ou o simbolo. */
+  --cc-brand-lockup-clear-space: 0.35em; /* Area livre ao redor da assinatura = altura do balao. */
+
+  /* v2.0.0 */
+  /* icon */
+  --cc-icon-sm: 20px;
+  --cc-icon-md: 24px;
+  --cc-icon-lg: 32px;
+  --cc-icon-stroke: 2;
+
+  /* art: formatos e margens (px no tamanho nativo) */
+  --cc-art-carousel-w: 1080px; --cc-art-carousel-h: 1350px; --cc-art-carousel-margin: 80px;
+  --cc-art-story-w: 1080px;    --cc-art-story-h: 1920px;    --cc-art-story-margin: 64px;
+  --cc-art-story-safe-top: 250px; --cc-art-story-safe-bottom: 340px;
+  --cc-art-slide-w: 1920px;    --cc-art-slide-h: 1080px;    --cc-art-slide-margin: 96px;
+  --cc-art-a4-margin: 20mm;
+
+  /* deco: opacidade tipica */
+  --cc-deco-diamonds: 0.5;
+  --cc-deco-waves: 0.5;
+  --cc-deco-stripes: 0.5;
+  --cc-deco-chevrons: 0.55;
+}
+
+/* >>> src/base/theme.css */
+/* =====================================================================
+   Copiloto crIAtivo · theme.css
+   Camada semantica. Os 4 fundos oficiais viram temas trocaveis.
+
+     .cc-theme-dark   fundo preto   · versao-mae (padrao)
+     .cc-theme-light  fundo branco  · didatico
+     .cc-theme-lime   fundo lime    · pulso, uso pontual
+     .cc-theme-warm   fundo off-white · humanizado, sem lime
+     .cc-theme-warm.cc-brand-lime  off-white com balao lime (variacao)
+
+   Regra de contraste: branco sobre lime JAMAIS. Lime como texto sobre
+   branco JAMAIS (1.3:1) — no tema claro o lime so sobrevive dentro do
+   balao da marca, com "IA" preto em cima.
+   ===================================================================== */
+
+:root,
+.cc-theme-dark {
+  --cc-bg: var(--cc-color-surface-0);
+  --cc-bg-1: var(--cc-color-surface-1);
+  --cc-bg-2: var(--cc-color-surface-2);
+  --cc-border: var(--cc-color-surface-border);
+  --cc-fg: var(--cc-color-brand-white);
+  --cc-fg-2: var(--cc-color-text-2);
+  --cc-fg-disabled: var(--cc-color-text-disabled);
+  --cc-accent: var(--cc-color-brand-lime);
+  --cc-on-accent: var(--cc-color-text-on-lime);
+  --cc-focus-ring: var(--cc-color-brand-white);
+  --cc-brand-dot: var(--cc-color-brand-lime);
+  --cc-brand-balloon-bg: var(--cc-color-brand-lime);
+  --cc-brand-balloon-fg: var(--cc-color-brand-black);
+}
+
+.cc-theme-light {
+  --cc-bg: var(--cc-color-brand-white);
+  --cc-bg-1: var(--cc-color-brand-white);
+  --cc-bg-2: #F4F4F4;
+  --cc-border: #E0E0E0;
+  --cc-fg: var(--cc-color-brand-black);
+  --cc-fg-2: #595959;
+  --cc-fg-disabled: #A8A8A8;
+  --cc-accent: var(--cc-color-brand-lime);
+  --cc-on-accent: var(--cc-color-text-on-lime);
+  --cc-focus-ring: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black); /* ponto final nunca lime no branco */
+  --cc-brand-balloon-bg: var(--cc-color-brand-lime);
+  --cc-brand-balloon-fg: var(--cc-color-brand-black);
+}
+
+.cc-theme-lime {
+  --cc-bg: var(--cc-color-brand-lime);
+  --cc-bg-1: var(--cc-color-brand-lime);
+  --cc-bg-2: rgba(0, 0, 0, 0.06);
+  --cc-border: var(--cc-color-brand-black);
+  --cc-fg: var(--cc-color-brand-black);
+  --cc-fg-2: rgba(0, 0, 0, 0.62);
+  --cc-fg-disabled: rgba(0, 0, 0, 0.35);
+  --cc-accent: var(--cc-color-brand-black);
+  --cc-on-accent: var(--cc-color-brand-lime);
+  --cc-focus-ring: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black);
+  --cc-brand-balloon-bg: var(--cc-color-brand-black); /* balao inverte */
+  --cc-brand-balloon-fg: var(--cc-color-brand-lime);
+}
+
+.cc-theme-warm {
+  --cc-bg: var(--cc-color-brand-warm);
+  --cc-bg-1: var(--cc-color-brand-warm);
+  --cc-bg-2: rgba(0, 0, 0, 0.05);
+  --cc-border: rgba(0, 0, 0, 0.18);
+  --cc-fg: var(--cc-color-brand-black);
+  --cc-fg-2: rgba(0, 0, 0, 0.6);
+  --cc-fg-disabled: rgba(0, 0, 0, 0.32);
+  --cc-accent: var(--cc-color-brand-black);
+  --cc-on-accent: var(--cc-color-brand-warm);
+  --cc-focus-ring: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black);
+  --cc-brand-balloon-bg: var(--cc-color-brand-black); /* monocromatica: sem lime */
+  --cc-brand-balloon-fg: var(--cc-color-brand-warm);
+}
+
+/* Off-white com lime · variacao (21/11/2026).
+   O lime nunca vira texto no off-white (1,19:1). Ele so entra como FUNDO,
+   sempre com preto em cima: balao, selo, marca-texto. Ponto segue preto. */
+.cc-theme-warm.cc-brand-lime,
+.cc-theme-warm .cc-brand-lime {
+  --cc-brand-balloon-bg: var(--cc-color-brand-lime);
+  --cc-brand-balloon-fg: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black);
+}
+.cc-brand-seal { display: inline-block; padding: 0.15em 0.35em; }
+.cc-brand-band { display: block; width: 100%; text-align: center; padding: 0.35em 0.5em; }
+.cc-lockup .cc-mark {
+  font-style: normal;
+  box-shadow: inset 0 -0.38em 0 var(--cc-color-brand-lime);
+  padding: 0 0.04em;
+  --cc-brand-balloon-bg: var(--cc-color-brand-black);   /* balao inverte sobre o marca-texto */
+  --cc-brand-balloon-fg: var(--cc-color-brand-lime);
+}
+
+.cc-theme-dark,
+.cc-theme-light,
+.cc-theme-lime,
+.cc-theme-warm {
+  background: var(--cc-bg);
+  color: var(--cc-fg);
+}
+
+/* >>> src/base/reset.css */
+/* =====================================================================
+   Copiloto crIAtivo · reset.css
+   Reset minimo. Nao normaliza o que o design system ja define.
+   ===================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--cc-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--cc-bg);
+  color: var(--cc-fg);
+  font-family: var(--cc-font-family-body);
+  font-size: var(--cc-type-body-size);      /* 16px · minimo em tela */
+  line-height: var(--cc-type-body-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+
+ul, ol { margin: 0; padding: 0; }
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--cc-accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+::selection { background: var(--cc-color-brand-lime); color: var(--cc-color-brand-black); }
+
+/* Foco visivel em TODO controle. Nunca remover. ---------------------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--cc-a11y-focus-width) solid var(--cc-focus-ring);
+  outline-offset: var(--cc-a11y-focus-offset);
+}
+
+/* Movimento: transicoes curtas, e respeita quem pediu para parar. ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.cc-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* >>> src/base/typography.css */
+/* =====================================================================
+   Copiloto crIAtivo · typography.css
+   Escala de 9 degraus. Exo 2 900/700 no display, Inter 400 no corpo,
+   Courier New no metadado.
+
+   display 64/64 · h1 44/48 · h2 32/38 · h3 22/29
+   body-lg 18/29 · body 16/26 (minimo) · label 15 caps +1.5
+   mono 13 caps +2 · numero-gigante 76
+   ===================================================================== */
+
+.cc-display,
+.cc-h1, .cc-h2, .cc-h3 {
+  font-family: var(--cc-font-family-display);
+  margin: 0;
+}
+
+.cc-display {
+  font-size: var(--cc-type-display-size);
+  line-height: var(--cc-type-display-line);
+  font-weight: var(--cc-type-display-weight);
+  letter-spacing: var(--cc-type-display-tracking);
+}
+
+.cc-h1 {
+  font-size: var(--cc-type-h1-size);
+  line-height: var(--cc-type-h1-line);
+  font-weight: var(--cc-type-h1-weight);
+  letter-spacing: var(--cc-type-h1-tracking);
+}
+
+.cc-h2 {
+  font-size: var(--cc-type-h2-size);
+  line-height: var(--cc-type-h2-line);
+  font-weight: var(--cc-type-h2-weight);
+  letter-spacing: var(--cc-type-h2-tracking);
+}
+
+.cc-h3 {
+  font-size: var(--cc-type-h3-size);
+  line-height: var(--cc-type-h3-line);
+  font-weight: var(--cc-type-h3-weight);
+}
+
+.cc-body-lg {
+  font-family: var(--cc-font-family-body);
+  font-size: var(--cc-type-body-lg-size);
+  line-height: var(--cc-type-body-lg-line);
+  font-weight: var(--cc-type-body-lg-weight);
+  max-width: 72ch;              /* leitura longa: 72 caracteres por linha */
+}
+
+.cc-body {
+  font-family: var(--cc-font-family-body);
+  font-size: var(--cc-type-body-size);
+  line-height: var(--cc-type-body-line);
+  font-weight: var(--cc-type-body-weight);
+}
+
+.cc-label {
+  font-family: var(--cc-font-family-display);
+  font-size: var(--cc-type-label-size);
+  line-height: var(--cc-type-label-line);
+  font-weight: var(--cc-type-label-weight);
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: lowercase;
+}
+
+.cc-mono {
+  font-family: var(--cc-font-family-mono);
+  font-size: var(--cc-type-mono-size);
+  line-height: var(--cc-type-mono-line);
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-fg-2);
+}
+
+/* Numero-gigante · lime com stroke preto ----------------------------- */
+.cc-number {
+  font-family: var(--cc-font-family-display);
+  font-size: var(--cc-type-number-size);
+  line-height: var(--cc-type-number-line);
+  font-weight: var(--cc-type-number-weight);
+  letter-spacing: var(--cc-type-number-tracking);
+  color: var(--cc-color-brand-lime);
+  -webkit-text-stroke: 2px var(--cc-color-brand-black);
+  paint-order: stroke fill;
+  display: block;
+}
+
+/* Hi-lite de palavra -------------------------------------------------- */
+.cc-hl {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+  padding: 0 0.18em;
+  border-radius: var(--cc-radius-badge);
+  font-style: normal;
+}
+
+.cc-accent-text { color: var(--cc-accent); }
+.cc-muted { color: var(--cc-fg-2); }
+
+/* Metadado com o prefixo // da marca ---------------------------------- */
+.cc-meta::before { content: '// '; }
+
+/* >>> src/layout/grid.css */
+/* =====================================================================
+   Copiloto crIAtivo · grid.css
+   Grid de 12 colunas, 3 breakpoints.
+
+     desktop  >= 1200px  12 col · gap 24 · margem 64
+     tablet   768-1199   8 col  · gap 16 · margem 40
+     mobile   < 768      4 col  · gap 16 · margem 24
+     leitura de aula: max. 720px
+   ===================================================================== */
+
+.cc-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--cc-grid-margin-mobile);
+  max-width: calc(1200px + 2 * var(--cc-grid-margin-desktop));
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cc-grid-gap-compact);
+}
+
+@media (min-width: 768px) {
+  .cc-container { padding-inline: var(--cc-grid-margin-tablet); }
+  .cc-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .cc-container { padding-inline: var(--cc-grid-margin-desktop); }
+  .cc-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--cc-grid-gap-desktop);
+  }
+}
+
+/* Spans — o numero e sempre em colunas de desktop; abaixo de 1200px o
+   item ocupa a linha inteira, porque "uma ideia por tela" vale tambem
+   no mobile. ---------------------------------------------------------- */
+.cc-col-3, .cc-col-4, .cc-col-6, .cc-col-8, .cc-col-12 { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+  .cc-col-3 { grid-column: span 4; }
+  .cc-col-4 { grid-column: span 4; }
+  .cc-col-6 { grid-column: span 8; }
+}
+
+@media (min-width: 1200px) {
+  .cc-col-3 { grid-column: span 3; }
+  .cc-col-4 { grid-column: span 4; }
+  .cc-col-6 { grid-column: span 6; }
+  .cc-col-8 { grid-column: span 8; }
+}
+
+/* Coluna de leitura --------------------------------------------------- */
+.cc-reading {
+  max-width: var(--cc-grid-reading-max);
+  margin-inline: auto;
+}
+
+/* Ritmo vertical · 8 / 16 / 24 / 40 / 64 ------------------------------ */
+.cc-stack     { display: flex; flex-direction: column; }
+.cc-stack-1   { gap: var(--cc-space-1); }
+.cc-stack-2   { gap: var(--cc-space-2); }
+.cc-stack-3   { gap: var(--cc-space-3); }
+.cc-stack-4   { gap: var(--cc-space-4); }
+.cc-stack-5   { gap: var(--cc-space-5); }
+
+.cc-section { padding-block: var(--cc-space-5); }
+
+/* >>> src/brand/lockup.css */
+/* =====================================================================
+   Copiloto crIAtivo · lockup.css
+   A assinatura. Exo 2 Black com o balao no "IA" de "crIAtivo".
+
+   Marcacao canonica:
+
+     <p class="cc-lockup cc-lockup--stack">
+       <span>copiloto</span>
+       <span>cr<b class="cc-balloon">IA</b>tivo<i class="cc-lockup__dot">.</i></span>
+     </p>
+
+   Duas construcoes, os mesmos 4 fundos:
+   - .cc-lockup--stack    empilhada. Capa, hero, avatar, peca social.
+   - .cc-lockup--inline   horizontal. Rodape, cabecalho, e-mail, faixa.
+
+   Regras travadas:
+   - O ponto final so e lime no fundo preto (o tema cuida disso).
+   - No lime e no off-white o balao inverte.
+   - No off-white a marca fica monocromatica.
+   - Area livre minima ao redor = altura do balao (--cc-brand-lockup-clear-space).
+   - Abaixo de --cc-brand-lockup-min-stack (empilhada) ou --cc-brand-lockup-min-inline
+     (horizontal), troque pela reduzida ou pelo simbolo.
+   - Branco sobre lime: jamais. Lime como texto sobre branco: jamais.
+   ===================================================================== */
+
+.cc-lockup {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 76px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--cc-fg);
+  margin: 0;
+  padding: var(--cc-brand-lockup-clear-space);   /* area livre = altura do balao */
+}
+
+.cc-lockup--stack > span { display: block; }
+.cc-lockup--stack { min-width: var(--cc-brand-lockup-min-stack); }
+
+.cc-lockup--inline {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.3;
+  min-width: var(--cc-brand-lockup-min-inline);
+}
+
+.cc-lockup--xs { font-size: 28px; }   /* rodape de slide, assinatura de e-mail */
+.cc-lockup--sm { font-size: 44px; }
+.cc-lockup--lg { font-size: 92px; }
+
+/* Em espaco apertado (rodape, barra, e-mail) a largura minima atrapalha mais
+   do que protege: o autor ja escolheu a horizontal de proposito. */
+.cc-lockup--fit { min-width: 0; }
+
+.cc-lockup__dot { color: var(--cc-brand-dot); font-style: normal; }
+
+/* O balao ------------------------------------------------------------- */
+.cc-balloon {
+  position: relative;
+  display: inline-block;
+  background: var(--cc-brand-balloon-bg);
+  color: var(--cc-brand-balloon-fg);
+  padding: 0.16em 0.1em 0.14em;
+  line-height: 1;
+  margin: 0 0.03em;
+  font-weight: inherit;
+  font-style: normal;
+}
+
+.cc-balloon::after {              /* a cauda */
+  content: '';
+  position: absolute;
+  left: 0.1em;
+  bottom: -0.19em;
+  width: 0;
+  height: 0;
+  border-left: 0.16em solid var(--cc-brand-balloon-bg);
+  border-bottom: 0.2em solid transparent;
+}
+
+/* Simbolo isolado · avatar, favicon, app icon ------------------------- */
+.cc-symbol {
+  position: relative;
+  display: inline-block;
+  background: var(--cc-brand-balloon-bg);
+  color: var(--cc-brand-balloon-fg);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 56px;
+  line-height: 1;
+  padding: 0.2em 0.22em 0.18em;
+}
+.cc-symbol::after {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  bottom: -0.19em;
+  width: 0;
+  height: 0;
+  border-left: 0.18em solid var(--cc-brand-balloon-bg);
+  border-bottom: 0.22em solid transparent;
+}
+
+/* Sobre foto · overlay preto sempre ---------------------------------- */
+.cc-lockup-on-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: var(--cc-color-brand-black);
+  overflow: hidden;
+}
+.cc-lockup-on-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.cc-lockup-on-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.9));
+  z-index: -1;
+}
+
+/* Versao em 1 cor · bordado, laser, carimbo, arte de terceiros ------- */
+.cc-lockup--mono .cc-balloon,
+.cc-lockup--mono .cc-lockup__dot { background: none; color: inherit; }
+.cc-lockup--mono .cc-balloon { outline: 0.06em solid currentColor; padding: 0.16em 0.12em 0.14em; }
+.cc-lockup--mono .cc-balloon::after { border-left-color: currentColor; }
+
+/* Co-assinatura da dupla ---------------------------------------------- */
+.cc-cosign {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-space-1);
+  font-family: var(--cc-font-family-display);
+}
+.cc-cosign__kicker {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-fg-2);
+}
+.cc-cosign__names {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 18px;
+  color: var(--cc-fg);
+}
+/* O + e o unico elemento lime da linha de credito. */
+.cc-cosign__plus { color: var(--cc-color-brand-lime); font-weight: var(--cc-font-weight-black); }
+
+/* >>> src/components/button.css */
+/* =====================================================================
+   Copiloto crIAtivo · button.css
+
+   .cc-btn                base
+   .cc-btn--cta           lime + stamp shadow · UMA por tela
+   .cc-btn--solid         lime solido, sem stamp
+   .cc-btn--outline       contorno lime
+   .cc-btn--ghost         texto + underline lime
+   [disabled] / .is-disabled
+
+   Alvo minimo 48px de altura (acima do minimo de 44px de a11y).
+   A marca nao afunda no clique: a stamp encosta no chao.
+   ===================================================================== */
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cc-space-1);
+  min-height: 48px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: var(--cc-radius-button);
+  background: transparent;
+  color: var(--cc-fg);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: var(--cc-type-label-size);
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              color var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              border-color var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              transform var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              box-shadow var(--cc-motion-duration-base) var(--cc-motion-easing-out);
+}
+
+/* CTA-stamp · o gesto da marca --------------------------------------- */
+.cc-btn--cta {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 16px;
+  padding: 16px 26px;
+  box-shadow: var(--cc-shadow-stamp);
+}
+.cc-btn--cta:hover:not([disabled]) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cc-shadow-stamp-hover);
+}
+.cc-btn--cta:active:not([disabled]) {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 var(--cc-color-brand-black);
+}
+
+/* Solido -------------------------------------------------------------- */
+.cc-btn--solid {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+}
+.cc-btn--solid:hover:not([disabled]) { background: var(--cc-color-brand-lime-light); }
+
+/* Outline ------------------------------------------------------------- */
+.cc-btn--outline {
+  border: 2px solid var(--cc-accent);
+  color: var(--cc-accent);
+  padding: 12px 22px;
+}
+.cc-btn--outline:hover:not([disabled]) {
+  background: var(--cc-accent);
+  color: var(--cc-on-accent);
+}
+
+/* Ghost --------------------------------------------------------------- */
+.cc-btn--ghost {
+  border-radius: 0;
+  border-bottom: 2px solid var(--cc-accent);
+  color: var(--cc-fg);
+  padding: 12px 4px;
+}
+.cc-btn--ghost:hover:not([disabled]) { border-bottom-color: var(--cc-fg); }
+
+/* Desabilitado -------------------------------------------------------- */
+.cc-btn[disabled],
+.cc-btn.is-disabled {
+  background: var(--cc-color-surface-2);
+  color: var(--cc-color-text-disabled);
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Tamanhos ------------------------------------------------------------ */
+.cc-btn--sm { min-height: 44px; padding: 10px 16px; font-size: 13px; }
+.cc-btn--lg { min-height: 56px; padding: 18px 32px; font-size: 18px; }
+.cc-btn--block { display: flex; width: 100%; }
+
+/* >>> src/components/badge.css */
+/* =====================================================================
+   Copiloto crIAtivo · badge.css
+   Badge = rotulo de estado. Pill = rotulo de produto/CTA suave.
+
+   Estado NUNCA e comunicado so por cor: o texto do badge ja e o rotulo.
+   ===================================================================== */
+
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--cc-radius-badge);
+  background: var(--cc-color-surface-2);
+  color: var(--cc-color-text-2);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 13px;
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cc-badge--live     { background: var(--cc-color-brand-lime);      color: var(--cc-color-text-on-lime); }
+.cc-badge--outline  { background: transparent; border: 2px solid var(--cc-accent); color: var(--cc-accent); padding: 6px 14px; }
+.cc-badge--done     { background: var(--cc-color-feedback-success); color: var(--cc-color-brand-black); }
+.cc-badge--locked   { background: var(--cc-color-surface-2);        color: var(--cc-color-text-disabled); }
+.cc-badge--neutral  { background: var(--cc-color-surface-2);        color: var(--cc-color-text-2); }
+
+/* Pill · produto e CTA organico -------------------------------------- */
+.cc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cc-space-1);
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--cc-radius-pill);
+  border: 2px solid var(--cc-fg);
+  background: transparent;
+  color: var(--cc-fg);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.cc-pill--lime { background: var(--cc-color-brand-lime); border-color: var(--cc-color-brand-lime); color: var(--cc-color-text-on-lime); }
+.cc-pill--dark { background: var(--cc-color-brand-black); border-color: var(--cc-color-brand-black); color: var(--cc-color-brand-lime); }
+
+/* >>> src/components/progress.css */
+/* =====================================================================
+   Copiloto crIAtivo · progress.css
+   Trilho de 8px, sem raio. Preenchimento lime.
+   ===================================================================== */
+
+.cc-progress {
+  display: block;
+  height: 8px;
+  width: 100%;
+  background: var(--cc-color-surface-2);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.cc-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--cc-color-brand-lime);
+  transition: width var(--cc-motion-duration-slow) var(--cc-motion-easing-out);
+}
+
+.cc-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--cc-space-1);
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-text-3);
+}
+.cc-progress__meta strong { color: var(--cc-color-brand-lime); font-weight: inherit; }
+
+/* Nivel da trilha · sem cor nova, so preenchimento -------------------- */
+.cc-level { display: inline-flex; align-items: center; gap: 14px; }
+.cc-level__dots { display: inline-flex; gap: 5px; }
+.cc-level__dot {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--cc-color-text-disabled);
+}
+.cc-level__dot.is-on   { background: var(--cc-color-brand-lime); border-color: var(--cc-color-brand-lime); }
+.cc-level__dot.is-next { background: transparent; border-color: var(--cc-color-brand-lime); }
+.cc-level__name {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: var(--cc-type-label-size);
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+  color: var(--cc-fg);
+}
+.cc-level__desc { font-size: 14px; color: var(--cc-color-text-3); }
+
+/* >>> src/components/card.css */
+/* =====================================================================
+   Copiloto crIAtivo · card.css
+   Card base + card de modulo.
+   Card escuro flutua por contraste, nunca por blur. Nada de glass.
+   ===================================================================== */
+
+.cc-card {
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: var(--cc-space-4);
+  color: var(--cc-fg);
+}
+
+.cc-card--flat   { border-radius: 0; }
+.cc-card--accent { border: 2px solid var(--cc-accent); }
+.cc-card--lime   { background: var(--cc-color-brand-lime); color: var(--cc-color-text-on-lime); border-color: var(--cc-color-brand-lime); }
+
+/* Card de modulo ------------------------------------------------------ */
+.cc-module {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 32px;
+}
+.cc-module.is-current { border: 2px solid var(--cc-color-brand-lime); }
+.cc-module.is-locked  { opacity: 0.75; }
+
+.cc-module__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--cc-space-2);
+}
+
+.cc-module__index {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-brand-lime);
+}
+
+.cc-module__title {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--cc-fg);
+}
+
+.cc-module__desc {
+  margin: 0;
+  font-size: var(--cc-type-body-size);
+  line-height: var(--cc-type-body-line);
+  color: var(--cc-color-text-2);
+}
+
+.cc-module__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-text-3);
+}
+.cc-module__who { color: var(--cc-color-brand-lime); }
+
+/* >>> src/components/checkpoint.css */
+/* =====================================================================
+   Copiloto crIAtivo · checkpoint.css
+   Pergunta de verificacao. Acerto e erro SEMPRE trazem rotulo em texto
+   ao lado da cor — estado nunca so por cor.
+   ===================================================================== */
+
+.cc-checkpoint {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 32px;
+}
+
+.cc-checkpoint__label {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-brand-lime);
+}
+
+.cc-checkpoint__question {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: var(--cc-type-h3-size);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.cc-checkpoint__options { display: flex; flex-direction: column; gap: 12px; }
+
+.cc-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--cc-a11y-target-min);
+  border: 2px solid var(--cc-border);
+  border-radius: var(--cc-radius-button);
+  padding: 16px 20px;
+  background: transparent;
+  color: var(--cc-color-text-2);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color var(--cc-motion-duration-base) var(--cc-motion-easing-out);
+}
+.cc-option:hover:not(.is-right):not(.is-wrong) { border-color: var(--cc-color-text-disabled); }
+
+.cc-option__key {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 16px;
+  color: var(--cc-color-text-3);
+}
+.cc-option__text { font-size: var(--cc-type-body-size); }
+.cc-option__verdict {
+  margin-left: auto;
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 13px;
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+}
+
+.cc-option.is-right {
+  border-color: var(--cc-color-feedback-success);
+  background: var(--cc-color-feedback-success-tint);
+}
+.cc-option.is-right .cc-option__key,
+.cc-option.is-right .cc-option__verdict { color: var(--cc-color-feedback-success); }
+.cc-option.is-right .cc-option__text { color: var(--cc-color-brand-white); }
+
+.cc-option.is-wrong {
+  border-color: var(--cc-color-feedback-error);
+  background: var(--cc-color-feedback-error-tint);
+}
+.cc-option.is-wrong .cc-option__key,
+.cc-option.is-wrong .cc-option__verdict { color: var(--cc-color-feedback-error); }
+.cc-option.is-wrong .cc-option__text { color: var(--cc-color-brand-white); }
+
+/* Nota do copiloto · toda saida de IA mora aqui ---------------------- */
+.cc-machine-note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-left: 4px solid var(--cc-color-feedback-machine);
+  border-radius: 0 var(--cc-radius-card) var(--cc-radius-card) 0;
+  padding: 28px 32px;
+}
+.cc-machine-note__label {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-feedback-machine);
+}
+.cc-machine-note p { margin: 0; font-size: var(--cc-type-body-size); line-height: var(--cc-type-body-line); color: var(--cc-color-text-note); }
+
+/* Chips de ferramenta ------------------------------------------------- */
+.cc-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.cc-tool {
+  border: 2px solid var(--cc-border);
+  border-radius: var(--cc-radius-pill);
+  padding: 8px 14px;
+  font-family: var(--cc-font-family-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--cc-color-text-note);
+}
+
+/* >>> src/components/agenda.css */
+/* =====================================================================
+   Copiloto crIAtivo · agenda.css
+   Agenda de dia e card de instrutor.
+   ===================================================================== */
+
+.cc-agenda {
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  overflow: hidden;
+}
+
+.cc-agenda__day {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+  padding: 16px 24px;
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 13px;
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+}
+
+.cc-agenda__row {
+  display: flex;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--cc-color-surface-2);
+}
+.cc-agenda__row:last-child { border-bottom: 0; }
+
+.cc-agenda__time {
+  font-family: var(--cc-font-family-mono);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--cc-color-brand-lime);
+  min-width: 96px;
+}
+
+.cc-agenda__body { display: flex; flex-direction: column; gap: 4px; }
+.cc-agenda__title { font-family: var(--cc-font-family-display); font-weight: var(--cc-font-weight-bold); font-size: 17px; }
+.cc-agenda__who   { font-size: 14px; color: var(--cc-color-text-3); }
+
+/* Instrutor ----------------------------------------------------------- */
+.cc-instructor {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 28px;
+}
+
+.cc-instructor__avatar {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-color-surface-2);
+  border: 2px solid var(--cc-color-brand-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 24px;
+  color: var(--cc-color-brand-lime);
+  object-fit: cover;
+}
+
+.cc-instructor__body { display: flex; flex-direction: column; gap: 6px; }
+.cc-instructor__name { font-family: var(--cc-font-family-display); font-weight: var(--cc-font-weight-black); font-size: 22px; }
+.cc-instructor__role { font-size: 15px; color: var(--cc-color-text-3); }
+
+/* >>> src/components/icon.css */
+/* ---------- icones ---------- */
+.cc-icon { width: var(--cc-icon-md); height: var(--cc-icon-md); flex: none; display: inline-block; vertical-align: middle; color: currentColor; }
+.cc-icon--sm { width: var(--cc-icon-sm); height: var(--cc-icon-sm); }
+.cc-icon--lg { width: var(--cc-icon-lg); height: var(--cc-icon-lg); }
+.cc-icon-box { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--cc-border); border-radius: var(--cc-radius-button); color: var(--cc-accent); background: var(--cc-bg-2); }
+.cc-theme-lime .cc-icon-box, .cc-theme-warm .cc-icon-box { color: var(--cc-fg); }
+
+/* >>> src/components/tag.css */
+/* ---------- tag e data ---------- */
+.cc-tag {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px;
+  border: 1px solid currentColor; border-radius: var(--cc-radius-pill);
+  font-family: var(--cc-font-family-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--cc-fg-2); background: transparent;
+}
+.cc-tag--fill { background: var(--cc-accent); border-color: var(--cc-accent); color: var(--cc-on-accent); }
+.cc-date { font-family: var(--cc-font-family-mono); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-fg); }
+
+/* >>> src/components/arthead.css */
+/* ---------- cabecalho de arte ---------- */
+.cc-arthead {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--cc-border);
+}
+.cc-arthead .cc-lockup { padding: 0; min-width: 0; text-transform: none; letter-spacing: -0.01em; }
+.cc-arthead__meta { font-family: var(--cc-font-family-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-fg-2); }
+
+/* >>> src/components/problem.css */
+/* ---------- card de problema e card incluso ---------- */
+.cc-problem { display: flex; flex-direction: column; gap: 16px; background: var(--cc-bg-1); border: 1px solid var(--cc-border); border-radius: var(--cc-radius-card); padding: 28px; }
+.cc-problem__kicker { font-family: var(--cc-font-family-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-color-text-3); }
+.cc-problem h3 { margin: 0; }
+.cc-problem p { margin: 0; color: var(--cc-fg-2); }
+.cc-includes { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cc-includes li { display: flex; gap: 12px; align-items: flex-start; color: var(--cc-fg-2); line-height: 1.5; }
+.cc-includes .cc-icon { color: var(--cc-accent); margin-top: 1px; }
+
+/* >>> src/components/steps.css */
+/* ---------- etapas e jornada ---------- */
+.cc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0; counter-reset: step; margin: 0; padding: 0; list-style: none; }
+.cc-step { position: relative; padding: 28px 24px 28px 0; border-top: 2px solid var(--cc-border); }
+.cc-step::before { content: ''; position: absolute; top: -2px; left: 0; width: 56px; height: 2px; background: var(--cc-accent); }
+.cc-step__n { font-family: var(--cc-font-family-mono); font-size: 13px; letter-spacing: 2px; color: var(--cc-accent); }
+.cc-step h3 { margin: 10px 0 8px; }
+.cc-step p { margin: 0; color: var(--cc-fg-2); }
+.cc-journey { margin: 0; padding: 0 0 0 28px; list-style: none; border-left: 2px solid var(--cc-border); display: flex; flex-direction: column; gap: 28px; }
+.cc-journey li { position: relative; }
+.cc-journey li::before { content: ''; position: absolute; left: -35px; top: 6px; width: 12px; height: 12px; background: var(--cc-bg); border: 2px solid var(--cc-accent); }
+.cc-journey li.is-done::before { background: var(--cc-accent); }
+.cc-journey__when { font-family: var(--cc-font-family-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-color-text-3); }
+.cc-journey h3 { margin: 4px 0 4px; }
+.cc-journey p { margin: 0; color: var(--cc-fg-2); }
+
+/* >>> src/components/cta-band.css */
+/* ---------- CTA grande ---------- */
+.cc-cta-band {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+  background: var(--cc-color-brand-lime); color: #000; border-radius: var(--cc-radius-card); padding: 40px;
+}
+.cc-cta-band h3 { margin: 0; font-family: var(--cc-font-family-display); font-weight: 900; font-size: 44px; line-height: 48px; letter-spacing: -0.01em; }
+.cc-cta-band p { margin: 8px 0 0; color: rgba(0,0,0,.72); }
+.cc-cta-band__btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 28px; border: 0; border-radius: var(--cc-radius-button);
+  background: #000; color: var(--cc-color-brand-lime); font-family: var(--cc-font-family-display); font-weight: 700; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  transition: background var(--cc-motion-duration-base) var(--cc-motion-easing-out);
+}
+.cc-cta-band__btn:hover { background: #1A1A1A; }
+.cc-cta-band__btn:focus-visible { outline: var(--cc-a11y-focus-width) solid #000; outline-offset: var(--cc-a11y-focus-offset); }
+
+/* >>> src/brand/copi.css */
+/* ---------- Copi (mascote) ---------- */
+.cc-copi { display: block; width: var(--cc-copi-size, 96px); height: auto; flex: none; }
+.cc-copi--sm { --cc-copi-size: 48px; }
+.cc-copi--md { --cc-copi-size: 72px; }
+.cc-copi--lg { --cc-copi-size: 128px; }
+.cc-copi--xl { --cc-copi-size: 192px; }
+.cc-copi__body { fill: var(--cc-brand-balloon-bg); }
+.cc-copi__ink  { fill: var(--cc-brand-balloon-fg); }
+.cc-copi__line { fill: none; stroke: var(--cc-brand-balloon-fg); stroke-width: 5; stroke-linecap: square; }
+.cc-copi-note { display: flex; gap: 16px; align-items: flex-start; }
+.cc-copi-note .cc-machine-note { flex: 1; }
+.cc-copi-state { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+/* >>> src/brand/deco.css */
+/* ---------- elementos decorativos (moldura, nunca conteudo) ---------- */
+.cc-deco { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.cc-deco--diamonds { background-image: url('../brand/deco-losangos.png'); aspect-ratio: 1538 / 1117; opacity: var(--cc-deco-diamonds); }
+.cc-deco--chevrons { background-image: url('../brand/deco-chevrons.png'); aspect-ratio: 1396 / 1397; opacity: var(--cc-deco-chevrons); }
+.cc-deco--stripes { background-image: url('../brand/deco-listras.png'); aspect-ratio: 1592 / 321; opacity: var(--cc-deco-stripes); }
+.cc-deco--waves { background-image: url('../brand/deco-ondas.png'); aspect-ratio: 5103 / 798; opacity: var(--cc-deco-waves); }
+.cc-deco-stage { position: relative; overflow: hidden; min-height: 220px; display: flex; align-items: flex-end; padding: 20px; border: 1px solid var(--cc-border); }
+.cc-deco-stage > .cc-deco--diamonds, .cc-deco-stage > .cc-deco--chevrons { right: -6%; top: 50%; transform: translateY(-50%); width: 62%; }
+.cc-deco-stage > .cc-deco--stripes { left: 0; right: 0; top: 40%; width: 100%; }
+.cc-deco-stage > .cc-deco--waves { left: 0; bottom: 0; width: 100%; }
+.cc-deco-stage > .docs-file { position: relative; }
+@media print { .cc-deco { display: block; } }
+
+/* >>> src/layout/art.css */
+/* ---------- artes: moldura de formato com unidades de container ---------- */
+.cc-art {
+  --pad: 7.4cqw; --gap: 3cqw;
+  --t-cover: 8.9cqw; --t-title: 6.7cqw; --t-sub: 3cqw; --t-body: 2.6cqw; --t-meta: 1.85cqw; --t-num: 26cqw;
+  container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: var(--ar, 4 / 5);
+  background: var(--cc-bg); color: var(--cc-fg); border: 1px solid var(--cc-border); width: 100%;
+}
+.cc-art--story { --ar: 9 / 16; --pad: 6cqw; --t-cover: 9.6cqw; --t-title: 8.1cqw; --t-sub: 3.3cqw; --t-body: 2.8cqw; --t-meta: 2cqw; --t-num: 34cqw; }
+.cc-art--slide { --ar: 16 / 9; --pad: 5cqw; --gap: 2.2cqw; --t-cover: 6.7cqw; --t-title: 4.6cqw; --t-sub: 2.3cqw; --t-body: 1.56cqw; --t-meta: 1.15cqw; --t-num: 18.75cqw; }
+.cc-art--a4 { --ar: 210 / 297; --pad: 9.5cqw; --t-cover: 8.1cqw; --t-title: 4.7cqw; --t-sub: 2.35cqw; --t-body: 2cqw; --t-meta: 1.5cqw; --t-num: 20cqw; }
+.cc-art--a4-land { --ar: 297 / 210; --pad: 6.7cqw; --t-cover: 4.75cqw; --t-title: 3.3cqw; --t-sub: 1.66cqw; --t-body: 1.42cqw; --t-meta: 1.07cqw; --t-num: 14cqw; }
+.cc-art > .cc-deco--diamonds, .cc-art > .cc-deco--chevrons { right: -5%; top: 50%; transform: translateY(-50%); width: 46%; }
+.cc-art--story > .cc-deco--diamonds, .cc-art--story > .cc-deco--chevrons { width: 90%; top: 62%; }
+.cc-art > .cc-deco--stripes { left: 0; width: 100%; bottom: 8%; }
+.cc-art > .cc-deco--waves { left: 0; bottom: 0; width: 100%; }
+.cc-art--waves .cc-art__in { padding-bottom: calc(var(--pad) + 14cqw); }
+.cc-art--story .cc-art__in, .cc-art--story.cc-art--waves .cc-art__in { padding: 23.1cqw 6cqw 31.5cqw; }
+.cc-art__in { position: absolute; inset: 0; padding: var(--pad); display: flex; flex-direction: column; gap: var(--gap); z-index: 1; }
+.cc-art__bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: calc(var(--gap) * .7); border-bottom: 1px solid var(--cc-border); font-family: var(--cc-font-family-mono); font-size: max(6px, var(--t-meta)); letter-spacing: .18em; text-transform: uppercase; color: var(--cc-fg-2); }
+.cc-art__bar .cc-lockup { padding: 0; min-width: 0; }
+.cc-art__title { margin: 0; font-family: var(--cc-font-family-display); font-weight: 900; font-size: var(--t-title); line-height: .98; letter-spacing: -.01em; }
+.cc-art__title--cover { font-size: var(--t-cover); }
+.cc-art__sub { margin: 0; font-size: max(7px, var(--t-sub)); line-height: 1.35; color: var(--cc-fg-2); max-width: 30em; }
+.cc-art__body { margin: 0; font-size: max(6px, var(--t-body)); line-height: 1.5; color: var(--cc-fg-2); max-width: 34em; }
+.cc-art__body b { color: var(--cc-fg); }
+.cc-art__num { font-family: var(--cc-font-family-display); font-weight: 900; font-size: var(--t-num); line-height: .8; letter-spacing: -.03em; color: var(--cc-accent); }
+.cc-art__meta { font-family: var(--cc-font-family-mono); font-size: max(6px, var(--t-meta)); letter-spacing: .18em; text-transform: uppercase; color: var(--cc-fg-2); }
+.cc-art__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqw; }
+.cc-art__cta { display: inline-flex; align-self: flex-start; align-items: center; gap: 1.4cqw; background: var(--cc-accent); color: var(--cc-on-accent); font-family: var(--cc-font-family-display); font-weight: 700; font-size: max(7px, calc(var(--t-sub) * .8)); letter-spacing: .1em; text-transform: uppercase; padding: 1.8cqw 3.6cqw; border-radius: .9cqw; }
+.cc-art__cta svg { width: 1.4em; height: 1.4em; }
+.cc-art__center { margin: auto 0; display: flex; flex-direction: column; gap: var(--gap); }
+.cc-art .cc-hl { padding: 0 .14em; border-radius: .12em; }
+.cc-art .cc-lockup { font-size: 3.4cqw; text-transform: none; letter-spacing: -0.01em; font-family: var(--cc-font-family-display); }
+.cc-art .cc-lockup--lg { font-size: 7.6cqw; }
+.cc-art .cc-lockup { padding: 0; }
+.cc-art .cc-cosign-line { font-family: var(--cc-font-family-mono); font-size: max(6px, var(--t-meta)); letter-spacing: .12em; text-transform: uppercase; color: var(--cc-fg-2); }
+.cc-art .cc-plus { color: var(--cc-color-brand-lime); }
+.cc-theme-lime.cc-art .cc-plus, .cc-theme-warm.cc-art .cc-plus, .cc-theme-light.cc-art .cc-plus { color: var(--cc-fg); }
+.cc-art .cc-copi-slot { position: absolute; right: calc(var(--pad) * -.1); bottom: 20cqw; width: 14cqw; z-index: 2; }
+
+/* ---- cromo da pagina (nao faz parte do design system) ---- */
+
+  /* Cromo da documentacao. Nao faz parte do design system. */
+  .ds-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+  .docs-nav {
+    min-width: 0;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    border-right: 1px solid var(--cc-border);
+    padding: var(--cc-space-4) var(--cc-space-3);
+    background: var(--cc-color-surface-0);
+  }
+  .docs-nav a { display: block; padding: 7px 0; text-decoration: none; color: var(--cc-color-text-2); font-size: 14px; }
+  .docs-nav a:hover { color: var(--cc-color-brand-lime); }
+  .docs-nav .docs-nav__num { font-family: var(--cc-font-family-mono); font-size: 11px; color: var(--cc-color-text-3); margin-right: 8px; }
+
+  .docs-main { padding: var(--cc-space-5) var(--cc-space-4); width: 100%; max-width: 1160px; min-width: 0; }
+  .docs-section { padding-block: var(--cc-space-5); border-top: 1px solid var(--cc-border); scroll-margin-top: 24px; }
+  .docs-section:first-of-type { border-top: 0; padding-top: 0; }
+  .docs-section > h2 {
+    display: flex; align-items: baseline; gap: 16px; margin: 0 0 var(--cc-space-3);
+    font-family: var(--cc-font-family-display); font-weight: 700; font-size: 28px; letter-spacing: .02em;
+  }
+  .docs-section > h2 span { font-family: var(--cc-font-family-mono); font-size: 13px; letter-spacing: 2px; color: var(--cc-color-brand-lime); }
+  .docs-lead { color: var(--cc-color-text-2); max-width: 72ch; margin-bottom: var(--cc-space-3); }
+
+  .docs-demo {
+    background: var(--cc-color-surface-1); border: 1px solid var(--cc-border);
+    padding: var(--cc-space-4); display: flex; flex-wrap: wrap; gap: var(--cc-space-3); align-items: center;
+    max-width: 100%; overflow: hidden;
+  }
+  .docs-demo--stack { flex-direction: column; align-items: stretch; }
+  .docs-grid { display: grid; gap: var(--cc-space-3); min-width: 0; }
+  .docs-grid > * { min-width: 0; }
+  .docs-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+  .docs-grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+  .docs-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+
+  .docs-swatch { border: 1px solid var(--cc-border); }
+  .docs-swatch__chip { height: 84px; }
+  .docs-swatch__meta { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .docs-swatch__name { font-family: var(--cc-font-family-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cc-color-text-2); word-break: break-all; }
+  .docs-swatch__hex { font-family: var(--cc-font-family-mono); font-size: 12px; color: var(--cc-color-brand-lime); }
+  .docs-swatch__use { font-size: 12px; color: var(--cc-color-text-3); }
+
+
+  .docs-logo { display: block; max-width: 100%; height: auto; width: auto; }
+  .docs-logo--empilhada { max-height: 156px; }
+  .docs-logo--horizontal { max-height: 74px; }
+  .docs-logo--reduzida { max-height: 84px; }
+  .docs-logo--simbolo { max-height: 104px; }
+  .docs-logocard__stage--mini { flex-direction: column; gap: 18px; border: 1px solid var(--cc-border); min-height: 210px; }
+  .docs-file { margin: 0; font-family: var(--cc-font-family-mono); font-size: 11px; letter-spacing: 1px; color: var(--cc-color-text-3); word-break: break-all; }
+  .docs-logocard__meta .docs-file { border-top: 1px solid var(--cc-border); padding-top: 10px; }
+  .docs-logocard { border: 1px solid var(--cc-border); display: flex; flex-direction: column; max-width: 100%; }
+  .docs-logocard__stage { display: grid; place-items: center; padding: 44px 24px; min-height: 176px; overflow: hidden; }
+  .docs-logocard__stage--wide { min-height: 132px; padding: 32px 24px; }
+  .docs-logocard__stage--wide .cc-lockup--inline { font-size: clamp(19px, 3.1vw, 36px); }
+  .docs-logocard__meta { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; background: var(--cc-color-surface-1); }
+  .docs-logocard__use { margin: 0; font-size: 13px; line-height: 1.5; color: var(--cc-color-text-3); border-top: 1px solid var(--cc-border); padding-top: 12px; }
+  .docs-spec { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .docs-spec > div { display: flex; gap: 10px; align-items: baseline; }
+  .docs-spec dt { flex: 0 0 62px; font-family: var(--cc-font-family-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cc-color-text-3); }
+  .docs-spec dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--cc-color-text-2); }
+  .docs-spec code { font-family: var(--cc-font-family-mono); font-size: 12px; color: var(--cc-color-brand-lime); }
+  .docs-scroll { overflow-x: auto; max-width: 100%; min-width: 0; width: 100%; }
+  .docs-demo > * { min-width: 0; max-width: 100%; }
+  table.docs-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.docs-table th, table.docs-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--cc-border); vertical-align: top; }
+  table.docs-table th { font-family: var(--cc-font-family-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-color-text-3); font-weight: 400; }
+  table.docs-table code { font-family: var(--cc-font-family-mono); font-size: 12px; color: var(--cc-color-brand-lime); }
+
+  pre.docs-code {
+    background: var(--cc-color-surface-1); border: 1px solid var(--cc-border); border-left: 3px solid var(--cc-color-brand-lime);
+    padding: 20px 22px; overflow-x: auto; font-family: var(--cc-font-family-mono); font-size: 13px; line-height: 1.7; color: #E6E6E6; margin: 0;
+  }
+  .docs-note {
+    border-left: 3px solid var(--cc-color-brand-lime); padding-left: 14px; color: var(--cc-color-text-3);
+    font-size: 15px; line-height: 1.6; max-width: 90ch;
+  }
+  .docs-note--warn { border-left-color: var(--cc-color-feedback-error); }
+  .docs-kicker { font-family: var(--cc-font-family-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-color-brand-lime); }
+  .docs-do, .docs-dont { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; }
+  .docs-do li, .docs-dont li { list-style: none; padding-left: 22px; position: relative; color: var(--cc-color-text-2); }
+  .docs-do li::before  { content: '+'; position: absolute; left: 0; color: var(--cc-color-feedback-success); font-weight: 700; }
+  .docs-dont li::before { content: '\00d7'; position: absolute; left: 0; color: var(--cc-color-feedback-error); font-weight: 700; }
+  .docs-frame { padding: 40px; max-width: 100%; overflow: hidden; display: grid; place-items: center; min-height: 220px; }
+
+  @media (max-width: 560px) {
+    .docs-main { padding: var(--cc-space-4) var(--cc-space-3); }
+    .docs-frame { padding: 20px; min-height: 0; }
+    .docs-demo { padding: var(--cc-space-3); }
+    .cc-lockup--sm { font-size: 30px; }
+    .docs-section > h2 { font-size: 22px; }
+  }
+  .docs-do li, .docs-dont li, .docs-lead, .docs-note { overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .cc-lockup { font-size: clamp(28px, 9vw, 44px); } .cc-display { font-size: clamp(34px, 11vw, 64px); } }
+  @media (max-width: 900px) {
+    .ds-shell { grid-template-columns: 1fr; }
+    .docs-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--cc-border); padding-bottom: var(--cc-space-3); }
+    .docs-nav a { display: inline-block; margin-right: 18px; padding: 4px 0; }
+  }
+
+
+html, body { background: var(--cc-color-surface-0); color: var(--cc-color-brand-white); margin: 0; }
+
+/* ---------------------------------------------------------------
+   Exportacao para PDF (Ctrl+P > Salvar como PDF).
+   O fundo preto e mantido: e a versao-mae da marca. Para uma versao
+   economica de tinta, troque a classe do <html> para cc-theme-light.
+   --------------------------------------------------------------- */
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  html, body {
+    background: #000 !important;
+    width: 100%;
+    font-size: 13px;
+  }
+  .ds-shell { display: block; width: 100%; }
+  .docs-nav { display: none; }
+  .docs-main { max-width: 100%; width: 100%; padding: 0; }
+
+  /* Em A4 o grid encolhe: demos grandes viram coluna unica, amostras
+     pequenas continuam lado a lado para nao esticar o PDF. */
+  .docs-grid { grid-template-columns: 1fr !important; }
+  .docs-grid--3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .docs-grid--4 { grid-template-columns: repeat(3, 1fr) !important; }
+  .docs-swatch__chip { height: 56px; }
+  .docs-swatch__name { word-break: break-all; }
+  .docs-demo { padding: 20px; }
+  .docs-frame { padding: 24px; min-height: 0; }
+  .cc-lockup { font-size: 40px; }
+  .cc-display { font-size: 40px; }
+  .docs-section { padding-block: 24px; }
+  .docs-section > h2 { break-after: avoid-page; page-break-after: avoid; }
+
+  /* Nada de bloco partido no meio. A secao inteira pode quebrar; os
+     blocos dentro dela, nao. */
+  .docs-demo, .docs-frame, .cc-card, .cc-module, .cc-checkpoint, .cc-agenda,
+  .cc-instructor, .docs-swatch, pre.docs-code, table.docs-table, .docs-note {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .docs-scroll { overflow: visible; }
+  pre.docs-code { white-space: pre-wrap; word-break: break-word; }
+  a { text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* ---- docs v2 ---- */
+/* margens e zonas seguras (so documentacao) */
+.docs-safe-toggle:checked ~ .docs-artwrap .cc-art::after {
+  content: ''; position: absolute; inset: var(--pad); border: 1px dashed #11BBD4; z-index: 3; pointer-events: none;
+}
+.docs-safe-toggle:checked ~ .docs-artwrap .cc-art--story::before {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(rgba(17,187,212,.28), rgba(17,187,212,.28)) top / 100% 13% no-repeat,
+    linear-gradient(rgba(17,187,212,.28), rgba(17,187,212,.28)) bottom / 100% 17.7% no-repeat;
+}
+.docs-safe-toggle:focus-visible + label { outline: 3px solid #fff; outline-offset: 3px; }
+.docs-artwrap { display: flex; flex-direction: column; gap: 40px; }
+.docs-artrow { display: grid; gap: 24px; align-items: start; }
+.docs-artrow--carousel { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.docs-artrow--story { grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 220px)); }
+.docs-artrow--slide { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+.docs-artrow--a4 { grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); }
+@media (max-width: 700px) { .docs-artrow--a4 { grid-template-columns: 1fr; } }
+.docs-artcap { margin: 10px 0 0; font-family: var(--cc-font-family-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--cc-color-text-3); line-height: 1.5; text-transform: uppercase; }
+
+/* ---------- principios ---------- */
+.docs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0; border: 1px solid var(--cc-border); margin-bottom: var(--cc-space-4); }
+.docs-stats > div { padding: 20px; border-right: 1px solid var(--cc-border); }
+.docs-stats > div:last-child { border-right: 0; }
+.docs-stats b { display: block; font-family: var(--cc-font-family-display); font-weight: 900; font-size: 36px; line-height: 1; color: var(--cc-color-brand-lime); }
+.docs-stats span { font-family: var(--cc-font-family-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--cc-color-text-3); }
+.docs-principle { display: flex; flex-direction: column; gap: 10px; background: var(--cc-color-surface-1); border: 1px solid var(--cc-border); padding: 24px; }
+.docs-principle h3 { margin: 0; }
+.docs-principle p { margin: 0; color: var(--cc-color-text-2); font-size: 15px; line-height: 1.6; }
+.docs-principle .docs-kicker { margin: 0; }
+.docs-iconcell { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; border: 1px solid var(--cc-border); background: var(--cc-color-surface-1); color: var(--cc-color-brand-lime); }
+.docs-iconcell span { font-family: var(--cc-font-family-mono); font-size: 10px; letter-spacing: 1px; color: var(--cc-color-text-3); word-break: break-all; text-align: center; }
+.docs-iconcell--new { border-color: var(--cc-color-brand-lime); }
+.docs-chk { columns: 2 320px; column-gap: 40px; margin: 0; padding: 0; list-style: none; counter-reset: chk; }
+.docs-chk li { break-inside: avoid; counter-increment: chk; padding: 8px 0 8px 40px; position: relative; color: var(--cc-color-text-2); font-size: 15px; line-height: 1.55; border-bottom: 1px solid var(--cc-border); }
+.docs-chk li::before { content: counter(chk, decimal-leading-zero); position: absolute; left: 0; top: 10px; font-family: var(--cc-font-family-mono); font-size: 12px; letter-spacing: 2px; color: var(--cc-color-brand-lime); }
+.docs-proposto { display: inline-block; font-family: var(--cc-font-family-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; border: 1px solid var(--cc-color-brand-lime); color: var(--cc-color-brand-lime); padding: 2px 8px; margin-left: 10px; vertical-align: middle; }
+@media print {
+  .cc-art, .docs-principle, .docs-iconcell, .cc-problem, .cc-cta-band, .cc-deco-stage { break-inside: avoid; page-break-inside: avoid; }
+  .docs-artrow--carousel, .docs-artrow--story { grid-template-columns: repeat(3, 1fr) !important; }
+  .docs-artrow--slide { grid-template-columns: repeat(2, 1fr) !important; }
+  .docs-artrow--a4 { grid-template-columns: 1fr 2fr !important; }
+}

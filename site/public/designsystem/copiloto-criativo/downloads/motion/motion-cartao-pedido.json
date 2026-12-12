@@ -1,0 +1,88 @@
+{
+  "peca": "cartao-pedido",
+  "nome": "Cartão de pedido com tempo",
+  "secao": "3.2",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 90,
+  "duracao_s": 3,
+  "quadro_png": 88,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "tempo": "0:07 → 0:10",
+    "pedido": "Resuma as vendas em 3 tópicos"
+  },
+  "faixas": [
+    {
+      "elemento": "card",
+      "propriedade": "o",
+      "quadro_entrada": 0,
+      "duracao_quadros": 1,
+      "quadro_saida": 1,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "card",
+      "propriedade": "y",
+      "quadro_entrada": 0,
+      "duracao_quadros": 10,
+      "quadro_saida": 10,
+      "easing": "saida",
+      "de": 24,
+      "para": 0
+    },
+    {
+      "elemento": "txt",
+      "propriedade": "type",
+      "quadro_entrada": 6,
+      "duracao_quadros": 24,
+      "quadro_saida": 30,
+      "easing": "linear",
+      "de": 0,
+      "para": 6,
+      "unidade": "palavra",
+      "nota": "adaptado: a marca não deixa texto entrar letra por letra; entra palavra a palavra, 4 quadros cada"
+    },
+    {
+      "elemento": "cur",
+      "propriedade": "blink",
+      "quadro_entrada": 0,
+      "duracao_quadros": 90,
+      "quadro_saida": 90,
+      "easing": "corte",
+      "ligado_quadros": 8,
+      "desligado_quadros": 8,
+      "nota": "cursor"
+    },
+    {
+      "elemento": "seta",
+      "propriedade": "draw",
+      "quadro_entrada": 34,
+      "duracao_quadros": 8,
+      "quadro_saida": 42,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "seta à mão se desenha até o resultado"
+    },
+    {
+      "elemento": "seta-ponta",
+      "propriedade": "draw",
+      "quadro_entrada": 40,
+      "duracao_quadros": 4,
+      "quadro_saida": 44,
+      "easing": "saida",
+      "de": 0,
+      "para": 1
+    }
+  ]
+}

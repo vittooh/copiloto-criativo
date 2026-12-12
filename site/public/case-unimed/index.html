@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Case Unimed Uberlândia: trilha de IA com +400 pessoas | Copiloto crIAtivo</title>
+<meta name="description" content="Case real: como a Unimed Uberlândia levou IA para 16 diretorias e +100 médicos cooperados em 5 semanas. Diagnóstico IMIA, workshop, Hands On e 8 protótipos. Nota 4,93 e NPS 100.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Trilha de IA para a Unimed Uberlândia: do prompt ao protótipo">
+<meta property="og:description" content="Case real: como a Unimed Uberlândia levou IA para 16 diretorias e +100 médicos cooperados em 5 semanas. Diagnóstico IMIA, workshop, Hands On e 8 protótipos. Nota 4,93 e NPS 100.">
+<link rel="canonical" href="https://fredparreira.me/case-unimed/">
+<meta property="og:url" content="https://fredparreira.me/case-unimed/">
+<meta property="og:image" content="https://fredparreira.me/case-unimed/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fred Parreira com o grupo do Hands On da Unimed Uberlândia">
+<meta property="og:site_name" content="Copiloto crIAtivo">
+<meta name="author" content="Fred Parreira">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trilha de IA para a Unimed Uberlândia: do prompt ao protótipo">
+<meta name="twitter:image" content="https://fredparreira.me/case-unimed/img/og.jpg">
+<meta name="theme-color" content="#000000">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Trilha de IA para a Unimed Uberlândia: do prompt ao protótipo", "description": "Case real: como a Unimed Uberlândia levou IA para 16 diretorias e +100 médicos cooperados em 5 semanas. Diagnóstico IMIA, workshop, Hands On e 8 protótipos. Nota 4,93 e NPS 100.", "inLanguage": "pt-BR", "image": "https://fredparreira.me/case-unimed/img/og.jpg", "mainEntityOfPage": "https://fredparreira.me/case-unimed/", "url": "https://fredparreira.me/case-unimed/", "author": [{"@type": "Person", "name": "Fred Parreira", "jobTitle": "Mentor de produto e IA aplicada", "url": "https://fredparreira.me", "sameAs": ["https://www.linkedin.com/in/parreirafrederico", "https://www.instagram.com/fredparreira.me/"]}], "publisher": {"@type": "Organization", "name": "Copiloto crIAtivo"}, "about": ["Inteligência artificial na saúde", "Unimed Uberlândia", "Treinamento corporativo em IA", "Design Thinking"], "keywords": "inteligência artificial na saúde, IA para cooperativas médicas, treinamento de IA corporativo, Unimed, Design Thinking, letramento em IA, maturidade em IA"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O time não tem tempo.", "acceptedAnswer": {"@type": "Answer", "text": "Diagnóstico de 9 minutos e workshop de 2 x 2 h, remoto. Só os key users param um dia inteiro, e voltam com protótipo."}}, {"@type": "Question", "name": "E o dado do paciente?", "acceptedAnswer": {"@type": "Answer", "text": "Tudo roda na IA homologada pela casa, com regra clara do que pode entrar. Com médicos, casos sempre fictícios."}}, {"@type": "Question", "name": "Já fizemos palestra de IA.", "acceptedAnswer": {"@type": "Answer", "text": "Palestra para em ouvir. Aqui o time pratica em problema real: foram 8 soluções em um dia."}}, {"@type": "Question", "name": "Médico não vai aderir.", "acceptedAnswer": {"@type": "Answer", "text": "133 responderam ao diagnóstico e mais de 100 vieram num sábado. O conteúdo partiu da dor deles."}}, {"@type": "Question", "name": "Preciso contratar tudo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A entrada é modular: dá para começar só pelo diagnóstico ou pela palestra."}}, {"@type": "Question", "name": "Funciona fora de Uberlândia?", "acceptedAnswer": {"@type": "Answer", "text": "Diagnóstico e workshop são remotos. Hands On e encontro com médicos acontecem na sua cidade."}}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Hands On de IA na Unimed Uberlândia", "description": "Um dia inteiro do problema real ao protótipo com IA e Design Thinking.", "thumbnailUrl": "https://fredparreira.me/case-unimed/vid/v-hero.webp", "contentUrl": "https://fredparreira.me/case-unimed/vid/v-hero.mp4", "embedUrl": "https://www.instagram.com/fredparreira.me/reel/DdZxNJkkphQ/", "uploadDate": "2026-09-18"}]</script>
+<link rel="icon" type="image/png" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="preload" href="/assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/w/medicos-fred-1200.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/assets/cc/site.css">
+<style>
+/* Case Unimed · direção "The sentence is the layout" (mesma da home), marca do DS: preto primeiro, um lime (a ação). */
+:root{
+  --bg:var(--cc-color-surface-0);--field-1:var(--cc-color-surface-1);--field-2:var(--cc-color-surface-2);
+  --ink:var(--cc-color-text-1);--muted:var(--cc-color-text-2);--paper:#fff;--paper-ink:#000;--paper-muted:#4d4d4d;
+  --accent:var(--cc-color-brand-lime);
+  --display:var(--cc-font-family-display);--text:var(--cc-font-family-body);
+  --m:clamp(16px,2.2vw,32px);--gap:24px;
+  --t-xl:clamp(56px,10vw,164px);   /* frase do topo, números gigantes */
+  --t-h2:clamp(32px,4.6vw,72px);   /* títulos de seção */
+  --t-h3:clamp(24px,3.6vw,52px);   /* degraus, perguntas, números médios */
+  --t-lead:clamp(19px,1.5vw,22px); /* frase de apoio */
+  --t-body:17px;--t-small:15px;
+  --ease:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.7,0,.2,1);
+}
+html{background:var(--bg);scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 var(--t-body)/1.55 var(--text);overflow-x:hidden}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+h1,h2,h3{font-family:var(--display);font-weight:900;letter-spacing:-.035em;line-height:.98;margin:0}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);letter-spacing:-.03em;line-height:1.02}
+p{margin:0}
+.muted{color:var(--muted)}
+.lead{font-size:var(--t-lead);line-height:1.45}
+.small{font-size:var(--t-small);line-height:1.5}
+section{position:relative}
+.sec{padding-block:clamp(96px,11vw,176px)}
+a.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;transition:text-decoration-color .18s,transform .18s var(--ease)}
+a.more:hover{text-decoration-color:currentColor}
+a.more:active{transform:translateY(1px)}
+.cc-btn{border-radius:var(--cc-radius-button);text-transform:none;letter-spacing:0;font-size:17px}
+.cc-btn--cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cc-theme-light .cc-btn--cta{box-shadow:4px 4px 0 #000} /* taste-skill-ignore: sombra stamp da CTA, exigida pelo DS */
+figure{margin:0}
+figcaption{font-size:var(--t-small);color:var(--muted);margin-top:10px;line-height:1.4}
+video,.ph img{width:100%;height:100%;object-fit:cover;display:block;background:var(--field-2)}
+
+/* ---------- topo: a frase com a foto no lugar de uma palavra ---------- */
+.hero{padding:clamp(56px,9vh,120px) 0 clamp(48px,7vh,88px);min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:var(--t-xl);line-height:.92;letter-spacing:-.045em}
+.hero h1 .row{display:flex;align-items:baseline;gap:.18em;white-space:nowrap}
+.strip{flex:1;min-width:2em;height:.74em;border-radius:14px;overflow:hidden;align-self:baseline;position:relative;top:0;background:var(--field-2)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.hero-foot{margin-top:clamp(32px,4vw,48px);align-items:start;row-gap:48px}
+.hero-l{grid-column:1/7}
+.hero-sub{font-size:var(--t-lead);line-height:1.45}
+.hero-sub b{font-weight:700}
+.hero-act{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.kpis{grid-column:8/13;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap)}
+.kpis b{display:block;font:900 var(--t-h3)/1 var(--display);letter-spacing:-.03em}
+.kpis span{display:block;margin-top:8px;font-size:var(--t-small);color:var(--muted);max-width:24ch}
+
+/* ---------- ponto de partida: o total e o recibo ---------- */
+.start{background:var(--bg)}
+.start .grid{align-items:stretch}
+.start-l{grid-column:1/7;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.start-l .lead{margin-top:28px;max-width:40ch}
+.total b{display:block;font:900 clamp(140px,17vw,280px)/.8 var(--display);letter-spacing:-.05em}
+.total p{margin-top:20px;max-width:30ch}
+.slip{grid-column:8/13;background:var(--paper);color:var(--paper-ink);padding:clamp(28px,3vw,44px);border-radius:4px}
+.slip-h{font:700 var(--t-small)/1.3 var(--text);color:var(--paper-muted);margin-bottom:28px}
+.slip ol{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.slip li{display:grid;grid-template-columns:2.5em 1fr;gap:0 18px;align-items:baseline;font-size:var(--t-h3)}
+.slip li b{font:900 1em/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.slip li span{font-size:var(--t-body);line-height:1.45}
+.slip-f{margin-top:32px;font-size:var(--t-small);color:var(--paper-muted)}
+
+/* ---------- tese: duas palavras comparadas ---------- */
+.thesis{background:var(--field-1)}
+.thesis-top{align-items:start}
+.thesis-top h2{grid-column:1/6;font-size:var(--t-h3)}
+.thesis-top p{grid-column:7/13;font-size:var(--t-lead);line-height:1.45}
+.versus{margin-top:clamp(56px,7vw,104px);align-items:start;row-gap:56px}
+.versus{row-gap:clamp(48px,5vw,80px)}
+.versus>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+.versus .word{grid-column:1/9;margin:0}
+.versus .vl{grid-column:9/13;padding-bottom:.6em}
+.word{font:900 var(--t-xl)/.86 var(--display);letter-spacing:-.05em}
+.word.no{color:var(--cc-color-text-3);text-decoration:line-through;text-decoration-thickness:.07em;text-decoration-color:var(--cc-color-text-3)}
+.versus ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:var(--t-lead)}
+.versus .no-l li{color:var(--muted)}
+.versus h3{font-size:var(--t-small);font-family:var(--text);letter-spacing:0;font-weight:700;margin-bottom:14px;color:var(--muted)}
+
+/* ---------- a trilha: linhas em degrau ---------- */
+.trail-head{grid-column:8/13;grid-row:1;align-self:start}
+.trail-head h2{font-size:var(--t-h3);color:var(--ink)}
+.trail-head p{margin-top:18px;color:var(--muted);max-width:36ch}
+.stairs{list-style:none;margin:0;padding:0;grid-column:1/13;grid-row:1}
+.stairs li{margin-bottom:56px}
+.stairs li:last-child{margin-bottom:0}
+.stairs li:nth-child(2){padding-left:14%}
+.stairs li:nth-child(3){padding-left:28%}
+.stairs li:nth-child(4){padding-left:42%}
+.stairs a{text-decoration:none;color:inherit;display:inline-block}
+.stairs h3{font-size:var(--t-h3);transition:transform .25s var(--ease)}
+.stairs a:hover h3{transform:translateX(10px)}
+.stairs p{margin-top:12px;max-width:40ch;color:var(--muted)}
+.stairs li:first-child{max-width:52%;margin-bottom:clamp(56px,9vw,130px)}
+
+/* ---------- etapa 1: frase e tabela à direita ---------- */
+.e1 h2{padding-left:3vw;max-width:14ch}
+.e1-body{margin-top:clamp(56px,7vw,96px);align-items:start;row-gap:48px}
+.imia{grid-column:1/7;padding-right:8%;display:grid;grid-template-columns:77px 1fr;gap:20px;align-items:start}
+.imia img{width:77px;height:103px;object-fit:cover}
+.imia h3{font-size:var(--t-lead);font-family:var(--text);letter-spacing:0;font-weight:700;line-height:1.3;margin-bottom:8px}
+.imia-more{grid-column:1/-1;margin-top:8px}
+.imia-more p+p{margin-top:16px}
+.tlabel{grid-column:7/8;font-size:var(--t-small);color:var(--muted);padding-top:4px}
+.ledger{grid-column:7/13;width:100%;border-collapse:collapse;font-size:var(--t-body)}
+.ledger td{padding:13px 0;vertical-align:baseline}
+.ledger td:first-child{color:var(--muted);width:34%}
+.ledger td:last-child{text-align:right;font:800 var(--t-lead)/1.2 var(--display);white-space:nowrap}
+.ledger tr.gap td{padding-top:44px}
+
+/* ---------- etapa 2: placa e texto ---------- */
+.e2{background:var(--field-1);padding:0}
+.e2 .grid{min-height:88svh;align-items:center}
+.e2-ph{grid-column:1/7;align-self:stretch;margin:0 0 0 calc(-1 * var(--m));position:relative;overflow:hidden}
+.e2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.e2-tx{grid-column:8/13;padding:clamp(72px,8vw,120px) 0}
+.facts{margin:32px 0 0;display:grid;gap:14px;max-width:52ch}
+.facts b{font-weight:700}
+.result{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline}
+.result b{font:900 var(--t-h2)/.9 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.result span{max-width:28ch}
+.e2-tx .more,.e3-side .more{margin-top:24px}
+
+/* ---------- etapa 3: fila de quadros, um levantado ---------- */
+.e3 h2{max-width:16ch}
+.e3-body{margin-top:clamp(48px,6vw,80px);align-items:start;row-gap:40px}
+.e3-side{grid-column:1/4}
+.e3-side .facts{margin-top:0}
+.e3-side .result{grid-template-columns:1fr;gap:8px;margin-top:32px}
+.run{grid-column:4/13;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;padding-top:6%}
+.run figure{transition:transform .35s var(--ease)}
+.run .ph{aspect-ratio:9/16;overflow:hidden;background:var(--field-2)}
+.run figure.lift{transform:translateY(-12%)}
+.run figure:hover .ph img,.run figure:hover video{transform:scale(1.04)}
+.run .ph img,.run video{transition:transform .5s var(--ease)}
+.reel{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}
+
+/* ---------- etapa 4: número na borda da fotografia ---------- */
+.e4-hero{position:relative;height:88svh;min-height:520px;overflow:hidden;background:#111}
+.e4-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.58)}
+.e4-fig{position:absolute;left:var(--m);right:var(--m);bottom:clamp(20px,3vw,40px);display:flex;align-items:flex-end;gap:clamp(16px,2.5vw,40px);flex-wrap:wrap}
+.e4-fig b{font:900 clamp(120px,17vw,280px)/.78 var(--display);letter-spacing:-.05em;color:#fff}
+.e4-fig p{font-size:var(--t-lead);line-height:1.35;max-width:22ch;color:#fff;padding-bottom:.4em}
+.e4-body{align-items:start;row-gap:56px}
+.e4-l{grid-column:1/7}
+.e4-l h2{max-width:13ch}
+.e4-l .intro{margin-top:28px}
+.pains{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:22px}
+.pains li{display:grid;grid-template-columns:2.5em 1fr;gap:0 18px;align-items:baseline;font-size:var(--t-h3)}
+.pains b{font:900 1em/1 var(--display);letter-spacing:-.03em}
+.pains span{font-size:var(--t-body);line-height:1.45}
+.e4-r{grid-column:8/13}
+.e4-media{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.e4-media .ph{aspect-ratio:9/16;overflow:hidden}
+.e4-r .facts{margin-top:32px}
+.e4-r .result{margin-top:32px}
+
+/* ---------- próximo passo: amanhã até 5 semanas ---------- */
+.next{background:var(--field-2)}
+.next-top{align-items:end;row-gap:24px}
+.next-top h2{grid-column:1/8}
+.next-top p{grid-column:9/13}
+.track{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .5em;font:900 var(--t-h3)/1.15 var(--display);letter-spacing:-.03em}
+.track li{color:var(--muted)}
+.track li.end{color:var(--ink)}
+.track li:not(:last-child)::after{content:"\2192";margin-left:.5em;color:var(--cc-color-text-3);font-weight:400}
+.track sup{font-size:.45em}
+.next-foot{margin-top:48px;align-items:end;row-gap:28px}
+.next-foot p{grid-column:1/8;color:var(--muted);max-width:62ch}
+.next-foot p b{color:var(--ink)}
+.next-foot div{grid-column:9/13;display:flex;justify-content:flex-end}
+
+/* ---------- resultado: livro-caixa alinhado na vírgula ---------- */
+.res h2{max-width:20ch}
+.res-body{margin-top:clamp(56px,6vw,88px);align-items:start;row-gap:56px}
+.scores{grid-column:1/7;list-style:none;margin:0;padding:0}
+.scores li{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:baseline;padding:14px 0}
+.scores b{font:900 var(--t-xl)/.86 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:3.1ch}
+.scores li.top b{color:var(--ink)}
+.scores li:not(.top) b{color:var(--muted)}
+.scores li.sum{margin-top:28px}
+.scores li.sum b{font-size:var(--t-h3);min-width:0;color:var(--ink)}
+.res-ph{grid-column:8/13}
+.res-ph .ph{aspect-ratio:4/5;overflow:hidden}
+.res-ph figcaption{font-size:var(--t-lead);color:var(--ink);line-height:1.4;margin-top:16px}
+.quotes{margin-top:clamp(72px,8vw,120px);align-items:start;row-gap:40px}
+.quotes blockquote{grid-column:span 4;margin:0;font:700 var(--t-lead)/1.4 var(--text)}
+.quotes blockquote:nth-child(2){margin-top:48px}
+.quotes blockquote:nth-child(3){margin-top:96px}
+.quotes cite{display:block;margin-top:12px;font:400 var(--t-small)/1.4 var(--text);font-style:normal;color:var(--muted)}
+.res-note{margin-top:56px;max-width:72ch}
+
+/* ---------- monte a sua trilha: a coisa viva ---------- */
+.build{background:var(--field-1)}
+.build-top{align-items:end;row-gap:20px}
+.build-top h2{grid-column:1/8}
+.build-top p{grid-column:9/13}
+.picks{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;font:900 var(--t-h3)/1.15 var(--display);letter-spacing:-.035em}
+.picks li{display:inline}
+.pick{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0 .04em;margin:0;color:var(--cc-color-text-3);cursor:pointer;text-align:left;border-radius:6px;transition:color .2s,background-color .2s;min-height:44px}
+.pick small{font:600 var(--t-small)/1 var(--display);letter-spacing:0;color:var(--muted);margin-left:.35em;vertical-align:.5em;white-space:nowrap}
+.pick:hover{color:var(--muted)}
+.pick[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.pick small{display:inline-block}
+.pick[aria-pressed="true"] small{color:var(--ink)}
+.pick:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.picks .sep{color:var(--cc-color-text-3)}
+.build-foot{margin-top:48px;align-items:center;row-gap:24px}
+.build-foot p{grid-column:1/8}
+.build-foot div{grid-column:9/13;display:flex;justify-content:flex-end}
+#escolha b{color:var(--ink)}
+
+/* ---------- dúvidas: perguntas grandes, respostas ao lado ---------- */
+.faq-row{align-items:baseline;margin-bottom:clamp(56px,6vw,84px)}
+.faq-row:last-child{margin-bottom:0}
+.faq-row h2,.faq-row h3{grid-column:1/7;font-size:var(--t-h3);font-weight:800}
+.faq-row h2{color:var(--muted)}
+.faq-row p{grid-column:8/13;line-height:1.55;max-width:40ch}
+
+/* ---------- quem conduz ---------- */
+.duo{background:var(--field-1)}
+.duo-top{align-items:end;row-gap:20px}
+.duo-top h2{grid-column:1/8}
+.duo-top p{grid-column:9/13}
+.people{margin-top:clamp(56px,6vw,88px);row-gap:72px}
+.person{grid-column:span 6}
+.person .ph{aspect-ratio:3/2;overflow:hidden}
+.person h3{margin-top:28px}
+.role{margin-top:8px;color:var(--muted)}
+.plead{margin-top:20px;font-size:var(--t-lead);line-height:1.45;max-width:44ch}
+.pstats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.pstats b{display:block;font:900 var(--t-lead)/1.15 var(--display);letter-spacing:-.02em}
+.pstats span{display:block;color:var(--muted);font-size:var(--t-small);margin-top:2px}
+.pstats a{color:inherit}
+.person .more{margin-top:20px}
+
+/* ---------- fecho invertido ---------- */
+.close{background:var(--paper);color:var(--paper-ink);min-height:90svh;display:flex;align-items:center}
+.close .grid{width:100%;align-items:center;row-gap:56px}
+.close-tx{grid-column:1/8}
+.close h2{line-height:.94}
+.close .how{margin-top:36px;font-size:var(--t-lead);line-height:1.45;max-width:40ch}
+.close-act{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.contacts{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:var(--t-small);color:var(--paper-muted)}
+.contacts b{display:block;color:var(--paper-ink);font-size:var(--t-body)}
+.contacts a{color:var(--paper-muted);text-decoration-color:var(--paper-ink)}
+.close-ph{grid-column:9/13}
+.close-ph .ph{aspect-ratio:9/16;max-height:78svh;margin-left:auto;overflow:hidden;border-radius:0}
+.close-ph figcaption{color:var(--paper-ink);font:800 var(--t-lead)/1.3 var(--display);margin-top:16px}
+.close a.more{color:var(--paper-ink)}
+
+/* ---------- movimento ---------- */
+.shutter{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .js .shutter{clip-path:inset(0 100% 0 0 round 14px);transition:clip-path 1100ms var(--ease-io)}
+  .js .shutter img{transform:scale(1.12);transition:transform 1500ms var(--ease)}
+  .js .shutter.is-in{clip-path:inset(0 0 0 0 round 14px)}
+  .js .shutter.is-in img{transform:none}
+  .js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+  .js [data-reveal].is-in{opacity:1;transform:none}
+  .js .run figure.lift[data-reveal].is-in{transform:translateY(-12%)}
+  @supports (animation-timeline:view()){
+    .e4-hero img{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes drift{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1.02) translateY(3%)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* depoimentos do LinkedIn: carrossel lateral, setas no computador e arraste no celular */
+.li-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:96px}
+.li-h{font-family:var(--cc-font-family-display);font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.01em;margin:0}
+.li-nav{display:flex;gap:8px;flex:none}
+.li-nav button{width:48px;height:48px;border-radius:8px;border:1px solid var(--cc-color-surface-border);background:transparent;color:inherit;font:700 20px/1 var(--cc-font-family-display);cursor:pointer}
+.li-nav button:hover:not(:disabled){border-color:currentColor}
+.li-nav button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.li-nav button:disabled{opacity:.3;cursor:default}
+.li-hint{margin:12px 0 0}
+.li-grid{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:16px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.li-grid::-webkit-scrollbar{display:none}
+.li-grid:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (min-width:768px){.li-grid{grid-auto-columns:calc((100% - 16px)/2)}.li-hint{display:none}}
+@media (min-width:1100px){.li-grid{grid-auto-columns:calc((100% - 32px)/3)}}
+@media (max-width:520px){.li-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.li-grid{scroll-behavior:auto}}
+.li-card{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0;border:1px solid var(--cc-color-surface-border);border-radius:8px;padding:24px;background:var(--cc-color-surface-1)}
+.li-card .who{display:flex;gap:14px;align-items:center}
+.li-card .who img{width:56px;height:56px;border-radius:50%;flex:none;object-fit:cover}
+.li-card .who b{display:block;font-family:var(--cc-font-family-display);font-weight:700;font-size:18px;line-height:1.3}
+.li-card .who span{display:block;font-size:14px;line-height:1.4;color:var(--cc-color-text-2)}
+.li-card blockquote{margin:0;font-family:var(--cc-font-family-display);font-weight:700;font-size:20px;line-height:1.3}
+.li-card p{margin:0;font-size:16px;line-height:1.55;color:var(--cc-color-text-2)}
+.li-card img.ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-top:auto}
+.li-card .go{color:inherit;font-weight:600;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.li-aroeira{margin-top:48px;max-width:720px;font-size:18px;line-height:1.55}
+.li-aroeira .more{display:inline-block;margin-top:8px}
+
+/* ---------- tablet ---------- */
+@media (max-width:1024px){
+  .hero-l,.kpis{grid-column:1/-1}
+  .start-l,.slip{grid-column:1/-1}
+  .thesis-top h2,.thesis-top p{grid-column:1/-1}
+  .thesis-top p{margin-top:20px}
+  .trail-head{grid-column:1/-1;grid-row:auto;margin-bottom:56px}
+  .stairs{grid-row:auto}
+  .stairs li:first-child{max-width:none;margin-bottom:56px}
+  .imia{grid-column:1/-1}
+  .tlabel{display:none}
+  .ledger{grid-column:1/-1}
+  .e2-ph{grid-column:1/-1;margin:0 calc(-1 * var(--m));height:70svh}
+  .e2-tx{grid-column:1/-1;padding:64px 0 96px}
+  .e3-side{grid-column:1/-1;order:2}
+  .run{grid-column:1/-1;padding-top:0}
+  .run figure.lift,.js .run figure.lift[data-reveal].is-in{transform:none}
+  .e4-l,.e4-r{grid-column:1/-1}
+  .next-top h2,.next-top p,.next-foot p,.next-foot div{grid-column:1/-1}
+  .next-foot div{justify-content:flex-start}
+  .scores,.res-ph{grid-column:1/-1}
+  .res-ph .ph{aspect-ratio:4/3}
+  .quotes blockquote{grid-column:1/-1;margin-top:0!important}
+  .build-top h2,.build-top p,.build-foot p,.build-foot div{grid-column:1/-1}
+  .build-foot div{justify-content:flex-start}
+  .faq-row h2,.faq-row h3,.faq-row p{grid-column:1/-1}
+  .faq-row p{margin-top:12px}
+  .duo-top h2,.duo-top p{grid-column:1/-1}
+  .person{grid-column:1/-1}
+  .close-tx,.close-ph{grid-column:1/-1}
+  .close-ph .ph{margin:0;max-width:520px;aspect-ratio:4/5}
+}
+/* ---------- celular ---------- */
+@media (max-width:640px){
+  :root{--t-body:16px}
+  .hero{min-height:auto;padding-top:48px}
+  .hero h1{font-size:13.4vw}
+  .hero h1 .row{flex-wrap:wrap}
+  .hero h1 .strip{flex:0 0 100%;height:auto;aspect-ratio:2/1;margin:.08em 0 .14em;order:2}
+  .hero h1 .row .w2{order:3}
+  .total b{font-size:38vw}
+  .versus .word,.versus .vl{grid-column:1/-1}
+  .versus .vl{padding:20px 0 0}
+  .word{font-size:15vw}
+  .run{grid-template-columns:1fr 1fr}
+  .run figure:last-child{grid-column:1/-1}
+  .run figure:last-child .ph{aspect-ratio:4/3}
+  .stairs li{margin-bottom:40px}
+  .stairs li:nth-child(2){padding-left:6vw}
+  .stairs li:nth-child(3){padding-left:12vw}
+  .stairs li:nth-child(4){padding-left:18vw}
+  .stairs h3{font-size:7.4vw}
+  .e1 h2{padding-left:0}
+  .imia{grid-template-columns:56px 1fr;gap:16px}
+  .imia img{width:56px;height:75px}
+  .ledger td:first-child{width:auto}
+  .ledger td:nth-child(2){display:none}
+  .result{grid-template-columns:1fr;gap:8px}
+  .e4-hero{height:72svh;min-height:420px}
+  .e4-fig b{font-size:34vw}
+  .scores b{font-size:17vw}
+  .pstats{grid-template-columns:1fr}
+  .picks{font-size:8.6vw;line-height:1.18}
+  .pick small{display:block;margin:2px 0 10px;vertical-align:0}
+  .picks .sep{display:none}
+  .picks li{display:block}
+  .close{min-height:80svh}
+  .close h2{font-size:10.4vw}
+  .close-act .cc-btn{width:100%}
+  .next-foot .cc-btn,.build-foot .cc-btn{width:100%}
+  .next-foot div,.build-foot div{display:block}
+}
+</style>
+</head>
+<body>
+<!--ccs:header-->
+<header class="ccs-header">
+  <div class="ccs-bar">
+    <a class="ccs-logo" href="/" aria-label="Copiloto crIAtivo, início"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="137" height="30" alt="Copiloto crIAtivo"></a>
+    <button class="ccs-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="ccs-nav"><svg class="ccs-burger-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+    <nav class="ccs-nav" id="ccs-nav" aria-label="Principal">
+      <a class="ccs-link" href="/#trilha">A trilha</a>
+      <a class="ccs-link" href="/#produtos">Produtos</a>
+      <a class="ccs-link" href="/case-unimed/">Case Unimed</a>
+      <a class="ccs-link" href="/#quem">Quem somos</a>
+      <a class="ccs-link" href="/entrar/">Entrar</a>
+      <a class="ccs-cta ccs-wa" data-wa="Olá, Fred! Vi o case da Trilha de IA da Unimed e quero conversar sobre levar o Copiloto CrIAtivo para a minha cooperativa." href="https://wa.me/5534991775536">Fale com a gente</a>
+    </nav>
+  </div>
+</header>
+<!--/ccs:header-->
+
+<main>
+<!-- TOPO -->
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <h1 id="titulo"><span class="row"><span class="w1">Do prompt</span><span class="strip shutter" role="img" aria-label="Fred Parreira com os médicos cooperados da Unimed Uberlândia"><img src="img/w/medicos-fred-1200.webp" srcset="img/w/medicos-fred-600.webp 600w, img/w/medicos-fred-1200.webp 610w" sizes="(min-width:640px) 50vw, 100vw" width="610" height="381" alt="" fetchpriority="high"></span></span><span class="row"><span class="w2">ao protótipo.</span></span></h1>
+    <div class="grid hero-foot">
+      <div class="hero-l">
+      <p class="hero-sub" data-reveal><b>Trilha de IA na Unimed Uberlândia.</b> Em 5 semanas e 4 etapas, a cooperativa saiu do uso solto de IA para 8 protótipos de problemas reais da casa.</p>
+      <div class="hero-act" data-reveal style="--d:80ms">
+        <a class="cc-btn cc-btn--cta" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Quero essa trilha</a>
+        <a class="more" href="#trilha">Ver como funciona</a>
+      </div>
+      </div>
+    <ul class="kpis" aria-label="A trilha em números">
+      <li data-reveal><b>+400</b><span>colaboradores no workshop remoto</span></li>
+      <li data-reveal style="--d:70ms"><b>+30</b><span>key users num dia inteiro de Hands On</span></li>
+      <li data-reveal style="--d:140ms"><b>8</b><span>protótipos defendidos em Pitch Battle</span></li>
+      <li data-reveal style="--d:210ms"><b>+100</b><span>médicos cooperados num sábado</span></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PONTO DE PARTIDA -->
+<section class="start sec" aria-labelledby="t-partida">
+  <div class="wrap grid">
+    <div class="start-l">
+      <div>
+        <h2 id="t-partida" data-reveal>A IA já estava na cooperativa.</h2>
+        <p class="lead" data-reveal style="--d:80ms">Só não tinha repertório e método. Antes do primeiro encontro, o diagnóstico IMIA ouviu a cooperativa inteira.</p>
+      </div>
+      <div class="total" data-reveal style="--d:160ms">
+        <b>87</b>
+        <p>pessoas de 16 diretorias responderam antes do primeiro encontro.</p>
+      </div>
+    </div>
+    <div class="slip" data-reveal style="--d:120ms">
+      <ol>
+        <li><b>54%</b><span>já usavam IA quase todo dia, a maioria por conta própria.</span></li>
+        <li><b>72%</b><span>nunca tinham feito um treinamento formal em IA.</span></li>
+        <li><b>70%</b><span>usavam ferramenta fora do catálogo da empresa ou não sabiam o que era permitido.</span></li>
+        <li><b>38%</b><span>não tinham a quem recorrer quando travavam com IA.</span></li>
+      </ol>
+      <p class="slip-f">O que as 87 respostas do diagnóstico IMIA disseram.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESE -->
+<section class="thesis sec" aria-labelledby="t-tese">
+  <div class="wrap">
+    <div class="grid thesis-top">
+      <h2 id="t-tese" data-reveal>A nossa tese</h2>
+      <p data-reveal style="--d:80ms">Todo mundo vende ferramenta. Nós entregamos prática que vira resultado.</p>
+    </div>
+    <div class="grid versus">
+      <div class="no-l" data-reveal>
+        <p class="word no">ferramenta</p>
+        <div class="vl"><h3>Não é</h3><ul><li>Palestra motivacional</li><li>Curso de ferramenta</li><li>Piloto que não vira produção</li></ul></div>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <p class="word">prática</p>
+        <div class="vl"><h3>É</h3><ul><li>Prática com desafio real da casa</li><li>Protótipo saindo de cada grupo</li><li>LGPD desde o primeiro dia</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A TRILHA -->
+<section id="trilha" class="sec" aria-labelledby="t-trilha">
+  <div class="wrap grid">
+    <div class="trail-head" data-reveal>
+      <h2 id="t-trilha">Quatro etapas, uma trilha só.</h2>
+      <p>Cada etapa parte do que a anterior revelou. Toque numa linha para ver os detalhes.</p>
+    </div>
+    <ol class="stairs">
+      <li data-reveal><a href="#etapa-1"><h3>Primeiro, medir a maturidade.</h3><p>Diagnóstico IMIA. Remoto, 9 minutos.</p></a></li>
+      <li data-reveal style="--d:80ms"><a href="#etapa-2"><h3>Depois, todos no mesmo nível.</h3><p>Workshop remoto, 2 x 2 h, com prompt que resolve tarefa.</p></a></li>
+      <li data-reveal style="--d:160ms"><a href="#etapa-3"><h3>Então, problema vira protótipo.</h3><p>Hands On. Presencial, 8 h, do problema real ao protótipo.</p></a></li>
+      <li data-reveal style="--d:240ms"><a href="#etapa-4"><h3>Por fim, IA no consultório.</h3><p>IA na Medicina. Presencial, 4 h, com médicos aplicando IA com segurança.</p></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ETAPA 1 -->
+<section id="etapa-1" class="e1 sec" aria-labelledby="t-e1" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-e1" data-reveal>Medir antes de ensinar.</h2>
+    <div class="grid e1-body">
+      <div class="imia" data-reveal style="--d:80ms">
+        <img src="img/fp.png" width="77" height="103" loading="lazy" decoding="async" alt="Fred Parreira">
+        <div>
+          <h3>O que é o IMIA?</h3>
+          <p>Índice de Maturidade em IA. Construído a partir dos modelos de maturidade das principais consultorias do mundo (KPMG, Deloitte, Accenture e Bain) e da pesquisa de mestrado de Fred Parreira.</p>
+        </div>
+        <div class="imia-more">
+          <p><b>Você leva</b> o mapa de maturidade por diretoria e o conteúdo da trilha calibrado com o que voltou.</p>
+          <a class="more" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Começar pelo diagnóstico</a>
+        </div>
+      </div>
+      <table class="ledger" aria-label="Como o IMIA lê a sua cooperativa" data-reveal style="--d:160ms">
+        <tbody>
+          <tr><td>Formato</td><td>Questionário anônimo, para a cooperativa inteira</td><td>9 min</td></tr>
+          <tr><td>Perguntas</td><td>Em 5 dimensões</td><td>37</td></tr>
+          <tr><td>Nota</td><td>Por área</td><td>0–100</td></tr>
+          <tr class="gap"><td>Na Unimed</td><td>Respostas de 16 diretorias</td><td>87</td></tr>
+          <tr><td>Devolutiva</td><td>3 a 5 decisões para os próximos 90 dias</td><td>2 semanas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 2 -->
+<section id="etapa-2" class="e2" aria-labelledby="t-e2">
+  <div class="wrap grid">
+    <figure class="e2-ph"><img src="img/w/etapa2-1200.webp?v=2" srcset="img/w/etapa2-600.webp?v=2 600w, img/w/etapa2-1200.webp?v=2 924w" sizes="(min-width:1024px) 50vw, 100vw" width="924" height="2000" loading="lazy" decoding="async" alt="Workshop de IA aberto no notebook, com o slide Aprender fazendo é evidência no monitor"></figure>
+    <div class="e2-tx">
+      <h2 id="t-e2" data-reveal>A IA que já está na sua mesa.</h2>
+      <p class="lead" data-reveal style="--d:80ms;margin-top:24px">Workshop remoto, na IA homologada pela casa.</p>
+      <div class="facts" data-reveal style="--d:140ms"><p><b>O que é:</b> Dois encontros ao vivo de 2 horas, na IA homologada pela casa: prompt, Copilot no e-mail e criação de agente.</p><p><b>Você leva:</b> Todo mundo no mesmo nível, usando IA com regra clara de segurança e LGPD.</p></div>
+      <div class="result" data-reveal style="--d:200ms"><b>75%</b><span>disseram "nada a melhorar" no módulo 2, contra 39% no módulo 1.</span></div>
+      <a class="more" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Levar o workshop para o meu time</a>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 3 -->
+<section id="etapa-3" class="e3 sec" aria-labelledby="t-e3">
+  <div class="wrap">
+    <h2 id="t-e3" data-reveal>Hands On: protótipo no mesmo dia.</h2>
+    <div class="grid e3-body">
+      <div class="e3-side">
+        <div class="facts" data-reveal><p><b>O que é:</b> Um dia inteiro, presencial, para 20 a 30 key users. Cada grupo traz uma dor da área e defende a solução num Pitch Battle.</p><p><b>Você leva:</b> Protótipos clicáveis de problemas da casa e multiplicadores prontos.</p></div>
+        <div class="result" data-reveal style="--d:80ms"><b>NPS 100</b><span>Os 37 que avaliaram deram 9 ou 10.</span></div>
+        <div class="reel">
+          <a class="more" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Quero um Hands On</a>
+          <a class="more" href="https://www.instagram.com/fredparreira.me/reel/DdZxNJkkphQ/" target="_blank" rel="noopener">Ver o vídeo completo no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="run">
+        <figure data-reveal><div class="ph"><video data-src="vid/v-grupos.mp4" poster="vid/v-grupos.webp" muted loop playsinline preload="none" aria-label="Grupo discutindo uma dor real da área" style="object-position:center 35%"></video></div><figcaption>Dor real na mesa</figcaption></figure>
+        <figure data-reveal style="--d:70ms"><div class="ph"><video data-src="vid/v-canvas.mp4" poster="vid/v-canvas.webp" muted loop playsinline preload="none" aria-label="Canvas colado na parede"></video></div><figcaption>Canvas na parede</figcaption></figure>
+        <figure data-reveal style="--d:140ms"><div class="ph"><img src="img/w/m6-1200.webp?v=2" srcset="img/w/m6-600.webp?v=2 600w, img/w/m6-1200.webp?v=2 924w" sizes="(min-width:1024px) 16vw, 40vw" width="924" height="2000" loading="lazy" decoding="async" alt="Canvas O Problema e a Pessoa preenchido"></div><figcaption>Design Thinking</figcaption></figure>
+        <figure class="lift" data-reveal style="--d:210ms"><div class="ph"><video data-src="vid/v-pitch.mp4" poster="vid/v-pitch.webp" muted loop playsinline preload="none" aria-label="Grupo apresentando no Pitch Battle" style="object-position:center 40%"></video></div><figcaption>Pitch Battle</figcaption></figure>
+        <figure data-reveal style="--d:280ms"><div class="ph"><img src="img/w/hero-1200.webp" width="787" height="1400" loading="lazy" decoding="async" alt="A turma do Hands On reunida no fim do dia" style="object-position:center 60%"></div><figcaption>A turma no fim do dia</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPA 4 -->
+<section id="etapa-4" aria-labelledby="t-e4">
+  <div class="e4-hero">
+    <img src="img/w/medicos-fred-1200.webp" srcset="img/w/medicos-fred-600.webp 600w, img/w/medicos-fred-1200.webp 610w" sizes="100vw" width="610" height="381" loading="lazy" decoding="async" alt="Fred Parreira com os médicos cooperados ao fundo">
+    <div class="e4-fig" data-reveal><b>+100</b><p>médicos cooperados num sábado de manhã.</p></div>
+  </div>
+  <div class="wrap grid e4-body sec">
+    <div class="e4-l">
+      <h2 id="t-e4" data-reveal>Menos burocracia no consultório.</h2>
+      <p class="lead intro" data-reveal style="--d:80ms">A etapa especial, com os médicos cooperados. O que 133 deles responderam antes do encontro:</p>
+      <ul class="pains" data-reveal style="--d:140ms">
+        <li><b>64%</b><span>dizem que prontuário, laudos e receitas são o que mais consome o tempo.</span></li>
+        <li><b>45%</b><span>não sabem por onde começar a usar IA.</span></li>
+        <li><b>44%</b><span>travam por ética, LGPD ou medo de errar.</span></li>
+      </ul>
+      <div class="facts" data-reveal style="--d:200ms"><p><b>O que é:</b> 4 horas presenciais, no horário de quem atende: prontuário, laudos, receitas e pesquisa clínica. Casos sempre fictícios.</p><p><b>Você leva:</b> Cooperados usando IA com segurança, em vez de proibir ou ignorar.</p></div>
+    </div>
+    <div class="e4-r">
+      <div class="e4-media">
+        <figure data-reveal><div class="ph"><img src="img/w/etapa4-1200.webp" srcset="img/w/etapa4-600.webp 600w, img/w/etapa4-1200.webp 787w" sizes="(min-width:1024px) 22vw, 50vw" width="787" height="1400" loading="lazy" decoding="async" alt="Médicos cooperados acompanhando o encontro"></div><figcaption>Sábado de manhã</figcaption></figure>
+        <figure data-reveal style="--d:90ms"><div class="ph"><video data-src="vid/v-plateia.mp4" poster="vid/v-plateia.webp" muted loop playsinline preload="none" aria-label="Plateia de médicos cooperados" style="object-position:center 55%"></video></div><figcaption>+100 médicos</figcaption></figure>
+      </div>
+      <div class="reel">
+        <a class="more" href="https://www.instagram.com/fredparreira.me/reel/Dd90GdqldCP/" target="_blank" rel="noopener">Ver o vídeo completo com os médicos ↗</a>
+        <a class="more" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Levar para os meus cooperados</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMO PASSO -->
+<section class="next sec" aria-labelledby="t-next">
+  <div class="wrap">
+    <div class="grid next-top">
+      <h2 id="t-next" data-reveal>Sua empresa pode começar amanhã.</h2>
+      <p class="lead" data-reveal style="--d:80ms">E, em 5 semanas, estar usando IA em alto nível.</p>
+    </div>
+    <ol class="track" aria-label="Da largada ao alto nível em 5 semanas" data-reveal style="--d:140ms">
+      <li class="end">Amanhã</li><li>Diagnóstico</li><li>Workshop</li><li>Hands On</li><li>Especialistas<sup>*</sup></li><li class="end">5 semanas</li>
+    </ol>
+    <div class="grid next-foot">
+      <p class="small" data-reveal><b>* Observação:</b> na Unimed, a última etapa foi com os médicos cooperados. Na sua empresa, ela vira a especialidade do seu time: contadores, advogados, engenheiros, vendedores, professores.</p>
+      <div data-reveal style="--d:80ms"><a class="cc-btn cc-btn--cta" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Eu quero</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section class="res sec" aria-labelledby="t-res">
+  <div class="wrap">
+    <h2 id="t-res" data-reveal>Cada encontro foi mais bem avaliado.</h2>
+    <div class="grid res-body">
+      <ol class="scores" aria-label="Nota de cada encontro, de 1 a 5">
+        <li data-reveal><b>4,87</b><span>Workshop módulo 1<br><span class="muted">23 avaliações</span></span></li>
+        <li data-reveal style="--d:80ms"><b>4,97</b><span>Workshop módulo 2<br><span class="muted">31 avaliações</span></span></li>
+        <li class="top" data-reveal style="--d:160ms"><b>4,99</b><span>Hands On<br><span class="muted">37 avaliações</span></span></li>
+        <li class="sum" data-reveal style="--d:240ms"><b>NPS 100</b><span>no Hands On. Nenhum detrator em todo o programa. Nota média geral de 4,93 em 91 avaliações.</span></li>
+      </ol>
+      <figure class="res-ph" data-reveal style="--d:120ms"><div class="ph"><img src="img/w/m1-1200.webp?v=2" srcset="img/w/m1-600.webp?v=2 600w, img/w/m1-1200.webp?v=2 924w" sizes="(min-width:1024px) 40vw, 100vw" width="924" height="2000" loading="lazy" decoding="async" alt="Grupo do Hands On em volta da mesa" style="object-position:center 55%"></div><figcaption>"Saímos com diversos insights de projetos para implementação."</figcaption></figure>
+    </div>
+    <div class="grid quotes">
+      <blockquote data-reveal>Aplicação prática da IA para solução de dores reais.<cite>Participante do Hands On</cite></blockquote>
+      <blockquote data-reveal style="--d:80ms">Nunca havia utilizado o Copilot e hoje consegui aprender e executar.<cite>Participante do workshop</cite></blockquote>
+      <blockquote data-reveal style="--d:160ms">Eu, que sou leiga no assunto, consegui aprender bastante.<cite>Participante do workshop</cite></blockquote>
+    </div>
+    <p class="small muted res-note">91 avaliações voluntárias em cerca de 530 participações. Hands On coletado de 0 a 10 e convertido para 1 a 5. Avaliação dos médicos em coleta.</p>
+    <div class="li-top">
+      <h3 class="li-h" data-reveal>Quem participou contou no LinkedIn.</h3>
+      <div class="li-nav"><button type="button" class="li-prev" aria-label="Depoimento anterior" aria-controls="li-grid">←</button><button type="button" class="li-next" aria-label="Próximo depoimento" aria-controls="li-grid">→</button></div>
+    </div>
+    <p class="li-hint small muted">Arraste para o lado para ver os 5 →</p>
+    <div class="li-grid" id="li-grid" tabindex="0" role="region" aria-label="Depoimentos publicados no LinkedIn">
+      <article class="li-card">
+        <div class="who"><img src="img/w/li-danillo-avatar.webp" width="100" height="100" loading="lazy" decoding="async" alt="Foto de Danillo Alves"><div><b>Danillo Alves</b><span>Gerente de Tecnologia e Inovação · Unimed Uberlândia</span></div></div>
+        <blockquote>“Mais do que falar sobre ferramentas, queremos aproximar a IA das pessoas.”</blockquote>
+        <p>Ele conta que o letramento chegou a mais de 400 colaboradores e é só o primeiro passo: a jornada segue com os key users das áreas e com os médicos cooperados.</p>
+        <img class="ph" src="img/w/li-danillo-post.webp" width="800" height="600" loading="lazy" decoding="async" alt="Slide do workshop publicado por Danillo: A IA acelera. Quem pilota é a gente.">
+        <a class="go" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7501021394579820544/" target="_blank" rel="noopener" data-ga-label="linkedin_danillo">Ler a publicação no LinkedIn</a>
+      </article>
+      <article class="li-card">
+        <div class="who"><img src="img/w/li-andriely-avatar.webp" width="100" height="100" loading="lazy" decoding="async" alt="Foto de Andriely Antunes Martins"><div><b>Andriely Antunes Martins</b><span>Gestão de Riscos, Controles Internos e Compliance</span></div></div>
+        <blockquote>“Refletir sobre como a IA pode ser utilizada de forma responsável, estratégica e prática no ambiente profissional.”</blockquote>
+        <p>Ela destacou o formato: um encontro online e outro presencial, com uma dinâmica prática em equipe.</p>
+        <img class="ph" src="img/w/li-andriely-post.webp" width="800" height="600" loading="lazy" decoding="async" alt="Certificado do Letramento em IA publicado por Andriely">
+        <a class="go" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7506017137900154880/" target="_blank" rel="noopener" data-ga-label="linkedin_andriely">Ler a publicação no LinkedIn</a>
+      </article>
+      <article class="li-card">
+        <div class="who"><img src="img/w/li-mateus-avatar.webp" width="100" height="100" loading="lazy" decoding="async" alt="Foto de Mateus Almeida Oliveira"><div><b>Mateus Almeida Oliveira</b><span>Estudante de Sistemas de Informação</span></div></div>
+        <blockquote>“Unir regras de negócio complexas do setor da saúde com a agilidade da tecnologia tem sido um divisor de águas.”</blockquote>
+        <p>Ele já aplica o que viu: criou um agente de IA que o ajuda todo dia a cruzar dados e referências de órteses, próteses e materiais especiais (OPME).</p>
+        <img class="ph" src="img/w/li-mateus-post.webp" width="800" height="600" loading="lazy" decoding="async" alt="Fotos publicadas por Mateus: canvas na parede, mesa de trabalho e selfie com o crachá">
+        <a class="go" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7514137567148298240/" target="_blank" rel="noopener" data-ga-label="linkedin_mateus">Ler a publicação no LinkedIn</a>
+      </article>
+      <article class="li-card">
+        <div class="who"><img src="img/w/li-julia-avatar.webp" width="100" height="100" loading="lazy" decoding="async" alt="Foto de Júlia Alvarenga"><div><b>Júlia Alvarenga</b><span>Enfermeira Auditora</span></div></div>
+        <blockquote>“Participar desse momento foi fundamental para aprofundar conceitos essenciais.”</blockquote>
+        <p>O que ela leva: entender melhor como aplicar a IA de forma prática, ética e eficiente no dia a dia.</p>
+        <img class="ph" src="img/w/li-julia-post.webp" width="800" height="600" loading="lazy" decoding="async" alt="Certificado do Letramento em IA publicado por Júlia">
+        <a class="go" href="https://www.linkedin.com/feed/update/urn:li:activity:7505763119588265984/" target="_blank" rel="noopener" data-ga-label="linkedin_julia">Ler a publicação no LinkedIn</a>
+      </article>
+      <article class="li-card">
+        <div class="who"><img src="img/w/li-lucas-avatar.webp" width="100" height="100" loading="lazy" decoding="async" alt="Foto de Lucas Bezerra"><div><b>Lucas Bezerra</b><span>Analista de Suprimentos Sênior</span></div></div>
+        <blockquote>“Letramento em IA não é apenas saber usar uma ferramenta. É saber pensar com ela.”</blockquote>
+        <p>Para ele, adotar IA sem preparo pode gerar mais complexidade do que resultados. Ele compartilhou o vídeo do workshop.</p>
+        <img class="ph" src="img/w/li-lucas-post.webp" width="800" height="600" loading="lazy" decoding="async" alt="Capa do vídeo do workshop compartilhado por Lucas: Fred na entrada do Espaço + Unimed">
+        <a class="go" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7506509959048863744/" target="_blank" rel="noopener" data-ga-label="linkedin_lucas">Ler a publicação no LinkedIn</a>
+      </article>
+    </div>
+    <p class="li-aroeira" data-reveal><b>Mesma trilha, outro setor.</b> Na Bioenergética Aroeira, o Hands On teve NPS 91. Foram 23 avaliações, sem nenhum detrator, e 12 projetos apresentados no fim do dia. <a class="more" href="/case-aroeira/" data-ga="case_aroeira_click">Ver o case Aroeira</a></p>
+  </div>
+</section>
+
+<!-- MONTE A SUA TRILHA -->
+<section class="build sec" aria-labelledby="t-build">
+  <div class="wrap">
+    <div class="grid build-top">
+      <h2 id="t-build" data-reveal>Comece por uma etapa.</h2>
+      <p class="lead" data-reveal style="--d:80ms">Ou pela trilha inteira. Toque nas etapas que fazem sentido e a mensagem já vai pronta.</p>
+    </div>
+    <ul class="picks" data-reveal style="--d:140ms">
+      <li><button class="pick" type="button" aria-pressed="false" data-item="Diagnóstico IMIA">Diagnóstico IMIA<small>Remoto · 2 semanas</small></button><span class="sep">, </span></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-item="Palestra Mente CrIAtiva">Palestra Mente CrIAtiva<small>Presencial · 1 h</small></button><span class="sep">, </span></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-item="Workshop de letramento">Workshop de letramento<small>Remoto · 2 x 2 h</small></button><span class="sep">, </span></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-item="Hands On: problema ao protótipo">Hands On<small>Presencial · 8 h</small></button><span class="sep">, </span></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-item="Mentoria pós-imersão">Mentoria pós-imersão<small>Remoto · 2 h por grupo</small></button><span class="sep">, </span></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-item="IA aplicada na Medicina">IA aplicada na Medicina<small>Presencial · 4 h</small></button><span class="sep">.</span></li>
+    </ul>
+    <div class="grid build-foot">
+      <p id="escolha" aria-live="polite">Nenhuma etapa escolhida ainda. Sem escolha, a conversa começa pela trilha inteira.</p>
+      <div><a id="pick-cta" class="cc-btn cc-btn--cta" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Conversar sobre a trilha</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="sec" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="grid faq-row"><h2 id="t-faq">As dúvidas de toda diretoria.</h2></div>
+    <div class="grid faq-row" data-reveal><h3>"O time não tem tempo."</h3><p>Diagnóstico de 9 minutos e workshop de 2 x 2 h, remoto. Só os key users param um dia inteiro, e voltam com protótipo.</p></div>
+    <div class="grid faq-row" data-reveal><h3>"E o dado do paciente?"</h3><p>Tudo roda na IA homologada pela casa, com regra clara do que pode entrar. Com médicos, casos sempre fictícios.</p></div>
+    <div class="grid faq-row" data-reveal><h3>"Já fizemos palestra de IA."</h3><p>Palestra para em ouvir. Aqui o time pratica em problema real: foram 8 soluções em um dia.</p></div>
+    <div class="grid faq-row" data-reveal><h3>"Médico não vai aderir."</h3><p>133 responderam ao diagnóstico e mais de 100 vieram num sábado. O conteúdo partiu da dor deles.</p></div>
+    <div class="grid faq-row" data-reveal><h3>"Preciso contratar tudo?"</h3><p>Não. A entrada é modular: dá para começar só pelo diagnóstico ou pela palestra.</p></div>
+    <div class="grid faq-row" data-reveal><h3>"Funciona fora de Uberlândia?"</h3><p>Diagnóstico e workshop são remotos. Hands On e encontro com médicos acontecem na sua cidade.</p></div>
+  </div>
+</section>
+
+<!-- QUEM CONDUZ -->
+<section class="duo sec" aria-labelledby="t-duo">
+  <div class="wrap">
+    <div class="grid duo-top">
+      <h2 id="t-duo" data-reveal>Quem conduz a trilha.</h2>
+    </div>
+    <div class="grid people">
+      <article class="person" data-reveal>
+        <div class="ph"><img src="img/w/fred-1200.webp" srcset="img/w/fred-600.webp 600w, img/w/fred-1200.webp 1200w" sizes="(min-width:1024px) 48vw, 100vw" width="1200" height="802" loading="lazy" decoding="async" alt="Fred Parreira" style="object-position:55% 30%"></div>
+        <h3>Fred Parreira</h3>
+        <p class="role">M.Sc. UFTM · Mentor de produto e IA aplicada</p>
+        <p class="plead">Cuida do método: diagnóstico, Design Thinking e a condução dos encontros. O modelo da trilha nasceu na pesquisa de mestrado dele.</p>
+        <ul class="pstats"><li><b>+12 anos</b><span>em produto e inovação</span></li><li><b>+100</b><span>empresas e eventos atendidos</span></li><li><b>300+</b><span>alunos formados, NPS 80</span></li><li><b>+R$ 20 mi</b><span>captados em fomento a P&amp;D</span></li><li><b>+100</b><span>episódios do <a href="https://www.youtube.com/@uberhubecossistema" target="_blank" rel="noopener">Uberhub Podcast ↗</a></span></li><li><b>Autor</b><span>de <a href="https://www.criacaodeprodutosdigitais.com.br/" target="_blank" rel="noopener">Simplificando a Criação de Produtos Digitais ↗</a></span></li></ul>
+        <a class="more" href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">Ver perfil no LinkedIn ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FECHO -->
+<section class="close cc-theme-light sec" aria-labelledby="t-close">
+  <div class="wrap grid">
+    <div class="close-tx">
+      <h2 id="t-close" data-reveal>Vamos transformar a sua empresa.</h2>
+      <p class="how" data-reveal style="--d:80ms">Primeiro, 20 minutos de conversa sobre a sua empresa e o seu nicho. Depois, a gente desenha a trilha: etapas, público e datas. E começamos pelo diagnóstico.</p>
+      <div class="close-act" data-reveal style="--d:140ms">
+        <a class="cc-btn cc-btn--cta" href="https://wa.me/5534991775536?text=Ol%C3%A1%2C%20Fred%21%20Vi%20o%20case%20da%20Trilha%20de%20IA%20da%20Unimed%20e%20quero%20conversar%20sobre%20levar%20o%20Copiloto%20CrIAtivo%20para%20a%20minha%20cooperativa." target="_blank" rel="noopener">Marcar 20 minutos</a>
+      </div>
+      <div class="contacts" data-reveal style="--d:200ms">
+        <div><b>Fred Parreira</b><a href="tel:+5534991775536">(34) 99177-5536</a></div>
+        <div><b>Site</b><a href="https://www.fredparreira.me">www.fredparreira.me</a></div>
+      </div>
+    </div>
+    <figure class="close-ph" data-reveal style="--d:120ms"><div class="ph"><video data-src="vid/v-encontro.mp4" poster="vid/v-encontro.webp" muted loop playsinline preload="none" aria-label="Fred Parreira conversando com a turma no encontro" style="object-position:center 30%"></video></div><figcaption>"Inovação não é sobre tecnologia, é sobre gente!"</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<!--ccs:footer-->
+<footer class="ccs-footer">
+  <div class="ccs-f-top">
+    <div class="ccs-f-main">
+      <p class="ccs-f-invite">A próxima trilha pode ser a sua.</p>
+      <a class="ccs-cta ccs-wa" data-wa="Olá, Fred! Vi o case da Trilha de IA da Unimed e quero conversar sobre levar o Copiloto CrIAtivo para a minha cooperativa." href="https://wa.me/5534991775536">Fale com a gente</a>
+    </div>
+    <div class="ccs-f-links">
+      <a href="/entrar/">Área do participante</a>
+      <a href="/case-unimed/">Case Unimed</a>
+      <a href="/case-aroeira/">Case Aroeira</a>
+      <a href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">LinkedIn Fred Parreira</a>
+      <a href="mailto:fred@fredparreira.me">fred@fredparreira.me</a>
+    </div>
+  </div>
+  <div class="ccs-f-legal">
+    <span>Copiloto crIAtivo · Uma trilha de Fred Parreira · Uberlândia, MG · © 2026</span>
+    <a href="https://fredparreira.me/privacidade/">Política de privacidade</a>
+  </div>
+  <div class="ccs-f-mark" aria-hidden="true"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="" width="2776" height="606" loading="lazy"></div>
+  <p class="ccs-f-dbl">Created By DBL Labs</p>
+</footer>
+<!--/ccs:footer-->
+
+<script src="/assets/cc/site.js" defer></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* abertura da foto do topo (assinatura): pronta no primeiro quadro */
+  var sh=document.querySelector('.shutter');
+  if(sh)requestAnimationFrame(function(){requestAnimationFrame(function(){sh.classList.add('is-in');});});
+
+  /* entradas por seção: uma vez, nunca deixam conteúdo escondido */
+  var rv=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function show(el){el.classList.add('is-in');}
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(show);}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px',threshold:.08});
+    rv.forEach(function(el){io.observe(el);});
+    window.addEventListener('load',function(){setTimeout(function(){rv.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)show(el);});},2500);});
+  }
+
+  /* monte a sua trilha: a mensagem do WhatsApp leva as etapas escolhidas */
+  var BASE='Olá, Fred! Vi o case da Trilha de IA da Unimed e quero conversar sobre levar o Copiloto CrIAtivo para a minha cooperativa.';
+  var picks=[].slice.call(document.querySelectorAll('.pick')),cta=document.getElementById('pick-cta'),out=document.getElementById('escolha');
+  function upd(){
+    var sel=picks.filter(function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.dataset.item;});
+    var msg=BASE;
+    if(sel.length){
+      var list=sel.length>1?sel.slice(0,-1).join(', ')+' e '+sel[sel.length-1]:sel[0];
+      msg+=' Quero começar por: '+list+'.';
+      out.innerHTML='Sua trilha: <b></b>.';out.querySelector('b').textContent=list;
+      cta.textContent=sel.length===1?'Conversar sobre essa etapa':'Conversar sobre essas etapas';
+    }else{out.textContent='Nenhuma etapa escolhida ainda. Sem escolha, a conversa começa pela trilha inteira.';cta.textContent='Conversar sobre a trilha';}
+    cta.href='https://wa.me/5534991775536?text='+encodeURIComponent(msg);
+  }
+  picks.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd();});});
+
+  /* vídeos: carregam perto da tela, tocam só quando visíveis */
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  vids.forEach(function(v){v.muted=true;});
+  function play(v){if(reduce||!v.src)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function load(v){if(v.dataset.src&&!v.src){v.src=v.dataset.src;v.preload='auto';}}
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){load(v);play(v);});return;}
+  var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);near.unobserve(e.target);}});},{rootMargin:'600px 0px'});
+  var seen=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.src)play(v);else v.addEventListener('loadeddata',function(){play(v);},{once:true});}else v.pause();});},{threshold:.15});
+  vids.forEach(function(v){near.observe(v);seen.observe(v);});
+})();
+
+/* carrossel de depoimentos do LinkedIn */
+(function(){var g=document.getElementById("li-grid");if(!g)return;var p=document.querySelector(".li-prev"),n=document.querySelector(".li-next");
+function step(){var c=g.children[0],c2=g.children[1];return c2?c2.offsetLeft-c.offsetLeft:g.clientWidth}
+function upd(){p.disabled=g.scrollLeft<4;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
+var alvo=null,t;function go(d){var st=step(),max=g.scrollWidth-g.clientWidth,base=alvo!==null?alvo:g.scrollLeft;alvo=Math.max(0,Math.min(max,Math.round(base/st+d)*st));g.scrollTo({left:alvo});clearTimeout(t);t=setTimeout(function(){alvo=null},700)}p.addEventListener("click",function(){go(-1)});n.addEventListener("click",function(){go(1)});
+g.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "peca": "palavra-cinetica",
+  "nome": "Palavra-chave cinética",
+  "secao": "1.3",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 84,
+  "duracao_s": 2.8,
+  "quadro_png": 66,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "palavras": [
+      "Problema.",
+      "Protótipo.",
+      "Teste.",
+      "Resultado."
+    ],
+    "passo": 18
+  },
+  "faixas": [
+    {
+      "elemento": "kw0",
+      "propriedade": "o",
+      "quadro_entrada": 4,
+      "duracao_quadros": 1,
+      "quadro_saida": 5,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "kw0",
+      "propriedade": "x",
+      "quadro_entrada": 4,
+      "duracao_quadros": 4,
+      "quadro_saida": 8,
+      "easing": "passos",
+      "de": -8,
+      "para": 0,
+      "nota": "carimbo: assenta 4 px em passos"
+    },
+    {
+      "elemento": "kw0",
+      "propriedade": "y",
+      "quadro_entrada": 4,
+      "duracao_quadros": 4,
+      "quadro_saida": 8,
+      "easing": "passos",
+      "de": -8,
+      "para": 0
+    },
+    {
+      "elemento": "kw0",
+      "propriedade": "o",
+      "quadro_entrada": 22,
+      "duracao_quadros": 1,
+      "quadro_saida": 23,
+      "easing": "corte",
+      "de": 1,
+      "para": 0,
+      "nota": "uma palavra a cada 0,6 s"
+    },
+    {
+      "elemento": "kw1",
+      "propriedade": "o",
+      "quadro_entrada": 22,
+      "duracao_quadros": 1,
+      "quadro_saida": 23,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "kw1",
+      "propriedade": "y",
+      "quadro_entrada": 22,
+      "duracao_quadros": 6,
+      "quadro_saida": 28,
+      "easing": "saida",
+      "de": 24,
+      "para": 0,
+      "nota": "adaptado: a marca não deixa texto entrar letra por letra; sobe 24 px"
+    },
+    {
+      "elemento": "kw1",
+      "propriedade": "o",
+      "quadro_entrada": 40,
+      "duracao_quadros": 1,
+      "quadro_saida": 41,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "kw2",
+      "propriedade": "o",
+      "quadro_entrada": 40,
+      "duracao_quadros": 1,
+      "quadro_saida": 41,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "sel2",
+      "propriedade": "o",
+      "quadro_entrada": 40,
+      "duracao_quadros": 1,
+      "quadro_saida": 41,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "caixa de seleção de editor"
+    },
+    {
+      "elemento": "sel2",
+      "propriedade": "s",
+      "quadro_entrada": 40,
+      "duracao_quadros": 4,
+      "quadro_saida": 44,
+      "easing": "saida",
+      "de": 1.08,
+      "para": 1
+    },
+    {
+      "elemento": "sel2",
+      "propriedade": "o",
+      "quadro_entrada": 58,
+      "duracao_quadros": 1,
+      "quadro_saida": 59,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "kw2",
+      "propriedade": "o",
+      "quadro_entrada": 58,
+      "duracao_quadros": 1,
+      "quadro_saida": 59,
+      "easing": "corte",
+      "de": 1,
+      "para": 0
+    },
+    {
+      "elemento": "kw3",
+      "propriedade": "o",
+      "quadro_entrada": 58,
+      "duracao_quadros": 1,
+      "quadro_saida": 59,
+      "easing": "corte",
+      "de": 0,
+      "para": 1
+    },
+    {
+      "elemento": "kw3",
+      "propriedade": "x",
+      "quadro_entrada": 58,
+      "duracao_quadros": 4,
+      "quadro_saida": 62,
+      "easing": "saida",
+      "de": -220,
+      "para": 0,
+      "nota": "adaptado: deslocamento lateral seco, sem desfoque"
+    }
+  ]
+}

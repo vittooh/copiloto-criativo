@@ -1,0 +1,161 @@
+{
+  "peca": "legenda",
+  "nome": "Legenda corrida",
+  "secao": "1.1",
+  "marca": "copiloto crIAtivo",
+  "fps": 30,
+  "quadros": 96,
+  "duracao_s": 3.2,
+  "quadro_png": 38,
+  "easing": {
+    "saida": "cubic-bezier(.22,1,.36,1)",
+    "entrada": "cubic-bezier(.4,0,1,1)",
+    "cubica": "cubic-bezier(.33,1,.68,1)",
+    "passos": "steps(2, end)",
+    "corte": "steps(1, start)",
+    "linear": "linear"
+  },
+  "variaveis": {
+    "blocos": [
+      "Comece pelo",
+      "*problema*,",
+      "não pela",
+      "ferramenta."
+    ],
+    "intervalo": 22
+  },
+  "faixas": [
+    {
+      "elemento": "bloco0",
+      "propriedade": "o",
+      "quadro_entrada": 4,
+      "duracao_quadros": 1,
+      "quadro_saida": 5,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "entra 60 ms antes da fala"
+    },
+    {
+      "elemento": "bloco0",
+      "propriedade": "s",
+      "quadro_entrada": 4,
+      "duracao_quadros": 3,
+      "quadro_saida": 7,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1,
+      "nota": "pop 92 → 100 % em 80 ms"
+    },
+    {
+      "elemento": "bloco0",
+      "propriedade": "o",
+      "quadro_entrada": 26,
+      "duracao_quadros": 1,
+      "quadro_saida": 27,
+      "easing": "corte",
+      "de": 1,
+      "para": 0,
+      "nota": "sai quando o próximo entra"
+    },
+    {
+      "elemento": "bloco1",
+      "propriedade": "o",
+      "quadro_entrada": 26,
+      "duracao_quadros": 1,
+      "quadro_saida": 27,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "entra 60 ms antes da fala"
+    },
+    {
+      "elemento": "bloco1",
+      "propriedade": "s",
+      "quadro_entrada": 26,
+      "duracao_quadros": 3,
+      "quadro_saida": 29,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1,
+      "nota": "pop 92 → 100 % em 80 ms"
+    },
+    {
+      "elemento": "bloco1",
+      "propriedade": "o",
+      "quadro_entrada": 48,
+      "duracao_quadros": 1,
+      "quadro_saida": 49,
+      "easing": "corte",
+      "de": 1,
+      "para": 0,
+      "nota": "sai quando o próximo entra"
+    },
+    {
+      "elemento": "hl1-box",
+      "propriedade": "clip",
+      "quadro_entrada": 28,
+      "duracao_quadros": 8,
+      "quadro_saida": 36,
+      "easing": "saida",
+      "de": 0,
+      "para": 1,
+      "nota": "marca-texto varre em 8 quadros"
+    },
+    {
+      "elemento": "bloco2",
+      "propriedade": "o",
+      "quadro_entrada": 48,
+      "duracao_quadros": 1,
+      "quadro_saida": 49,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "entra 60 ms antes da fala"
+    },
+    {
+      "elemento": "bloco2",
+      "propriedade": "s",
+      "quadro_entrada": 48,
+      "duracao_quadros": 3,
+      "quadro_saida": 51,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1,
+      "nota": "pop 92 → 100 % em 80 ms"
+    },
+    {
+      "elemento": "bloco2",
+      "propriedade": "o",
+      "quadro_entrada": 70,
+      "duracao_quadros": 1,
+      "quadro_saida": 71,
+      "easing": "corte",
+      "de": 1,
+      "para": 0,
+      "nota": "sai quando o próximo entra"
+    },
+    {
+      "elemento": "bloco3",
+      "propriedade": "o",
+      "quadro_entrada": 70,
+      "duracao_quadros": 1,
+      "quadro_saida": 71,
+      "easing": "corte",
+      "de": 0,
+      "para": 1,
+      "nota": "entra 60 ms antes da fala"
+    },
+    {
+      "elemento": "bloco3",
+      "propriedade": "s",
+      "quadro_entrada": 70,
+      "duracao_quadros": 3,
+      "quadro_saida": 73,
+      "easing": "saida",
+      "de": 0.92,
+      "para": 1,
+      "nota": "pop 92 → 100 % em 80 ms"
+    }
+  ]
+}

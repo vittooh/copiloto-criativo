@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inscrição IA no CIDES</title>
+<meta name="description" content="Capacitação gratuita em Inteligência Artificial para gestores dos municípios do CIDES. 04/11/2026, na sede do CIDES, em Uberlândia.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/assets/cc/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* IA no CIDES: inscricao publica. Direcao da home (frase como layout, seed 1184814045), marca do DS:
+   preto primeiro, um lime (a acao), Exo 2 nos titulos e Inter no texto.
+   Cinco tamanhos: display (h1), titulo (h2), frase (fatos, bios, nomes), texto 17-18, pequeno 14. */
+:root{
+  --bg:var(--cc-color-surface-0);--bg1:var(--cc-color-surface-1);--bg2:var(--cc-color-surface-2);--line:var(--cc-color-surface-border);
+  --ink:var(--cc-color-text-1);--ink2:var(--cc-color-text-2);--ink3:var(--cc-color-text-3);
+  --lime:var(--cc-color-brand-lime);--err:var(--cc-color-feedback-error);--ok:var(--cc-color-feedback-success);
+  --disp:var(--cc-font-family-display);--text:var(--cc-font-family-body);
+  --m:clamp(16px,2.2vw,32px);--gap:24px;
+  --s-display:clamp(64px,10.4vw,156px);--s-title:clamp(30px,4.4vw,64px);--s-phrase:clamp(22px,2.2vw,32px);--s-body:18px;--s-small:15px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.55 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,dl,dd,figure,blockquote{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:max(var(--m),env(safe-area-inset-left,0px))}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+section{position:relative}
+.sec{padding-block:clamp(96px,11vw,176px) 0}
+.title{font:900 var(--s-title)/1 var(--disp);letter-spacing:-.03em;text-wrap:balance}
+.phrase{font:400 var(--s-phrase)/1.25 var(--text);letter-spacing:-.01em}
+.small{font-size:var(--s-small);line-height:1.5;color:var(--ink2)}
+
+/* ---------- botao (DS: canto 8px, stamp so na CTA) ---------- */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:var(--cc-radius-button);background:var(--lime);color:#000;text-decoration:none;font:900 18px/1 var(--disp);letter-spacing:0;cursor:pointer;box-shadow:var(--cc-shadow-stamp);transition:transform .15s var(--ease),box-shadow .15s var(--ease)} /* taste-skill-ignore: stamp da CTA, exigida pelo DS */
+.cta:hover:not([disabled]),.cta:focus-visible{transform:translate(-2px,-2px);box-shadow:var(--cc-shadow-stamp-hover)} /* taste-skill-ignore: stamp do DS */
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cta:active:not([disabled]){transform:none;box-shadow:0 0 0 #000} /* taste-skill-ignore: stamp do DS */
+.cta[disabled]{background:var(--bg2);color:var(--cc-color-text-disabled);box-shadow:none;cursor:not-allowed} /* taste-skill-ignore */
+.cta .arw{transition:transform .15s var(--ease)}
+.cta:hover .arw{transform:translateX(4px)}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font:700 18px/1.2 var(--disp);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-underline-offset .15s}
+.link:hover{text-underline-offset:9px}
+
+/* ---------- 1. hero: a frase com a sala dentro ---------- */
+.hero{padding-block:clamp(40px,6vw,88px) clamp(48px,6vw,96px)}
+.hero h1{font:900 var(--s-display)/.92 var(--disp);letter-spacing:-.045em;margin:0}
+.hero .l1{display:flex;align-items:baseline;gap:.18em}
+.hero .l2{display:block;white-space:nowrap}
+.strip{flex:1 1 auto;align-self:center;height:.74em;min-width:2em;max-width:9em;margin:.04em 0 0;border-radius:14px;overflow:clip;background:#2a2a2a;position:relative}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.hero-low{margin-top:clamp(32px,4vw,56px);align-items:end;row-gap:32px}
+.lead{grid-column:1 / 9;font:400 var(--s-phrase)/1.3 var(--text);letter-spacing:-.01em;max-width:44ch}
+.hero-act{grid-column:10 / 13;justify-self:end}
+.facts{margin-top:clamp(40px,5vw,72px)}
+.facts-dl{display:contents}
+.facts>div{display:flex;flex-direction:column;gap:6px}
+.facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.facts dd{font:700 var(--s-phrase)/1.15 var(--disp);letter-spacing:-.015em}
+.facts dd small{display:block;margin-top:8px;font:400 18px/1.4 var(--disp);letter-spacing:0;color:var(--ink2)}
+.f-date{grid-column:1 / 4}.f-time{grid-column:4 / 7}.f-place{grid-column:7 / 11}
+.facts .cobrand{grid-column:11 / 13;justify-self:end;align-self:start}
+.cobrand{display:flex;align-items:center;gap:14px;font-size:var(--s-small);color:var(--ink2)}
+.cobrand span.plate{background:#fff;border-radius:6px;padding:8px 12px;display:inline-flex}
+.cobrand img{width:104px;height:auto}
+.hero figcaption{font-size:var(--s-small);color:var(--ink2);margin-top:14px}
+
+/* ---------- 2. inscricao ---------- */
+.ins{align-items:start}
+.ins-say{grid-column:1 / 6;display:flex;flex-direction:column;gap:28px}
+.ins-photo{margin:16px 0 0;aspect-ratio:4 / 5;overflow:clip;background:#1a1a1a;width:82%}
+.ins-photo img{width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.ins-photo figcaption,.cap{font-size:var(--s-small);color:var(--ink2);margin-top:12px}
+.ins-say .title{max-width:9.5em}
+.ins-say ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ins-say li{font:700 var(--s-phrase)/1.3 var(--disp);letter-spacing:-.01em}
+.ins-say .small a{color:var(--ink)}
+.ins-box{grid-column:7 / 13;background:var(--bg1);border-radius:var(--cc-radius-card);padding:clamp(24px,3vw,44px)}
+.form{display:flex;flex-direction:column;gap:26px}
+#fields{display:flex;flex-direction:column;gap:26px}
+.field{display:flex;flex-direction:column;gap:10px;min-width:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.field label,.field legend{font:700 18px/1.35 var(--disp);padding:0;color:var(--ink)}
+.field legend{margin-bottom:10px}
+.req{color:var(--ink2);font-weight:400}
+.hint{font-size:var(--s-small);line-height:1.45;color:var(--ink2)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:52px;background:var(--bg2);border:2px solid transparent;border-radius:var(--cc-radius-button);padding:12px 14px;font-size:18px;color:var(--ink);transition:border-color .15s}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 16px) 50%;background-size:14px 9px;background-repeat:no-repeat;padding-right:44px}
+textarea{min-height:120px;resize:vertical}
+::placeholder{color:#8f8f8f;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--err)}
+.err{display:none;font-size:var(--s-small);line-height:1.4;color:var(--err)}
+.err::before{content:"Atenção: ";font-weight:700}
+.field.bad .err{display:block}
+.opts{display:flex;flex-direction:column;gap:8px}
+.field.bad .opts .opt{outline:2px solid var(--err);outline-offset:-2px}
+.opt{display:flex;align-items:center;gap:14px;min-height:52px;background:var(--bg2);border-radius:var(--cc-radius-button);padding:12px 14px;cursor:pointer;font-size:18px;line-height:1.35;transition:background .15s}
+.opt:hover{background:#242424}
+.opt input{accent-color:var(--lime);width:20px;height:20px;margin:0;flex:none}
+.opt:has(input:checked){outline:2px solid var(--ink);outline-offset:-2px;background:#242424}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.opt input:focus-visible{outline:none}
+.opts+input[type=text]{margin-top:8px}
+.notice{font-size:var(--s-small);line-height:1.45;padding:12px 14px;border-radius:var(--cc-radius-button);background:#16232a;color:var(--ink)}
+.notice::before{content:"Lista de espera. ";font-weight:700}
+.consent{display:flex;gap:14px;align-items:flex-start;font-size:var(--s-small);line-height:1.5;color:var(--ink);cursor:pointer}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--lime)}
+#lgpd-err{margin-top:-14px}
+.form-alert{background:var(--cc-color-feedback-error-tint);color:var(--ink);border-radius:var(--cc-radius-button);padding:14px 16px;font-size:18px;line-height:1.45;border-left:4px solid var(--err)}
+.form .cta{width:100%;margin-top:4px}
+.done{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--cc-radius-badge);font:700 15px/1.2 var(--disp)}
+.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.badge--ok{background:var(--cc-color-feedback-success-tint);color:var(--ok)}
+.badge--wait{background:#0d1d22;color:var(--cc-color-feedback-machine)}
+.badge--off{background:var(--bg2);color:var(--ink2)}
+#done-title{font:900 var(--s-phrase)/1.1 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+#done-text{font-size:18px;color:var(--ink)}
+.ghost{min-height:44px;border:0;background:none;padding:8px 0;color:var(--ink);font:700 18px/1 var(--disp);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
+
+/* ---------- 3. municipios: nomes numa frase (a coisa viva) ---------- */
+.names{font:500 var(--s-phrase)/1.3 var(--disp);letter-spacing:-.015em}
+.names .open{display:inline;font:inherit;font-weight:900;color:var(--ink)}
+.cids{display:inline;list-style:none;margin:0;padding:0}
+.cids li{display:inline}
+.names .cid{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:var(--ink3);cursor:pointer;text-align:left;text-decoration:none;transition:color .4s}
+.names .cid.lit,.names .cid:hover,.names .cid:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+.names .cid[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:.16em}
+.names .cid small{font:400 max(14px,.5em)/1 var(--disp);letter-spacing:0;color:var(--ink2);margin-left:.3em;vertical-align:.25em}
+.names-note{margin-top:28px;max-width:62ch;font-size:18px;color:var(--ink2)}
+
+/* ---------- 4. conteudo: linhas em escada ---------- */
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:52px}
+.steps li{display:flex;flex-direction:column;gap:12px}
+.steps li:nth-child(1){grid-column:1 / 13}.steps li:nth-child(2){grid-column:3 / 13}.steps li:nth-child(3){grid-column:5 / 13}.steps li:nth-child(4){grid-column:7 / 13}
+.steps h3{font:900 var(--s-title)/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.steps p{font-size:18px;line-height:1.5;color:var(--ink2);max-width:36ch}
+
+/* ---------- 5. instrutores: retrato como capitular ---------- */
+.bios{margin-top:64px;row-gap:72px}
+@media (max-width:900px){.bios{row-gap:20px}.bio{margin-bottom:40px}}
+.bio-facts{grid-column:1 / 3;display:flex;flex-direction:column;gap:6px;font-size:var(--s-small);color:var(--ink2);padding-top:6px}
+.bio-facts a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.bio{grid-column:3 / 13;font:400 var(--s-phrase)/1.3 var(--text);letter-spacing:-.01em;color:var(--ink2);max-width:46em}
+.bio img{float:left;width:3.9em;height:3.9em;object-fit:cover;margin:.2em .6em .1em 0}
+.bio strong{color:var(--ink);font-weight:700}
+.bio::after{content:"";display:block;clear:both}
+.duo{grid-column:3 / 13;font-size:18px;color:var(--ink)}
+
+/* ---------- 6. case: frase e tabela a direita ---------- */
+.case h2{max-width:14em}
+.case h2 .ind{padding-left:3vw}
+.case-body{margin-top:72px;align-items:end;row-gap:48px}
+.case-media{grid-column:1 / 6;aspect-ratio:4 / 5;overflow:clip;border-radius:0;background:#1a1a1a;margin:0}
+.case-media video,.case-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.case-side{grid-column:7 / 13;display:flex;flex-direction:column;gap:40px}
+.rows{display:flex;flex-direction:column;gap:22px}
+.rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.rows dt{font-size:18px;color:var(--ink2);max-width:22ch}
+.rows dd{font:900 var(--s-title)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quote{font:400 var(--s-phrase)/1.3 var(--text);letter-spacing:-.01em}
+.quote cite{display:block;margin-top:12px;font:400 var(--s-small)/1.4 var(--text);font-style:normal;color:var(--ink2)}
+.case-cap{grid-column:1 / 6;font-size:var(--s-small);color:var(--ink2);margin-top:-32px}
+
+/* ---------- 7. fecho invertido ---------- */
+.close{margin-top:clamp(120px,13vw,200px);background:#fff;color:#000;min-height:88svh;display:flex}
+.close .wrap{width:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(64px,8vw,120px) 48px;gap:64px}
+.close h2{font:900 clamp(56px,9.6vw,148px)/.9 var(--disp);letter-spacing:-.045em;max-width:9em}
+.close-low{align-items:end;row-gap:28px}
+.close-low p{grid-column:1 / 7;font-size:18px;line-height:1.45;max-width:40ch}
+.close-low .cta{grid-column:9 / 13;justify-self:end}
+.close .cta:focus-visible{outline-color:#000}
+.close-cides{grid-column:1 / 13;font-size:var(--s-small);color:#333;margin-top:8px}
+.close-cides a{color:#000}
+
+/* ---------- barra do celular ---------- */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0} /* taste-skill-ignore: campo-isca escondido, nao e um fio */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg1);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:center;transition:transform .2s var(--ease)}
+.mbar span{font-size:var(--s-small);line-height:1.3;color:var(--ink);flex:1;min-width:0}
+.mbar .cta{min-height:48px;padding:0 18px;font-size:16px;box-shadow:none} /* taste-skill-ignore */
+.mbar.off{transform:translateY(110%)}
+@media (min-width:960px){.mbar{display:none}}
+
+/* ---------- movimento ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .strip{clip-path:inset(0 100% 0 0);animation:shut 950ms var(--ease) 120ms forwards}
+  .js .strip img{transform:scale(1.12);animation:settle 1100ms var(--ease) 80ms forwards}
+  .js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+  .js [data-rv].in{opacity:1;transform:none}
+  .case-media video{transition:transform 1.2s var(--ease)}
+  .case-media:hover video{transform:scale(1.03)}
+}
+@keyframes shut{to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{to{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ---------- tablet e celular ---------- */
+@media (max-width:1100px){
+  .ins-say{grid-column:1 / 13;position:static}
+  .ins-box{grid-column:1 / 13;margin-top:40px}
+  .ins-say .title{max-width:none}
+  .ins-photo{display:none}
+}
+@media (max-width:900px){
+  .lead{grid-column:1 / 13}
+  .hero-act{grid-column:1 / 13;justify-self:start;align-items:flex-start}
+  .f-date{grid-column:1 / 7}.f-time{grid-column:7 / 13}.f-place{grid-column:1 / 13}
+  .facts .cobrand{grid-column:1 / 13;justify-self:start}
+  .facts{row-gap:28px}
+  .steps li:nth-child(n){grid-column:1 / 13}
+  .steps li:nth-child(2){padding-left:6vw}.steps li:nth-child(3){padding-left:12vw}.steps li:nth-child(4){padding-left:18vw}
+  .steps h3{white-space:normal;font-size:6.4vw}
+  .bio-facts{grid-column:1 / 13;flex-direction:row;flex-wrap:wrap;gap:4px 20px;padding:0}
+  .bio{grid-column:1 / 13}
+  .duo{grid-column:1 / 13}
+  .case-media{grid-column:1 / 13;width:78%;justify-self:end}
+  .case-cap{grid-column:1 / 13;margin-top:-36px;text-align:right}
+  .case-side{grid-column:1 / 13}
+  .close-low p,.close-low .cta,.close-cides{grid-column:1 / 13}
+  .close-low .cta{justify-self:stretch}
+}
+@media (max-width:640px){
+  :root{--gap:16px}
+  .hero .l1{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero h1{font-size:19vw}
+  .hero .l2{font-size:.6em;white-space:normal}
+  .strip{order:2;width:100%;max-width:none;height:auto;aspect-ratio:2 / 1;margin:6px 0 2px;align-self:stretch}
+  .hero h1 .w1{order:1}
+  .facts dd{font-size:22px}
+  .steps h3{font-size:8.4vw}
+  .case h2 .ind{padding-left:0}
+  .bio{font-size:22px;line-height:1.3}
+  .bio img{width:5.2em;height:5.2em}
+  .rows dd{font-size:36px}
+  .close{min-height:80svh}
+  .close h2{font-size:10.4vw}
+  footer.ccs-footer{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+
+<!--ccs:header-->
+<header class="ccs-header">
+  <div class="ccs-bar">
+    <a class="ccs-logo" href="/" aria-label="Copiloto crIAtivo, início"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="137" height="30" alt="Copiloto crIAtivo"></a>
+    <button class="ccs-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="ccs-nav"><svg class="ccs-burger-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+    <nav class="ccs-nav" id="ccs-nav" aria-label="Principal">
+      <a class="ccs-link" href="/#trilha">A trilha</a>
+      <a class="ccs-link" href="/#produtos">Produtos</a>
+      <a class="ccs-link" href="/case-unimed/">Case Unimed</a>
+      <a class="ccs-link" href="/#quem">Quem somos</a>
+      <a class="ccs-link" href="/entrar/">Entrar</a>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536">Fale com a gente</a>
+    </nav>
+  </div>
+</header>
+<!--/ccs:header-->
+
+<main id="public">
+
+  <!-- 1. A frase, com a sala dentro -->
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="wrap">
+      <h1 id="t-hero">
+        <span class="l1"><span class="w1">IA na</span><figure class="strip" aria-hidden="true"><img src="assets/medicos-fred-1200.webp" srcset="assets/medicos-fred-600.webp 600w, assets/medicos-fred-1200.webp 610w" sizes="(max-width:640px) 100vw, 60vw" width="610" height="381" alt="" fetchpriority="high"></figure></span>
+        <span class="l2">gestão pública</span>
+      </h1>
+      <div class="grid hero-low">
+        <p class="lead">Capacitação gratuita para gestores dos municípios do CIDES: do zero à primeira aplicação da IA no dia a dia, com segurança.</p>
+        <div class="hero-act">
+          <a class="cta" href="#inscricao">Fazer inscrição <span class="arw" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <div class="grid facts"><dl class="facts-dl" aria-label="Dados do treinamento">
+        <div class="f-date"><dt>Data</dt><dd id="ev-date">04/11/2026<small id="ev-dow">quarta-feira</small></dd></div>
+        <div class="f-time"><dt>Horário</dt><dd id="ev-time">13h30 às 17h30<small>4 horas</small></dd></div>
+        <div class="f-place"><dt>Local</dt><dd id="ev-place">Sede do CIDES · Uberlândia<small>Av. Cesário Alvim, 4610, Custódio Pereira</small></dd></div></dl>
+        <p class="cobrand">Em parceria com <span class="plate"><img src="assets/cides.png" width="700" height="290" alt="CIDES, Consórcio Público Intermunicipal de Desenvolvimento Sustentável do Triângulo Mineiro e Alto Paranaíba"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Inscricao -->
+  <section class="sec" id="inscricao" aria-labelledby="t-form">
+    <div class="wrap grid ins">
+      <div class="ins-say">
+        <h2 class="title" id="t-form" data-rv>Garanta a vaga do seu município</h2>
+        <ul data-rv style="--i:1">
+          <li>Gratuito</li><li>Presencial</li><li>Sem pré-requisito</li><li>Vagas limitadas por município</li>
+        </ul>
+        <p class="small" data-rv style="--i:2">A confirmação é enviada por WhatsApp e e-mail. Dúvidas sobre a inscrição: <a href="tel:+553432549617">(34) 3254-9617</a> · <a href="mailto:cides@cides.com.br">cides@cides.com.br</a> · <a href="https://cides.com.br/" target="_blank" rel="noopener">cides.com.br</a></p>
+        <figure class="ins-photo" data-rv style="--i:3"><img src="assets/hands-on-1200.webp" srcset="assets/hands-on-600.webp 600w, assets/hands-on-1200.webp 924w" sizes="(max-width:1100px) 80vw, 34vw" width="924" height="2000" alt="Participantes em volta de uma mesa, com canvas preenchidos, no Hands On da trilha de IA" loading="lazy"><figcaption>Hands On da trilha de IA na Unimed Uberlândia, 2026.</figcaption></figure>
+      </div>
+      <div class="ins-box" data-rv style="--i:1">
+        <form class="form" id="form" novalidate>
+          <div id="closed" class="form-alert" hidden>As inscrições estão encerradas.</div>
+          <div id="fields"></div>
+          <input type="text" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <label class="consent" for="lgpd"><input type="checkbox" id="lgpd"><span>Autorizo o uso dos meus dados pelo Copiloto CrIAtivo e pelo CIDES exclusivamente para a organização deste treinamento.</span></label>
+          <p class="err" id="lgpd-err">É necessário autorizar o uso dos dados para concluir a inscrição.</p>
+          <div id="form-alert" class="form-alert" role="alert" hidden></div>
+          <button class="cta" id="submit" type="submit">Confirmar inscrição</button>
+        </form>
+        <div class="done" id="done" hidden>
+          <span class="badge" id="done-badge"></span>
+          <h3 id="done-title"></h3>
+          <p id="done-text"></p>
+          <button class="ghost" id="again" type="button">Nova inscrição</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Os municipios, numa frase (toque para escolher) -->
+  <section class="sec" id="municipios" aria-labelledby="t-cid">
+    <div class="wrap">
+      <div class="names" data-rv><h2 class="open" id="t-cid">Vagas para os municípios do CIDES:</h2> <ul class="cids" id="cid-list"><li>Araporã, </li><li>Cachoeira Dourada, </li><li>Campina Verde, </li><li>Canápolis, </li><li>Capinópolis, </li><li>Cascalho Rico, </li><li>Centralina, </li><li>Douradoquara, </li><li>Estrela do Sul, </li><li>Fronteira, </li><li>Frutal, </li><li>Gurinhatã, </li><li>Indianópolis, </li><li>Ipiaçu, </li><li>Ituiutaba, </li><li>Limeira do Oeste, </li><li>Monte Alegre de Minas, </li><li>Prata, </li><li>Romaria, </li><li>Santa Vitória e </li><li>Tupaciguara.</li></ul></div>
+      <p class="names-note" data-rv style="--i:1">Toque no seu município para começar a inscrição por ele. Cada município tem vagas limitadas; quando elas acabam, a inscrição entra na lista de espera, por ordem de chegada.</p>
+    </div>
+  </section>
+
+  <!-- 4. Conteudo -->
+  <section class="sec" aria-labelledby="t-cont">
+    <div class="wrap">
+      <h2 class="title" id="t-cont" data-rv>Quatro horas, da teoria à prática</h2>
+      <ol class="steps">
+        <li data-rv><h3>Primeiro, o que é IA.</h3><p>O que ela faz bem e onde ela erra.</p></li>
+        <li data-rv style="--i:1"><h3>Depois, como pedir.</h3><p>Pedidos claros para ofícios, resumos e atendimento.</p></li>
+        <li data-rv style="--i:2"><h3>Com cuidado, o uso seguro.</h3><p>Cuidados com dados públicos e pessoais (LGPD).</p></li>
+        <li data-rv style="--i:3"><h3>No fim, a aplicação.</h3><p>Um problema real do seu município, resolvido na sala.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Instrutores -->
+  <section class="sec" aria-labelledby="t-pess">
+    <div class="wrap">
+      <h2 class="title" id="t-pess" data-rv>Quem conduz o treinamento</h2>
+      <div class="grid bios">
+        <div class="bio-facts" data-rv><span>Mentor de Produto e IA Aplicada</span><a href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">LinkedIn de Fred Parreira</a></div>
+        <p class="bio" data-rv style="--i:1"><img src="assets/fred.jpg" width="240" height="240" alt="Foto de Fred Parreira" loading="lazy"><strong>Fred Parreira</strong> é M.Sc. pela UFTM e mentor de Produto e IA Aplicada, com mais de 12 anos em produto e inovação. Leva a metodologia de Design Thinking para o uso da IA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Experiencia recente -->
+  <section class="sec case" aria-labelledby="t-case">
+    <div class="wrap">
+      <h2 class="title" id="t-case" data-rv><span class="ind">Trilha de IA da</span> Unimed Uberlândia, 2026</h2>
+      <div class="grid case-body">
+        <figure class="case-media" data-rv>
+          <video data-src="assets/grupos.mp4" poster="assets/grupos.webp" muted loop playsinline preload="none" width="540" height="960" aria-label="Participantes trabalhando em grupo na imersão da trilha de IA da Unimed Uberlândia"></video>
+        </figure>
+        <div class="case-side">
+          <dl class="rows" data-rv style="--i:1">
+            <div><dt>colaboradores no workshop online</dt><dd>+400</dd></div>
+            <div><dt>de aprovação</dt><dd>97%</dd></div>
+            <div><dt>na imersão com 30 participantes</dt><dd>NPS 100</dd></div>
+          </dl>
+          <blockquote class="quote" data-rv style="--i:2">“Eu, que sou leiga no assunto, consegui aprender bastante.”<cite>Participante da trilha</cite></blockquote>
+          <a class="link" href="/case-unimed/" data-rv style="--i:3">Conhecer o case completo <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="case-cap">Imersão da trilha de IA na Unimed Uberlândia, 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Fecho -->
+  <section class="close" aria-labelledby="t-close">
+    <div class="wrap">
+      <h2 id="t-close" data-rv>Do zero à primeira aplicação.</h2>
+      <div class="grid close-low">
+        <p data-rv style="--i:1">Inscrição gratuita para gestores dos municípios do CIDES, com vagas limitadas por município.</p>
+        <a class="cta" href="#inscricao" data-rv style="--i:2">Fazer inscrição <span class="arw" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--ccs:footer-->
+<footer class="ccs-footer">
+  <div class="ccs-f-top">
+    <div class="ccs-f-main">
+      <p class="ccs-f-invite">Quer levar a IA para a prefeitura inteira?</p>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536" data-wa="Oi, Fred! Vi a página do treinamento IA no CIDES e quero conversar sobre uma trilha de IA para a minha prefeitura.">Fale com a gente</a>
+    </div>
+    <div class="ccs-f-links">
+      <a href="/entrar/">Área do participante</a>
+      <a href="/case-unimed/">Case Unimed</a>
+      <a href="/case-aroeira/">Case Aroeira</a>
+      <a href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">LinkedIn Fred Parreira</a>
+      <a href="mailto:fred@fredparreira.me">fred@fredparreira.me</a>
+    </div>
+  </div>
+  <div class="ccs-f-legal">
+    <span>Copiloto crIAtivo, um produto de Fred Parreira · Uberlândia, MG · © 2026</span>
+    <a href="https://fredparreira.me/privacidade/">Política de privacidade</a>
+  </div>
+  <div class="ccs-f-mark" aria-hidden="true"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="" width="2776" height="606" loading="lazy"></div>
+  <p class="ccs-f-dbl">Created By DBL Labs</p>
+</footer>
+<!--/ccs:footer-->
+
+<div class="mbar" id="mbar"><span>04/11 · 13h30 · Sede do CIDES</span><a class="cta" href="#inscricao">Inscrever-se</a></div>
+<script src="/assets/cc/site.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

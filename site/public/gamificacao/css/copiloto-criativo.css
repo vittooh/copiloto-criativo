@@ -1,0 +1,1111 @@
+/* Copiloto crIAtivo Design System v1.2.0 (extraido do HTML oficial: tokens, tema, reset, tipografia, grid, assinatura e componentes). Nao editar: regras proprias da plataforma ficam em app.css. */
+/* >>> src/index.css */
+/* =====================================================================
+   Copiloto crIAtivo Design System
+   Entry point. Importa tokens + tema + base + layout + componentes.
+
+   <link rel="stylesheet" href="dist/copiloto-criativo.css">
+
+   As fontes (Exo 2 e Inter) NAO sao importadas aqui de proposito: carregue
+   voce mesmo, para controlar performance e privacidade. Referencia:
+   https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&family=Inter:wght@300;400;600&display=swap
+   ===================================================================== */
+
+
+/* >>> dist/tokens.css */
+/* Copiloto crIAtivo Design System - tokens.css
+   GERADO AUTOMATICAMENTE por scripts/build-tokens.mjs.
+   Nao edite este arquivo: edite tokens/tokens.json e rode "npm run build". */
+
+:root {
+  /* color */
+  --cc-color-brand-lime: #DCFF00; /* Eletric Lime. Acao, destaque, progresso. Unico destaque de marca. */
+  --cc-color-brand-lime-light: #E8FF4D; /* Hover de botao. */
+  --cc-color-brand-lime-dark: #B8D600; /* Pressed / bordas sobre lime. */
+  --cc-color-brand-black: #000000; /* Fundo-base do produto. */
+  --cc-color-brand-white: #FFFFFF; /* Texto sobre escuro e modo apostila. */
+  --cc-color-brand-warm: #E7DCC5; /* Off-white quente. E-book e impresso. */
+  --cc-color-surface-0: #000000; /* Pagina. */
+  --cc-color-surface-1: #0D0D0D; /* Card. */
+  --cc-color-surface-2: #1A1A1A; /* Campo, trilho. */
+  --cc-color-surface-border: #262626; /* Divisor. */
+  --cc-color-text-1: #FFFFFF; /* Texto principal no tema escuro. */
+  --cc-color-text-2: #B3B3B3; /* Texto de apoio. */
+  --cc-color-text-3: #8C8C8C; /* Metadado e legenda em fundo escuro. */
+  --cc-color-text-disabled: #595959; /* Desabilitado. */
+  --cc-color-text-on-lime: #000000; /* Texto sobre lime. Branco sobre lime e proibido. */
+  --cc-color-text-note: #E6E6E6; /* Texto dentro da nota do copiloto. */
+  --cc-color-feedback-success: #00FF84; /* Checkpoint correto, modulo concluido. */
+  --cc-color-feedback-error: #FF00E0; /* Resposta errada, campo invalido. */
+  --cc-color-feedback-machine: #11BBD4; /* Saida de IA, nota do copiloto. */
+  --cc-color-feedback-success-tint: #001A0D; /* Fundo de opcao correta. */
+  --cc-color-feedback-error-tint: #1A0016; /* Fundo de opcao errada. */
+
+  /* font */
+  --cc-font-family-display: 'Exo 2', system-ui, -apple-system, sans-serif;
+  --cc-font-family-body: Inter, system-ui, -apple-system, sans-serif;
+  --cc-font-family-mono: 'Courier New', 'Courier Prime', ui-monospace, monospace;
+  --cc-font-weight-black: 900;
+  --cc-font-weight-bold: 700;
+  --cc-font-weight-medium: 500;
+  --cc-font-weight-regular: 400;
+  --cc-font-weight-light: 300;
+
+  /* type */
+  --cc-type-display-size: 64px;
+  --cc-type-display-line: 64px;
+  --cc-type-display-weight: 900;
+  --cc-type-display-tracking: -0.01em;
+  --cc-type-h1-size: 44px;
+  --cc-type-h1-line: 48px;
+  --cc-type-h1-weight: 900;
+  --cc-type-h1-tracking: -0.01em;
+  --cc-type-h2-size: 32px;
+  --cc-type-h2-line: 38px;
+  --cc-type-h2-weight: 700;
+  --cc-type-h2-tracking: -0.005em;
+  --cc-type-h3-size: 22px;
+  --cc-type-h3-line: 29px;
+  --cc-type-h3-weight: 700;
+  --cc-type-h3-tracking: 0;
+  --cc-type-body-lg-size: 18px;
+  --cc-type-body-lg-line: 29px;
+  --cc-type-body-lg-weight: 400;
+  --cc-type-body-lg-tracking: 0;
+  --cc-type-body-size: 16px;
+  --cc-type-body-line: 26px;
+  --cc-type-body-weight: 400;
+  --cc-type-body-tracking: 0;
+  --cc-type-label-size: 15px;
+  --cc-type-label-line: 18px;
+  --cc-type-label-weight: 700;
+  --cc-type-label-tracking: 1.5px;
+  --cc-type-mono-size: 13px;
+  --cc-type-mono-line: 18px;
+  --cc-type-mono-weight: 400;
+  --cc-type-mono-tracking: 2px;
+  --cc-type-number-size: 76px;
+  --cc-type-number-line: 0.85;
+  --cc-type-number-weight: 900;
+  --cc-type-number-tracking: -0.03em;
+
+  /* space */
+  --cc-space-1: 8px; /* Dentro do componente. */
+  --cc-space-2: 16px; /* Entre elementos irmaos. */
+  --cc-space-3: 24px; /* Entre cards. */
+  --cc-space-4: 40px; /* Entre blocos. */
+  --cc-space-5: 64px; /* Entre secoes. */
+
+  /* radius */
+  --cc-radius-badge: 4px;
+  --cc-radius-button: 8px;
+  --cc-radius-card: 16px;
+  --cc-radius-pill: 999px;
+
+  /* grid */
+  --cc-grid-desktop-min: 1200px;
+  --cc-grid-tablet-min: 768px;
+  --cc-grid-gap-desktop: 24px;
+  --cc-grid-gap-compact: 16px;
+  --cc-grid-margin-desktop: 64px;
+  --cc-grid-margin-tablet: 40px;
+  --cc-grid-margin-mobile: 24px;
+  --cc-grid-reading-max: 720px; /* Largura maxima de leitura de aula. */
+
+  /* shadow */
+  --cc-shadow-stamp: 4px 4px 0 #000000; /* Unica sombra do sistema. So na CTA. */
+  --cc-shadow-stamp-hover: 6px 6px 0 #000000;
+
+  /* motion */
+  --cc-motion-duration-fast: 150ms;
+  --cc-motion-duration-base: 180ms; /* Transicao padrao. */
+  --cc-motion-duration-slow: 220ms;
+  --cc-motion-easing-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* a11y */
+  --cc-a11y-target-min: 44px; /* Alvo minimo de toque em qualquer controle. */
+  --cc-a11y-body-min: 16px; /* Corpo minimo em tela. */
+  --cc-a11y-focus-width: 3px;
+  --cc-a11y-focus-offset: 3px;
+
+  /* brand */
+  --cc-brand-lockup-min-stack: 240px; /* Largura minima da assinatura empilhada. Abaixo disso, use a reduzida ou o simbolo. */
+  --cc-brand-lockup-min-inline: 200px; /* Largura minima da assinatura horizontal. Abaixo disso, use a reduzida ou o simbolo. */
+  --cc-brand-lockup-clear-space: 0.35em; /* Area livre ao redor da assinatura = altura do balao. */
+}
+
+
+
+/* >>> src/base/theme.css */
+/* =====================================================================
+   Copiloto crIAtivo · theme.css
+   Camada semantica. Os 4 fundos oficiais viram temas trocaveis.
+
+     .cc-theme-dark   fundo preto   · versao-mae (padrao)
+     .cc-theme-light  fundo branco  · didatico
+     .cc-theme-lime   fundo lime    · pulso, uso pontual
+     .cc-theme-warm   fundo off-white · humanizado, sem lime
+
+   Regra de contraste: branco sobre lime JAMAIS. Lime como texto sobre
+   branco JAMAIS (1.3:1) — no tema claro o lime so sobrevive dentro do
+   balao da marca, com "IA" preto em cima.
+   ===================================================================== */
+
+:root,
+.cc-theme-dark {
+  --cc-bg: var(--cc-color-surface-0);
+  --cc-bg-1: var(--cc-color-surface-1);
+  --cc-bg-2: var(--cc-color-surface-2);
+  --cc-border: var(--cc-color-surface-border);
+  --cc-fg: var(--cc-color-brand-white);
+  --cc-fg-2: var(--cc-color-text-2);
+  --cc-fg-disabled: var(--cc-color-text-disabled);
+  --cc-accent: var(--cc-color-brand-lime);
+  --cc-on-accent: var(--cc-color-text-on-lime);
+  --cc-focus-ring: var(--cc-color-brand-white);
+  --cc-brand-dot: var(--cc-color-brand-lime);
+  --cc-brand-balloon-bg: var(--cc-color-brand-lime);
+  --cc-brand-balloon-fg: var(--cc-color-brand-black);
+}
+
+.cc-theme-light {
+  --cc-bg: var(--cc-color-brand-white);
+  --cc-bg-1: var(--cc-color-brand-white);
+  --cc-bg-2: #F4F4F4;
+  --cc-border: #E0E0E0;
+  --cc-fg: var(--cc-color-brand-black);
+  --cc-fg-2: #595959;
+  --cc-fg-disabled: #A8A8A8;
+  --cc-accent: var(--cc-color-brand-lime);
+  --cc-on-accent: var(--cc-color-text-on-lime);
+  --cc-focus-ring: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black); /* ponto final nunca lime no branco */
+  --cc-brand-balloon-bg: var(--cc-color-brand-lime);
+  --cc-brand-balloon-fg: var(--cc-color-brand-black);
+}
+
+.cc-theme-lime {
+  --cc-bg: var(--cc-color-brand-lime);
+  --cc-bg-1: var(--cc-color-brand-lime);
+  --cc-bg-2: rgba(0, 0, 0, 0.06);
+  --cc-border: var(--cc-color-brand-black);
+  --cc-fg: var(--cc-color-brand-black);
+  --cc-fg-2: rgba(0, 0, 0, 0.62);
+  --cc-fg-disabled: rgba(0, 0, 0, 0.35);
+  --cc-accent: var(--cc-color-brand-black);
+  --cc-on-accent: var(--cc-color-brand-lime);
+  --cc-focus-ring: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black);
+  --cc-brand-balloon-bg: var(--cc-color-brand-black); /* balao inverte */
+  --cc-brand-balloon-fg: var(--cc-color-brand-lime);
+}
+
+.cc-theme-warm {
+  --cc-bg: var(--cc-color-brand-warm);
+  --cc-bg-1: var(--cc-color-brand-warm);
+  --cc-bg-2: rgba(0, 0, 0, 0.05);
+  --cc-border: rgba(0, 0, 0, 0.18);
+  --cc-fg: var(--cc-color-brand-black);
+  --cc-fg-2: rgba(0, 0, 0, 0.6);
+  --cc-fg-disabled: rgba(0, 0, 0, 0.32);
+  --cc-accent: var(--cc-color-brand-black);
+  --cc-on-accent: var(--cc-color-brand-warm);
+  --cc-focus-ring: var(--cc-color-brand-black);
+  --cc-brand-dot: var(--cc-color-brand-black);
+  --cc-brand-balloon-bg: var(--cc-color-brand-black); /* monocromatica: sem lime */
+  --cc-brand-balloon-fg: var(--cc-color-brand-warm);
+}
+
+.cc-theme-dark,
+.cc-theme-light,
+.cc-theme-lime,
+.cc-theme-warm {
+  background: var(--cc-bg);
+  color: var(--cc-fg);
+}
+
+
+/* >>> src/base/reset.css */
+/* =====================================================================
+   Copiloto crIAtivo · reset.css
+   Reset minimo. Nao normaliza o que o design system ja define.
+   ===================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--cc-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--cc-bg);
+  color: var(--cc-fg);
+  font-family: var(--cc-font-family-body);
+  font-size: var(--cc-type-body-size);      /* 16px · minimo em tela */
+  line-height: var(--cc-type-body-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+
+ul, ol { margin: 0; padding: 0; }
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--cc-accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+::selection { background: var(--cc-color-brand-lime); color: var(--cc-color-brand-black); }
+
+/* Foco visivel em TODO controle. Nunca remover. ---------------------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--cc-a11y-focus-width) solid var(--cc-focus-ring);
+  outline-offset: var(--cc-a11y-focus-offset);
+}
+
+/* Movimento: transicoes curtas, e respeita quem pediu para parar. ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.cc-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* >>> src/base/typography.css */
+/* =====================================================================
+   Copiloto crIAtivo · typography.css
+   Escala de 9 degraus. Exo 2 900/700 no display, Inter 400 no corpo,
+   Courier New no metadado.
+
+   display 64/64 · h1 44/48 · h2 32/38 · h3 22/29
+   body-lg 18/29 · body 16/26 (minimo) · label 15 caps +1.5
+   mono 13 caps +2 · numero-gigante 76
+   ===================================================================== */
+
+.cc-display,
+.cc-h1, .cc-h2, .cc-h3 {
+  font-family: var(--cc-font-family-display);
+  margin: 0;
+}
+
+.cc-display {
+  font-size: var(--cc-type-display-size);
+  line-height: var(--cc-type-display-line);
+  font-weight: var(--cc-type-display-weight);
+  letter-spacing: var(--cc-type-display-tracking);
+}
+
+.cc-h1 {
+  font-size: var(--cc-type-h1-size);
+  line-height: var(--cc-type-h1-line);
+  font-weight: var(--cc-type-h1-weight);
+  letter-spacing: var(--cc-type-h1-tracking);
+}
+
+.cc-h2 {
+  font-size: var(--cc-type-h2-size);
+  line-height: var(--cc-type-h2-line);
+  font-weight: var(--cc-type-h2-weight);
+  letter-spacing: var(--cc-type-h2-tracking);
+}
+
+.cc-h3 {
+  font-size: var(--cc-type-h3-size);
+  line-height: var(--cc-type-h3-line);
+  font-weight: var(--cc-type-h3-weight);
+}
+
+.cc-body-lg {
+  font-family: var(--cc-font-family-body);
+  font-size: var(--cc-type-body-lg-size);
+  line-height: var(--cc-type-body-lg-line);
+  font-weight: var(--cc-type-body-lg-weight);
+  max-width: 72ch;              /* leitura longa: 72 caracteres por linha */
+}
+
+.cc-body {
+  font-family: var(--cc-font-family-body);
+  font-size: var(--cc-type-body-size);
+  line-height: var(--cc-type-body-line);
+  font-weight: var(--cc-type-body-weight);
+}
+
+.cc-label {
+  font-family: var(--cc-font-family-display);
+  font-size: var(--cc-type-label-size);
+  line-height: var(--cc-type-label-line);
+  font-weight: var(--cc-type-label-weight);
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: lowercase;
+}
+
+.cc-mono {
+  font-family: var(--cc-font-family-mono);
+  font-size: var(--cc-type-mono-size);
+  line-height: var(--cc-type-mono-line);
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-fg-2);
+}
+
+/* Numero-gigante · lime com stroke preto ----------------------------- */
+.cc-number {
+  font-family: var(--cc-font-family-display);
+  font-size: var(--cc-type-number-size);
+  line-height: var(--cc-type-number-line);
+  font-weight: var(--cc-type-number-weight);
+  letter-spacing: var(--cc-type-number-tracking);
+  color: var(--cc-color-brand-lime);
+  -webkit-text-stroke: 2px var(--cc-color-brand-black);
+  paint-order: stroke fill;
+  display: block;
+}
+
+/* Hi-lite de palavra -------------------------------------------------- */
+.cc-hl {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+  padding: 0 0.18em;
+  border-radius: var(--cc-radius-badge);
+  font-style: normal;
+}
+
+.cc-accent-text { color: var(--cc-accent); }
+.cc-muted { color: var(--cc-fg-2); }
+
+/* Metadado com o prefixo // da marca ---------------------------------- */
+.cc-meta::before { content: '// '; }
+
+
+
+/* >>> src/layout/grid.css */
+/* =====================================================================
+   Copiloto crIAtivo · grid.css
+   Grid de 12 colunas, 3 breakpoints.
+
+     desktop  >= 1200px  12 col · gap 24 · margem 64
+     tablet   768-1199   8 col  · gap 16 · margem 40
+     mobile   < 768      4 col  · gap 16 · margem 24
+     leitura de aula: max. 720px
+   ===================================================================== */
+
+.cc-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--cc-grid-margin-mobile);
+  max-width: calc(1200px + 2 * var(--cc-grid-margin-desktop));
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cc-grid-gap-compact);
+}
+
+@media (min-width: 768px) {
+  .cc-container { padding-inline: var(--cc-grid-margin-tablet); }
+  .cc-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .cc-container { padding-inline: var(--cc-grid-margin-desktop); }
+  .cc-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--cc-grid-gap-desktop);
+  }
+}
+
+/* Spans — o numero e sempre em colunas de desktop; abaixo de 1200px o
+   item ocupa a linha inteira, porque "uma ideia por tela" vale tambem
+   no mobile. ---------------------------------------------------------- */
+.cc-col-3, .cc-col-4, .cc-col-6, .cc-col-8, .cc-col-12 { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+  .cc-col-3 { grid-column: span 4; }
+  .cc-col-4 { grid-column: span 4; }
+  .cc-col-6 { grid-column: span 8; }
+}
+
+@media (min-width: 1200px) {
+  .cc-col-3 { grid-column: span 3; }
+  .cc-col-4 { grid-column: span 4; }
+  .cc-col-6 { grid-column: span 6; }
+  .cc-col-8 { grid-column: span 8; }
+}
+
+/* Coluna de leitura --------------------------------------------------- */
+.cc-reading {
+  max-width: var(--cc-grid-reading-max);
+  margin-inline: auto;
+}
+
+/* Ritmo vertical · 8 / 16 / 24 / 40 / 64 ------------------------------ */
+.cc-stack     { display: flex; flex-direction: column; }
+.cc-stack-1   { gap: var(--cc-space-1); }
+.cc-stack-2   { gap: var(--cc-space-2); }
+.cc-stack-3   { gap: var(--cc-space-3); }
+.cc-stack-4   { gap: var(--cc-space-4); }
+.cc-stack-5   { gap: var(--cc-space-5); }
+
+.cc-section { padding-block: var(--cc-space-5); }
+
+
+
+/* >>> src/brand/lockup.css */
+/* =====================================================================
+   Copiloto crIAtivo · lockup.css
+   A assinatura. Exo 2 Black com o balao no "IA" de "crIAtivo".
+
+   Marcacao canonica:
+
+     <p class="cc-lockup cc-lockup--stack">
+       <span>copiloto</span>
+       <span>cr<b class="cc-balloon">IA</b>tivo<i class="cc-lockup__dot">.</i></span>
+     </p>
+
+   Duas construcoes, os mesmos 4 fundos:
+   - .cc-lockup--stack    empilhada. Capa, hero, avatar, peca social.
+   - .cc-lockup--inline   horizontal. Rodape, cabecalho, e-mail, faixa.
+
+   Regras travadas:
+   - O ponto final so e lime no fundo preto (o tema cuida disso).
+   - No lime e no off-white o balao inverte.
+   - No off-white a marca fica monocromatica.
+   - Area livre minima ao redor = altura do balao (--cc-brand-lockup-clear-space).
+   - Abaixo de --cc-brand-lockup-min-stack (empilhada) ou --cc-brand-lockup-min-inline
+     (horizontal), troque pela reduzida ou pelo simbolo.
+   - Branco sobre lime: jamais. Lime como texto sobre branco: jamais.
+   ===================================================================== */
+
+.cc-lockup {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 76px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--cc-fg);
+  margin: 0;
+  padding: var(--cc-brand-lockup-clear-space);   /* area livre = altura do balao */
+}
+
+.cc-lockup--stack > span { display: block; }
+.cc-lockup--stack { min-width: var(--cc-brand-lockup-min-stack); }
+
+.cc-lockup--inline {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.3;
+  min-width: var(--cc-brand-lockup-min-inline);
+}
+
+.cc-lockup--xs { font-size: 28px; }   /* rodape de slide, assinatura de e-mail */
+.cc-lockup--sm { font-size: 44px; }
+.cc-lockup--lg { font-size: 92px; }
+
+/* Em espaco apertado (rodape, barra, e-mail) a largura minima atrapalha mais
+   do que protege: o autor ja escolheu a horizontal de proposito. */
+.cc-lockup--fit { min-width: 0; }
+
+.cc-lockup__dot { color: var(--cc-brand-dot); font-style: normal; }
+
+/* O balao ------------------------------------------------------------- */
+.cc-balloon {
+  position: relative;
+  display: inline-block;
+  background: var(--cc-brand-balloon-bg);
+  color: var(--cc-brand-balloon-fg);
+  padding: 0.16em 0.1em 0.14em;
+  line-height: 1;
+  margin: 0 0.03em;
+  font-weight: inherit;
+  font-style: normal;
+}
+
+.cc-balloon::after {              /* a cauda */
+  content: '';
+  position: absolute;
+  left: 0.1em;
+  bottom: -0.19em;
+  width: 0;
+  height: 0;
+  border-left: 0.16em solid var(--cc-brand-balloon-bg);
+  border-bottom: 0.2em solid transparent;
+}
+
+/* Simbolo isolado · avatar, favicon, app icon ------------------------- */
+.cc-symbol {
+  position: relative;
+  display: inline-block;
+  background: var(--cc-brand-balloon-bg);
+  color: var(--cc-brand-balloon-fg);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 56px;
+  line-height: 1;
+  padding: 0.2em 0.22em 0.18em;
+}
+.cc-symbol::after {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  bottom: -0.19em;
+  width: 0;
+  height: 0;
+  border-left: 0.18em solid var(--cc-brand-balloon-bg);
+  border-bottom: 0.22em solid transparent;
+}
+
+/* Sobre foto · overlay preto sempre ---------------------------------- */
+.cc-lockup-on-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: var(--cc-color-brand-black);
+  overflow: hidden;
+}
+.cc-lockup-on-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.cc-lockup-on-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.9));
+  z-index: -1;
+}
+
+/* Versao em 1 cor · bordado, laser, carimbo, arte de terceiros ------- */
+.cc-lockup--mono .cc-balloon,
+.cc-lockup--mono .cc-lockup__dot { background: none; color: inherit; }
+.cc-lockup--mono .cc-balloon { outline: 0.06em solid currentColor; padding: 0.16em 0.12em 0.14em; }
+.cc-lockup--mono .cc-balloon::after { border-left-color: currentColor; }
+
+/* Co-assinatura da dupla ---------------------------------------------- */
+.cc-cosign {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-space-1);
+  font-family: var(--cc-font-family-display);
+}
+.cc-cosign__kicker {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-fg-2);
+}
+.cc-cosign__names {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 18px;
+  color: var(--cc-fg);
+}
+/* O + e o unico elemento lime da linha de credito. */
+.cc-cosign__plus { color: var(--cc-color-brand-lime); font-weight: var(--cc-font-weight-black); }
+
+
+
+/* >>> src/components/button.css */
+/* =====================================================================
+   Copiloto crIAtivo · button.css
+
+   .cc-btn                base
+   .cc-btn--cta           lime + stamp shadow · UMA por tela
+   .cc-btn--solid         lime solido, sem stamp
+   .cc-btn--outline       contorno lime
+   .cc-btn--ghost         texto + underline lime
+   [disabled] / .is-disabled
+
+   Alvo minimo 48px de altura (acima do minimo de 44px de a11y).
+   A marca nao afunda no clique: a stamp encosta no chao.
+   ===================================================================== */
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cc-space-1);
+  min-height: 48px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: var(--cc-radius-button);
+  background: transparent;
+  color: var(--cc-fg);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: var(--cc-type-label-size);
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              color var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              border-color var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              transform var(--cc-motion-duration-base) var(--cc-motion-easing-out),
+              box-shadow var(--cc-motion-duration-base) var(--cc-motion-easing-out);
+}
+
+/* CTA-stamp · o gesto da marca --------------------------------------- */
+.cc-btn--cta {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 16px;
+  padding: 16px 26px;
+  box-shadow: var(--cc-shadow-stamp);
+}
+.cc-btn--cta:hover:not([disabled]) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cc-shadow-stamp-hover);
+}
+.cc-btn--cta:active:not([disabled]) {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 var(--cc-color-brand-black);
+}
+
+/* Solido -------------------------------------------------------------- */
+.cc-btn--solid {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+}
+.cc-btn--solid:hover:not([disabled]) { background: var(--cc-color-brand-lime-light); }
+
+/* Outline ------------------------------------------------------------- */
+.cc-btn--outline {
+  border: 2px solid var(--cc-accent);
+  color: var(--cc-accent);
+  padding: 12px 22px;
+}
+.cc-btn--outline:hover:not([disabled]) {
+  background: var(--cc-accent);
+  color: var(--cc-on-accent);
+}
+
+/* Ghost --------------------------------------------------------------- */
+.cc-btn--ghost {
+  border-radius: 0;
+  border-bottom: 2px solid var(--cc-accent);
+  color: var(--cc-fg);
+  padding: 12px 4px;
+}
+.cc-btn--ghost:hover:not([disabled]) { border-bottom-color: var(--cc-fg); }
+
+/* Desabilitado -------------------------------------------------------- */
+.cc-btn[disabled],
+.cc-btn.is-disabled {
+  background: var(--cc-color-surface-2);
+  color: var(--cc-color-text-disabled);
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Tamanhos ------------------------------------------------------------ */
+.cc-btn--sm { min-height: 44px; padding: 10px 16px; font-size: 13px; }
+.cc-btn--lg { min-height: 56px; padding: 18px 32px; font-size: 18px; }
+.cc-btn--block { display: flex; width: 100%; }
+
+
+/* >>> src/components/badge.css */
+/* =====================================================================
+   Copiloto crIAtivo · badge.css
+   Badge = rotulo de estado. Pill = rotulo de produto/CTA suave.
+
+   Estado NUNCA e comunicado so por cor: o texto do badge ja e o rotulo.
+   ===================================================================== */
+
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--cc-radius-badge);
+  background: var(--cc-color-surface-2);
+  color: var(--cc-color-text-2);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 13px;
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cc-badge--live     { background: var(--cc-color-brand-lime);      color: var(--cc-color-text-on-lime); }
+.cc-badge--outline  { background: transparent; border: 2px solid var(--cc-accent); color: var(--cc-accent); padding: 6px 14px; }
+.cc-badge--done     { background: var(--cc-color-feedback-success); color: var(--cc-color-brand-black); }
+.cc-badge--locked   { background: var(--cc-color-surface-2);        color: var(--cc-color-text-disabled); }
+.cc-badge--neutral  { background: var(--cc-color-surface-2);        color: var(--cc-color-text-2); }
+
+/* Pill · produto e CTA organico -------------------------------------- */
+.cc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cc-space-1);
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--cc-radius-pill);
+  border: 2px solid var(--cc-fg);
+  background: transparent;
+  color: var(--cc-fg);
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.cc-pill--lime { background: var(--cc-color-brand-lime); border-color: var(--cc-color-brand-lime); color: var(--cc-color-text-on-lime); }
+.cc-pill--dark { background: var(--cc-color-brand-black); border-color: var(--cc-color-brand-black); color: var(--cc-color-brand-lime); }
+
+
+/* >>> src/components/progress.css */
+/* =====================================================================
+   Copiloto crIAtivo · progress.css
+   Trilho de 8px, sem raio. Preenchimento lime.
+   ===================================================================== */
+
+.cc-progress {
+  display: block;
+  height: 8px;
+  width: 100%;
+  background: var(--cc-color-surface-2);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.cc-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--cc-color-brand-lime);
+  transition: width var(--cc-motion-duration-slow) var(--cc-motion-easing-out);
+}
+
+.cc-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--cc-space-1);
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-text-3);
+}
+.cc-progress__meta strong { color: var(--cc-color-brand-lime); font-weight: inherit; }
+
+/* Nivel da trilha · sem cor nova, so preenchimento -------------------- */
+.cc-level { display: inline-flex; align-items: center; gap: 14px; }
+.cc-level__dots { display: inline-flex; gap: 5px; }
+.cc-level__dot {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--cc-color-text-disabled);
+}
+.cc-level__dot.is-on   { background: var(--cc-color-brand-lime); border-color: var(--cc-color-brand-lime); }
+.cc-level__dot.is-next { background: transparent; border-color: var(--cc-color-brand-lime); }
+.cc-level__name {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: var(--cc-type-label-size);
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+  color: var(--cc-fg);
+}
+.cc-level__desc { font-size: 14px; color: var(--cc-color-text-3); }
+
+
+/* >>> src/components/card.css */
+/* =====================================================================
+   Copiloto crIAtivo · card.css
+   Card base + card de modulo.
+   Card escuro flutua por contraste, nunca por blur. Nada de glass.
+   ===================================================================== */
+
+.cc-card {
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: var(--cc-space-4);
+  color: var(--cc-fg);
+}
+
+.cc-card--flat   { border-radius: 0; }
+.cc-card--accent { border: 2px solid var(--cc-accent); }
+.cc-card--lime   { background: var(--cc-color-brand-lime); color: var(--cc-color-text-on-lime); border-color: var(--cc-color-brand-lime); }
+
+/* Card de modulo ------------------------------------------------------ */
+.cc-module {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 32px;
+}
+.cc-module.is-current { border: 2px solid var(--cc-color-brand-lime); }
+.cc-module.is-locked  { opacity: 0.75; }
+
+.cc-module__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--cc-space-2);
+}
+
+.cc-module__index {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-brand-lime);
+}
+
+.cc-module__title {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--cc-fg);
+}
+
+.cc-module__desc {
+  margin: 0;
+  font-size: var(--cc-type-body-size);
+  line-height: var(--cc-type-body-line);
+  color: var(--cc-color-text-2);
+}
+
+.cc-module__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-text-3);
+}
+.cc-module__who { color: var(--cc-color-brand-lime); }
+
+
+/* >>> src/components/checkpoint.css */
+/* =====================================================================
+   Copiloto crIAtivo · checkpoint.css
+   Pergunta de verificacao. Acerto e erro SEMPRE trazem rotulo em texto
+   ao lado da cor — estado nunca so por cor.
+   ===================================================================== */
+
+.cc-checkpoint {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 32px;
+}
+
+.cc-checkpoint__label {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-brand-lime);
+}
+
+.cc-checkpoint__question {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: var(--cc-type-h3-size);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.cc-checkpoint__options { display: flex; flex-direction: column; gap: 12px; }
+
+.cc-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--cc-a11y-target-min);
+  border: 2px solid var(--cc-border);
+  border-radius: var(--cc-radius-button);
+  padding: 16px 20px;
+  background: transparent;
+  color: var(--cc-color-text-2);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color var(--cc-motion-duration-base) var(--cc-motion-easing-out);
+}
+.cc-option:hover:not(.is-right):not(.is-wrong) { border-color: var(--cc-color-text-disabled); }
+
+.cc-option__key {
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 16px;
+  color: var(--cc-color-text-3);
+}
+.cc-option__text { font-size: var(--cc-type-body-size); }
+.cc-option__verdict {
+  margin-left: auto;
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 13px;
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+}
+
+.cc-option.is-right {
+  border-color: var(--cc-color-feedback-success);
+  background: var(--cc-color-feedback-success-tint);
+}
+.cc-option.is-right .cc-option__key,
+.cc-option.is-right .cc-option__verdict { color: var(--cc-color-feedback-success); }
+.cc-option.is-right .cc-option__text { color: var(--cc-color-brand-white); }
+
+.cc-option.is-wrong {
+  border-color: var(--cc-color-feedback-error);
+  background: var(--cc-color-feedback-error-tint);
+}
+.cc-option.is-wrong .cc-option__key,
+.cc-option.is-wrong .cc-option__verdict { color: var(--cc-color-feedback-error); }
+.cc-option.is-wrong .cc-option__text { color: var(--cc-color-brand-white); }
+
+/* Nota do copiloto · toda saida de IA mora aqui ---------------------- */
+.cc-machine-note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-left: 4px solid var(--cc-color-feedback-machine);
+  border-radius: 0 var(--cc-radius-card) var(--cc-radius-card) 0;
+  padding: 28px 32px;
+}
+.cc-machine-note__label {
+  font-family: var(--cc-font-family-mono);
+  font-size: 12px;
+  letter-spacing: var(--cc-type-mono-tracking);
+  text-transform: uppercase;
+  color: var(--cc-color-feedback-machine);
+}
+.cc-machine-note p { margin: 0; font-size: var(--cc-type-body-size); line-height: var(--cc-type-body-line); color: var(--cc-color-text-note); }
+
+/* Chips de ferramenta ------------------------------------------------- */
+.cc-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.cc-tool {
+  border: 2px solid var(--cc-border);
+  border-radius: var(--cc-radius-pill);
+  padding: 8px 14px;
+  font-family: var(--cc-font-family-body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--cc-color-text-note);
+}
+
+
+/* >>> src/components/agenda.css */
+/* =====================================================================
+   Copiloto crIAtivo · agenda.css
+   Agenda de dia e card de instrutor.
+   ===================================================================== */
+
+.cc-agenda {
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  overflow: hidden;
+}
+
+.cc-agenda__day {
+  background: var(--cc-color-brand-lime);
+  color: var(--cc-color-text-on-lime);
+  padding: 16px 24px;
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-bold);
+  font-size: 13px;
+  letter-spacing: var(--cc-type-label-tracking);
+  text-transform: uppercase;
+}
+
+.cc-agenda__row {
+  display: flex;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--cc-color-surface-2);
+}
+.cc-agenda__row:last-child { border-bottom: 0; }
+
+.cc-agenda__time {
+  font-family: var(--cc-font-family-mono);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--cc-color-brand-lime);
+  min-width: 96px;
+}
+
+.cc-agenda__body { display: flex; flex-direction: column; gap: 4px; }
+.cc-agenda__title { font-family: var(--cc-font-family-display); font-weight: var(--cc-font-weight-bold); font-size: 17px; }
+.cc-agenda__who   { font-size: 14px; color: var(--cc-color-text-3); }
+
+/* Instrutor ----------------------------------------------------------- */
+.cc-instructor {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--cc-bg-1);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 28px;
+}
+
+.cc-instructor__avatar {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-color-surface-2);
+  border: 2px solid var(--cc-color-brand-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cc-font-family-display);
+  font-weight: var(--cc-font-weight-black);
+  font-size: 24px;
+  color: var(--cc-color-brand-lime);
+  object-fit: cover;
+}
+
+.cc-instructor__body { display: flex; flex-direction: column; gap: 6px; }
+.cc-instructor__name { font-family: var(--cc-font-family-display); font-weight: var(--cc-font-weight-black); font-size: 22px; }
+.cc-instructor__role { font-size: 15px; color: var(--cc-color-text-3); }

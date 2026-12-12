@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do participante · Copiloto crIAtivo</title>
+<meta name="description" content="Acesso às plataformas do Copiloto crIAtivo: plataforma da trilha, Trilha IA Aroeira, Guia de Prompts Aroeira e IA no CIDES.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/assets/cc/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--m:clamp(16px,2.2vw,32px);--gap:24px;--ink:var(--cc-color-text-1);--muted:var(--cc-color-text-2);--field:var(--cc-color-surface-2);--display:var(--cc-font-family-display);
+  --t1:clamp(48px,8.4vw,132px);--t3:clamp(22px,2.1vw,30px);--t4:18px;--t5:15px;--ease-expo:cubic-bezier(.16,1,.3,1);--ease-out:cubic-bezier(.22,1,.36,1)}
+body{background:var(--cc-color-surface-0);color:var(--ink);font-size:var(--t4);line-height:1.55}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.top{padding:clamp(72px,9vw,140px) 0 clamp(112px,10vw,160px)}
+h1{grid-column:1/13;font:800 var(--t1)/.92 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+h1 .l{display:flex;align-items:baseline;gap:.16em;white-space:nowrap}
+.strip{flex:1 1 auto;min-width:1.4em;height:.74em;border-radius:14px;overflow:hidden;position:relative;background:var(--field)}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.side{grid-column:1/5;margin-top:72px;display:grid;gap:16px}
+.side .ph{aspect-ratio:4/5;overflow:hidden;background:var(--field)}
+.side .ph video,.side .ph img{width:100%;height:100%;object-fit:cover}
+.side .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side .two .ph{aspect-ratio:1/1}
+.side .small{margin-top:0}
+.lead{grid-column:1/7;margin-top:36px;max-width:46ch}
+.lead+.small{grid-column:1/7}
+.small{font-size:var(--t5);line-height:1.45;color:var(--muted);margin-top:12px}
+.photo{grid-column:1/5;margin-top:72px;aspect-ratio:4/5;overflow:hidden;background:var(--field)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.list{grid-column:6/13;margin-top:72px;list-style:none;padding:0}
+.list li+li{margin-top:12px}
+.go{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;padding:24px;border-radius:var(--cc-radius-button);background:var(--cc-color-surface-1);color:var(--ink);text-decoration:none;min-height:44px;transition:background-color 180ms ease,transform 140ms var(--ease-out)}
+.go b{font:700 var(--t3)/1.1 var(--display);letter-spacing:-.02em}
+.go span{grid-column:1;font-size:17px;line-height:1.45;color:var(--muted)}
+.go i{grid-column:2;grid-row:1/3;font-style:normal;font:700 var(--t4)/1 var(--display);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:var(--cc-radius-button);background:var(--field);transition:background-color 180ms ease,color 180ms ease}
+.go:hover{background:var(--field)}
+.go:hover i{background:var(--cc-color-brand-lime);color:#000}
+.go:active{transform:scale(.99)}
+.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.help{grid-column:6/13;margin-top:40px;max-width:52ch}
+.help a{color:var(--ink);text-decoration-color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .strip img{animation:drift 18s cubic-bezier(.33,1,.68,1) infinite alternate}
+  @keyframes drift{from{transform:scale(1.06) translateX(-1.5%)}to{transform:scale(1.06) translateX(1.5%)}}
+  .js [data-r]{opacity:0;transform:translateY(20px);transition:opacity 800ms var(--ease-expo),transform 800ms var(--ease-expo);transition-delay:calc(var(--i,0)*80ms)}
+  .js [data-r].in{opacity:1;transform:none}
+}
+@media (max-width:900px){
+  .lead,.lead+.small,.list,.help{grid-column:1/13}
+  .side{grid-column:1/13;margin-top:48px}
+  .side>.ph{aspect-ratio:16/10}
+  .side .small{grid-column:1/-1}
+  .list{margin-top:48px;order:2}
+  .side{order:4}
+  .help{order:3}
+}
+@media (max-width:560px){
+  h1{font-size:clamp(40px,12.4vw,64px)}
+  .strip{border-radius:10px}
+  .go{grid-template-columns:1fr;padding:20px}
+  .go i{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}
+}
+</style>
+</head>
+<body>
+<!--ccs:header-->
+<header class="ccs-header">
+  <div class="ccs-bar">
+    <a class="ccs-logo" href="/" aria-label="Copiloto crIAtivo, início"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" width="137" height="30" alt="Copiloto crIAtivo"></a>
+    <button class="ccs-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="ccs-nav"><svg class="ccs-burger-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+    <nav class="ccs-nav" id="ccs-nav" aria-label="Principal">
+      <a class="ccs-link" href="/#trilha">A trilha</a>
+      <a class="ccs-link" href="/#produtos">Produtos</a>
+      <a class="ccs-link" href="/case-unimed/">Case Unimed</a>
+      <a class="ccs-link" href="/#quem">Quem somos</a>
+      <a class="ccs-link" href="/entrar/">Entrar</a>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536">Fale com a gente</a>
+    </nav>
+  </div>
+</header>
+<!--/ccs:header-->
+
+<main>
+<section class="top" aria-labelledby="h-entrar">
+  <div class="wrap grid">
+    <h1 id="h-entrar"><span class="l">Área do <span class="strip"><img src="/assets/home/etapa4-1200.webp" width="787" height="1400" alt="Plateia levantando a mão durante um encontro da trilha na Unimed Uberlândia"></span></span><span class="l">participante</span></h1>
+    <p class="lead" data-r>Escolha a plataforma da sua trilha. O acesso de cada uma é o que você recebeu no encontro ou pelo seu time.</p>
+    <div class="side">
+      <div class="ph" data-r><video src="/assets/home/v-grupos.mp4" poster="/assets/home/v-grupos.webp" muted loop playsinline autoplay preload="metadata" width="540" height="960" aria-label="Grupos trabalhando num encontro da trilha"></video></div>
+      <div class="two"><div class="ph" data-r style="--i:1"><img src="/assets/home/m6-1200.webp" width="924" height="2000" loading="lazy" alt="Canvas O Problema e a Pessoa preenchido"></div><div class="ph" data-r style="--i:2"><img src="/assets/home/etapa2-1200.webp" width="924" height="2000" loading="lazy" alt="Workshop de IA aberto no notebook"></div></div>
+      <p class="small" data-r style="--i:3">Encontros da trilha na Unimed Uberlândia, 2026.</p>
+    </div>
+    <ul class="list" aria-label="Plataformas">
+      <li data-r><a class="go" href="/gamificacao/"><b>Plataforma Copiloto crIAtivo</b><span>Cursos de IA + design thinking da trilha.</span><i>Entrar</i></a></li>
+      <li data-r style="--i:1"><a class="go" href="/aroeira/"><b>Trilha IA Aroeira</b><span>Dois encontros com tarefas reais do seu dia e o certificado no fim.</span><i>Entrar</i></a></li>
+      <li data-r style="--i:2"><a class="go" href="/guia-aroeira/"><b>Guia de Prompts Aroeira</b><span>Prompts prontos, dicas e ideias para cada momento do dia do Hands-On.</span><i>Entrar</i></a></li>
+      <li data-r style="--i:3"><a class="go" href="/cides/app/"><b>IA no CIDES</b><span>Atividades práticas do workshop IA na Gestão Pública: preencha os campos e copie o prompt pronto.</span><i>Entrar</i></a></li>
+    </ul>
+    <p class="help small">Não encontrou a sua trilha ou perdeu o acesso? <a class="ccs-wa" data-wa="Oi! Sou participante de uma trilha do Copiloto crIAtivo e preciso de ajuda com o acesso." href="https://wa.me/5534991775536">Fale com a gente no WhatsApp</a>.</p>
+  </div>
+</section>
+</main>
+
+<!--ccs:footer-->
+<footer class="ccs-footer">
+  <div class="ccs-f-top">
+    <div class="ccs-f-main">
+      <p class="ccs-f-invite">Quer levar a trilha para o seu time?</p>
+      <a class="ccs-cta ccs-wa" href="https://wa.me/5534991775536">Fale com a gente</a>
+    </div>
+    <div class="ccs-f-links">
+      <a href="/entrar/">Área do participante</a>
+      <a href="/case-unimed/">Case Unimed</a>
+      <a href="/case-aroeira/">Case Aroeira</a>
+      <a href="https://www.linkedin.com/in/parreirafrederico" target="_blank" rel="noopener">LinkedIn Fred Parreira</a>
+      <a href="mailto:fred@fredparreira.me">fred@fredparreira.me</a>
+    </div>
+  </div>
+  <div class="ccs-f-legal">
+    <span>Copiloto crIAtivo, um produto de Fred Parreira · Uberlândia, MG · © 2026</span>
+    <a href="https://fredparreira.me/privacidade/">Política de privacidade</a>
+  </div>
+  <div class="ccs-f-mark" aria-hidden="true"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="" width="2776" height="606" loading="lazy"></div>
+  <p class="ccs-f-dbl">Created By DBL Labs</p>
+</footer>
+<!--/ccs:footer-->
+<script src="/assets/cc/site.js" defer></script>
+<script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});
+document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});})();
+</script>
+</body>
+</html>

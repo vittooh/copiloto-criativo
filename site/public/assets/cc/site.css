@@ -1,0 +1,45 @@
+/* Cabecalho e rodape UNICOS do site Copiloto crIAtivo.
+   Depende de copiloto-ds.css (tokens --cc-*) e fonts.css. Marcacao de referencia em partials.html.
+   Regras: barra simples (logo, poucos links, uma CTA), sem vidro, sem sombra em repouso.
+   Hover/foco do menu = pilula no fundo da CTA (lime) com texto preto (texto branco no lime nao passa contraste). */
+.ccs-header{position:sticky;top:0;z-index:50;background:var(--cc-color-surface-0,#000);color:#fff;transition:transform .22s cubic-bezier(0,0,.2,1)}
+.ccs-header.ccs-hide{transform:translateY(-100%)}
+.ccs-bar{max-width:1440px;margin:0 auto;padding:14px clamp(16px,2.2vw,32px);display:flex;align-items:center;gap:16px}
+.ccs-logo{display:inline-flex;align-items:center;flex:none}
+.ccs-logo img{height:30px;width:auto;display:block}
+.ccs-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ccs-link{color:#fff;text-decoration:none;font:500 15px/1 var(--cc-font-family-body,Inter,sans-serif);padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
+.ccs-link:hover,.ccs-link:focus-visible,.ccs-link[aria-current="page"]{background:var(--cc-color-brand-lime,#DCFF00);color:#000;outline:none}
+.ccs-cta{margin-left:8px;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--cc-radius-button,8px);background:var(--cc-color-brand-lime,#DCFF00);color:#000;text-decoration:none;font:700 15px/1 var(--cc-font-family-display,'Exo 2',sans-serif);transition:transform .15s,box-shadow .15s}
+.ccs-cta:hover,.ccs-cta:focus-visible{box-shadow:var(--cc-shadow-stamp,4px 4px 0 #000);outline:2px solid #fff;outline-offset:2px;transform:translate(-2px,-2px)}
+.ccs-burger{display:none;margin-left:auto;min-width:44px;min-height:44px;background:none;border:0;color:#fff;cursor:pointer;border-radius:8px}
+.ccs-burger-ico path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;transform-origin:12px 12px;transition:transform .2s,opacity .2s}
+.ccs-burger[aria-expanded="true"] .b1{transform:translateY(5px) rotate(45deg)}
+.ccs-burger[aria-expanded="true"] .b2{opacity:0}
+.ccs-burger[aria-expanded="true"] .b3{transform:translateY(-5px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.ccs-burger-ico path{transition:none}}
+.ccs-burger:focus-visible{outline:3px solid var(--cc-color-brand-lime,#DCFF00);outline-offset:2px}
+@media (max-width:900px){
+  .ccs-burger{display:inline-flex;align-items:center;justify-content:center}
+  .ccs-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:4px;padding:12px 16px 20px;background:var(--cc-color-surface-1,#0D0D0D)}
+  .ccs-nav.open{display:flex}
+  .ccs-link{padding:14px 16px;border-radius:12px;font-size:17px}
+  .ccs-cta{margin:8px 0 0;justify-content:center}
+}
+.ccs-footer{background:var(--cc-color-surface-0,#000);color:#fff;overflow:hidden;font-family:var(--cc-font-family-body,Inter,sans-serif)}
+.ccs-f-top{max-width:1440px;margin:0 auto;padding:96px clamp(16px,2.2vw,32px) 48px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.ccs-f-invite{grid-column:1 / 8;font:900 clamp(36px,5vw,72px)/.98 var(--cc-font-family-display,'Exo 2',sans-serif);letter-spacing:-.03em;margin:0 0 28px}
+.ccs-f-main{grid-column:1 / 8}
+.ccs-f-links{grid-column:10 / 13;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.ccs-f-links a,.ccs-f-legal a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ccs-f-links a:hover,.ccs-f-legal a:hover{color:var(--cc-color-brand-lime,#DCFF00)}
+.ccs-f-legal{max-width:1440px;margin:0 auto;padding:0 clamp(16px,2.2vw,32px) 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--cc-color-text-2,#B3B3B3)}
+.ccs-f-mark{display:block;width:100%;padding:0 clamp(16px,2.2vw,32px);transform:translateY(22%);margin-top:16px}
+.ccs-f-mark img{width:100%;height:auto;display:block}
+.ccs-f-dbl{text-align:center;font-size:13px;color:var(--cc-color-text-2,#B3B3B3);padding:14px 16px 18px;margin:0;border-top:1px solid var(--cc-color-surface-border,#262626);position:relative;background:var(--cc-color-surface-0,#000)}
+@media (max-width:900px){
+  .ccs-f-top{padding-top:64px}
+  .ccs-f-invite,.ccs-f-main,.ccs-f-links{grid-column:1 / -1}
+  .ccs-f-links{flex-direction:row;flex-wrap:wrap;gap:12px 20px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.ccs-header,.ccs-cta,.ccs-link{transition:none}}
