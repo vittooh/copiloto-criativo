@@ -505,18 +505,49 @@ async function oportunidade(db, oid) {
   return o;
 }
 
+// ---------- origens dos leads ----------
+const ORDEM_ORIGENS = "SELECT id, nome, ordem, ativo FROM origens ORDER BY ordem, id";
+const origens = async (db) => (await db.prepare(ORDEM_ORIGENS).all()).results;
+
+async function origem(db, oid) {
+  const o = await db.prepare("SELECT id, nome, ordem, ativo FROM origens WHERE id = ?1").bind(oid).first();
+  if (!o) throw new Erro(404, "Origem não encontrada.");
+  return o;
+}
+
+async function salvarOrigem(db, oid, b) {
+  const d = {};
+  if (oid === null || "nome" in b) {
+    d.nome = txt(b.nome, 60);
+    if (!d.nome) throw new Erro(400, "Informe o nome da origem.");
+    if (await db.prepare("SELECT 1 AS ok FROM origens WHERE nome = ?1 COLLATE NOCASE AND id <> ?2").bind(d.nome, oid ?? 0).first())
+      throw new Erro(409, "Já existe uma origem com esse nome.");
+  }
+  if ("ativo" in b) {
+    if (b.ativo !== 0 && b.ativo !== 1) throw new Erro(400, "Valor inválido para ativo.");
+    d.ativo = b.ativo;
+  }
+  if (oid === null) {
+    const r = await db.prepare("INSERT INTO origens (nome, ordem, ativo) VALUES (?1, (SELECT COALESCE(MAX(ordem), 0) + 1 FROM origens), ?2)").bind(d.nome, d.ativo ?? 1).run();
+    return { origem: await origem(db, r.meta.last_row_id) };
+  }
+  await origem(db, oid);
+  await atualizar(db, "origens", oid, d, false);
+  return { origem: await origem(db, oid) };
+}
+
 async function config(db) {
   const L = await listas(db);
   const modulos = (await db.prepare(`SELECT id, tipo, nome, fixo, ordem FROM modulos ${ORDEM_MODULOS}`).all()).results;
   const ops = (await db.prepare("SELECT * FROM oportunidades ORDER BY tipo, etapa, ordem, id").all()).results;
   const pessoas = (await db.prepare("SELECT id, nome, email FROM pessoas ORDER BY nome COLLATE NOCASE, id").all()).results;
-  return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, ideiaEtapas: await ideiaEtapas(db), modulos, oportunidades: ops, pessoas };
+  return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, ideiaEtapas: await ideiaEtapas(db), modulos, oportunidades: ops, pessoas, origens: await origens(db) };
 }
 
 // ---------- roteador ----------
 // Cada rota: [metodo, padrao, handler(db, params, request, url)]. Padrao com :id casa um numero.
 const ROTAS = [
-  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, ideiaEtapas: await ideiaEtapas(db), situacoes: SITUACOES, categorias: CATEGORIAS }; }],
+  ["GET", "meta", async (db) => { const L = await listas(db); return { tipos: L.tipos, etapas: L.etapas, fluxo: L.fluxo, ideiaEtapas: await ideiaEtapas(db), situacoes: SITUACOES, categorias: CATEGORIAS, origens: await origens(db) }; }],
   ["GET", "config", (db) => config(db)],
   ["GET", "ideias", (db, p, req, url) => listarIdeias(db, url.searchParams)],
   ["POST", "ideias", async (db, p, req) => [201, await criarIdeia(db, await lerCorpo(req))]],
@@ -571,6 +602,19 @@ const ROTAS = [
     if (n.n) throw new Erro(409, `Há ${n.n} ${n.n === 1 ? "ideia" : "ideias"} nessa etapa. Mova antes de apagar.`);
     if ((await db.prepare("SELECT COUNT(*) AS n FROM ideia_etapas").first()).n <= 1) throw new Erro(400, "O quadro de ideias precisa de ao menos uma etapa.");
     await db.prepare("DELETE FROM ideia_etapas WHERE chave = ?1").bind(p.chave).run();
+    return [204, null];
+  }],
+  ["POST", "origens", async (db, p, req) => [201, await salvarOrigem(db, null, await lerCorpo(req))]],
+  ["POST", "origens/ordem", async (db, p, req) => {
+    await reordenar(db, "origens", "id", (await lerCorpo(req)).ids, (await origens(db)).map((o) => o.id));
+    return { ok: true };
+  }],
+  ["PATCH", "origens/:id", async (db, p, req) => salvarOrigem(db, p.id, await lerCorpo(req))],
+  ["DELETE", "origens/:id", async (db, p) => {
+    await origem(db, p.id);
+    if ((await db.prepare("SELECT COUNT(*) AS n FROM leads WHERE origem_id = ?1").bind(p.id).first()).n)
+      throw new Erro(409, "Há leads com essa origem. Desative em vez de apagar.");
+    await db.prepare("DELETE FROM origens WHERE id = ?1").bind(p.id).run();
     return [204, null];
   }],
   ["POST", "tipos", async (db, p, req) => [201, await criarTipo(db, await lerCorpo(req))]],
