@@ -26,14 +26,33 @@
     <p class="pl-produto">Pipeline de vendas</p>
     <a class="cc-btn cc-btn--solid cc-btn--sm pl-novo" href="#/novo-negocio">Novo negócio</a>
 
-    <nav class="pl-nav" aria-label="Visões">
-      <a href="#/quadro" data-visao="quadro">Quadro</a>
-      <a href="#/lista" data-visao="lista">Lista</a>
-      <a href="#/leads" data-visao="leads">Leads</a>
-      <a href="#/clientes" data-visao="clientes">Clientes</a>
-      <a href="#/ideias" data-visao="ideias">Ideias</a>
-      <a href="#/novo-cliente" data-visao="novo-cliente">Novo cliente</a>
-      <a href="#/configuracoes" data-visao="configuracoes">Configurações</a>
+    <nav class="pl-nav" aria-label="Menu">
+      <details class="pl-menu" data-grupo="vendas" data-visoes="quadro lista leads negocio novo-negocio" open>
+        <summary>Vendas</summary>
+        <a href="#/quadro" data-visao="quadro">Quadro</a>
+        <a href="#/lista" data-visao="lista">Lista</a>
+        <a href="#/leads" data-visao="leads">Leads</a>
+      </details>
+      <details class="pl-menu" data-grupo="clientes" data-visoes="clientes cliente novo-cliente">
+        <summary>Clientes</summary>
+        <a href="#/clientes" data-visao="clientes">Clientes</a>
+        <a href="#/novo-cliente" data-visao="novo-cliente">Novo cliente</a>
+      </details>
+      <details class="pl-menu" data-grupo="ideias" data-visoes="ideias ideia nova-ideia">
+        <summary>Ideias e produtos</summary>
+        <a href="#/ideias" data-visao="ideias">Quadro de ideias</a>
+        <a href="#/nova-ideia" data-visao="nova-ideia">Nova ideia</a>
+        <a href="#/configuracoes?secao=c-ofertas" data-visao="configuracoes" data-secao="c-ofertas">O que oferecemos</a>
+      </details>
+      <details class="pl-menu" data-grupo="configuracoes" data-visoes="configuracoes">
+        <summary>Configurações</summary>
+        <a href="#/configuracoes?secao=c-tipos" data-visao="configuracoes" data-secao="c-tipos">Tipos de negócio</a>
+        <a href="#/configuracoes?secao=c-etapas" data-visao="configuracoes" data-secao="c-etapas">Etapas e fluxo do Kanban</a>
+        <a href="#/configuracoes?secao=c-cat" data-visao="configuracoes" data-secao="c-cat">Catálogo por etapa</a>
+        <a href="#/configuracoes?secao=c-ideias" data-visao="configuracoes" data-secao="c-ideias">Etapas das ideias</a>
+        <a href="#/configuracoes?secao=c-origens" data-visao="configuracoes" data-secao="c-origens">Origens dos leads</a>
+        <a href="#/configuracoes?secao=c-equipe" data-visao="configuracoes" data-secao="c-equipe">Equipe</a>
+      </details>
     </nav>
 
     <div class="pl-grupo">

@@ -65,9 +65,29 @@ function fecharMenu() {
   menu.textContent = "Menu";
 }
 
-export function marcarVisao(visao) {
+// Marca o item do menu da tela atual e abre o grupo dele. Os grupos lembram se ficaram abertos.
+const MENU = "pipeline:menu";
+export function marcarVisao(visao, secao = "") {
+  let atual = null;
   document.querySelectorAll(".pl-nav a").forEach((a) => {
-    if (a.dataset.visao === visao) a.setAttribute("aria-current", "page");
+    const igual = a.dataset.visao === visao && (a.dataset.secao || "") === secao;
+    if (igual && !atual) { atual = a; a.setAttribute("aria-current", "page"); }
     else a.removeAttribute("aria-current");
+  });
+  const grupo = atual?.closest("details") ||
+    [...document.querySelectorAll(".pl-menu")].find((d) => d.dataset.visoes.split(" ").includes(visao));
+  if (grupo) grupo.open = true;
+}
+
+export function montarMenu() {
+  let salvo = {};
+  try { salvo = JSON.parse(localStorage.getItem(MENU)) || {}; } catch { /* sem estado salvo */ }
+  document.querySelectorAll(".pl-menu").forEach((d) => {
+    if (d.dataset.grupo in salvo) d.open = !!salvo[d.dataset.grupo];
+    d.addEventListener("toggle", () => {
+      const estado = {};
+      document.querySelectorAll(".pl-menu").forEach((x) => { estado[x.dataset.grupo] = x.open; });
+      try { localStorage.setItem(MENU, JSON.stringify(estado)); } catch { /* armazenamento indisponível */ }
+    });
   });
 }

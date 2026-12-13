@@ -47,6 +47,22 @@ h3 { font-size: 16px; line-height: 1.4; }
   font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; width: 100%;
 }
 .pl-nav a:hover, .pl-tipos button:hover { color: var(--pl-text); }
+/* grupos do menu com chevron */
+.pl-menu + .pl-menu { margin-top: 4px; }
+.pl-menu > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; box-sizing: border-box;
+  padding: 0 12px; border-radius: 8px; color: var(--pl-text); font-size: 15px; font-weight: 500; cursor: pointer; list-style: none;
+}
+.pl-menu > summary::-webkit-details-marker { display: none; }
+.pl-menu > summary::after {
+  content: ""; width: 7px; height: 7px; margin-right: 4px; flex: none;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease; color: var(--pl-muted);
+}
+.pl-menu[open] > summary::after { transform: rotate(45deg); }
+.pl-menu > summary:hover { background: var(--pl-raised); }
+.pl-menu > a { padding-left: 24px; font-size: 14px; min-height: 40px; }
+@media (prefers-reduced-motion: reduce) { .pl-menu > summary::after { transition: none; } }
 .pl-nav a[aria-current="page"], .pl-tipos button[aria-pressed="true"] { background: var(--pl-raised); color: var(--pl-text); font-weight: 500; }
 .pl-grupo { margin-top: 32px; }
 .pl-grupo__rotulo { margin: 0 12px 6px; color: var(--pl-faint); font-size: 13px; }
