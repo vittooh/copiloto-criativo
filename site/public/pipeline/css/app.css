@@ -291,13 +291,14 @@ fieldset.pl-campo { border: 0; margin: 0; padding: 0; }
 
 /* grade de etapas x tipos (fluxo) */
 .pl-config--larga { max-width: none; }
-.pl-fluxo { border-collapse: collapse; min-width: 100%; }
+.pl-fluxo { border-collapse: collapse; width: 100%; }
+.pl-fluxo td.pl-fluxo__celula { width: 200px; }
 .pl-fluxo th, .pl-fluxo td { padding: 6px; border-bottom: 1px solid var(--pl-border); text-align: left; vertical-align: middle; }
 .pl-fluxo thead th { color: var(--pl-muted); font-size: 14px; font-weight: 500; min-width: 124px; }
 .pl-fluxo thead th:first-child { min-width: 180px; }
 .pl-fluxo tbody th { font-weight: 400; }
 .pl-fluxo__nome { min-width: 170px; }
-.pl-fluxo select { min-width: 124px; padding-right: 4px; }
+.pl-fluxo select { width: 100%; min-width: 150px; padding-right: 4px; }
 .pl-fluxo__celula.is-opcional select { border-style: dashed; }
 .pl-fluxo__celula.is-bloqueada select { color: var(--pl-faint); text-decoration: line-through; }
 .pl-fluxo__acoes .pl-config__linha { flex-wrap: nowrap; }

@@ -22,6 +22,8 @@ export async function renderConfiguracoes(el, foco) {
   if (!c.tipos.some((t) => t.chave === escolha.tipo)) escolha.tipo = c.tipos[0]?.chave || "";
   if (!c.tipos.some((t) => t.chave === escolha.tipoCat)) escolha.tipoCat = c.tipos[0]?.chave || "";
   if (!c.etapas.some((e) => e.chave === escolha.etapa)) escolha.etapa = c.etapas[0]?.chave || "";
+  const t0 = c.tipos.find((t) => t.chave === escolha.tipo);
+  const nomeTipoFluxo = t0 ? t0.nome + (t0.ativo ? "" : " (desativado)") : "";
   const ofertas = c.modulos.filter((m) => m.tipo === escolha.tipo);
   const catalogo = c.oportunidades.filter((o) => o.tipo === escolha.tipoCat && o.etapa === escolha.etapa);
 
@@ -55,7 +57,7 @@ export async function renderConfiguracoes(el, foco) {
 
     <section class="pl-secao pl-config" aria-labelledby="c-ofertas"><h2 id="c-ofertas">O que oferecemos em cada tipo</h2>
       <p class="pl-sub">As opções que aparecem em "O que está sendo oferecido" no negócio.</p>
-      <label class="pl-config__filtro">Tipo <select data-escolha="tipo">${opcoes(c.tipos, escolha.tipo)}</select></label>
+      <label class="pl-config__filtro">Tipo <select id="esc-tipo-ofertas" data-escolha="tipo">${opcoes(c.tipos, escolha.tipo)}</select></label>
       <ul class="pl-config__lista" data-secao="ofertas">${ofertas.map((m, i) => `<li><form class="pl-config__linha" data-id="${m.id}" novalidate>
         <label class="cc-visually-hidden" for="m-${m.id}">Nome da oferta</label>
         <input id="m-${m.id}" name="nome" maxlength="80" value="${esc(m.nome)}">
@@ -69,20 +71,21 @@ export async function renderConfiguracoes(el, foco) {
         <button class="pl-acao" type="submit">Adicionar</button><p class="pl-erro" role="alert"></p></form>
     </section>
 
-    <section class="pl-secao pl-config pl-config--larga" aria-labelledby="c-etapas"><h2 id="c-etapas">Etapas do quadro e fluxo por tipo</h2>
-      <p class="pl-sub">Para cada tipo de negócio, diga se a etapa é <strong>obrigatória</strong>, se <strong>pode pular</strong> ou se fica <strong>bloqueada</strong> (o tipo nunca passa por ela). As mudanças são salvas sozinhas.</p>
+    <section class="pl-secao pl-config" aria-labelledby="c-etapas"><h2 id="c-etapas">Etapas do quadro e fluxo por tipo</h2>
+      <p class="pl-sub">Escolha o tipo de negócio e diga, etapa por etapa, se ela é <strong>obrigatória</strong>, se <strong>pode pular</strong> ou se fica <strong>bloqueada</strong> (o tipo nunca passa por ela). O tipo escolhido aqui é o mesmo de "O que oferecemos". As mudanças são salvas sozinhas.</p>
+      <label class="pl-config__filtro">Tipo <select id="esc-tipo-fluxo" data-escolha="tipo">${opcoes(c.tipos, escolha.tipo)}</select></label>
       <p class="pl-erro" id="fluxo-erro" role="alert"></p>
       <div class="pl-tabela-wrap"><table class="pl-fluxo">
-        <caption class="cc-visually-hidden">Etapas e regra de cada tipo de negócio</caption>
-        <thead><tr><th scope="col">Etapa</th>${c.tipos.map((t) => `<th scope="col">${esc(t.nome)}${t.ativo ? "" : " (desativado)"}</th>`).join("")}<th scope="col"><span class="cc-visually-hidden">Ações</span></th></tr></thead>
-        <tbody data-secao="etapas">${c.etapas.map((e, i) => `<tr data-chave="${esc(e.chave)}">
+        <caption class="cc-visually-hidden">Etapas e a regra de cada uma em ${esc(nomeTipoFluxo)}</caption>
+        <thead><tr><th scope="col">Etapa</th><th scope="col">Em ${esc(nomeTipoFluxo)}</th><th scope="col"><span class="cc-visually-hidden">Ações</span></th></tr></thead>
+        <tbody data-secao="etapas">${c.etapas.map((e, i) => { const t = escolha.tipo; const r = c.fluxo[t]?.[e.chave] || "obrigatoria"; return `<tr data-chave="${esc(e.chave)}">
           <th scope="row"><label class="cc-visually-hidden" for="e-${esc(e.chave)}">Nome da etapa</label><input id="e-${esc(e.chave)}" class="pl-fluxo__nome" maxlength="60" value="${esc(e.nome)}" data-nome-original="${esc(e.nome)}"></th>
-          ${c.tipos.map((t) => { const r = c.fluxo[t.chave]?.[e.chave] || "obrigatoria"; return `<td class="pl-fluxo__celula is-${r}"><label class="cc-visually-hidden" for="f-${esc(t.chave)}-${esc(e.chave)}">${esc(e.nome)} em ${esc(t.nome)}</label><select id="f-${esc(t.chave)}-${esc(e.chave)}" data-tipo="${esc(t.chave)}" data-etapa="${esc(e.chave)}" data-atual="${r}">
+          <td class="pl-fluxo__celula is-${r}"><label class="cc-visually-hidden" for="f-${esc(t)}-${esc(e.chave)}">${esc(e.nome)} em ${esc(nomeTipoFluxo)}</label><select id="f-${esc(t)}-${esc(e.chave)}" data-tipo="${esc(t)}" data-etapa="${esc(e.chave)}" data-atual="${r}">
             <option value="obrigatoria"${r === "obrigatoria" ? " selected" : ""}>Obrigatória</option>
             <option value="opcional"${r === "opcional" ? " selected" : ""}>Pode pular</option>
-            <option value="bloqueada"${r === "bloqueada" ? " selected" : ""}>Bloqueada</option></select></td>`; }).join("")}
+            <option value="bloqueada"${r === "bloqueada" ? " selected" : ""}>Bloqueada</option></select></td>
           <td class="pl-fluxo__acoes"><form class="pl-config__linha" novalidate>${setas(i, c.etapas.length, e.nome)}<button type="button" class="pl-link" data-apagar-etapa="${esc(e.chave)}">Apagar<span class="cc-visually-hidden"> ${esc(e.nome)}</span></button><p class="pl-erro" role="alert"></p></form></td>
-        </tr>`).join("")}</tbody>
+        </tr>`; }).join("")}</tbody>
       </table></div>
       <form class="pl-config__linha pl-config__novo" data-novo="etapa" novalidate>
         <label class="cc-visually-hidden" for="e-novo">Nova etapa</label>
@@ -175,7 +178,7 @@ export async function renderConfiguracoes(el, foco) {
   }));
 
   // trocar filtros (tipo/etapa) das seções
-  el.querySelectorAll("[data-escolha]").forEach((s) => s.addEventListener("change", () => { escolha[s.dataset.escolha] = s.value; renderConfiguracoes(el, `[data-escolha="${s.dataset.escolha}"]`); }));
+  el.querySelectorAll("[data-escolha]").forEach((s) => s.addEventListener("change", () => { escolha[s.dataset.escolha] = s.value; renderConfiguracoes(el, s.id ? `#${s.id}` : `[data-escolha="${s.dataset.escolha}"]`); }));
 
   // tipos
   const secTipos = el.querySelector('[data-secao="tipos"]');
