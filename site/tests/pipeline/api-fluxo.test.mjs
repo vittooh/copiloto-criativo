@@ -79,6 +79,36 @@ test("nao deixa bloquear etapa onde ja ha negocios daquele tipo", async () => {
   assert.equal((await regra(env, "mentoria", "proposta", "bloqueada")).status, 200, "outro tipo pode");
 });
 
+test("avancar nao pula etapa obrigatoria; so pula as que podem ser puladas", async () => {
+  const env = await base();
+  await neg(env); // contato
+  const r = await chamar(env, "PATCH", "negocios/1", { etapa: "proposta" });
+  assert.equal(r.status, 400, "conversa e obrigatoria");
+  assert.match(r.dados.erro, /Conversa/);
+  assert.match(r.dados.erro, /obrigat/);
+  assert.equal((await chamar(env, "GET", "negocios/1")).dados.negocio.etapa, "contato", "nao mudou");
+  await regra(env, "treinamento", "conversa", "opcional");
+  assert.equal((await chamar(env, "PATCH", "negocios/1", { etapa: "proposta" })).status, 200, "conversa pode pular");
+  assert.equal((await chamar(env, "PATCH", "negocios/1", { etapa: "contrato" })).status, 400, "negociacao obrigatoria no caminho");
+  await regra(env, "treinamento", "negociacao", "bloqueada");
+  assert.equal((await chamar(env, "PATCH", "negocios/1", { etapa: "contrato" })).status, 200, "etapa bloqueada nao conta no caminho");
+});
+
+test("voltar etapas e livre; a regra vale por tipo", async () => {
+  const env = await base();
+  await neg(env, { etapa: "execucao" });
+  assert.equal((await chamar(env, "PATCH", "negocios/1", { etapa: "contato" })).status, 200, "voltar varias etapas pode");
+  await regra(env, "mentoria", "conversa", "opcional");
+  assert.equal((await chamar(env, "PATCH", "negocios/1", { etapa: "proposta" })).status, 400, "regra de outro tipo nao vale");
+  await chamar(env, "POST", "negocios", { cliente_id: 1, tipo: "mentoria", titulo: "M" });
+  assert.equal((await chamar(env, "PATCH", "negocios/2", { etapa: "proposta" })).status, 200);
+});
+
+test("criar o negocio em qualquer etapa permitida continua valendo (cadastro de negocio ja andando)", async () => {
+  const env = await base();
+  assert.equal((await neg(env, { etapa: "execucao" })).status, 201);
+});
+
 test("tipo precisa de ao menos uma etapa nao bloqueada", async () => {
   const env = await base();
   const etapas = (await chamar(env, "GET", "meta")).dados.etapas.map((e) => e.chave);

@@ -54,13 +54,13 @@ test("cliente_id inexistente da 400", async () => {
 test("mudar etapa grava historico de/para", async () => {
   const env = await base();
   await neg(env);
-  const p = await chamar(env, "PATCH", "negocios/1", { etapa: "proposta" });
+  const p = await chamar(env, "PATCH", "negocios/1", { etapa: "conversa" });
   assert.equal(p.status, 200);
-  assert.equal(p.dados.negocio.etapa, "proposta");
+  assert.equal(p.dados.negocio.etapa, "conversa");
   const h = (await chamar(env, "GET", "negocios/1")).dados.historico;
   assert.equal(h[0].tipo, "etapa");
   assert.equal(h[0].de, "contato");
-  assert.equal(h[0].para, "proposta");
+  assert.equal(h[0].para, "conversa");
 });
 
 test("PATCH sem mudar etapa nao grava historico", async () => {

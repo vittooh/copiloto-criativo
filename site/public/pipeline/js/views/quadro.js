@@ -1,6 +1,7 @@
-// Quadro: 8 colunas por etapa. Cartões se movem arrastando ou pelos botões Voltar/Avançar (teclado e celular).
+// Quadro: uma coluna por etapa. Cartões se movem arrastando ou pelos botões Voltar/Avançar (teclado e celular),
+// sempre respeitando o fluxo do tipo (etapa obrigatória não é saltada; bloqueada não recebe).
 import { api } from "../api.js";
-import { meta, filtros, queryNegocios, nomeTipo, nomeEtapa, etapasDoTipo, vizinhas } from "../estado.js";
+import { meta, filtros, queryNegocios, nomeTipo, nomeEtapa, etapasDoTipo, vizinhas, motivoNaoMover } from "../estado.js";
 import { esc, moeda, dataBR, atrasado } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { nomesResponsaveis } from "./responsaveis.js";
@@ -15,7 +16,7 @@ export function linhaPasso(n) {
 
 function cartao(n) {
   const { ant, prox } = vizinhas(n.tipo, n.etapa);
-  return `<article class="pl-cartao" draggable="true" data-id="${n.id}" data-etapa="${n.etapa}" aria-labelledby="ct-${n.id}">
+  return `<article class="pl-cartao" draggable="true" data-id="${n.id}" data-etapa="${n.etapa}" data-tipo="${esc(n.tipo)}" aria-labelledby="ct-${n.id}">
     <p class="pl-cartao__cliente">${esc(n.cliente_nome)}</p>
     <h3 class="pl-cartao__titulo" id="ct-${n.id}"><a href="#/negocio/${n.id}">${esc(n.titulo)}</a></h3>
     <div class="pl-cartao__linha"><span>${esc(nomeTipo(n.tipo))}</span><span class="pl-cartao__valor num">${moeda(n.valor_centavos)}</span></div>
@@ -84,17 +85,23 @@ function ligar(el) {
     if (!c) return;
     arrastado = c;
     c.classList.add("is-arrastando");
+    // Mostra para onde o cartão pode ir, conforme o fluxo do tipo dele.
+    quadro.querySelectorAll(".pl-coluna").forEach((col) => {
+      const motivo = col.dataset.etapa !== c.dataset.etapa && motivoNaoMover(c.dataset.tipo, c.dataset.etapa, col.dataset.etapa);
+      col.classList.toggle("is-proibida", !!motivo);
+      if (motivo) col.title = motivo; else col.removeAttribute("title");
+    });
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/plain", c.dataset.id);
   });
   quadro.addEventListener("dragend", () => {
     if (arrastado) arrastado.classList.remove("is-arrastando");
     arrastado = null;
-    quadro.querySelectorAll(".is-alvo").forEach((c) => c.classList.remove("is-alvo"));
+    quadro.querySelectorAll(".is-alvo, .is-proibida").forEach((c) => { c.classList.remove("is-alvo", "is-proibida"); c.removeAttribute("title"); });
   });
   quadro.addEventListener("dragover", (e) => {
     const col = e.target.closest(".pl-coluna");
-    if (!col || !arrastado) return;
+    if (!col || !arrastado || col.classList.contains("is-proibida")) return;
     e.preventDefault();
     quadro.querySelectorAll(".is-alvo").forEach((c) => c !== col && c.classList.remove("is-alvo"));
     col.classList.add("is-alvo");
@@ -103,8 +110,10 @@ function ligar(el) {
     const col = e.target.closest(".pl-coluna");
     if (!col || !arrastado) return;
     e.preventDefault();
-    const { id, etapa } = arrastado.dataset;
+    const { id, etapa, tipo } = arrastado.dataset;
     if (col.dataset.etapa === etapa) return;
+    const motivo = motivoNaoMover(tipo, etapa, col.dataset.etapa);
+    if (motivo) { avisar(motivo); return; }
     refazer(id, col.dataset.etapa, false);
   });
 }

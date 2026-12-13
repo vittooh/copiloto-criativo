@@ -32,6 +32,16 @@ export function vizinhas(tipo, etapa) {
   return { ant, prox, pular };
 }
 
+// Se o negócio do tipo pode ir de uma etapa para outra: bloqueada nunca; avançar só salta etapas "pode pular"; voltar é livre.
+// Devolve null quando pode, ou o motivo. A API confere a mesma regra.
+export function motivoNaoMover(tipo, de, para) {
+  if (regraEtapa(tipo, para) === "bloqueada") return `A etapa "${nomeEtapa(para)}" está bloqueada para ${nomeTipo(tipo)}.`;
+  const seq = etapasDoTipo(tipo), i = seq.findIndex((e) => e.chave === de), j = seq.findIndex((e) => e.chave === para);
+  if (i < 0 || j <= i) return null;
+  const presa = seq.slice(i + 1, j).find((e) => regraEtapa(tipo, e.chave) !== "opcional");
+  return presa ? `Em ${nomeTipo(tipo)}, a etapa "${presa.nome}" é obrigatória: passe por ela antes de ir para "${nomeEtapa(para)}".` : null;
+}
+
 // Link "Voltar" para a última listagem usada (quadro ou lista).
 const DESTINOS = { quadro: "o quadro", lista: "a lista", clientes: "os clientes" };
 export function linkVoltar() {

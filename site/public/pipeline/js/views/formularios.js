@@ -1,6 +1,6 @@
 // Cadastro de cliente e de negócio. camposNegocio/lerNegocio também servem à edição na página do negócio.
 import { api } from "../api.js";
-import { meta, pendente, linkVoltar, etapasDoTipo } from "../estado.js";
+import { meta, pendente, linkVoltar, etapasDoTipo, motivoNaoMover } from "../estado.js";
 import { esc, parseMoeda, moeda, dataBR } from "../formato.js";
 import { atualizarResumo, avisar } from "../shell.js";
 import { ligarMascaras } from "../mascaras.js";
@@ -53,10 +53,14 @@ export async function renderNovoCliente(el) {
 
 // ---------- negócio ----------
 // Etapas que o tipo aceita (as bloqueadas ficam de fora). Sem tipo escolhido, todas.
-function opcoesEtapa(tipo, atual) {
+// Editando um negócio (origem = tipo e etapa salvos), as etapas que saltariam uma obrigatória ficam desabilitadas.
+function opcoesEtapa(tipo, atual, origem = null) {
   const lista = etapasDoTipo(tipo);
   const sel = lista.some((e) => e.chave === atual) ? atual : lista[0]?.chave;
-  return lista.map((e) => `<option value="${e.chave}"${e.chave === sel ? " selected" : ""}>${esc(e.nome)}</option>`).join("");
+  return lista.map((e) => {
+    const motivo = origem && origem.tipo === tipo && e.chave !== origem.etapa && motivoNaoMover(tipo, origem.etapa, e.chave);
+    return `<option value="${e.chave}"${e.chave === sel ? " selected" : ""}${motivo ? ` disabled title="${esc(motivo)}"` : ""}>${esc(e.nome)}${motivo ? " (antes passe pelas obrigatórias)" : ""}</option>`;
+  }).join("");
 }
 
 export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } = {}) {
@@ -69,7 +73,8 @@ export function camposNegocio(n = {}, { clientes = null, mostrarEtapa = true } =
     .filter((t) => t.ativo || t.chave === n.tipo)
     .map((t) => `<label><input type="radio" name="tipo" value="${t.chave}"${t.chave === n.tipo ? " checked" : ""} required>${esc(t.nome)}</label>`)
     .join("");
-  const etapas = opcoesEtapa(n.tipo, n.etapa);
+  const origem = n.id ? { tipo: n.tipo, etapa: n.etapa } : null;
+  const etapas = opcoesEtapa(n.tipo, n.etapa, origem);
   return (
     (clientes ? campo("n-cliente", "Cliente", opcoesCliente, { ajuda: 'Não está na lista? <a href="#/novo-cliente">Cadastrar novo cliente</a>' }) : "") +
     `<fieldset class="pl-campo pl-campo--largo"><legend>Tipo de negócio</legend><div class="pl-opcoes">${tipos}</div></fieldset>` +
@@ -134,7 +139,7 @@ export async function ligarNegocio(form, n = {}) {
   form.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", () => {
     carregarOfertas([]);
     const sel = form.querySelector("#n-etapa");
-    if (sel) sel.innerHTML = opcoesEtapa(tipoAtual(), sel.value);
+    if (sel) sel.innerHTML = opcoesEtapa(tipoAtual(), sel.value, n.id ? { tipo: n.tipo, etapa: n.etapa } : null);
   }));
   form.querySelector("#n-cliente")?.addEventListener("change", () => carregarContatos([]));
   return { modulos: () => ofertas.valores(), responsaveis: () => equipe.valores(), contatos: () => contatos.valores() };

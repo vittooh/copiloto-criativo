@@ -124,6 +124,7 @@ input::placeholder, textarea::placeholder { color: var(--pl-faint); }
 .pl-coluna__meta { color: var(--pl-faint); font-size: 13px; }
 .pl-cartao { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--pl-border); border-radius: 8px; background: var(--pl-raised); cursor: grab; }
 .pl-cartao.is-arrastando { opacity: .5; }
+.pl-coluna.is-proibida { opacity: .35; cursor: not-allowed; }
 .pl-cartao__cliente { margin: 0; color: var(--pl-muted); font-size: 13px; }
 .pl-cartao__titulo { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; }
 /* Título do cartão = link para os detalhes: lime da marca (contraste ~15:1 sobre #1A1A1A). */

@@ -24,6 +24,17 @@ function exigirEtapaPermitida(L, tipo, etapa) {
     throw new Erro(400, `A etapa "${nomeE}" está bloqueada para ${nomeT}.`);
   }
 }
+// Avançar só pode saltar etapas que o tipo marca como "pode pular" (as bloqueadas nem contam). Voltar é livre.
+function exigirCaminho(L, tipo, de, para) {
+  const seq = L.etapas.filter((e) => L.fluxo[tipo]?.[e.chave] !== "bloqueada");
+  const i = seq.findIndex((e) => e.chave === de), j = seq.findIndex((e) => e.chave === para);
+  if (i < 0 || j <= i) return;
+  const presa = seq.slice(i + 1, j).find((e) => L.fluxo[tipo]?.[e.chave] !== "opcional");
+  if (presa) {
+    const nomeT = L.tipos.find((t) => t.chave === tipo)?.nome || tipo;
+    throw new Erro(400, `Em ${nomeT}, a etapa "${presa.nome}" é obrigatória: passe por ela antes de ir para "${seq[j].nome}".`);
+  }
+}
 const primeiraPermitida = (L, tipo) => L.etapas.find((e) => L.fluxo[tipo]?.[e.chave] !== "bloqueada")?.chave;
 
 // ---------- clientes ----------
@@ -315,6 +326,7 @@ async function alterarNegocio(db, nid, b) {
   const d = validarNegocio(b, true, L.chaves);
   if (d.tipo && d.tipo !== atual.tipo && !L.tipos.find((t) => t.chave === d.tipo).ativo) throw new Erro(400, "Esse tipo de negócio está desativado.");
   if ((d.tipo && d.tipo !== atual.tipo) || (d.etapa && d.etapa !== atual.etapa)) exigirEtapaPermitida(L, d.tipo || atual.tipo, d.etapa || atual.etapa);
+  if (d.etapa && d.etapa !== atual.etapa && (!d.tipo || d.tipo === atual.tipo)) exigirCaminho(L, atual.tipo, atual.etapa, d.etapa);
   if (d.situacao === undefined && "motivo_perda" in d && atual.situacao !== "perdido") delete d.motivo_perda;
   const tipoFinal = d.tipo || atual.tipo;
   if ("modulos" in b) d.modulos = await modulosDoNegocio(db, tipoFinal, b.modulos);
