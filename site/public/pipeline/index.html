@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR" class="cc-theme-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline de vendas · Copiloto crIAtivo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/assets/brand/copiloto-criativo-simbolo-fundo-preto.png">
+<link rel="preload" href="/assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/cc/fonts.css">
+<link rel="stylesheet" href="/assets/cc/copiloto-ds.css">
+<link rel="stylesheet" href="/pipeline/css/app.css">
+</head>
+<body>
+<a class="cc-visually-hidden pl-pular" href="#conteudo">Ir para o conteúdo</a>
+<div class="pl-shell">
+  <header class="pl-bar">
+    <a href="#/quadro"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="Copiloto crIAtivo" width="150" height="30"></a>
+    <button type="button" class="pl-acao" id="pl-menu" aria-expanded="false" aria-controls="pl-side">Menu</button>
+  </header>
+
+  <aside class="pl-side" id="pl-side">
+    <a class="pl-logo" href="#/quadro"><img src="/assets/brand/copiloto-criativo-horizontal-fundo-preto.png" alt="Copiloto crIAtivo" width="180" height="36"></a>
+    <p class="pl-produto">Pipeline de vendas</p>
+    <a class="cc-btn cc-btn--solid cc-btn--sm pl-novo" href="#/novo-negocio">Novo negócio</a>
+
+    <nav class="pl-nav" aria-label="Menu">
+      <details class="pl-menu" data-grupo="vendas" data-visoes="quadro lista leads negocio novo-negocio" open>
+        <summary>Vendas</summary>
+        <a href="#/quadro" data-visao="quadro">Quadro</a>
+        <a href="#/lista" data-visao="lista">Lista</a>
+        <a href="#/leads" data-visao="leads">Leads</a>
+      </details>
+      <details class="pl-menu" data-grupo="clientes" data-visoes="clientes cliente novo-cliente">
+        <summary>Clientes</summary>
+        <a href="#/clientes" data-visao="clientes">Clientes</a>
+        <a href="#/novo-cliente" data-visao="novo-cliente">Novo cliente</a>
+      </details>
+      <details class="pl-menu" data-grupo="ideias" data-visoes="ideias ideia nova-ideia">
+        <summary>Ideias e produtos</summary>
+        <a href="#/ideias" data-visao="ideias">Quadro de ideias</a>
+        <a href="#/nova-ideia" data-visao="nova-ideia">Nova ideia</a>
+        <a href="#/configuracoes?secao=c-ofertas" data-visao="configuracoes" data-secao="c-ofertas">O que oferecemos</a>
+      </details>
+      <details class="pl-menu" data-grupo="configuracoes" data-visoes="configuracoes">
+        <summary>Configurações</summary>
+        <a href="#/configuracoes?secao=c-tipos" data-visao="configuracoes" data-secao="c-tipos">Tipos de negócio</a>
+        <a href="#/configuracoes?secao=c-etapas" data-visao="configuracoes" data-secao="c-etapas">Etapas e fluxo do Kanban</a>
+        <a href="#/configuracoes?secao=c-cat" data-visao="configuracoes" data-secao="c-cat">Catálogo por etapa</a>
+        <a href="#/configuracoes?secao=c-ideias" data-visao="configuracoes" data-secao="c-ideias">Etapas das ideias</a>
+        <a href="#/configuracoes?secao=c-origens" data-visao="configuracoes" data-secao="c-origens">Origens dos leads</a>
+        <a href="#/configuracoes?secao=c-equipe" data-visao="configuracoes" data-secao="c-equipe">Equipe</a>
+      </details>
+    </nav>
+
+    <div class="pl-grupo">
+      <p class="pl-grupo__rotulo" id="rotulo-tipos">Tipo de negócio</p>
+      <ul class="pl-tipos" id="pl-tipos" aria-labelledby="rotulo-tipos"></ul>
+    </div>
+  </aside>
+
+  <div class="pl-canvas">
+    <form class="pl-busca" id="pl-busca" role="search">
+      <label for="pl-q">Buscar por cliente, lead ou negócio</label>
+      <input id="pl-q" name="q" type="search" autocomplete="off" placeholder="Ex.: Unimed">
+    </form>
+    <main id="conteudo" tabindex="-1"></main>
+    <footer class="pl-rodape"><p>Created By DBL Labs</p></footer>
+  </div>
+</div>
+<div id="pl-aviso" class="pl-aviso" role="status" aria-live="polite"></div>
+<script type="module" src="/pipeline/js/main.js"></script>
+<noscript>Esta ferramenta precisa de JavaScript para funcionar.</noscript>
+</body>
+</html>
